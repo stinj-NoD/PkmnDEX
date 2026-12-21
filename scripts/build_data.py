@@ -231,14 +231,22 @@ def main():
         species_index.append(entry)
 
         # Attaques par niveau, par groupe de versions : {vg: [[niveau, id], ...]}
+        # et par CT/CS, reproduction et tuteur : {vg: [id, ...]}
         moves = {}
+        other = {"machine": {}, "egg": {}, "tutor": {}}
         for m in p["moves"]:
             mid = url_id(m["move"]["url"])
             for d in m["version_group_details"]:
-                if d["move_learn_method"]["name"] != "level-up":
-                    continue
-                moves.setdefault(d["version_group"]["name"], []).append([d["level_learned_at"], mid])
-                used_moves.add(mid)
+                method = d["move_learn_method"]["name"]
+                vg = d["version_group"]["name"]
+                if method == "level-up":
+                    moves.setdefault(vg, []).append([d["level_learned_at"], mid])
+                    used_moves.add(mid)
+                elif method in other:
+                    lst = other[method].setdefault(vg, [])
+                    if mid not in lst:
+                        lst.append(mid)
+                    used_moves.add(mid)
         for vg in moves:
             moves[vg].sort()
         # Groupes de versions où l'espèce est présente (attaques connues) : sert
@@ -294,6 +302,7 @@ def main():
             "stats": [st["base_stat"] for st in p["stats"]],
             "flavor": flavor[-1]["flavor_text"].replace("\n", " ").replace("\f", " ") if flavor else "",
             "evo": chains.get(chain_id), "moves": moves, "enc": enc,
+            "tm": other["machine"], "egg": other["egg"], "tutor": other["tutor"],
             "abil": cur_abil, "pastAbil": past_abil, "pastTypes": past_types,
             # Élevage : taux de capture, femelles en 1/8 (-1 = asexué), cycles d'éclosion,
             # groupes d'Œufs, bonheur de départ, courbe d'expérience.
@@ -318,6 +327,16 @@ def main():
         "methods": methods, "eggGroups": egg_groups, "typeCharts": type_charts,
     })
     dump(OUT / "abilities.json", abilities)
+    # Numéros des CT/CS/DT : {vg: {attaque: "CT01"}}
+    machines = {}
+    prefix = {"tm": "CT", "hm": "CS", "tr": "DT"}
+    for i in ids("machine"):
+        m = load("machine", i)
+        item = m["item"]["name"]
+        kind, num = item[:2], item[2:]
+        if kind in prefix and num.isdigit():
+            machines.setdefault(m["version_group"]["name"], {})[url_id(m["move"]["url"])] = prefix[kind] + num
+    dump(OUT / "machines.json", machines)
     dump(OUT / "moves.json", moves_out)
     dump(OUT / "locations.json", {
         "locations": {i: [l["name"], l["region"], l["key"]] for i, l in locations.items()},

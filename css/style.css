@@ -239,3 +239,11 @@ h2 { margin: 0 0 14px; font-family: var(--marker); font-weight: 400; font-size: 
 .own input { width: 18px; height: 18px; vertical-align: -3px; accent-color: var(--spray); }
 .game-chip.caught::before { content: "✓"; color: var(--spray); font-weight: 800; }
 @media (max-width: 600px) { .ball { width: 30px; height: 30px; } .coll-save { margin-left: 0; } }
+
+/* Onglets des attaques */
+.move-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.move-tabs button { font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; padding: 5px 12px; border-radius: 999px;
+  border: 2px solid var(--g300); background: var(--panel); color: var(--ink); }
+.move-tabs button span { font-size: .75rem; opacity: .7; }
+.move-tabs button[aria-selected="true"] { background: var(--g900); border-color: var(--g900); color: var(--cream); box-shadow: 3px 3px 0 var(--fluo); }
+.move-tabs button:disabled { opacity: .4; cursor: default; }

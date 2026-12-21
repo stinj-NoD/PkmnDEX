@@ -2,14 +2,14 @@
 // - Fichiers du site et données : « stale-while-revalidate » (réponse immédiate
 //   depuis le cache, mise à jour en arrière-plan quand le réseau est là).
 // - Images (dépôt PokeAPI/sprites) : cache d'abord.
-const SHELL_CACHE = "pkmndex-shell-v14";
+const SHELL_CACHE = "pkmndex-shell-v15";
 const DATA_CACHE = "pkmndex-data";
 const IMG_CACHE = "pkmndex-img";
 const SHELL = [
   "./", "index.html", "css/style.css", "js/app.js", "js/map.js", "assets/icon.svg",
   "assets/icon-192.png", "assets/icon-512.png", "manifest.webmanifest", "assets/stinj.png",
   "assets/fonts/permanent-marker.woff2", "assets/fonts/rubik-latin.woff2", "assets/fonts/rubik-latin-ext.woff2",
-  "data/index.json", "data/moves.json", "data/abilities.json", "data/locations.json", "data/maps/index.json",
+  "data/index.json", "data/moves.json", "data/abilities.json", "data/machines.json", "data/locations.json", "data/maps/index.json",
 ];
 
 self.addEventListener("install", (event) => {
