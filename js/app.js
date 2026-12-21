@@ -324,6 +324,7 @@ function drawPerGame(p) {
   document.getElementById("per-game").innerHTML = `
     <p class="game-banner">Informations pour <strong>Pokémon ${esc(version.name)}</strong>
       <label class="own"><input type="checkbox" id="own-mon" ${isCaught(version.key, p.id) ? "checked" : ""}> Je l'ai attrapé dans ce jeu</label></p>
+    ${p.forms?.length ? `<section><h2>Formes</h2>${formsHtml(p, version)}</section>` : ""}
     <section><h2>Faiblesses et résistances</h2>${matchupHtml(p, version)}</section>
     <section><h2>Talents</h2>${abilitiesHtml(p, version)}</section>
     <section><h2>Évolutions</h2>${evolutionHtml(p, version)}</section>
@@ -360,6 +361,40 @@ function matchupHtml(p, version) {
   return `${changed ? `<p class="muted small">Dans ce jeu, ${esc(p.name)} est de type ${typesIn(p, version).map((t) => esc(DB.types[t])).join(" / ")}.</p>` : ""}
     <table class="matchup">${rows.map(([label, ts]) => `<tr><th>${label}</th><td><span class="types">${ts.map(typeBadge).join("")}</span></td></tr>`).join("")}</table>
     <p class="muted small">Dégâts reçus des attaques de chaque type (sans tenir compte des talents).</p>`;
+}
+
+// Multiplicateurs de dégâts reçus pour une liste de types.
+function weaknesses(types, gen) {
+  const chart = DB.typeCharts[gen] || DB.typeCharts[9];
+  const mult = {};
+  for (const atk of Object.keys(chart)) mult[atk] = types.filter((t) => chart[t]).reduce((m, def) => m * (chart[atk][def] ?? 1), 1);
+  return mult;
+}
+
+const FORM_KIND = { mega: "Méga-Évolution", primal: "Primo-Résurgence", gmax: "Gigamax", alola: "Forme d'Alola",
+  galar: "Forme de Galar", hisui: "Forme de Hisui", paldea: "Forme de Paldea", other: "Autre forme" };
+function formsHtml(p, version) {
+  const here = (f) => f.vgs.includes(version.vg) || f.vgs.includes(movesVg(version));
+  const forms = [...p.forms].sort((a, b) => here(b) - here(a));
+  return `<div class="forms">${forms.map((f) => {
+    const mult = weaknesses(f.types, version.custom ? 9 : version.gen);
+    const weak = Object.keys(mult).filter((t) => mult[t] >= 2).sort((a, b) => mult[b] - mult[a]);
+    const total = f.stats.reduce((a, b) => a + b, 0);
+    const diff = total - p.stats.reduce((a, b) => a + b, 0);
+    return `<article class="form-card${here(f) ? "" : " absent"}">
+      <img crossorigin="anonymous" src="${ARTWORK(f.id)}" alt="" width="96" height="96" loading="lazy"
+        onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${f.id}.png';this.classList.add('pixel')">
+      <div>
+        <p class="num">${FORM_KIND[f.kind]} · ${here(f) ? '<strong class="ok">dans ce jeu</strong>' : "pas dans ce jeu"}</p>
+        <h3>${esc(f.name)}</h3>
+        <p class="types">${f.types.map(typeBadge).join("")}</p>
+        <p class="small">Statistiques : ${f.stats.map((v, i) => `<abbr title="${STAT_LABELS[i]}">${["PV", "Att", "Déf", "AtS", "DéS", "Vit"][i]}</abbr> ${v}`).join(" · ")}
+          · <strong>Total ${total}</strong>${diff ? ` (${diff > 0 ? "+" : ""}${diff})` : ""}</p>
+        ${f.abil.length ? `<p class="small">Talents : ${f.abil.map(([id, h]) => `<a href="#/talent/${id}">${esc(ABILITIES[id]?.[0] || "?")}</a>${h ? " (caché)" : ""}`).join(", ")}</p>` : ""}
+        ${weak.length ? `<p class="small">Faible face à : ${weak.map((t) => `${typeBadge(t)}${mult[t] === 4 ? "<small>×4</small>" : ""}`).join(" ")}</p>` : ""}
+      </div>
+    </article>`;
+  }).join("")}</div>`;
 }
 
 function abilitiesHtml(p, version) {

@@ -265,3 +265,16 @@ h2 { margin: 0 0 14px; font-family: var(--marker); font-weight: 400; font-size: 
 .mon small { color: var(--muted); font-weight: 500; }
 .place-table th { width: 1%; white-space: nowrap; }
 .moves td a, .enc-table th a, .abilities a { color: inherit; text-decoration-color: var(--spray); text-underline-offset: 3px; }
+
+/* Formes */
+.forms { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.form-card { display: flex; gap: 12px; align-items: flex-start; padding: 10px; border-radius: 12px; border: 2px solid var(--g300); }
+.form-card.absent { opacity: .65; border-style: dashed; }
+.form-card img { flex: none; width: 96px; height: 96px; }
+.form-card h3 { margin: 2px 0 4px; }
+.form-card p { margin: 3px 0; }
+.form-card .types { justify-content: flex-start; }
+.form-card .ok { color: var(--g700); }
+.form-card abbr { text-decoration: none; color: var(--muted); }
+@media (prefers-color-scheme: dark) { .form-card .ok { color: var(--fluo); } }
+@media (max-width: 600px) { .forms { grid-template-columns: 1fr; } .form-card img { width: 72px; height: 72px; } }

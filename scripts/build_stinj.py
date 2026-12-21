@@ -531,6 +531,36 @@ def parse_teachables():
     return machines, tutors, learnables, eggs
 
 
+def rom_forms():
+    """Formes régionales obtenables dans la ROM : celles des rencontres et des scripts, puis
+    leurs évolutions (hors conditions « dans une autre région »). Clés PokeAPI : « golem-alola »."""
+    pat = re.compile(r"SPECIES_([A-Z0-9_]+?_(?:ALOLA|GALAR|HISUI|PALDEA)[A-Z_]*)")
+    files = [ROM / "src/data/wild_encounters.json", ROM / "src/data/ou_trouver.h"]
+    files += list((ROM / "data/scripts").glob("*.inc")) + list((ROM / "data/maps").glob("*/scripts.inc"))
+    found = set()
+    for f in files:
+        found.update(pat.findall(f.read_text(encoding="utf-8", errors="replace")))
+    # Évolutions : [SPECIES_X] = { ... .evolutions = EVOLUTION({EVO_.., .., SPECIES_Y, CONDITIONS(..)}, ...) }
+    evo = defaultdict(set)
+    for f in (ROM / "src/data/pokemon/species_info").glob("gen_*_families.h"):
+        src = preprocess(f.read_text(encoding="utf-8"))
+        for m in re.finditer(r"\n    \[SPECIES_(\w+)\]\s*=\s*\{(.*?)\n    \},", src, re.S):
+            ev = re.search(r"\.evolutions\s*=\s*EVOLUTION\((.*?)\),\s*(?:\n|$)", m.group(2), re.S)
+            if not ev:
+                continue
+            for e in split_top(ev.group(1)):
+                tgt = re.search(r"SPECIES_(\w+)", e)
+                region = re.search(r"IF_REGION,\s*(REGION_\w+)", e)
+                if tgt and not (region and "HOENN" not in region.group(1)):
+                    evo[m.group(1)].add(tgt.group(1))
+    todo = list(found)
+    while todo:
+        for t in evo.get(todo.pop(), ()):
+            if pat.fullmatch("SPECIES_" + t) and t not in found:
+                found.add(t); todo.append(t)
+    return {c.lower().replace("_", "-") for c in found}
+
+
 def parse_learnsets():
     src = (ROM / "src/data/pokemon/level_up_learnsets/gen_9.h").read_text(encoding="utf-8")
     out = {}
@@ -639,6 +669,7 @@ def main():
     learnset_of, evos, infos = parse_families()
     learnsets = parse_learnsets()
     machines, tutors, learnables, eggsets = parse_teachables()
+    forms_in_rom = rom_forms()
     tm_ids = set(machines)
     all_learnable = {}
     for k, lst in learnables.items():
@@ -669,6 +700,8 @@ def main():
             p["howto"].pop(KEY, None)
         if p.get("evo"):
             add_evos(p["evo"], evos)
+        for f in p.get("forms", []):
+            f["vgs"] = [v for v in f["vgs"] if v != KEY] + ([KEY] if f["k"] in forms_in_rom else [])
         # CT/CS, tuteurs, attaques Œuf de la ROM.
         info = infos.get(sid, {})
         can = all_learnable.get(IDENT[sid], set())
