@@ -21,7 +21,6 @@ const STAT_LABELS = ["PV", "Attaque", "Défense", "Atq. Spé.", "Déf. Spé.", "
 const DAMAGE_CLASS = { physical: "Physique", special: "Spéciale", status: "Statut" };
 
 const app = document.getElementById("app");
-const gameSelect = document.getElementById("game");
 
 let DB = null; // index.json
 let MOVES = null; // moves.json (chargé à la demande)
@@ -29,7 +28,8 @@ let LOCS = null; // locations.json (chargé à la demande)
 let LOCNAMES = null; // clé de lieu -> [id, nom]
 let MAPS = null; // région -> carte
 const pokemonCache = new Map();
-const listState = { q: "", gen: "", type: "", onlyGame: false };
+const listState = { q: "", gen: "", type: "", game: "" };
+let currentKey = localStorage.getItem("pkmndex.game") || "emeraude-stinj";
 
 // ---------------------------------------------------------------- utilitaires
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -49,8 +49,14 @@ const species = (id) => DB.speciesById.get(id);
 const typeBadge = (t) => `<span class="type t-${t}">${esc(DB.types[t] || t)}</span>`;
 
 function currentVersion() {
-  return DB.versions.find((v) => v.key === gameSelect.value) || DB.versions[0];
+  return DB.versions.find((v) => v.key === currentKey) || DB.versions[0];
 }
+function setGame(key) {
+  currentKey = key;
+  localStorage.setItem("pkmndex.game", key);
+}
+const visibleVersions = () => DB.versions.filter((v) => !HIDDEN_VERSIONS.has(v.key));
+const inGame = (sp, v) => sp[5].includes(DB.versionGroups[movesVg(v)]);
 function movesVg(version) {
   return VG_FALLBACK[version.vg] || version.vg;
 }
@@ -59,30 +65,22 @@ function vgOrder(vgName) {
   return v ? v.order : 0;
 }
 
-// ---------------------------------------------------------------- sélecteur de jeu
-function fillGameSelect() {
-  const byGen = new Map();
-  for (const v of DB.versions) {
-    if (HIDDEN_VERSIONS.has(v.key)) continue;
+// ---------------------------------------------------------------- jeux
+// Jeux groupés : la ROM perso d'abord, puis par génération.
+function groupedVersions(filter = () => true) {
+  const groups = new Map();
+  for (const v of visibleVersions()) {
+    if (!filter(v)) continue;
     const group = v.custom ? "ROM perso" : `Génération ${GEN_LABEL[v.gen]}`;
-    if (!byGen.has(group)) byGen.set(group, []);
-    byGen.get(group).push(v);
+    if (!groups.has(group)) groups.set(group, []);
+    groups.get(group).push(v);
   }
-  gameSelect.innerHTML = [...byGen].map(([group, vs]) =>
-    `<optgroup label="${group}">${vs.map((v) => `<option value="${v.key}">${esc(v.name)}</option>`).join("")}</optgroup>`
-  ).join("");
-  gameSelect.value = localStorage.getItem("pkmndex.game") || "scarlet";
-  if (!gameSelect.value) gameSelect.value = "red";
-  gameSelect.addEventListener("change", () => {
-    localStorage.setItem("pkmndex.game", gameSelect.value);
-    route();
-  });
+  return [...groups].sort(([a], [b]) => (b === "ROM perso") - (a === "ROM perso"));
 }
 
 // ---------------------------------------------------------------- liste
 function renderList() {
   document.title = "PkmnDEX · Pokédex";
-  const version = currentVersion();
   const typeOptions = Object.entries(DB.types)
     .filter(([k]) => !["unknown", "shadow", "stellar"].includes(k))
     .map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
@@ -91,31 +89,34 @@ function renderList() {
       <input id="q" type="search" placeholder="Nom ou numéro…" autocomplete="off" value="${esc(listState.q)}">
       <select id="gen"><option value="">Toutes les générations</option>${GEN_LABEL.slice(1).map((g, i) => `<option value="${i + 1}">Génération ${g}</option>`).join("")}</select>
       <select id="type"><option value="">Tous les types</option>${typeOptions}</select>
-      <label class="check"><input id="only" type="checkbox" ${listState.onlyGame ? "checked" : ""}> Présents dans ${esc(version.name)}</label>
+      <select id="game"><option value="">Tous les jeux</option>${groupedVersions().map(([g, vs]) =>
+        `<optgroup label="${g}">${vs.map((v) => `<option value="${v.key}">${esc(v.name)}</option>`).join("")}</optgroup>`).join("")}</select>
     </section>
     <p id="count" class="muted"></p>
     <ul id="grid" class="grid"></ul>`;
   const $ = (id) => document.getElementById(id);
   $("gen").value = listState.gen;
   $("type").value = listState.type;
+  $("game").value = listState.game;
   const update = () => {
     listState.q = $("q").value; listState.gen = $("gen").value;
-    listState.type = $("type").value; listState.onlyGame = $("only").checked;
+    listState.type = $("type").value; listState.game = $("game").value;
+    if (listState.game) setGame(listState.game);
     drawGrid();
   };
-  ["q", "gen", "type", "only"].forEach((id) => $(id).addEventListener("input", update));
+  ["q", "gen", "type", "game"].forEach((id) => $(id).addEventListener("input", update));
   drawGrid();
   $("q").focus({ preventScroll: true });
 }
 
 function drawGrid() {
-  const version = currentVersion();
-  const vgId = DB.versionGroups[movesVg(version)];
+  const filterGame = listState.game && DB.versions.find((v) => v.key === listState.game);
+  const vgId = filterGame && DB.versionGroups[movesVg(filterGame)];
   const q = norm(listState.q.trim());
   const list = DB.species.filter(([id, fr, en, types, gen, vgs]) => {
     if (listState.gen && gen !== +listState.gen) return false;
     if (listState.type && !types.includes(listState.type)) return false;
-    if (listState.onlyGame && !vgs.includes(vgId)) return false;
+    if (vgId && !vgs.includes(vgId)) return false;
     if (q && !(norm(fr).includes(q) || norm(en).includes(q) || String(id) === q.replace(/^#?0*/, ""))) return false;
     return true;
   });
@@ -135,10 +136,10 @@ async function renderPokemon(id) {
   if (!sp) { app.innerHTML = `<p>Pokémon introuvable. <a href="#/">Retour à la liste</a></p>`; return; }
   app.innerHTML = `<p class="loading">Chargement de ${esc(sp[1])}…</p>`;
   const [p] = await Promise.all([loadPokemon(id), ensureMoves(), ensureLocations()]);
-  const version = currentVersion();
   document.title = `${p.name} · PkmnDEX`;
   const prev = species(id - 1), next = species(id + 1);
-  const notYet = p.gen > version.gen;
+  // Jeu affiché : le dernier choisi s'il contient ce Pokémon, sinon la ROM perso (qui les a tous).
+  if (!inGame(sp, currentVersion())) setGame((visibleVersions().find((v) => v.custom) || visibleVersions().find((v) => inGame(sp, v))).key);
 
   app.innerHTML = `
     <nav class="pager">
@@ -159,14 +160,46 @@ async function renderPokemon(id) {
         </div>
         <div class="stats">${statsHtml(p.stats)}</div>
       </header>
-      <p class="game-banner">Informations pour <strong>Pokémon ${esc(version.name)}</strong>. Changez de jeu en haut de la page.</p>
-      ${notYet ? `<p class="warn">${esc(p.name)} n'existe pas encore dans ce jeu (il apparaît en génération ${GEN_LABEL[p.gen]}).</p>` : ""}
-      <section><h2>Évolutions</h2>${evolutionHtml(p, version)}</section>
-      <section><h2>Où le capturer</h2>${encountersHtml(p, version)}</section>
-      <section><h2>Attaques apprises par niveau</h2>${movesHtml(p, version)}</section>
+      <section class="games"><h2>Jeux</h2>${gamesHtml(p, sp)}</section>
+      <div id="per-game"></div>
     </article>`;
-  bindMap();
+  const pick = (key) => {
+    setGame(key);
+    for (const b of app.querySelectorAll(".game-chip")) b.setAttribute("aria-pressed", b.dataset.game === key);
+    drawPerGame(p);
+  };
+  for (const b of app.querySelectorAll(".game-chip")) b.addEventListener("click", () => {
+    pick(b.dataset.game);
+    // Sur mobile, les informations du jeu sont sous la liste : on les amène à l'écran.
+    const banner = document.querySelector(".game-banner");
+    if (banner.getBoundingClientRect().top > innerHeight * 0.7) banner.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  pick(currentKey);
   window.scrollTo(0, 0);
+}
+
+// Tous les jeux où le Pokémon est présent ; un point vert signale un lieu de capture.
+function gamesHtml(p, sp) {
+  const groups = groupedVersions((v) => inGame(sp, v));
+  const n = groups.reduce((a, [, vs]) => a + vs.length, 0);
+  const catchable = groups.flatMap(([, vs]) => vs).filter((v) => v.custom || (p.enc[v.key] || []).length).length;
+  return `<p class="muted small">Présent dans ${n} jeu${n > 1 ? "x" : ""}, dont ${catchable} avec un lieu de capture
+      <span class="dot"></span>. Touchez un jeu pour voir ses évolutions, lieux et attaques.</p>
+    <div class="game-groups">${groups.map(([g, vs]) => `
+      <div class="game-group${vs[0].custom ? " rom" : ""}"><span class="game-gen">${g.replace("Génération ", "Gén. ")}</span>
+        ${vs.map((v) => `<button type="button" class="game-chip" data-game="${v.key}" aria-pressed="false">${esc(v.name.replace(" (ROM perso)", ""))}${
+          v.custom || (p.enc[v.key] || []).length ? '<span class="dot" title="Lieu de capture connu"></span>' : ""}</button>`).join("")}
+      </div>`).join("")}</div>`;
+}
+
+function drawPerGame(p) {
+  const version = currentVersion();
+  document.getElementById("per-game").innerHTML = `
+    <p class="game-banner">Informations pour <strong>Pokémon ${esc(version.name)}</strong></p>
+    <section><h2>Évolutions</h2>${evolutionHtml(p, version)}</section>
+    <section><h2>Où le capturer</h2>${encountersHtml(p, version)}</section>
+    <section><h2>Attaques apprises par niveau</h2>${movesHtml(p, version)}</section>`;
+  bindMap();
 }
 
 function statsHtml(stats) {
@@ -437,7 +470,6 @@ async function downloadAll() {
 async function init() {
   DB = await getJSON("data/index.json");
   DB.speciesById = new Map(DB.species.map((s) => [s[0], s]));
-  fillGameSelect();
   setupOffline();
   window.addEventListener("hashchange", route);
   route();

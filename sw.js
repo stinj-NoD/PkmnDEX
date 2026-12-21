@@ -2,7 +2,7 @@
 // - Fichiers du site et données : « stale-while-revalidate » (réponse immédiate
 //   depuis le cache, mise à jour en arrière-plan quand le réseau est là).
 // - Images (dépôt PokeAPI/sprites) : cache d'abord.
-const SHELL_CACHE = "pkmndex-shell-v11";
+const SHELL_CACHE = "pkmndex-shell-v12";
 const DATA_CACHE = "pkmndex-data";
 const IMG_CACHE = "pkmndex-img";
 const SHELL = [
