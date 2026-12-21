@@ -60,6 +60,7 @@ git clone --depth 1 https://github.com/PokeAPI/api-data.git /tmp/api-data
 python3 scripts/build_data.py /tmp/api-data
 python3 scripts/build_maps.py
 python3 scripts/build_stinj.py /chemin/vers/PkmnEmeraude /tmp/api-data
+python3 scripts/build_index.py
 ```
 
 Après une mise à jour du site, changer le numéro de version de `SHELL_CACHE` dans `sw.js`.
@@ -102,6 +103,17 @@ Dans la liste, choisissez un jeu : une barre montre la progression (« 12 / 151 
 « il me manque » liste ce qu'il reste à attraper, et la Poké Ball de chaque carte marque un Pokémon.
 Sur la fiche, la case « Je l'ai attrapé dans ce jeu » fait de même. La collection est gardée sur
 l'appareil (`localStorage`) ; « Sauvegarder » et « Restaurer » l'exportent en fichier JSON.
+
+## Pages Attaque, Talent et Lieu
+
+Les noms d'attaques, de talents et de lieux de la fiche mènent à leur page :
+- **Attaque** (`#/attaque/<id>`) : caractéristiques, description et Pokémon qui l'apprennent dans le jeu choisi
+  (par niveau, CT/CS, reproduction, tuteur) ;
+- **Talent** (`#/talent/<id>`) : description et Pokémon qui l'ont (normal ou caché) ;
+- **Lieu** (`#/lieu/<id>`) : carte et Pokémon sauvages du lieu dans le jeu choisi.
+
+Leurs index inverses (`data/learn/`, `data/places/`, `data/ability_users.json`) sont produits par
+`scripts/build_index.py`, à lancer après les autres scripts.
 
 ## Design
 

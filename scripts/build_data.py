@@ -314,8 +314,11 @@ def main():
 
     # --- Attaques utilisées ------------------------------------------------
     moves_out = {}
+    move_desc = {}
     for mid in sorted(used_moves):
         m = load("move", mid)
+        flavor = [f for f in m["flavor_text_entries"] if f["language"]["name"] == "fr"]
+        move_desc[mid] = [" ".join(flavor[-1]["flavor_text"].split()) if flavor else "", GENS[m["generation"]["name"]]]
         moves_out[mid] = [name_in(m["names"], fallback=m["name"]), m["type"]["name"],
                           m["power"], m["accuracy"], m["pp"],
                           m["damage_class"]["name"] if m["damage_class"] else None]
@@ -338,6 +341,7 @@ def main():
             machines.setdefault(m["version_group"]["name"], {})[url_id(m["move"]["url"])] = prefix[kind] + num
     dump(OUT / "machines.json", machines)
     dump(OUT / "moves.json", moves_out)
+    dump(OUT / "move_desc.json", move_desc)
     dump(OUT / "locations.json", {
         "locations": {i: [l["name"], l["region"], l["key"]] for i, l in locations.items()},
         "areas": {i: [a["loc"], a["sub"]] for i, a in areas.items()},
