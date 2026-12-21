@@ -95,6 +95,13 @@ Pour Émeraude Stinj, `scripts/build_stinj.py` lit aussi dans la ROM les types, 
 d'élevage (`species_info`) et la chance chromatique (`SHINY_ODDS_JOUEUR`, Charme Chroma).
 Les conditions de rencontre que PokeAPI n'a qu'en anglais sont traduites par `scripts/conditions_fr.py`.
 
+## Ma collection
+
+Dans la liste, choisissez un jeu : une barre montre la progression (« 12 / 151 attrapés »), le filtre
+« il me manque » liste ce qu'il reste à attraper, et la Poké Ball de chaque carte marque un Pokémon.
+Sur la fiche, la case « Je l'ai attrapé dans ce jeu » fait de même. La collection est gardée sur
+l'appareil (`localStorage`) ; « Sauvegarder » et « Restaurer » l'exportent en fichier JSON.
+
 ## Design
 
 Design « Stinj », d'après le graffeur de la ROM perso : verts et crème de sa tenue, rose

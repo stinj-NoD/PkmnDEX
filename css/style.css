@@ -216,3 +216,26 @@ h2 { margin: 0 0 14px; font-family: var(--marker); font-weight: 400; font-size: 
 .abilities { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .badge { font-size: .75rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--spray); color: #fff; }
 @media (max-width: 600px) { .matchup th, .breed th { white-space: normal; width: 40%; } }
+
+/* Collection */
+.coll { padding: 14px 16px; margin-bottom: 12px; border: 3px solid var(--g900); border-radius: 14px; background: var(--panel); box-shadow: 4px 4px 0 var(--g900); }
+.coll-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
+.progress { height: 12px; border-radius: 6px; background: var(--line); margin: 8px 0; overflow: hidden; border: 1px solid var(--g900); }
+.progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--g500), var(--fluo)); }
+.coll-tools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.coll-tools select { font: inherit; padding: 5px 8px; border-radius: 8px; border: 2px solid var(--g900); background: var(--panel); color: var(--ink); }
+.coll-save { margin-left: auto; display: flex; gap: 6px; }
+.coll-save button, .coll-save .button { font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 10px;
+  border-radius: 999px; border: 2px solid var(--g300); background: var(--panel); color: var(--ink); }
+.card { position: relative; }
+.ball { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; padding: 0;
+  border: 2px solid var(--g900); background: linear-gradient(#d9ddd0 0 46%, var(--g900) 46% 54%, #fff 54%); opacity: .55; }
+.ball::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: 8px; height: 8px; transform: translate(-50%, -50%);
+  border-radius: 50%; background: #fff; border: 2px solid var(--g900); }
+.ball[aria-pressed="true"] { background: linear-gradient(var(--spray) 0 46%, var(--g900) 46% 54%, #fff 54%); opacity: 1; }
+.card.caught { background: color-mix(in srgb, var(--fluo) 18%, var(--panel)); }
+.game-banner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; align-items: center; }
+.own { font-weight: 600; cursor: pointer; white-space: nowrap; }
+.own input { width: 18px; height: 18px; vertical-align: -3px; accent-color: var(--spray); }
+.game-chip.caught::before { content: "✓"; color: var(--spray); font-weight: 800; }
+@media (max-width: 600px) { .ball { width: 30px; height: 30px; } .coll-save { margin-left: 0; } }
