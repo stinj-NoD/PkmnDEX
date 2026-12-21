@@ -8,6 +8,7 @@ Les données sont réduites au strict nécessaire et traduites en français quan
 PokeAPI fournit la traduction (sinon on garde le nom anglais).
 """
 import json
+from conditions_fr import translate
 import os
 import sys
 from pathlib import Path
@@ -92,9 +93,54 @@ def main():
         methods[m["name"]] = name_in(m["names"], fallback=m["name"])
 
     conditions = {}
+    conditions_en = {}  # conditions sans nom français : traduites plus bas
     for i in ids("encounter-condition-value"):
         c = load("encounter-condition-value", i)
-        conditions[c["name"]] = name_in(c["names"], fallback=c["name"])
+        conditions[c["name"]] = next((n["name"] for n in c["names"] if n["language"]["name"] == "fr"), None)
+        if conditions[c["name"]] is None:
+            conditions_en[c["name"]] = name_in(c["names"], "en", c["name"])
+
+    egg_groups = {}
+    for i in ids("egg-group"):
+        g = load("egg-group", i)
+        egg_groups[g["name"]] = name_in(g["names"], fallback=g["name"])
+
+    # Tables des types par génération : {gen: {attaque: {défense: multiplicateur}}}
+    # (seuls les multiplicateurs différents de 1 sont gardés).
+    type_gen, relations = {}, {}
+    for i in ids("type"):
+        t = load("type", i)
+        if t["name"] in ("unknown", "shadow", "stellar"):
+            continue
+        type_gen[t["name"]] = GENS[t["generation"]["name"]]
+        past = sorted(((GENS[x["generation"]["name"]], x["damage_relations"]) for x in t.get("past_damage_relations", [])),
+                      key=lambda x: x[0])
+        relations[t["name"]] = (past, t["damage_relations"])
+    type_charts = {}
+    for gen in range(1, 10):
+        chart = {}
+        for atk, (past, current) in relations.items():
+            if type_gen[atk] > gen:
+                continue
+            rel = next((r for g, r in past if gen <= g), current)
+            row = {}
+            for key, mult in (("double_damage_to", 2), ("half_damage_to", 0.5), ("no_damage_to", 0)):
+                for d in rel[key]:
+                    if d["name"] in type_gen and type_gen[d["name"]] <= gen:
+                        row[d["name"]] = mult
+            chart[atk] = row
+        type_charts[gen] = chart
+
+    abilities = {}
+    for i in ids("ability"):
+        a = load("ability", i)
+        if not a.get("is_main_series", True):
+            continue
+        flavor = [f for f in a["flavor_text_entries"] if f["language"]["name"] == "fr"]
+        short = next((e["short_effect"] for e in a["effect_entries"] if e["language"]["name"] == "fr"), "")
+        desc = flavor[-1]["flavor_text"] if flavor else short or next(
+            (e["short_effect"] for e in a["effect_entries"] if e["language"]["name"] == "en"), "")
+        abilities[a["id"]] = [name_in(a["names"], fallback=a["name"]), " ".join(desc.split())]
 
     # Lieux : id -> [nom fr, région, [ids des zones]]
     locations = {}
@@ -127,6 +173,9 @@ def main():
         species_cache[sid] = s
         species_names[s["name"]] = sid
     used_moves = set()
+    species_fr = {s["name"]: name_in(s["names"], fallback=s["name"]) for s in species_cache.values()}
+    for k, en in conditions_en.items():
+        conditions[k] = translate(k, species_fr, items) or en
 
     def species_ref(ref):
         return species_names.get(ref["name"]) if ref else None
@@ -222,12 +271,36 @@ def main():
 
         flavor = [f for f in s["flavor_text_entries"] if f["language"]["name"] == "fr"]
         genus = name_in([{"name": g["genus"], "language": g["language"]} for g in s["genera"]], fallback="")
+        def ability_list(lst):
+            return [[url_id(a["ability"]["url"]), 1 if a["is_hidden"] else 0]
+                    for a in sorted(lst, key=lambda a: a["slot"]) if a.get("ability")]
+        cur_abil = ability_list(p["abilities"])
+        # Talents et types d'avant : [[dernière génération concernée, valeur], ...]
+        past_abil = []
+        for pa in sorted(p.get("past_abilities", []), key=lambda x: GENS[x["generation"]["name"]]):
+            old = {a["slot"]: a for a in p["abilities"]}
+            for a in pa["abilities"]:
+                if a.get("ability"):
+                    old[a["slot"]] = a
+                else:
+                    old.pop(a["slot"], None)
+            past_abil.append([GENS[pa["generation"]["name"]], ability_list(old.values())])
+        past_types = [[GENS[pt["generation"]["name"]], [t["type"]["name"] for t in sorted(pt["types"], key=lambda t: t["slot"])]]
+                      for pt in sorted(p.get("past_types", []), key=lambda x: GENS[x["generation"]["name"]])]
+        cries = p.get("cries") or {}
         dump(OUT / "pokemon" / f"{sid}.json", {
             "id": sid, "name": name_fr, "en": name_en, "genus": genus, "gen": gen,
             "types": tps, "height": p["height"], "weight": p["weight"],
             "stats": [st["base_stat"] for st in p["stats"]],
             "flavor": flavor[-1]["flavor_text"].replace("\n", " ").replace("\f", " ") if flavor else "",
             "evo": chains.get(chain_id), "moves": moves, "enc": enc,
+            "abil": cur_abil, "pastAbil": past_abil, "pastTypes": past_types,
+            # Élevage : taux de capture, femelles en 1/8 (-1 = asexué), cycles d'éclosion,
+            # groupes d'Œufs, bonheur de départ, courbe d'expérience.
+            "breed": [s["capture_rate"], s["gender_rate"], s["hatch_counter"],
+                      [g["name"] for g in s["egg_groups"]], s["base_happiness"],
+                      s["growth_rate"]["name"] if s.get("growth_rate") else None],
+            "cry": [1 if cries.get("latest") else 0, 1 if cries.get("legacy") else 0],
         })
 
     # --- Attaques utilisées ------------------------------------------------
@@ -242,8 +315,9 @@ def main():
     dump(OUT / "index.json", {
         "species": species_index, "types": types, "regions": regions, "versions": versions,
         "versionGroups": {k: v["id"] for k, v in version_groups.items()},
-        "methods": methods,
+        "methods": methods, "eggGroups": egg_groups, "typeCharts": type_charts,
     })
+    dump(OUT / "abilities.json", abilities)
     dump(OUT / "moves.json", moves_out)
     dump(OUT / "locations.json", {
         "locations": {i: [l["name"], l["region"], l["key"]] for i, l in locations.items()},

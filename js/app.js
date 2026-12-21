@@ -4,7 +4,11 @@
 import { mapSvg } from "./map.js";
 
 const SPRITE = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
-const ARTWORK = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+const ARTWORK = (id, shiny) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${shiny ? "shiny/" : ""}${id}.png`;
+const SHINY_SPRITE = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/${id}.png`;
+const CRY = (id, legacy) => `https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/${legacy ? "legacy" : "latest"}/${id}.ogg`;
+const GROWTH = { slow: "Lente", medium: "Moyenne", fast: "Rapide", "medium-slow": "Parabolique",
+  "slow-then-very-fast": "Erratique", "fast-then-very-slow": "Fluctuante" };
 
 // Extensions (DLC) : leurs attaques sont rangées sous le jeu de base dans PokeAPI.
 const VG_FALLBACK = {
@@ -27,6 +31,7 @@ let MOVES = null; // moves.json (chargé à la demande)
 let LOCS = null; // locations.json (chargé à la demande)
 let LOCNAMES = null; // clé de lieu -> [id, nom]
 let MAPS = null; // région -> carte
+let ABILITIES = null; // abilities.json : id -> [nom, description]
 const pokemonCache = new Map();
 const listState = { q: "", gen: "", type: "", game: "" };
 let currentKey = localStorage.getItem("pkmndex.game") || "emeraude-stinj";
@@ -135,7 +140,7 @@ async function renderPokemon(id) {
   const sp = species(id);
   if (!sp) { app.innerHTML = `<p>Pokémon introuvable. <a href="#/">Retour à la liste</a></p>`; return; }
   app.innerHTML = `<p class="loading">Chargement de ${esc(sp[1])}…</p>`;
-  const [p] = await Promise.all([loadPokemon(id), ensureMoves(), ensureLocations()]);
+  const [p] = await Promise.all([loadPokemon(id), ensureMoves(), ensureLocations(), ensureAbilities()]);
   document.title = `${p.name} · PkmnDEX`;
   const prev = species(id - 1), next = species(id + 1);
   // Jeu affiché : le dernier choisi s'il contient ce Pokémon, sinon la ROM perso (qui les a tous).
@@ -149,7 +154,13 @@ async function renderPokemon(id) {
     </nav>
     <article class="sheet">
       <header class="hero">
-        <img crossorigin="anonymous" src="${ARTWORK(id)}" alt="${esc(p.name)}" width="220" height="220" onerror="this.onerror=null;this.src='${SPRITE(id)}';this.classList.add('pixel')">
+        <div class="art">
+          <img id="artwork" crossorigin="anonymous" src="${ARTWORK(id)}" alt="${esc(p.name)}" width="220" height="220">
+          <p class="art-tools">
+            <button type="button" id="shiny" aria-pressed="false" title="Voir la version chromatique">✨ Chromatique</button>
+            ${p.cry?.[0] || p.cry?.[1] ? `<button type="button" id="cry" title="Écouter le cri">🔊 Cri</button>` : ""}
+          </p>
+        </div>
         <div>
           <p class="num">#${pad(id)} · Génération ${GEN_LABEL[p.gen]}</p>
           <h1>${esc(p.name)} <small>${esc(p.en)}</small></h1>
@@ -175,7 +186,38 @@ async function renderPokemon(id) {
     if (banner.getBoundingClientRect().top > innerHeight * 0.7) banner.scrollIntoView({ behavior: "smooth", block: "center" });
   });
   pick(currentKey);
+  bindArt(p);
   window.scrollTo(0, 0);
+}
+
+// Illustration normale / chromatique, et cri.
+function bindArt(p) {
+  const img = document.getElementById("artwork"), btn = document.getElementById("shiny");
+  const show = (shiny) => {
+    img.classList.remove("pixel");
+    img.onerror = () => { img.onerror = null; img.src = shiny ? SHINY_SPRITE(p.id) : SPRITE(p.id); img.classList.add("pixel"); };
+    img.src = ARTWORK(p.id, shiny);
+    img.alt = shiny ? `${p.name} chromatique` : p.name;
+    btn.setAttribute("aria-pressed", shiny);
+  };
+  show(false);
+  btn.addEventListener("click", () => show(btn.getAttribute("aria-pressed") !== "true"));
+  const cry = document.getElementById("cry");
+  if (!cry) return;
+  let audio = null;
+  cry.addEventListener("click", async () => {
+    try {
+      if (!audio) {
+        // Téléchargé en entier (et non en flux) pour que le cri reste disponible hors ligne.
+        const res = await fetch(CRY(p.id, !p.cry[0]));
+        audio = new Audio(URL.createObjectURL(await res.blob()));
+      }
+      audio.currentTime = 0;
+      await audio.play();
+    } catch {
+      cry.textContent = "🔇 Cri indisponible";
+    }
+  });
 }
 
 // Tous les jeux où le Pokémon est présent ; un point vert signale un lieu de capture.
@@ -196,10 +238,70 @@ function drawPerGame(p) {
   const version = currentVersion();
   document.getElementById("per-game").innerHTML = `
     <p class="game-banner">Informations pour <strong>Pokémon ${esc(version.name)}</strong></p>
+    <section><h2>Faiblesses et résistances</h2>${matchupHtml(p, version)}</section>
+    <section><h2>Talents</h2>${abilitiesHtml(p, version)}</section>
     <section><h2>Évolutions</h2>${evolutionHtml(p, version)}</section>
     <section><h2>Où le capturer</h2>${encountersHtml(p, version)}</section>
+    <section><h2>Capture et élevage</h2>${breedingHtml(p, version)}</section>
     <section><h2>Attaques apprises par niveau</h2>${movesHtml(p, version)}</section>`;
   bindMap();
+}
+
+// ---------------------------------------------------------------- données selon le jeu
+// past* : [[dernière génération concernée, valeur], ...] ; custom : réglages de la ROM perso.
+function pastValue(list, gen, current) {
+  const hit = (list || []).find(([g]) => gen <= g);
+  return hit ? hit[1] : current;
+}
+const typesIn = (p, v) => p.custom?.[v.key]?.types || pastValue(p.pastTypes, v.gen, p.types);
+const abilitiesIn = (p, v) => p.custom?.[v.key]?.abil || pastValue(p.pastAbil, v.gen, p.abil);
+const breedIn = (p, v) => p.custom?.[v.key]?.breed || p.breed;
+
+function matchupHtml(p, version) {
+  const chart = DB.typeCharts[version.gen] || DB.typeCharts[9];
+  const types = typesIn(p, version).filter((t) => chart[t]);
+  const mult = {};
+  for (const atk of Object.keys(chart)) mult[atk] = types.reduce((m, def) => m * (chart[atk][def] ?? 1), 1);
+  const rows = [[4, "Très vulnérable (×4)"], [2, "Vulnérable (×2)"], [0.5, "Résiste (×½)"], [0.25, "Résiste bien (×¼)"], [0, "Immunisé (×0)"]]
+    .map(([m, label]) => [label, Object.keys(mult).filter((t) => mult[t] === m)])
+    .filter(([, ts]) => ts.length);
+  const changed = typesIn(p, version).join() !== p.types.join();
+  return `${changed ? `<p class="muted small">Dans ce jeu, ${esc(p.name)} est de type ${typesIn(p, version).map((t) => esc(DB.types[t])).join(" / ")}.</p>` : ""}
+    <table class="matchup">${rows.map(([label, ts]) => `<tr><th>${label}</th><td><span class="types">${ts.map(typeBadge).join("")}</span></td></tr>`).join("")}</table>
+    <p class="muted small">Dégâts reçus des attaques de chaque type (sans tenir compte des talents).</p>`;
+}
+
+function abilitiesHtml(p, version) {
+  if (version.gen < 3) return `<p class="muted">Les talents n'existent pas encore dans ce jeu (ils arrivent en 3<sup>e</sup> génération).</p>`;
+  const list = abilitiesIn(p, version).filter(([, hidden]) => !hidden || version.gen >= 5);
+  if (!list.length) return `<p class="muted">Aucun talent connu.</p>`;
+  return `<ul class="abilities">${list.map(([id, hidden]) => {
+    const [name, desc] = ABILITIES[id] || ["?", ""];
+    return `<li><strong>${esc(name)}</strong>${hidden ? ' <span class="badge">Talent caché</span>' : ""}<br><span class="muted">${esc(desc)}</span></li>`;
+  }).join("")}</ul>`;
+}
+
+function breedingHtml(p, version) {
+  const [capture, gender, hatch, eggs, happiness, growth] = breedIn(p, version);
+  const genderText = gender < 0 ? "Asexué" : gender === 0 ? "♂ 100 %" : gender === 8 ? "♀ 100 %"
+    : `♂ ${String(100 - gender * 12.5).replace(".", ",")} % · ♀ ${String(gender * 12.5).replace(".", ",")} %`;
+  // Pas par cycle d'éclosion : 256 jusqu'en 4G (environ), 257 en 5G-7G, 128 depuis la 8G.
+  const steps = version.gen >= 8 ? 128 : version.gen >= 5 ? 257 : 256;
+  const noEggs = eggs.includes("no-eggs");
+  const shiny = version.shiny ? `1 sur ${version.shiny[0].toLocaleString("fr-FR")} (1 sur ${version.shiny[1]} avec le Charme Chroma)`
+    : version.gen < 2 ? "Pas de chromatiques dans ce jeu" : version.gen < 6 ? "1 sur 8 192" : "1 sur 4 096";
+  const rows = [
+    ["Taux de capture", `${capture} sur 255`],
+    ["Sexe", genderText],
+    ...(version.gen >= 2 ? [
+      ["Groupes d'Œufs", eggs.map((g) => esc(DB.eggGroups[g] || g)).join(", ")],
+      ["Éclosion", noEggs ? "Ne se reproduit pas" : `${hatch} cycles (environ ${(hatch * steps).toLocaleString("fr-FR")} pas)`],
+      ["Bonheur de départ", happiness],
+    ] : []),
+    ["Courbe d'expérience", GROWTH[growth] || growth || "?"],
+    ["Chance chromatique", shiny],
+  ];
+  return `<table class="breed">${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>`;
 }
 
 function statsHtml(stats) {
@@ -401,6 +503,7 @@ function movesHtml(p, version) {
 
 // ---------------------------------------------------------------- routeur
 async function ensureMoves() { MOVES ??= await getJSON("data/moves.json"); }
+async function ensureAbilities() { ABILITIES ??= await getJSON("data/abilities.json"); }
 async function ensureLocations() {
   if (LOCS) return;
   LOCS = await getJSON("data/locations.json");

@@ -30,6 +30,17 @@ import build_maps  # noqa: E402  (clés PokeAPI des lieux de Hoenn)
 
 KEY = "emeraude-stinj"
 NAME = "Émeraude Stinj (ROM perso)"
+
+
+def rom_define(path, name):
+    m = re.search(rf"#define\s+{name}\s+(\d+)", (ROM / path).read_text(encoding="utf-8"))
+    return int(m.group(1))
+
+
+# Chance de chromatique : SHINY_ODDS_JOUEUR / 65536, plus les tirages du Charme Chroma.
+_odds = rom_define("include/constants/pokemon.h", "SHINY_ODDS_JOUEUR")
+_charm = rom_define("include/config/item.h", "I_SHINY_CHARM_ADDITIONAL_ROLLS")
+SHINY = [round(65536 / _odds), round(1 / (1 - (1 - _odds / 65536) ** (1 + _charm)))]
 LOC_BASE = 900000  # identifiants des lieux et zones propres à la ROM
 
 
@@ -239,10 +250,91 @@ def island_maps():
 
 
 # ---------------------------------------------------------------- évolutions et attaques
+def preprocess(src):
+    """Garde la première branche de chaque #if (la ROM est réglée sur GEN_LATEST,
+    toutes les mises à jour actives) et remplace les macros #define du fichier."""
+    out, stack, defines = [], [], {}
+    lines = src.replace("\\\n", " ").split("\n")
+    for line in lines:
+        t = line.strip()
+        if t.startswith(("#if", "#ifdef", "#ifndef")):
+            stack.append(all(stack) if stack else True); continue
+        if t.startswith("#elif") or t.startswith("#else"):
+            if stack: stack[-1] = False
+            continue
+        if t.startswith("#endif"):
+            if stack: stack.pop()
+            continue
+        if stack and not all(stack):
+            continue
+        m = re.match(r"#define\s+(\w+)\s+(.*)", t)
+        if m:
+            defines[m.group(1)] = m.group(2); continue
+        out.append(line)
+    text = "\n".join(out)
+    for _ in range(3):
+        text = re.sub(r"\b([A-Z][A-Z0-9_]*_(?:TYPES?\d?|ABILITIES))\b", lambda m: defines.get(m.group(1), m.group(1)), text)
+    # Réglages « P_UPDATED_xxx >= GEN_n ? nouveau : ancien » : la ROM prend le nouveau.
+    text = re.sub(r"\(\s*P_UPDATED_\w+\s*>=\s*GEN_\d+\s*\?\s*([^:()]+?)\s*:\s*[^()]+?\)", r"\1", text)
+    return text
+
+
+EGG = {"MONSTER": "monster", "WATER_1": "water1", "BUG": "bug", "FLYING": "flying", "FIELD": "ground",
+       "FAIRY": "fairy", "GRASS": "plant", "HUMAN_LIKE": "humanshape", "WATER_3": "water3", "MINERAL": "mineral",
+       "AMORPHOUS": "indeterminate", "WATER_2": "water2", "DITTO": "ditto", "DRAGON": "dragon",
+       "NO_EGGS_DISCOVERED": "no-eggs"}
+GROWTH = {"ERRATIC": "slow-then-very-fast", "FAST": "fast", "FLUCTUATING": "fast-then-very-slow", "MEDIUM_FAST": "medium",
+          "MEDIUM_SLOW": "medium-slow", "SLOW": "slow"}
+ABILITIES = {k: v[0] for k, v in api_names("ability").items()}
+TYPE_FR = {k.lower(): fr_name(v[1]) for k, v in api_names("type").items()}
+
+
+def ability_of(const):
+    n = const.replace("ABILITY_", "")
+    if n in ABILITIES:
+        return ABILITIES[n]
+    flat = {k.replace("_", ""): v for k, v in ABILITIES.items()}
+    return flat.get(n.replace("_", ""))
+
+
+def parse_info(body):
+    """Types, talents et élevage d'une espèce de la ROM (mêmes formats que build_data.py)."""
+    info = {}
+    m = re.search(r"\.types\s*=\s*MON_TYPES\(([^)]*)\)", body)
+    if m:
+        tps = [t.strip().replace("TYPE_", "").lower() for t in m.group(1).split(",")]
+        info["types"] = list(dict.fromkeys(tps))
+    m = re.search(r"\.abilities\s*=\s*\{([^}]*)\}", body)
+    if m:
+        consts = [c.strip() for c in m.group(1).split(",") if c.strip()]
+        info["abil"] = [[ability_of(c), 1 if i == 2 else 0] for i, c in enumerate(consts)
+                        if c != "ABILITY_NONE" and ability_of(c)]
+        # La ROM répète parfois le même talent : on garde la première occurrence.
+        seen = set(); info["abil"] = [a for a in info["abil"] if not (a[0] in seen or seen.add(a[0]))]
+    def num(field):
+        m = re.search(rf"\.{field}\s*=\s*([^,\n]+)", body)
+        return m.group(1).strip() if m else None
+    cr, gr, ec, fr, gw = num("catchRate"), num("genderRatio"), num("eggCycles"), num("friendship"), num("growthRate")
+    m = re.search(r"\.eggGroups\s*=\s*MON_EGG_GROUPS\(([^)]*)\)", body)
+    eggs = list(dict.fromkeys(EGG.get(g.strip().replace("EGG_GROUP_", ""), g) for g in m.group(1).split(","))) if m else None
+    gender = None
+    if gr:
+        if gr == "MON_GENDERLESS": gender = -1
+        elif gr == "MON_MALE": gender = 0
+        elif gr == "MON_FEMALE": gender = 8
+        else:
+            m = re.match(r"PERCENT_FEMALE\(([\d.]+)\)", gr)
+            gender = round(float(m.group(1)) / 12.5) if m else None
+    friend = 50 if fr and "STANDARD_FRIENDSHIP" in fr else (int(fr) if fr and fr.isdigit() else None)
+    info["breed"] = [int(cr) if cr and cr.isdigit() else None, gender, int(ec) if ec and ec.isdigit() else None,
+                     eggs, friend, GROWTH.get((gw or "").replace("GROWTH_", ""))]
+    return info
+
+
 def parse_families():
-    learnset_of, evos = {}, {}
+    learnset_of, evos, infos = {}, {}, {}
     for f in sorted((ROM / "src/data/pokemon/species_info").glob("gen_*_families.h")):
-        src = f.read_text(encoding="utf-8")
+        src = preprocess(f.read_text(encoding="utf-8"))
         for m in re.finditer(r"\n    \[(SPECIES_\w+)\]\s*=\s*\{(.*?)\n    \},", src, re.S):
             const, body = m.groups()
             sp = species_of(const)
@@ -253,13 +345,15 @@ def parse_families():
                 # SPECIES_DEOXYS_NORMAL etc. : forme par défaut acceptée si pas encore vue
                 if sp[0] in learnset_of:
                     continue
+            if sp[0] not in infos:
+                infos[sp[0]] = parse_info(body)
             ls = re.search(r"\.levelUpLearnset\s*=\s*(\w+)", body)
             if ls:
                 learnset_of.setdefault(sp[0], ls.group(1))
             ev = re.search(r"\.evolutions\s*=\s*EVOLUTION\((.*?)\),\s*(?:\n|$)", body, re.S)
             if ev and sp[0] not in evos:
                 evos[sp[0]] = parse_evolution(ev.group(1))
-    return learnset_of, evos
+    return learnset_of, evos, infos
 
 
 def split_top(s):
@@ -344,6 +438,23 @@ def parse_evolution(s):
                     d["used_move"] = mid
                     if len(c) > 2 and c[2].isdigit():
                         d["min_move_count"] = int(c[2])
+            elif k == "IF_MIN_OVERWORLD_STEPS":
+                notes.append(f"après avoir marché {v} pas avec lui (en tête d'équipe)")
+            elif k == "IF_BAG_ITEM_COUNT":
+                n = c[2] if len(c) > 2 else "1"
+                notes.append(f"avec {n} {item_of(v)} dans le Sac" if n != "1" else f"avec une {item_of(v)} dans le Sac")
+            elif k == "IF_TRADE_PARTNER_SPECIES":
+                ps = species_of(v)
+                if ps:
+                    d["trade_species"] = ps[0]
+            elif k == "IF_AMPED_NATURE":
+                notes.append("si sa nature donne la Forme Aigüe")
+            elif k == "IF_LOW_KEY_NATURE":
+                notes.append("si sa nature donne la Forme Grave")
+            elif k == "IF_IN_MAP":
+                mj = MAPJ.get(BYID.get(v, ""), {})
+                sec = SECTIONS.get(mj.get("region_map_section", ""), {}).get("name")
+                notes.append("à " + nice(sec) if sec else "dans un lieu précis")
             elif k == "IF_IN_MAPSEC":
                 notes.append("à " + nice(SECTIONS.get(v, {}).get("name", v[7:])))
             elif k == "IF_NOT_REGION" or k == "IF_REGION":
@@ -362,9 +473,9 @@ def parse_evolution(s):
                 if ps:
                     d["party_species"] = ps[0]
             elif k == "IF_TYPE_IN_PARTY":
-                notes.append("avec un Pokémon de type " + v.replace("TYPE_", "").lower() + " dans l'équipe")
+                notes.append("avec un Pokémon de type " + TYPE_FR.get(v.replace("TYPE_", "").lower(), v) + " dans l'équipe")
             elif k == "IF_KNOWS_MOVE_TYPE":
-                notes.append("en connaissant une attaque de type " + v.replace("TYPE_", "").lower())
+                notes.append("en connaissant une attaque de type " + TYPE_FR.get(v.replace("TYPE_", "").lower(), v))
             elif k == "IF_WEATHER":
                 notes.append("sous la pluie" if "RAIN" in v else "selon la météo")
             elif k == "IF_CRITICAL_HITS_GE":
@@ -458,7 +569,8 @@ def main():
     vg_id = max(index["versionGroups"].values()) + 1000
     index["versionGroups"][KEY] = vg_id
     index["versions"].insert(0, {"id": 9000, "key": KEY, "name": NAME, "vg": KEY, "gen": 9, "order": 9999,
-                                 "regions": ["hoenn", "groix", "svalbard", "hawaii"], "custom": True})
+                                 "regions": ["hoenn", "groix", "svalbard", "hawaii"], "custom": True,
+                                 "shiny": SHINY})
     index["regions"].update(REGION_NAMES)
     index["methods"].update(METHOD_NAMES)
     for s in index["species"]:
@@ -493,7 +605,7 @@ def main():
     wild = apparition_rows(area_id)
     howto = {e["num"]: e["obtention_sans_apparition"] for e in load(Path(__file__).parent / "stinj" / "especes.json")
              if e["obtention_sans_apparition"]}
-    learnset_of, evos = parse_families()
+    learnset_of, evos, infos = parse_families()
     learnsets = parse_learnsets()
 
     # Fiches.
@@ -520,6 +632,23 @@ def main():
             p["howto"].pop(KEY, None)
         if p.get("evo"):
             add_evos(p["evo"], evos)
+        # Ce qui diffère de PokeAPI dans la ROM (types, talents, élevage).
+        rom = {}
+        info = infos.get(sid, {})
+        if info.get("types") and info["types"] != p["types"]:
+            rom["types"] = info["types"]
+        if info.get("abil") and info["abil"] != p["abil"]:
+            rom["abil"] = info["abil"]
+        if info.get("breed"):
+            b = [new if new is not None else old for new, old in zip(info["breed"], p["breed"])]
+            if b[3] and set(b[3]) == set(p["breed"][3]):
+                b[3] = p["breed"][3]  # même groupes d'Œufs, ordre de PokeAPI
+            if b != p["breed"]:
+                rom["breed"] = b
+        if rom:
+            p.setdefault("custom", {})[KEY] = rom
+        else:
+            p.pop("custom", None)
         dump(path, p)
     locs["byVersion"][KEY] = sorted(used)
     dump(DATA / "index.json", index)

@@ -198,3 +198,21 @@ h2 { margin: 0 0 14px; font-family: var(--marker); font-weight: 400; font-size: 
 .games .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--g300); border: 1px solid var(--g900); vertical-align: middle; }
 .game-chip[aria-pressed="true"] .dot { background: var(--fluo); }
 @media (max-width: 600px) { .game-gen { min-width: 0; } .game-chip { font-size: .85rem; padding: 4px 9px; } }
+
+/* Illustration : chromatique et cri */
+.art { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.art-tools { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 0; }
+.art-tools button { font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 10px; border-radius: 999px;
+  border: 2px solid var(--g300); background: var(--panel); color: var(--ink); }
+.art-tools button:hover { border-color: var(--spray); }
+.art-tools button[aria-pressed="true"] { background: var(--g900); border-color: var(--g900); color: var(--fluo); }
+
+/* Faiblesses, talents, élevage */
+.matchup, .breed { border-collapse: collapse; width: 100%; }
+.matchup th, .breed th { text-align: left; white-space: nowrap; padding: 6px 12px 6px 0; vertical-align: top; width: 1%; }
+.matchup td, .breed td { padding: 6px 0; }
+.matchup tr + tr, .breed tr + tr { border-top: 1px solid var(--line); }
+.matchup td { text-align: left; } .matchup .types { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-start; }
+.abilities { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.badge { font-size: .75rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--spray); color: #fff; }
+@media (max-width: 600px) { .matchup th, .breed th { white-space: normal; width: 40%; } }
