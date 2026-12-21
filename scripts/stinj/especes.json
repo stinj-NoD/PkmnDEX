@@ -1,0 +1,8202 @@
+[
+ {
+  "num": 1,
+  "pokemon": "Bulbizarre",
+  "espece_id": "SPECIES_BULBASAUR",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 2,
+  "pokemon": "Herbizarre",
+  "espece_id": "SPECIES_IVYSAUR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Bulbizarre → Herbizarre"
+ },
+ {
+  "num": 3,
+  "pokemon": "Florizarre",
+  "espece_id": "SPECIES_VENUSAUR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Bulbizarre → Herbizarre → Florizarre"
+ },
+ {
+  "num": 4,
+  "pokemon": "Salamèche",
+  "espece_id": "SPECIES_CHARMANDER",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 5,
+  "pokemon": "Reptincel",
+  "espece_id": "SPECIES_CHARMELEON",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Salamèche → Reptincel"
+ },
+ {
+  "num": 6,
+  "pokemon": "Dracaufeu",
+  "espece_id": "SPECIES_CHARIZARD",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Salamèche → Reptincel → Dracaufeu"
+ },
+ {
+  "num": 7,
+  "pokemon": "Carapuce",
+  "espece_id": "SPECIES_SQUIRTLE",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 8,
+  "pokemon": "Carabaffe",
+  "espece_id": "SPECIES_WARTORTLE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Carapuce → Carabaffe"
+ },
+ {
+  "num": 9,
+  "pokemon": "Tortank",
+  "espece_id": "SPECIES_BLASTOISE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Carapuce → Carabaffe → Tortank"
+ },
+ {
+  "num": 10,
+  "pokemon": "Chenipan",
+  "espece_id": "SPECIES_CATERPIE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 11,
+  "pokemon": "Chrysacier",
+  "espece_id": "SPECIES_METAPOD",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Chenipan → Chrysacier"
+ },
+ {
+  "num": 12,
+  "pokemon": "Papilusion",
+  "espece_id": "SPECIES_BUTTERFREE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Chenipan → Chrysacier → Papilusion"
+ },
+ {
+  "num": 13,
+  "pokemon": "Aspicot",
+  "espece_id": "SPECIES_WEEDLE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 14,
+  "pokemon": "Coconfort",
+  "espece_id": "SPECIES_KAKUNA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Aspicot → Coconfort"
+ },
+ {
+  "num": 15,
+  "pokemon": "Dardargnan",
+  "espece_id": "SPECIES_BEEDRILL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Aspicot → Coconfort → Dardargnan"
+ },
+ {
+  "num": 16,
+  "pokemon": "Roucool",
+  "espece_id": "SPECIES_PIDGEY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 17,
+  "pokemon": "Roucoups",
+  "espece_id": "SPECIES_PIDGEOTTO",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Roucool → Roucoups"
+ },
+ {
+  "num": 18,
+  "pokemon": "Roucarnage",
+  "espece_id": "SPECIES_PIDGEOT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Roucool → Roucoups → Roucarnage"
+ },
+ {
+  "num": 19,
+  "pokemon": "Rattata",
+  "espece_id": "SPECIES_RATTATA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 20,
+  "pokemon": "Rattatac",
+  "espece_id": "SPECIES_RATICATE",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 21,
+  "pokemon": "Piafabec",
+  "espece_id": "SPECIES_SPEAROW",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 22,
+  "pokemon": "Rapasdepic",
+  "espece_id": "SPECIES_FEAROW",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Piafabec → Rapasdepic"
+ },
+ {
+  "num": 23,
+  "pokemon": "Abo",
+  "espece_id": "SPECIES_EKANS",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 24,
+  "pokemon": "Arbok",
+  "espece_id": "SPECIES_ARBOK",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Abo → Arbok"
+ },
+ {
+  "num": 25,
+  "pokemon": "Pikachu",
+  "espece_id": "SPECIES_PIKACHU",
+  "nb_apparitions": 3,
+  "regions": "Hoenn, Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 26,
+  "pokemon": "Raichu",
+  "espece_id": "SPECIES_RAICHU",
+  "nb_apparitions": 2,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 27,
+  "pokemon": "Sabelette",
+  "espece_id": "SPECIES_SANDSHREW",
+  "nb_apparitions": 6,
+  "regions": "Hoenn, Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 28,
+  "pokemon": "Sablaireau",
+  "espece_id": "SPECIES_SANDSLASH",
+  "nb_apparitions": 3,
+  "regions": "Svalbard, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 29,
+  "pokemon": "Nidoran♀",
+  "espece_id": "SPECIES_NIDORAN_F",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 30,
+  "pokemon": "Nidorina",
+  "espece_id": "SPECIES_NIDORINA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Nidoran♀ → Nidorina"
+ },
+ {
+  "num": 31,
+  "pokemon": "Nidoqueen",
+  "espece_id": "SPECIES_NIDOQUEEN",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Nidoran♀ → Nidorina → Nidoqueen"
+ },
+ {
+  "num": 32,
+  "pokemon": "Nidoran♂",
+  "espece_id": "SPECIES_NIDORAN_M",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 33,
+  "pokemon": "Nidorino",
+  "espece_id": "SPECIES_NIDORINO",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Nidoran♂ → Nidorino"
+ },
+ {
+  "num": 34,
+  "pokemon": "Nidoking",
+  "espece_id": "SPECIES_NIDOKING",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Nidoran♂ → Nidorino → Nidoking"
+ },
+ {
+  "num": 35,
+  "pokemon": "Mélofée",
+  "espece_id": "SPECIES_CLEFAIRY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Mélo → Mélofée"
+ },
+ {
+  "num": 36,
+  "pokemon": "Mélodelfe",
+  "espece_id": "SPECIES_CLEFABLE",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 37,
+  "pokemon": "Goupix",
+  "espece_id": "SPECIES_VULPIX",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 38,
+  "pokemon": "Feunard",
+  "espece_id": "SPECIES_NINETALES",
+  "nb_apparitions": 2,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 39,
+  "pokemon": "Rondoudou",
+  "espece_id": "SPECIES_JIGGLYPUFF",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 40,
+  "pokemon": "Grodoudou",
+  "espece_id": "SPECIES_WIGGLYTUFF",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Rondoudou → Grodoudou"
+ },
+ {
+  "num": 41,
+  "pokemon": "Nosferapti",
+  "espece_id": "SPECIES_ZUBAT",
+  "nb_apparitions": 18,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 42,
+  "pokemon": "Nosferalto",
+  "espece_id": "SPECIES_GOLBAT",
+  "nb_apparitions": 20,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 43,
+  "pokemon": "Mystherbe",
+  "espece_id": "SPECIES_ODDISH",
+  "nb_apparitions": 9,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 44,
+  "pokemon": "Ortide",
+  "espece_id": "SPECIES_GLOOM",
+  "nb_apparitions": 6,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 45,
+  "pokemon": "Rafflesia",
+  "espece_id": "SPECIES_VILEPLUME",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ortide → Rafflesia"
+ },
+ {
+  "num": 46,
+  "pokemon": "Paras",
+  "espece_id": "SPECIES_PARAS",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 47,
+  "pokemon": "Parasect",
+  "espece_id": "SPECIES_PARASECT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Paras → Parasect"
+ },
+ {
+  "num": 48,
+  "pokemon": "Mimitoss",
+  "espece_id": "SPECIES_VENONAT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 49,
+  "pokemon": "Aéromite",
+  "espece_id": "SPECIES_VENOMOTH",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Mimitoss → Aéromite"
+ },
+ {
+  "num": 50,
+  "pokemon": "Taupiqueur",
+  "espece_id": "SPECIES_DIGLETT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 51,
+  "pokemon": "Triopikeur",
+  "espece_id": "SPECIES_DUGTRIO",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 52,
+  "pokemon": "Miaouss",
+  "espece_id": "SPECIES_MEOWTH",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 53,
+  "pokemon": "Persian",
+  "espece_id": "SPECIES_PERSIAN",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 54,
+  "pokemon": "Psykokwak",
+  "espece_id": "SPECIES_PSYDUCK",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 55,
+  "pokemon": "Akwakwak",
+  "espece_id": "SPECIES_GOLDUCK",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 56,
+  "pokemon": "Férosinge",
+  "espece_id": "SPECIES_MANKEY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 57,
+  "pokemon": "Colossinge",
+  "espece_id": "SPECIES_PRIMEAPE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Férosinge → Colossinge"
+ },
+ {
+  "num": 58,
+  "pokemon": "Caninos",
+  "espece_id": "SPECIES_GROWLITHE",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 59,
+  "pokemon": "Arcanin",
+  "espece_id": "SPECIES_ARCANINE",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 60,
+  "pokemon": "Ptitard",
+  "espece_id": "SPECIES_POLIWAG",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 61,
+  "pokemon": "Têtarte",
+  "espece_id": "SPECIES_POLIWHIRL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ptitard → Têtarte"
+ },
+ {
+  "num": 62,
+  "pokemon": "Tartard",
+  "espece_id": "SPECIES_POLIWRATH",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ptitard → Têtarte → Tartard"
+ },
+ {
+  "num": 63,
+  "pokemon": "Abra",
+  "espece_id": "SPECIES_ABRA",
+  "nb_apparitions": 5,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 64,
+  "pokemon": "Kadabra",
+  "espece_id": "SPECIES_KADABRA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Abra → Kadabra"
+ },
+ {
+  "num": 65,
+  "pokemon": "Alakazam",
+  "espece_id": "SPECIES_ALAKAZAM",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Abra → Kadabra → Alakazam"
+ },
+ {
+  "num": 66,
+  "pokemon": "Machoc",
+  "espece_id": "SPECIES_MACHOP",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 67,
+  "pokemon": "Machopeur",
+  "espece_id": "SPECIES_MACHOKE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Machoc → Machopeur"
+ },
+ {
+  "num": 68,
+  "pokemon": "Mackogneur",
+  "espece_id": "SPECIES_MACHAMP",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 69,
+  "pokemon": "Chétiflor",
+  "espece_id": "SPECIES_BELLSPROUT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 70,
+  "pokemon": "Boustiflor",
+  "espece_id": "SPECIES_WEEPINBELL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Chétiflor → Boustiflor"
+ },
+ {
+  "num": 71,
+  "pokemon": "Empiflor",
+  "espece_id": "SPECIES_VICTREEBEL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Chétiflor → Boustiflor → Empiflor"
+ },
+ {
+  "num": 72,
+  "pokemon": "Tentacool",
+  "espece_id": "SPECIES_TENTACOOL",
+  "nb_apparitions": 98,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 73,
+  "pokemon": "Tentacruel",
+  "espece_id": "SPECIES_TENTACRUEL",
+  "nb_apparitions": 3,
+  "regions": "Hoenn, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 74,
+  "pokemon": "Racaillou",
+  "espece_id": "SPECIES_GEODUDE",
+  "nb_apparitions": 11,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 75,
+  "pokemon": "Gravalanch",
+  "espece_id": "SPECIES_GRAVELER",
+  "nb_apparitions": 7,
+  "regions": "Hoenn, Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 76,
+  "pokemon": "Grolem",
+  "espece_id": "SPECIES_GOLEM",
+  "nb_apparitions": 2,
+  "regions": "Svalbard, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 77,
+  "pokemon": "Ponyta",
+  "espece_id": "SPECIES_PONYTA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 78,
+  "pokemon": "Galopa",
+  "espece_id": "SPECIES_RAPIDASH",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 79,
+  "pokemon": "Ramoloss",
+  "espece_id": "SPECIES_SLOWPOKE",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 80,
+  "pokemon": "Flagadoss",
+  "espece_id": "SPECIES_SLOWBRO",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ramoloss → Flagadoss"
+ },
+ {
+  "num": 81,
+  "pokemon": "Magnéti",
+  "espece_id": "SPECIES_MAGNEMITE",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 82,
+  "pokemon": "Magnéton",
+  "espece_id": "SPECIES_MAGNETON",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Magnéti → Magnéton"
+ },
+ {
+  "num": 83,
+  "pokemon": "Canarticho",
+  "espece_id": "SPECIES_FARFETCHD",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 84,
+  "pokemon": "Doduo",
+  "espece_id": "SPECIES_DODUO",
+  "nb_apparitions": 3,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 85,
+  "pokemon": "Dodrio",
+  "espece_id": "SPECIES_DODRIO",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 86,
+  "pokemon": "Otaria",
+  "espece_id": "SPECIES_SEEL",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 87,
+  "pokemon": "Lamantine",
+  "espece_id": "SPECIES_DEWGONG",
+  "nb_apparitions": 9,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 88,
+  "pokemon": "Tadmorv",
+  "espece_id": "SPECIES_GRIMER",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Grotadmorv et un Métamorph à la PENSION"
+ },
+ {
+  "num": 89,
+  "pokemon": "Grotadmorv",
+  "espece_id": "SPECIES_MUK",
+  "nb_apparitions": 2,
+  "regions": "Groix, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 90,
+  "pokemon": "Kokiyas",
+  "espece_id": "SPECIES_SHELLDER",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 91,
+  "pokemon": "Crustabri",
+  "espece_id": "SPECIES_CLOYSTER",
+  "nb_apparitions": 8,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 92,
+  "pokemon": "Fantominus",
+  "espece_id": "SPECIES_GASTLY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 93,
+  "pokemon": "Spectrum",
+  "espece_id": "SPECIES_HAUNTER",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Fantominus → Spectrum"
+ },
+ {
+  "num": 94,
+  "pokemon": "Ectoplasma",
+  "espece_id": "SPECIES_GENGAR",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 95,
+  "pokemon": "Onix",
+  "espece_id": "SPECIES_ONIX",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 96,
+  "pokemon": "Soporifik",
+  "espece_id": "SPECIES_DROWZEE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 97,
+  "pokemon": "Hypnomade",
+  "espece_id": "SPECIES_HYPNO",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Soporifik → Hypnomade"
+ },
+ {
+  "num": 98,
+  "pokemon": "Krabby",
+  "espece_id": "SPECIES_KRABBY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 99,
+  "pokemon": "Krabboss",
+  "espece_id": "SPECIES_KINGLER",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Krabby → Krabboss"
+ },
+ {
+  "num": 100,
+  "pokemon": "Voltorbe",
+  "espece_id": "SPECIES_VOLTORB",
+  "nb_apparitions": 4,
+  "regions": "Hoenn, Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 101,
+  "pokemon": "Électrode",
+  "espece_id": "SPECIES_ELECTRODE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 102,
+  "pokemon": "Nœunœuf",
+  "espece_id": "SPECIES_EXEGGCUTE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 103,
+  "pokemon": "Noadkoko",
+  "espece_id": "SPECIES_EXEGGUTOR",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 104,
+  "pokemon": "Osselait",
+  "espece_id": "SPECIES_CUBONE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 105,
+  "pokemon": "Ossatueur",
+  "espece_id": "SPECIES_MAROWAK",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 106,
+  "pokemon": "Kicklee",
+  "espece_id": "SPECIES_HITMONLEE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 107,
+  "pokemon": "Tygnon",
+  "espece_id": "SPECIES_HITMONCHAN",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Debugant → Tygnon"
+ },
+ {
+  "num": 108,
+  "pokemon": "Excelangue",
+  "espece_id": "SPECIES_LICKITUNG",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 109,
+  "pokemon": "Smogo",
+  "espece_id": "SPECIES_KOFFING",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 110,
+  "pokemon": "Smogogo",
+  "espece_id": "SPECIES_WEEZING",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 111,
+  "pokemon": "Rhinocorne",
+  "espece_id": "SPECIES_RHYHORN",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 112,
+  "pokemon": "Rhinoféros",
+  "espece_id": "SPECIES_RHYDON",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Rhinocorne → Rhinoféros"
+ },
+ {
+  "num": 113,
+  "pokemon": "Leveinard",
+  "espece_id": "SPECIES_CHANSEY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ptiravi → Leveinard"
+ },
+ {
+  "num": 114,
+  "pokemon": "Saquedeneu",
+  "espece_id": "SPECIES_TANGELA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 115,
+  "pokemon": "Kangourex",
+  "espece_id": "SPECIES_KANGASKHAN",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 116,
+  "pokemon": "Hypotrempe",
+  "espece_id": "SPECIES_HORSEA",
+  "nb_apparitions": 4,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 117,
+  "pokemon": "Hypocéan",
+  "espece_id": "SPECIES_SEADRA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Hypotrempe → Hypocéan"
+ },
+ {
+  "num": 118,
+  "pokemon": "Poissirène",
+  "espece_id": "SPECIES_GOLDEEN",
+  "nb_apparitions": 27,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 119,
+  "pokemon": "Poissoroy",
+  "espece_id": "SPECIES_SEAKING",
+  "nb_apparitions": 10,
+  "regions": "Hoenn, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 120,
+  "pokemon": "Stari",
+  "espece_id": "SPECIES_STARYU",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 121,
+  "pokemon": "Staross",
+  "espece_id": "SPECIES_STARMIE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Stari → Staross"
+ },
+ {
+  "num": 122,
+  "pokemon": "M. Mime",
+  "espece_id": "SPECIES_MR_MIME",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Mime Jr. → M. Mime"
+ },
+ {
+  "num": 123,
+  "pokemon": "Insécateur",
+  "espece_id": "SPECIES_SCYTHER",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 124,
+  "pokemon": "Lippoutou",
+  "espece_id": "SPECIES_JYNX",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Lippouti → Lippoutou"
+ },
+ {
+  "num": 125,
+  "pokemon": "Élektek",
+  "espece_id": "SPECIES_ELECTABUZZ",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Élekid → Élektek"
+ },
+ {
+  "num": 126,
+  "pokemon": "Magmar",
+  "espece_id": "SPECIES_MAGMAR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Magby → Magmar"
+ },
+ {
+  "num": 127,
+  "pokemon": "Scarabrute",
+  "espece_id": "SPECIES_PINSIR",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 128,
+  "pokemon": "Tauros",
+  "espece_id": "SPECIES_TAUROS",
+  "nb_apparitions": 3,
+  "regions": "Hoenn, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 129,
+  "pokemon": "Magicarpe",
+  "espece_id": "SPECIES_MAGIKARP",
+  "nb_apparitions": 108,
+  "regions": "Hoenn, Svalbard, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 130,
+  "pokemon": "Léviator",
+  "espece_id": "SPECIES_GYARADOS",
+  "nb_apparitions": 13,
+  "regions": "Hoenn, Groix, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 131,
+  "pokemon": "Lokhlass",
+  "espece_id": "SPECIES_LAPRAS",
+  "nb_apparitions": 11,
+  "regions": "Hoenn, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 132,
+  "pokemon": "Métamorph",
+  "espece_id": "SPECIES_DITTO",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 133,
+  "pokemon": "Évoli",
+  "espece_id": "SPECIES_EEVEE",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 134,
+  "pokemon": "Aquali",
+  "espece_id": "SPECIES_VAPOREON",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Évoli → Aquali"
+ },
+ {
+  "num": 135,
+  "pokemon": "Voltali",
+  "espece_id": "SPECIES_JOLTEON",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 136,
+  "pokemon": "Pyroli",
+  "espece_id": "SPECIES_FLAREON",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Évoli → Pyroli"
+ },
+ {
+  "num": 137,
+  "pokemon": "Porygon",
+  "espece_id": "SPECIES_PORYGON",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 138,
+  "pokemon": "Amonita",
+  "espece_id": "SPECIES_OMANYTE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 139,
+  "pokemon": "Amonistar",
+  "espece_id": "SPECIES_OMASTAR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Amonita → Amonistar"
+ },
+ {
+  "num": 140,
+  "pokemon": "Kabuto",
+  "espece_id": "SPECIES_KABUTO",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 141,
+  "pokemon": "Kabutops",
+  "espece_id": "SPECIES_KABUTOPS",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Kabuto → Kabutops"
+ },
+ {
+  "num": 142,
+  "pokemon": "Ptéra",
+  "espece_id": "SPECIES_AERODACTYL",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 143,
+  "pokemon": "Ronflex",
+  "espece_id": "SPECIES_SNORLAX",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 144,
+  "pokemon": "Artikodin",
+  "espece_id": "SPECIES_ARTICUNO",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 145,
+  "pokemon": "Électhor",
+  "espece_id": "SPECIES_ZAPDOS",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 146,
+  "pokemon": "Sulfura",
+  "espece_id": "SPECIES_MOLTRES",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 147,
+  "pokemon": "Minidraco",
+  "espece_id": "SPECIES_DRATINI",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 148,
+  "pokemon": "Draco",
+  "espece_id": "SPECIES_DRAGONAIR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Minidraco → Draco"
+ },
+ {
+  "num": 149,
+  "pokemon": "Dracolosse",
+  "espece_id": "SPECIES_DRAGONITE",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 150,
+  "pokemon": "Mewtwo",
+  "espece_id": "SPECIES_MEWTWO",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 151,
+  "pokemon": "Mew",
+  "espece_id": "SPECIES_MEW",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 152,
+  "pokemon": "Germignon",
+  "espece_id": "SPECIES_CHIKORITA",
+  "nb_apparitions": 3,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 153,
+  "pokemon": "Macronium",
+  "espece_id": "SPECIES_BAYLEEF",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Germignon → Macronium"
+ },
+ {
+  "num": 154,
+  "pokemon": "Méganium",
+  "espece_id": "SPECIES_MEGANIUM",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Germignon → Macronium → Méganium"
+ },
+ {
+  "num": 155,
+  "pokemon": "Héricendre",
+  "espece_id": "SPECIES_CYNDAQUIL",
+  "nb_apparitions": 3,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 156,
+  "pokemon": "Feurisson",
+  "espece_id": "SPECIES_QUILAVA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Héricendre → Feurisson"
+ },
+ {
+  "num": 157,
+  "pokemon": "Typhlosion",
+  "espece_id": "SPECIES_TYPHLOSION",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Héricendre → Feurisson → Typhlosion"
+ },
+ {
+  "num": 158,
+  "pokemon": "Kaiminus",
+  "espece_id": "SPECIES_TOTODILE",
+  "nb_apparitions": 3,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 159,
+  "pokemon": "Crocrodil",
+  "espece_id": "SPECIES_CROCONAW",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Kaiminus → Crocrodil"
+ },
+ {
+  "num": 160,
+  "pokemon": "Aligatueur",
+  "espece_id": "SPECIES_FERALIGATR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Kaiminus → Crocrodil → Aligatueur"
+ },
+ {
+  "num": 161,
+  "pokemon": "Fouinette",
+  "espece_id": "SPECIES_SENTRET",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 162,
+  "pokemon": "Fouinar",
+  "espece_id": "SPECIES_FURRET",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Fouinette → Fouinar"
+ },
+ {
+  "num": 163,
+  "pokemon": "Hoothoot",
+  "espece_id": "SPECIES_HOOTHOOT",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 164,
+  "pokemon": "Noarfang",
+  "espece_id": "SPECIES_NOCTOWL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Hoothoot → Noarfang"
+ },
+ {
+  "num": 165,
+  "pokemon": "Coxy",
+  "espece_id": "SPECIES_LEDYBA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 166,
+  "pokemon": "Coxyclaque",
+  "espece_id": "SPECIES_LEDIAN",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Coxy → Coxyclaque"
+ },
+ {
+  "num": 167,
+  "pokemon": "Mimigal",
+  "espece_id": "SPECIES_SPINARAK",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 168,
+  "pokemon": "Migalos",
+  "espece_id": "SPECIES_ARIADOS",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Mimigal → Migalos"
+ },
+ {
+  "num": 169,
+  "pokemon": "Nostenfer",
+  "espece_id": "SPECIES_CROBAT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Nosferalto → Nostenfer"
+ },
+ {
+  "num": 170,
+  "pokemon": "Loupio",
+  "espece_id": "SPECIES_CHINCHOU",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 171,
+  "pokemon": "Lanturn",
+  "espece_id": "SPECIES_LANTURN",
+  "nb_apparitions": 15,
+  "regions": "Svalbard, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 172,
+  "pokemon": "Pichu",
+  "espece_id": "SPECIES_PICHU",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Pikachu et un Métamorph à la PENSION"
+ },
+ {
+  "num": 173,
+  "pokemon": "Mélo",
+  "espece_id": "SPECIES_CLEFFA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 174,
+  "pokemon": "Toudoudou",
+  "espece_id": "SPECIES_IGGLYBUFF",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 175,
+  "pokemon": "Togepi",
+  "espece_id": "SPECIES_TOGEPI",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 176,
+  "pokemon": "Togetic",
+  "espece_id": "SPECIES_TOGETIC",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Togepi → Togetic"
+ },
+ {
+  "num": 177,
+  "pokemon": "Natu",
+  "espece_id": "SPECIES_NATU",
+  "nb_apparitions": 3,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 178,
+  "pokemon": "Xatu",
+  "espece_id": "SPECIES_XATU",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 179,
+  "pokemon": "Wattouat",
+  "espece_id": "SPECIES_MAREEP",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 180,
+  "pokemon": "Lainergie",
+  "espece_id": "SPECIES_FLAAFFY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Wattouat → Lainergie"
+ },
+ {
+  "num": 181,
+  "pokemon": "Pharamp",
+  "espece_id": "SPECIES_AMPHAROS",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 182,
+  "pokemon": "Joliflor",
+  "espece_id": "SPECIES_BELLOSSOM",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ortide → Joliflor"
+ },
+ {
+  "num": 183,
+  "pokemon": "Marill",
+  "espece_id": "SPECIES_MARILL",
+  "nb_apparitions": 11,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 184,
+  "pokemon": "Azumarill",
+  "espece_id": "SPECIES_AZUMARILL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Marill → Azumarill"
+ },
+ {
+  "num": 185,
+  "pokemon": "Simularbre",
+  "espece_id": "SPECIES_SUDOWOODO",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 186,
+  "pokemon": "Tarpaud",
+  "espece_id": "SPECIES_POLITOED",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ptitard → Têtarte → Tarpaud"
+ },
+ {
+  "num": 187,
+  "pokemon": "Granivol",
+  "espece_id": "SPECIES_HOPPIP",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 188,
+  "pokemon": "Floravol",
+  "espece_id": "SPECIES_SKIPLOOM",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Granivol → Floravol"
+ },
+ {
+  "num": 189,
+  "pokemon": "Cotovol",
+  "espece_id": "SPECIES_JUMPLUFF",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Granivol → Floravol → Cotovol"
+ },
+ {
+  "num": 190,
+  "pokemon": "Capumain",
+  "espece_id": "SPECIES_AIPOM",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 191,
+  "pokemon": "Tournegrin",
+  "espece_id": "SPECIES_SUNKERN",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 192,
+  "pokemon": "Héliatronc",
+  "espece_id": "SPECIES_SUNFLORA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Tournegrin → Héliatronc"
+ },
+ {
+  "num": 193,
+  "pokemon": "Yanma",
+  "espece_id": "SPECIES_YANMA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 194,
+  "pokemon": "Axoloto",
+  "espece_id": "SPECIES_WOOPER",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 195,
+  "pokemon": "Maraiste",
+  "espece_id": "SPECIES_QUAGSIRE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 196,
+  "pokemon": "Mentali",
+  "espece_id": "SPECIES_ESPEON",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 197,
+  "pokemon": "Noctali",
+  "espece_id": "SPECIES_UMBREON",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 198,
+  "pokemon": "Cornèbre",
+  "espece_id": "SPECIES_MURKROW",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 199,
+  "pokemon": "Roigada",
+  "espece_id": "SPECIES_SLOWKING",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ramoloss → Roigada"
+ },
+ {
+  "num": 200,
+  "pokemon": "Feuforêve",
+  "espece_id": "SPECIES_MISDREAVUS",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 201,
+  "pokemon": "Zarbi",
+  "espece_id": "SPECIES_UNOWN",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 202,
+  "pokemon": "Qulbutoké",
+  "espece_id": "SPECIES_WOBBUFFET",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 203,
+  "pokemon": "Girafarig",
+  "espece_id": "SPECIES_GIRAFARIG",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 204,
+  "pokemon": "Pomdepic",
+  "espece_id": "SPECIES_PINECO",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 205,
+  "pokemon": "Foretress",
+  "espece_id": "SPECIES_FORRETRESS",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Pomdepic → Foretress"
+ },
+ {
+  "num": 206,
+  "pokemon": "Insolourdo",
+  "espece_id": "SPECIES_DUNSPARCE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 207,
+  "pokemon": "Scorplane",
+  "espece_id": "SPECIES_GLIGAR",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 208,
+  "pokemon": "Steelix",
+  "espece_id": "SPECIES_STEELIX",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 209,
+  "pokemon": "Snubbull",
+  "espece_id": "SPECIES_SNUBBULL",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 210,
+  "pokemon": "Granbull",
+  "espece_id": "SPECIES_GRANBULL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Snubbull → Granbull"
+ },
+ {
+  "num": 211,
+  "pokemon": "Qwilfish",
+  "espece_id": "SPECIES_QWILFISH",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 212,
+  "pokemon": "Cizayox",
+  "espece_id": "SPECIES_SCIZOR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Insécateur → Cizayox"
+ },
+ {
+  "num": 213,
+  "pokemon": "Caratroc",
+  "espece_id": "SPECIES_SHUCKLE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 214,
+  "pokemon": "Scarhino",
+  "espece_id": "SPECIES_HERACROSS",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 215,
+  "pokemon": "Farfuret",
+  "espece_id": "SPECIES_SNEASEL",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 216,
+  "pokemon": "Teddiursa",
+  "espece_id": "SPECIES_TEDDIURSA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 217,
+  "pokemon": "Ursaring",
+  "espece_id": "SPECIES_URSARING",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 218,
+  "pokemon": "Limagma",
+  "espece_id": "SPECIES_SLUGMA",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 219,
+  "pokemon": "Volcaropod",
+  "espece_id": "SPECIES_MAGCARGO",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Limagma → Volcaropod"
+ },
+ {
+  "num": 220,
+  "pokemon": "Marcacrin",
+  "espece_id": "SPECIES_SWINUB",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 221,
+  "pokemon": "Cochignon",
+  "espece_id": "SPECIES_PILOSWINE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Marcacrin → Cochignon"
+ },
+ {
+  "num": 222,
+  "pokemon": "Corayon",
+  "espece_id": "SPECIES_CORSOLA",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 223,
+  "pokemon": "Rémoraid",
+  "espece_id": "SPECIES_REMORAID",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 224,
+  "pokemon": "Octillery",
+  "espece_id": "SPECIES_OCTILLERY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 225,
+  "pokemon": "Cadoizo",
+  "espece_id": "SPECIES_DELIBIRD",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 226,
+  "pokemon": "Démanta",
+  "espece_id": "SPECIES_MANTINE",
+  "nb_apparitions": 6,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 227,
+  "pokemon": "Airmure",
+  "espece_id": "SPECIES_SKARMORY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 228,
+  "pokemon": "Malosse",
+  "espece_id": "SPECIES_HOUNDOUR",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 229,
+  "pokemon": "Démolosse",
+  "espece_id": "SPECIES_HOUNDOOM",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 230,
+  "pokemon": "Hyporoi",
+  "espece_id": "SPECIES_KINGDRA",
+  "nb_apparitions": 18,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 231,
+  "pokemon": "Phanpy",
+  "espece_id": "SPECIES_PHANPY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 232,
+  "pokemon": "Donphan",
+  "espece_id": "SPECIES_DONPHAN",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Phanpy → Donphan"
+ },
+ {
+  "num": 233,
+  "pokemon": "Porygon2",
+  "espece_id": "SPECIES_PORYGON2",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Porygon → Porygon2"
+ },
+ {
+  "num": 234,
+  "pokemon": "Cerfrousse",
+  "espece_id": "SPECIES_STANTLER",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 235,
+  "pokemon": "Queulorior",
+  "espece_id": "SPECIES_SMEARGLE",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 236,
+  "pokemon": "Debugant",
+  "espece_id": "SPECIES_TYROGUE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 237,
+  "pokemon": "Kapoera",
+  "espece_id": "SPECIES_HITMONTOP",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 238,
+  "pokemon": "Lippouti",
+  "espece_id": "SPECIES_SMOOCHUM",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 239,
+  "pokemon": "Élekid",
+  "espece_id": "SPECIES_ELEKID",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 240,
+  "pokemon": "Magby",
+  "espece_id": "SPECIES_MAGBY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 241,
+  "pokemon": "Écrémeuh",
+  "espece_id": "SPECIES_MILTANK",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 242,
+  "pokemon": "Leuphorie",
+  "espece_id": "SPECIES_BLISSEY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ptiravi → Leveinard → Leuphorie"
+ },
+ {
+  "num": 243,
+  "pokemon": "Raikou",
+  "espece_id": "SPECIES_RAIKOU",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 244,
+  "pokemon": "Entei",
+  "espece_id": "SPECIES_ENTEI",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 245,
+  "pokemon": "Suicune",
+  "espece_id": "SPECIES_SUICUNE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 246,
+  "pokemon": "Embrylex",
+  "espece_id": "SPECIES_LARVITAR",
+  "nb_apparitions": 3,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 247,
+  "pokemon": "Ymphect",
+  "espece_id": "SPECIES_PUPITAR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Embrylex → Ymphect"
+ },
+ {
+  "num": 248,
+  "pokemon": "Tyranocif",
+  "espece_id": "SPECIES_TYRANITAR",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 249,
+  "pokemon": "Lugia",
+  "espece_id": "SPECIES_LUGIA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 250,
+  "pokemon": "Ho-Oh",
+  "espece_id": "SPECIES_HO_OH",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 251,
+  "pokemon": "Celebi",
+  "espece_id": "SPECIES_CELEBI",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 252,
+  "pokemon": "Arcko",
+  "espece_id": "SPECIES_TREECKO",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 253,
+  "pokemon": "Massko",
+  "espece_id": "SPECIES_GROVYLE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Arcko → Massko"
+ },
+ {
+  "num": 254,
+  "pokemon": "Jungko",
+  "espece_id": "SPECIES_SCEPTILE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Arcko → Massko → Jungko"
+ },
+ {
+  "num": 255,
+  "pokemon": "Poussifeu",
+  "espece_id": "SPECIES_TORCHIC",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 256,
+  "pokemon": "Galifeu",
+  "espece_id": "SPECIES_COMBUSKEN",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Poussifeu → Galifeu"
+ },
+ {
+  "num": 257,
+  "pokemon": "Braségali",
+  "espece_id": "SPECIES_BLAZIKEN",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Poussifeu → Galifeu → Braségali"
+ },
+ {
+  "num": 258,
+  "pokemon": "Gobou",
+  "espece_id": "SPECIES_MUDKIP",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 259,
+  "pokemon": "Flobio",
+  "espece_id": "SPECIES_MARSHTOMP",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Gobou → Flobio"
+ },
+ {
+  "num": 260,
+  "pokemon": "Laggron",
+  "espece_id": "SPECIES_SWAMPERT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Gobou → Flobio → Laggron"
+ },
+ {
+  "num": 261,
+  "pokemon": "Medhyèna",
+  "espece_id": "SPECIES_POOCHYENA",
+  "nb_apparitions": 9,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 262,
+  "pokemon": "Grahyèna",
+  "espece_id": "SPECIES_MIGHTYENA",
+  "nb_apparitions": 3,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 263,
+  "pokemon": "Zigzaton",
+  "espece_id": "SPECIES_ZIGZAGOON",
+  "nb_apparitions": 5,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 264,
+  "pokemon": "Linéon",
+  "espece_id": "SPECIES_LINOONE",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 265,
+  "pokemon": "Chenipotte",
+  "espece_id": "SPECIES_WURMPLE",
+  "nb_apparitions": 4,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 266,
+  "pokemon": "Armulys",
+  "espece_id": "SPECIES_SILCOON",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 267,
+  "pokemon": "Charmillon",
+  "espece_id": "SPECIES_BEAUTIFLY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Armulys → Charmillon"
+ },
+ {
+  "num": 268,
+  "pokemon": "Blindalys",
+  "espece_id": "SPECIES_CASCOON",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 269,
+  "pokemon": "Papinox",
+  "espece_id": "SPECIES_DUSTOX",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Blindalys → Papinox"
+ },
+ {
+  "num": 270,
+  "pokemon": "Nénupiot",
+  "espece_id": "SPECIES_LOTAD",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 271,
+  "pokemon": "Lombre",
+  "espece_id": "SPECIES_LOMBRE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 272,
+  "pokemon": "Ludicolo",
+  "espece_id": "SPECIES_LUDICOLO",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Lombre → Ludicolo"
+ },
+ {
+  "num": 273,
+  "pokemon": "Grainipiot",
+  "espece_id": "SPECIES_SEEDOT",
+  "nb_apparitions": 7,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 274,
+  "pokemon": "Pifeuil",
+  "espece_id": "SPECIES_NUZLEAF",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 275,
+  "pokemon": "Tengalice",
+  "espece_id": "SPECIES_SHIFTRY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Pifeuil → Tengalice"
+ },
+ {
+  "num": 276,
+  "pokemon": "Nirondelle",
+  "espece_id": "SPECIES_TAILLOW",
+  "nb_apparitions": 4,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 277,
+  "pokemon": "Hélédelle",
+  "espece_id": "SPECIES_SWELLOW",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 278,
+  "pokemon": "Goélise",
+  "espece_id": "SPECIES_WINGULL",
+  "nb_apparitions": 39,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 279,
+  "pokemon": "Bekipan",
+  "espece_id": "SPECIES_PELIPPER",
+  "nb_apparitions": 31,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 280,
+  "pokemon": "Tarsal",
+  "espece_id": "SPECIES_RALTS",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 281,
+  "pokemon": "Kirlia",
+  "espece_id": "SPECIES_KIRLIA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Tarsal → Kirlia"
+ },
+ {
+  "num": 282,
+  "pokemon": "Gardevoir",
+  "espece_id": "SPECIES_GARDEVOIR",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 283,
+  "pokemon": "Arakdo",
+  "espece_id": "SPECIES_SURSKIT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 284,
+  "pokemon": "Maskadra",
+  "espece_id": "SPECIES_MASQUERAIN",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Arakdo → Maskadra"
+ },
+ {
+  "num": 285,
+  "pokemon": "Balignon",
+  "espece_id": "SPECIES_SHROOMISH",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 286,
+  "pokemon": "Chapignon",
+  "espece_id": "SPECIES_BRELOOM",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Balignon → Chapignon"
+ },
+ {
+  "num": 287,
+  "pokemon": "Parecool",
+  "espece_id": "SPECIES_SLAKOTH",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 288,
+  "pokemon": "Vigoroth",
+  "espece_id": "SPECIES_VIGOROTH",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Parecool → Vigoroth"
+ },
+ {
+  "num": 289,
+  "pokemon": "Monaflèmit",
+  "espece_id": "SPECIES_SLAKING",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Parecool → Vigoroth → Monaflèmit"
+ },
+ {
+  "num": 290,
+  "pokemon": "Ningale",
+  "espece_id": "SPECIES_NINCADA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 291,
+  "pokemon": "Ninjask",
+  "espece_id": "SPECIES_NINJASK",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ningale → Ninjask"
+ },
+ {
+  "num": 292,
+  "pokemon": "Munja",
+  "espece_id": "SPECIES_SHEDINJA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ningale → Munja"
+ },
+ {
+  "num": 293,
+  "pokemon": "Chuchmur",
+  "espece_id": "SPECIES_WHISMUR",
+  "nb_apparitions": 4,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 294,
+  "pokemon": "Ramboum",
+  "espece_id": "SPECIES_LOUDRED",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 295,
+  "pokemon": "Brouhabam",
+  "espece_id": "SPECIES_EXPLOUD",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ramboum → Brouhabam"
+ },
+ {
+  "num": 296,
+  "pokemon": "Makuhita",
+  "espece_id": "SPECIES_MAKUHITA",
+  "nb_apparitions": 4,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 297,
+  "pokemon": "Hariyama",
+  "espece_id": "SPECIES_HARIYAMA",
+  "nb_apparitions": 3,
+  "regions": "Hoenn, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 298,
+  "pokemon": "Azurill",
+  "espece_id": "SPECIES_AZURILL",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 299,
+  "pokemon": "Tarinor",
+  "espece_id": "SPECIES_NOSEPASS",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 300,
+  "pokemon": "Skitty",
+  "espece_id": "SPECIES_SKITTY",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 301,
+  "pokemon": "Delcatty",
+  "espece_id": "SPECIES_DELCATTY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Skitty → Delcatty"
+ },
+ {
+  "num": 302,
+  "pokemon": "Ténéfix",
+  "espece_id": "SPECIES_SABLEYE",
+  "nb_apparitions": 7,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 303,
+  "pokemon": "Mysdibule",
+  "espece_id": "SPECIES_MAWILE",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 304,
+  "pokemon": "Galekid",
+  "espece_id": "SPECIES_ARON",
+  "nb_apparitions": 4,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 305,
+  "pokemon": "Galegon",
+  "espece_id": "SPECIES_LAIRON",
+  "nb_apparitions": 3,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 306,
+  "pokemon": "Galeking",
+  "espece_id": "SPECIES_AGGRON",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Galegon → Galeking"
+ },
+ {
+  "num": 307,
+  "pokemon": "Méditikka",
+  "espece_id": "SPECIES_MEDITITE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 308,
+  "pokemon": "Charmina",
+  "espece_id": "SPECIES_MEDICHAM",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Méditikka → Charmina"
+ },
+ {
+  "num": 309,
+  "pokemon": "Dynavolt",
+  "espece_id": "SPECIES_ELECTRIKE",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 310,
+  "pokemon": "Élecsprint",
+  "espece_id": "SPECIES_MANECTRIC",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 311,
+  "pokemon": "Posipi",
+  "espece_id": "SPECIES_PLUSLE",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 312,
+  "pokemon": "Négapi",
+  "espece_id": "SPECIES_MINUN",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 313,
+  "pokemon": "Muciole",
+  "espece_id": "SPECIES_VOLBEAT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 314,
+  "pokemon": "Lumivole",
+  "espece_id": "SPECIES_ILLUMISE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 315,
+  "pokemon": "Rosélia",
+  "espece_id": "SPECIES_ROSELIA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Rozbouton → Rosélia"
+ },
+ {
+  "num": 316,
+  "pokemon": "Gloupti",
+  "espece_id": "SPECIES_GULPIN",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 317,
+  "pokemon": "Avaltout",
+  "espece_id": "SPECIES_SWALOT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Gloupti → Avaltout"
+ },
+ {
+  "num": 318,
+  "pokemon": "Carvanha",
+  "espece_id": "SPECIES_CARVANHA",
+  "nb_apparitions": 4,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 319,
+  "pokemon": "Sharpedo",
+  "espece_id": "SPECIES_SHARPEDO",
+  "nb_apparitions": 15,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 320,
+  "pokemon": "Wailmer",
+  "espece_id": "SPECIES_WAILMER",
+  "nb_apparitions": 60,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 321,
+  "pokemon": "Wailord",
+  "espece_id": "SPECIES_WAILORD",
+  "nb_apparitions": 7,
+  "regions": "Hoenn, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 322,
+  "pokemon": "Chamallot",
+  "espece_id": "SPECIES_NUMEL",
+  "nb_apparitions": 3,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 323,
+  "pokemon": "Camérupt",
+  "espece_id": "SPECIES_CAMERUPT",
+  "nb_apparitions": 2,
+  "regions": "Svalbard, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 324,
+  "pokemon": "Chartor",
+  "espece_id": "SPECIES_TORKOAL",
+  "nb_apparitions": 8,
+  "regions": "Hoenn, Svalbard, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 325,
+  "pokemon": "Spoink",
+  "espece_id": "SPECIES_SPOINK",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 326,
+  "pokemon": "Groret",
+  "espece_id": "SPECIES_GRUMPIG",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Spoink → Groret"
+ },
+ {
+  "num": 327,
+  "pokemon": "Spinda",
+  "espece_id": "SPECIES_SPINDA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 328,
+  "pokemon": "Kraknoix",
+  "espece_id": "SPECIES_TRAPINCH",
+  "nb_apparitions": 5,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 329,
+  "pokemon": "Vibraninf",
+  "espece_id": "SPECIES_VIBRAVA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Kraknoix → Vibraninf"
+ },
+ {
+  "num": 330,
+  "pokemon": "Libégon",
+  "espece_id": "SPECIES_FLYGON",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Kraknoix → Vibraninf → Libégon"
+ },
+ {
+  "num": 331,
+  "pokemon": "Cacnea",
+  "espece_id": "SPECIES_CACNEA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 332,
+  "pokemon": "Cacturne",
+  "espece_id": "SPECIES_CACTURNE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Cacnea → Cacturne"
+ },
+ {
+  "num": 333,
+  "pokemon": "Tylton",
+  "espece_id": "SPECIES_SWABLU",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 334,
+  "pokemon": "Altaria",
+  "espece_id": "SPECIES_ALTARIA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 335,
+  "pokemon": "Mangriff",
+  "espece_id": "SPECIES_ZANGOOSE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 336,
+  "pokemon": "Séviper",
+  "espece_id": "SPECIES_SEVIPER",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 337,
+  "pokemon": "Séléroc",
+  "espece_id": "SPECIES_LUNATONE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 338,
+  "pokemon": "Solaroc",
+  "espece_id": "SPECIES_SOLROCK",
+  "nb_apparitions": 6,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 339,
+  "pokemon": "Barloche",
+  "espece_id": "SPECIES_BARBOACH",
+  "nb_apparitions": 11,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 340,
+  "pokemon": "Barbicha",
+  "espece_id": "SPECIES_WHISCASH",
+  "nb_apparitions": 11,
+  "regions": "Hoenn, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 341,
+  "pokemon": "Écrapince",
+  "espece_id": "SPECIES_CORPHISH",
+  "nb_apparitions": 6,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 342,
+  "pokemon": "Colhomard",
+  "espece_id": "SPECIES_CRAWDAUNT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Écrapince → Colhomard"
+ },
+ {
+  "num": 343,
+  "pokemon": "Balbuto",
+  "espece_id": "SPECIES_BALTOY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 344,
+  "pokemon": "Kaorine",
+  "espece_id": "SPECIES_CLAYDOL",
+  "nb_apparitions": 3,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 345,
+  "pokemon": "Lilia",
+  "espece_id": "SPECIES_LILEEP",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 346,
+  "pokemon": "Vacilys",
+  "espece_id": "SPECIES_CRADILY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Lilia → Vacilys"
+ },
+ {
+  "num": 347,
+  "pokemon": "Anorith",
+  "espece_id": "SPECIES_ANORITH",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 348,
+  "pokemon": "Armaldo",
+  "espece_id": "SPECIES_ARMALDO",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Anorith → Armaldo"
+ },
+ {
+  "num": 349,
+  "pokemon": "Barpau",
+  "espece_id": "SPECIES_FEEBAS",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 350,
+  "pokemon": "Milobellus",
+  "espece_id": "SPECIES_MILOTIC",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Barpau → Milobellus"
+ },
+ {
+  "num": 351,
+  "pokemon": "Morphéo",
+  "espece_id": "SPECIES_CASTFORM_NORMAL",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 352,
+  "pokemon": "Kecleon",
+  "espece_id": "SPECIES_KECLEON",
+  "nb_apparitions": 7,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 353,
+  "pokemon": "Polichombr",
+  "espece_id": "SPECIES_SHUPPET",
+  "nb_apparitions": 10,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 354,
+  "pokemon": "Branette",
+  "espece_id": "SPECIES_BANETTE",
+  "nb_apparitions": 4,
+  "regions": "Hoenn, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 355,
+  "pokemon": "Skelénox",
+  "espece_id": "SPECIES_DUSKULL",
+  "nb_apparitions": 4,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 356,
+  "pokemon": "Téraclope",
+  "espece_id": "SPECIES_DUSCLOPS",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Skelénox → Téraclope"
+ },
+ {
+  "num": 357,
+  "pokemon": "Tropius",
+  "espece_id": "SPECIES_TROPIUS",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 358,
+  "pokemon": "Éoko",
+  "espece_id": "SPECIES_CHIMECHO",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Korillon → Éoko"
+ },
+ {
+  "num": 359,
+  "pokemon": "Absol",
+  "espece_id": "SPECIES_ABSOL",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 360,
+  "pokemon": "Okéoké",
+  "espece_id": "SPECIES_WYNAUT",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 361,
+  "pokemon": "Stalgamin",
+  "espece_id": "SPECIES_SNORUNT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 362,
+  "pokemon": "Oniglali",
+  "espece_id": "SPECIES_GLALIE",
+  "nb_apparitions": 2,
+  "regions": "Svalbard, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 363,
+  "pokemon": "Obalie",
+  "espece_id": "SPECIES_SPHEAL",
+  "nb_apparitions": 6,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 364,
+  "pokemon": "Phogleur",
+  "espece_id": "SPECIES_SEALEO",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Obalie → Phogleur"
+ },
+ {
+  "num": 365,
+  "pokemon": "Kaimorse",
+  "espece_id": "SPECIES_WALREIN",
+  "nb_apparitions": 10,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 366,
+  "pokemon": "Coquiperl",
+  "espece_id": "SPECIES_CLAMPERL",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 367,
+  "pokemon": "Serpang",
+  "espece_id": "SPECIES_HUNTAIL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Coquiperl → Serpang"
+ },
+ {
+  "num": 368,
+  "pokemon": "Rosabyss",
+  "espece_id": "SPECIES_GOREBYSS",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 369,
+  "pokemon": "Relicanth",
+  "espece_id": "SPECIES_RELICANTH",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 370,
+  "pokemon": "Lovdisc",
+  "espece_id": "SPECIES_LUVDISC",
+  "nb_apparitions": 4,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 371,
+  "pokemon": "Draby",
+  "espece_id": "SPECIES_BAGON",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 372,
+  "pokemon": "Drackhaus",
+  "espece_id": "SPECIES_SHELGON",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Draby → Drackhaus"
+ },
+ {
+  "num": 373,
+  "pokemon": "Drattak",
+  "espece_id": "SPECIES_SALAMENCE",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 374,
+  "pokemon": "Terhal",
+  "espece_id": "SPECIES_BELDUM",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 375,
+  "pokemon": "Métang",
+  "espece_id": "SPECIES_METANG",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Terhal → Métang"
+ },
+ {
+  "num": 376,
+  "pokemon": "Métalosse",
+  "espece_id": "SPECIES_METAGROSS",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Terhal → Métang → Métalosse"
+ },
+ {
+  "num": 377,
+  "pokemon": "Regirock",
+  "espece_id": "SPECIES_REGIROCK",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 378,
+  "pokemon": "Regice",
+  "espece_id": "SPECIES_REGICE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 379,
+  "pokemon": "Registeel",
+  "espece_id": "SPECIES_REGISTEEL",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 380,
+  "pokemon": "Latias",
+  "espece_id": "SPECIES_LATIAS",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 381,
+  "pokemon": "Latios",
+  "espece_id": "SPECIES_LATIOS",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 382,
+  "pokemon": "Kyogre",
+  "espece_id": "SPECIES_KYOGRE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 383,
+  "pokemon": "Groudon",
+  "espece_id": "SPECIES_GROUDON",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 384,
+  "pokemon": "Rayquaza",
+  "espece_id": "SPECIES_RAYQUAZA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 385,
+  "pokemon": "Jirachi",
+  "espece_id": "SPECIES_JIRACHI",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 386,
+  "pokemon": "Deoxys",
+  "espece_id": "SPECIES_DEOXYS_NORMAL",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 387,
+  "pokemon": "Tortipouss",
+  "espece_id": "SPECIES_TURTWIG",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 388,
+  "pokemon": "Boskara",
+  "espece_id": "SPECIES_GROTLE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Tortipouss → Boskara"
+ },
+ {
+  "num": 389,
+  "pokemon": "Torterra",
+  "espece_id": "SPECIES_TORTERRA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Tortipouss → Boskara → Torterra"
+ },
+ {
+  "num": 390,
+  "pokemon": "Ouisticram",
+  "espece_id": "SPECIES_CHIMCHAR",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 391,
+  "pokemon": "Chimpenfeu",
+  "espece_id": "SPECIES_MONFERNO",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ouisticram → Chimpenfeu"
+ },
+ {
+  "num": 392,
+  "pokemon": "Simiabraz",
+  "espece_id": "SPECIES_INFERNAPE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ouisticram → Chimpenfeu → Simiabraz"
+ },
+ {
+  "num": 393,
+  "pokemon": "Tiplouf",
+  "espece_id": "SPECIES_PIPLUP",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 394,
+  "pokemon": "Prinplouf",
+  "espece_id": "SPECIES_PRINPLUP",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Tiplouf → Prinplouf"
+ },
+ {
+  "num": 395,
+  "pokemon": "Pingoléon",
+  "espece_id": "SPECIES_EMPOLEON",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Tiplouf → Prinplouf → Pingoléon"
+ },
+ {
+  "num": 396,
+  "pokemon": "Étourmi",
+  "espece_id": "SPECIES_STARLY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 397,
+  "pokemon": "Étourvol",
+  "espece_id": "SPECIES_STARAVIA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Étourmi → Étourvol"
+ },
+ {
+  "num": 398,
+  "pokemon": "Étouraptor",
+  "espece_id": "SPECIES_STARAPTOR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Étourmi → Étourvol → Étouraptor"
+ },
+ {
+  "num": 399,
+  "pokemon": "Keunotor",
+  "espece_id": "SPECIES_BIDOOF",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 400,
+  "pokemon": "Castorno",
+  "espece_id": "SPECIES_BIBAREL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Keunotor → Castorno"
+ },
+ {
+  "num": 401,
+  "pokemon": "Crikzik",
+  "espece_id": "SPECIES_KRICKETOT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 402,
+  "pokemon": "Mélokrik",
+  "espece_id": "SPECIES_KRICKETUNE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Crikzik → Mélokrik"
+ },
+ {
+  "num": 403,
+  "pokemon": "Lixy",
+  "espece_id": "SPECIES_SHINX",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 404,
+  "pokemon": "Luxio",
+  "espece_id": "SPECIES_LUXIO",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Lixy → Luxio"
+ },
+ {
+  "num": 405,
+  "pokemon": "Luxray",
+  "espece_id": "SPECIES_LUXRAY",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 406,
+  "pokemon": "Rozbouton",
+  "espece_id": "SPECIES_BUDEW",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 407,
+  "pokemon": "Roserade",
+  "espece_id": "SPECIES_ROSERADE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Rozbouton → Rosélia → Roserade"
+ },
+ {
+  "num": 408,
+  "pokemon": "Kranidos",
+  "espece_id": "SPECIES_CRANIDOS",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 409,
+  "pokemon": "Charkos",
+  "espece_id": "SPECIES_RAMPARDOS",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Kranidos → Charkos"
+ },
+ {
+  "num": 410,
+  "pokemon": "Dinoclier",
+  "espece_id": "SPECIES_SHIELDON",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 411,
+  "pokemon": "Bastiodon",
+  "espece_id": "SPECIES_BASTIODON",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Dinoclier → Bastiodon"
+ },
+ {
+  "num": 412,
+  "pokemon": "Cheniti",
+  "espece_id": "SPECIES_BURMY_PLANT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 413,
+  "pokemon": "Cheniselle",
+  "espece_id": "SPECIES_WORMADAM_PLANT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Cheniti → Cheniselle"
+ },
+ {
+  "num": 414,
+  "pokemon": "Papilord",
+  "espece_id": "SPECIES_MOTHIM_PLANT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 415,
+  "pokemon": "Apitrini",
+  "espece_id": "SPECIES_COMBEE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 416,
+  "pokemon": "Apireine",
+  "espece_id": "SPECIES_VESPIQUEN",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Apitrini → Apireine"
+ },
+ {
+  "num": 417,
+  "pokemon": "Pachirisu",
+  "espece_id": "SPECIES_PACHIRISU",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 418,
+  "pokemon": "Mustébouée",
+  "espece_id": "SPECIES_BUIZEL",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 419,
+  "pokemon": "Mustéflott",
+  "espece_id": "SPECIES_FLOATZEL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Mustébouée → Mustéflott"
+ },
+ {
+  "num": 420,
+  "pokemon": "Ceribou",
+  "espece_id": "SPECIES_CHERUBI",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 421,
+  "pokemon": "Ceriflor",
+  "espece_id": "SPECIES_CHERRIM_OVERCAST",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ceribou → Ceriflor"
+ },
+ {
+  "num": 422,
+  "pokemon": "Sancoki",
+  "espece_id": "SPECIES_SHELLOS_WEST",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 423,
+  "pokemon": "Tritosor",
+  "espece_id": "SPECIES_GASTRODON_WEST",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Sancoki → Tritosor"
+ },
+ {
+  "num": 424,
+  "pokemon": "Capidextre",
+  "espece_id": "SPECIES_AMBIPOM",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Capumain → Capidextre"
+ },
+ {
+  "num": 425,
+  "pokemon": "Baudrive",
+  "espece_id": "SPECIES_DRIFLOON",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 426,
+  "pokemon": "Grodrive",
+  "espece_id": "SPECIES_DRIFBLIM",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Baudrive → Grodrive"
+ },
+ {
+  "num": 427,
+  "pokemon": "Laporeille",
+  "espece_id": "SPECIES_BUNEARY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 428,
+  "pokemon": "Lockpin",
+  "espece_id": "SPECIES_LOPUNNY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Laporeille → Lockpin"
+ },
+ {
+  "num": 429,
+  "pokemon": "Magirêve",
+  "espece_id": "SPECIES_MISMAGIUS",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 430,
+  "pokemon": "Corboss",
+  "espece_id": "SPECIES_HONCHKROW",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 431,
+  "pokemon": "Chaglam",
+  "espece_id": "SPECIES_GLAMEOW",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 432,
+  "pokemon": "Chaffreux",
+  "espece_id": "SPECIES_PURUGLY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Chaglam → Chaffreux"
+ },
+ {
+  "num": 433,
+  "pokemon": "Korillon",
+  "espece_id": "SPECIES_CHINGLING",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 434,
+  "pokemon": "Moufouette",
+  "espece_id": "SPECIES_STUNKY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 435,
+  "pokemon": "Moufflair",
+  "espece_id": "SPECIES_SKUNTANK",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 436,
+  "pokemon": "Archéomire",
+  "espece_id": "SPECIES_BRONZOR",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 437,
+  "pokemon": "Archéodong",
+  "espece_id": "SPECIES_BRONZONG",
+  "nb_apparitions": 2,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 438,
+  "pokemon": "Manzaï",
+  "espece_id": "SPECIES_BONSLY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 439,
+  "pokemon": "Mime Jr.",
+  "espece_id": "SPECIES_MIME_JR",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 440,
+  "pokemon": "Ptiravi",
+  "espece_id": "SPECIES_HAPPINY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 441,
+  "pokemon": "Pijako",
+  "espece_id": "SPECIES_CHATOT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 442,
+  "pokemon": "Spiritomb",
+  "espece_id": "SPECIES_SPIRITOMB",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 443,
+  "pokemon": "Griknot",
+  "espece_id": "SPECIES_GIBLE",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 444,
+  "pokemon": "Carmache",
+  "espece_id": "SPECIES_GABITE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Griknot → Carmache"
+ },
+ {
+  "num": 445,
+  "pokemon": "Carchacrok",
+  "espece_id": "SPECIES_GARCHOMP",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 446,
+  "pokemon": "Goinfrex",
+  "espece_id": "SPECIES_MUNCHLAX",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 447,
+  "pokemon": "Riolu",
+  "espece_id": "SPECIES_RIOLU",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 448,
+  "pokemon": "Lucario",
+  "espece_id": "SPECIES_LUCARIO",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 449,
+  "pokemon": "Hippopotas",
+  "espece_id": "SPECIES_HIPPOPOTAS",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 450,
+  "pokemon": "Hippodocus",
+  "espece_id": "SPECIES_HIPPOWDON",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 451,
+  "pokemon": "Rapion",
+  "espece_id": "SPECIES_SKORUPI",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 452,
+  "pokemon": "Drascore",
+  "espece_id": "SPECIES_DRAPION",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Rapion → Drascore"
+ },
+ {
+  "num": 453,
+  "pokemon": "Cradopaud",
+  "espece_id": "SPECIES_CROAGUNK",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 454,
+  "pokemon": "Coatox",
+  "espece_id": "SPECIES_TOXICROAK",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 455,
+  "pokemon": "Vortente",
+  "espece_id": "SPECIES_CARNIVINE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 456,
+  "pokemon": "Écayon",
+  "espece_id": "SPECIES_FINNEON",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 457,
+  "pokemon": "Luminéon",
+  "espece_id": "SPECIES_LUMINEON",
+  "nb_apparitions": 9,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 458,
+  "pokemon": "Babimanta",
+  "espece_id": "SPECIES_MANTYKE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 459,
+  "pokemon": "Blizzi",
+  "espece_id": "SPECIES_SNOVER",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 460,
+  "pokemon": "Blizzaroi",
+  "espece_id": "SPECIES_ABOMASNOW",
+  "nb_apparitions": 2,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 461,
+  "pokemon": "Dimoret",
+  "espece_id": "SPECIES_WEAVILE",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 462,
+  "pokemon": "Magnézone",
+  "espece_id": "SPECIES_MAGNEZONE",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 463,
+  "pokemon": "Coudlangue",
+  "espece_id": "SPECIES_LICKILICKY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Excelangue → Coudlangue"
+ },
+ {
+  "num": 464,
+  "pokemon": "Rhinastoc",
+  "espece_id": "SPECIES_RHYPERIOR",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 465,
+  "pokemon": "Bouldeneu",
+  "espece_id": "SPECIES_TANGROWTH",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Saquedeneu → Bouldeneu"
+ },
+ {
+  "num": 466,
+  "pokemon": "Élekable",
+  "espece_id": "SPECIES_ELECTIVIRE",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 467,
+  "pokemon": "Maganon",
+  "espece_id": "SPECIES_MAGMORTAR",
+  "nb_apparitions": 2,
+  "regions": "Svalbard, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 468,
+  "pokemon": "Togekiss",
+  "espece_id": "SPECIES_TOGEKISS",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 469,
+  "pokemon": "Yanméga",
+  "espece_id": "SPECIES_YANMEGA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Yanma → Yanméga"
+ },
+ {
+  "num": 470,
+  "pokemon": "Phyllali",
+  "espece_id": "SPECIES_LEAFEON",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 471,
+  "pokemon": "Givrali",
+  "espece_id": "SPECIES_GLACEON",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 472,
+  "pokemon": "Scorvol",
+  "espece_id": "SPECIES_GLISCOR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Scorplane → Scorvol"
+ },
+ {
+  "num": 473,
+  "pokemon": "Mammochon",
+  "espece_id": "SPECIES_MAMOSWINE",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 474,
+  "pokemon": "Porygon-Z",
+  "espece_id": "SPECIES_PORYGON_Z",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 475,
+  "pokemon": "Gallame",
+  "espece_id": "SPECIES_GALLADE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Tarsal → Kirlia → Gallame"
+ },
+ {
+  "num": 476,
+  "pokemon": "Tarinorme",
+  "espece_id": "SPECIES_PROBOPASS",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 477,
+  "pokemon": "Noctunoir",
+  "espece_id": "SPECIES_DUSKNOIR",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 478,
+  "pokemon": "Momartik",
+  "espece_id": "SPECIES_FROSLASS",
+  "nb_apparitions": 2,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 479,
+  "pokemon": "Motisma",
+  "espece_id": "SPECIES_ROTOM",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 480,
+  "pokemon": "Créhelf",
+  "espece_id": "SPECIES_UXIE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 481,
+  "pokemon": "Créfollet",
+  "espece_id": "SPECIES_MESPRIT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 482,
+  "pokemon": "Créfadet",
+  "espece_id": "SPECIES_AZELF",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 483,
+  "pokemon": "Dialga",
+  "espece_id": "SPECIES_DIALGA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 484,
+  "pokemon": "Palkia",
+  "espece_id": "SPECIES_PALKIA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 485,
+  "pokemon": "Heatran",
+  "espece_id": "SPECIES_HEATRAN",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 486,
+  "pokemon": "Regigigas",
+  "espece_id": "SPECIES_REGIGIGAS",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 487,
+  "pokemon": "Giratina",
+  "espece_id": "SPECIES_GIRATINA_ALTERED",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 488,
+  "pokemon": "Cresselia",
+  "espece_id": "SPECIES_CRESSELIA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 489,
+  "pokemon": "Phione",
+  "espece_id": "SPECIES_PHIONE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 490,
+  "pokemon": "Manaphy",
+  "espece_id": "SPECIES_MANAPHY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 491,
+  "pokemon": "Darkrai",
+  "espece_id": "SPECIES_DARKRAI",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 492,
+  "pokemon": "Shaymin",
+  "espece_id": "SPECIES_SHAYMIN_LAND",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 493,
+  "pokemon": "Arceus",
+  "espece_id": "SPECIES_ARCEUS_NORMAL",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 494,
+  "pokemon": "Victini",
+  "espece_id": "SPECIES_VICTINI",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 495,
+  "pokemon": "Vipélierre",
+  "espece_id": "SPECIES_SNIVY",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 496,
+  "pokemon": "Lianaja",
+  "espece_id": "SPECIES_SERVINE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Vipélierre → Lianaja"
+ },
+ {
+  "num": 497,
+  "pokemon": "Majaspic",
+  "espece_id": "SPECIES_SERPERIOR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Vipélierre → Lianaja → Majaspic"
+ },
+ {
+  "num": 498,
+  "pokemon": "Gruikui",
+  "espece_id": "SPECIES_TEPIG",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 499,
+  "pokemon": "Grotichon",
+  "espece_id": "SPECIES_PIGNITE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Gruikui → Grotichon"
+ },
+ {
+  "num": 500,
+  "pokemon": "Roitiflam",
+  "espece_id": "SPECIES_EMBOAR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Gruikui → Grotichon → Roitiflam"
+ },
+ {
+  "num": 501,
+  "pokemon": "Moustillon",
+  "espece_id": "SPECIES_OSHAWOTT",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 502,
+  "pokemon": "Mateloutre",
+  "espece_id": "SPECIES_DEWOTT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Moustillon → Mateloutre"
+ },
+ {
+  "num": 503,
+  "pokemon": "Clamiral",
+  "espece_id": "SPECIES_SAMUROTT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Moustillon → Mateloutre → Clamiral"
+ },
+ {
+  "num": 504,
+  "pokemon": "Ratentif",
+  "espece_id": "SPECIES_PATRAT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 505,
+  "pokemon": "Miradar",
+  "espece_id": "SPECIES_WATCHOG",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ratentif → Miradar"
+ },
+ {
+  "num": 506,
+  "pokemon": "Ponchiot",
+  "espece_id": "SPECIES_LILLIPUP",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 507,
+  "pokemon": "Ponchien",
+  "espece_id": "SPECIES_HERDIER",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ponchiot → Ponchien"
+ },
+ {
+  "num": 508,
+  "pokemon": "Mastouffe",
+  "espece_id": "SPECIES_STOUTLAND",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ponchiot → Ponchien → Mastouffe"
+ },
+ {
+  "num": 509,
+  "pokemon": "Chacripan",
+  "espece_id": "SPECIES_PURRLOIN",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 510,
+  "pokemon": "Léopardus",
+  "espece_id": "SPECIES_LIEPARD",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Chacripan → Léopardus"
+ },
+ {
+  "num": 511,
+  "pokemon": "Feuillajou",
+  "espece_id": "SPECIES_PANSAGE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 512,
+  "pokemon": "Feuiloutan",
+  "espece_id": "SPECIES_SIMISAGE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Feuillajou → Feuiloutan"
+ },
+ {
+  "num": 513,
+  "pokemon": "Flamajou",
+  "espece_id": "SPECIES_PANSEAR",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 514,
+  "pokemon": "Flamoutan",
+  "espece_id": "SPECIES_SIMISEAR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Flamajou → Flamoutan"
+ },
+ {
+  "num": 515,
+  "pokemon": "Flotajou",
+  "espece_id": "SPECIES_PANPOUR",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 516,
+  "pokemon": "Flotoutan",
+  "espece_id": "SPECIES_SIMIPOUR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Flotajou → Flotoutan"
+ },
+ {
+  "num": 517,
+  "pokemon": "Munna",
+  "espece_id": "SPECIES_MUNNA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 518,
+  "pokemon": "Mushana",
+  "espece_id": "SPECIES_MUSHARNA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Munna → Mushana"
+ },
+ {
+  "num": 519,
+  "pokemon": "Poichigeon",
+  "espece_id": "SPECIES_PIDOVE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 520,
+  "pokemon": "Colombeau",
+  "espece_id": "SPECIES_TRANQUILL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Poichigeon → Colombeau"
+ },
+ {
+  "num": 521,
+  "pokemon": "Déflaisan",
+  "espece_id": "SPECIES_UNFEZANT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Poichigeon → Colombeau → Déflaisan"
+ },
+ {
+  "num": 522,
+  "pokemon": "Zébibron",
+  "espece_id": "SPECIES_BLITZLE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 523,
+  "pokemon": "Zéblitz",
+  "espece_id": "SPECIES_ZEBSTRIKA",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 524,
+  "pokemon": "Nodulithe",
+  "espece_id": "SPECIES_ROGGENROLA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 525,
+  "pokemon": "Géolithe",
+  "espece_id": "SPECIES_BOLDORE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Nodulithe → Géolithe"
+ },
+ {
+  "num": 526,
+  "pokemon": "Gigalithe",
+  "espece_id": "SPECIES_GIGALITH",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 527,
+  "pokemon": "Chovsourir",
+  "espece_id": "SPECIES_WOOBAT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 528,
+  "pokemon": "Rhinolove",
+  "espece_id": "SPECIES_SWOOBAT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Chovsourir → Rhinolove"
+ },
+ {
+  "num": 529,
+  "pokemon": "Rototaupe",
+  "espece_id": "SPECIES_DRILBUR",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 530,
+  "pokemon": "Minotaupe",
+  "espece_id": "SPECIES_EXCADRILL",
+  "nb_apparitions": 2,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 531,
+  "pokemon": "Nanméouïe",
+  "espece_id": "SPECIES_AUDINO",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 532,
+  "pokemon": "Charpenti",
+  "espece_id": "SPECIES_TIMBURR",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 533,
+  "pokemon": "Ouvrifier",
+  "espece_id": "SPECIES_GURDURR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Charpenti → Ouvrifier"
+ },
+ {
+  "num": 534,
+  "pokemon": "Bétochef",
+  "espece_id": "SPECIES_CONKELDURR",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 535,
+  "pokemon": "Tritonde",
+  "espece_id": "SPECIES_TYMPOLE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 536,
+  "pokemon": "Batracné",
+  "espece_id": "SPECIES_PALPITOAD",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Tritonde → Batracné"
+ },
+ {
+  "num": 537,
+  "pokemon": "Crapustule",
+  "espece_id": "SPECIES_SEISMITOAD",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Tritonde → Batracné → Crapustule"
+ },
+ {
+  "num": 538,
+  "pokemon": "Judokrak",
+  "espece_id": "SPECIES_THROH",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 539,
+  "pokemon": "Karaclée",
+  "espece_id": "SPECIES_SAWK",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 540,
+  "pokemon": "Larveyette",
+  "espece_id": "SPECIES_SEWADDLE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 541,
+  "pokemon": "Couverdure",
+  "espece_id": "SPECIES_SWADLOON",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Larveyette → Couverdure"
+ },
+ {
+  "num": 542,
+  "pokemon": "Manternel",
+  "espece_id": "SPECIES_LEAVANNY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Larveyette → Couverdure → Manternel"
+ },
+ {
+  "num": 543,
+  "pokemon": "Venipatte",
+  "espece_id": "SPECIES_VENIPEDE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 544,
+  "pokemon": "Scobolide",
+  "espece_id": "SPECIES_WHIRLIPEDE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Venipatte → Scobolide"
+ },
+ {
+  "num": 545,
+  "pokemon": "Brutapode",
+  "espece_id": "SPECIES_SCOLIPEDE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Venipatte → Scobolide → Brutapode"
+ },
+ {
+  "num": 546,
+  "pokemon": "Doudouvet",
+  "espece_id": "SPECIES_COTTONEE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 547,
+  "pokemon": "Farfaduvet",
+  "espece_id": "SPECIES_WHIMSICOTT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Doudouvet → Farfaduvet"
+ },
+ {
+  "num": 548,
+  "pokemon": "Chlorobule",
+  "espece_id": "SPECIES_PETILIL",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 549,
+  "pokemon": "Fragilady",
+  "espece_id": "SPECIES_LILLIGANT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Chlorobule → Fragilady"
+ },
+ {
+  "num": 550,
+  "pokemon": "Bargantua",
+  "espece_id": "SPECIES_BASCULIN_RED_STRIPED",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 551,
+  "pokemon": "Mascaïman",
+  "espece_id": "SPECIES_SANDILE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 552,
+  "pokemon": "Escroco",
+  "espece_id": "SPECIES_KROKOROK",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Mascaïman → Escroco"
+ },
+ {
+  "num": 553,
+  "pokemon": "Crocorible",
+  "espece_id": "SPECIES_KROOKODILE",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 554,
+  "pokemon": "Darumarond",
+  "espece_id": "SPECIES_DARUMAKA",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 555,
+  "pokemon": "Darumacho",
+  "espece_id": "SPECIES_DARMANITAN_STANDARD",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Darumarond → Darumacho"
+ },
+ {
+  "num": 556,
+  "pokemon": "Maracachi",
+  "espece_id": "SPECIES_MARACTUS",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 557,
+  "pokemon": "Crabicoque",
+  "espece_id": "SPECIES_DWEBBLE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 558,
+  "pokemon": "Crabaraque",
+  "espece_id": "SPECIES_CRUSTLE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Crabicoque → Crabaraque"
+ },
+ {
+  "num": 559,
+  "pokemon": "Baggiguane",
+  "espece_id": "SPECIES_SCRAGGY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 560,
+  "pokemon": "Baggaïd",
+  "espece_id": "SPECIES_SCRAFTY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Baggiguane → Baggaïd"
+ },
+ {
+  "num": 561,
+  "pokemon": "Cryptéro",
+  "espece_id": "SPECIES_SIGILYPH",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 562,
+  "pokemon": "Tutafeh",
+  "espece_id": "SPECIES_YAMASK",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 563,
+  "pokemon": "Tutankafer",
+  "espece_id": "SPECIES_COFAGRIGUS",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 564,
+  "pokemon": "Carapagos",
+  "espece_id": "SPECIES_TIRTOUGA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 565,
+  "pokemon": "Mégapagos",
+  "espece_id": "SPECIES_CARRACOSTA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Carapagos → Mégapagos"
+ },
+ {
+  "num": 566,
+  "pokemon": "Arkéapti",
+  "espece_id": "SPECIES_ARCHEN",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 567,
+  "pokemon": "Aéroptéryx",
+  "espece_id": "SPECIES_ARCHEOPS",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Arkéapti → Aéroptéryx"
+ },
+ {
+  "num": 568,
+  "pokemon": "Miamiasme",
+  "espece_id": "SPECIES_TRUBBISH",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 569,
+  "pokemon": "Miasmax",
+  "espece_id": "SPECIES_GARBODOR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Miamiasme → Miasmax"
+ },
+ {
+  "num": 570,
+  "pokemon": "Zorua",
+  "espece_id": "SPECIES_ZORUA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 571,
+  "pokemon": "Zoroark",
+  "espece_id": "SPECIES_ZOROARK",
+  "nb_apparitions": 2,
+  "regions": "Groix, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 572,
+  "pokemon": "Chinchidou",
+  "espece_id": "SPECIES_MINCCINO",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 573,
+  "pokemon": "Pashmilla",
+  "espece_id": "SPECIES_CINCCINO",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Chinchidou → Pashmilla"
+ },
+ {
+  "num": 574,
+  "pokemon": "Scrutella",
+  "espece_id": "SPECIES_GOTHITA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 575,
+  "pokemon": "Mesmérella",
+  "espece_id": "SPECIES_GOTHORITA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Scrutella → Mesmérella"
+ },
+ {
+  "num": 576,
+  "pokemon": "Sidérella",
+  "espece_id": "SPECIES_GOTHITELLE",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 577,
+  "pokemon": "Nucléos",
+  "espece_id": "SPECIES_SOLOSIS",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 578,
+  "pokemon": "Méios",
+  "espece_id": "SPECIES_DUOSION",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Nucléos → Méios"
+ },
+ {
+  "num": 579,
+  "pokemon": "Symbios",
+  "espece_id": "SPECIES_REUNICLUS",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 580,
+  "pokemon": "Couaneton",
+  "espece_id": "SPECIES_DUCKLETT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 581,
+  "pokemon": "Lakmécygne",
+  "espece_id": "SPECIES_SWANNA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Couaneton → Lakmécygne"
+ },
+ {
+  "num": 582,
+  "pokemon": "Sorbébé",
+  "espece_id": "SPECIES_VANILLITE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 583,
+  "pokemon": "Sorboul",
+  "espece_id": "SPECIES_VANILLISH",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Sorbébé → Sorboul"
+ },
+ {
+  "num": 584,
+  "pokemon": "Sorbouboul",
+  "espece_id": "SPECIES_VANILLUXE",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 585,
+  "pokemon": "Vivaldaim",
+  "espece_id": "SPECIES_DEERLING_SPRING",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 586,
+  "pokemon": "Haydaim",
+  "espece_id": "SPECIES_SAWSBUCK_SPRING",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Vivaldaim → Haydaim"
+ },
+ {
+  "num": 587,
+  "pokemon": "Emolga",
+  "espece_id": "SPECIES_EMOLGA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 588,
+  "pokemon": "Carabing",
+  "espece_id": "SPECIES_KARRABLAST",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 589,
+  "pokemon": "Lançargot",
+  "espece_id": "SPECIES_ESCAVALIER",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Carabing → Lançargot"
+ },
+ {
+  "num": 590,
+  "pokemon": "Trompignon",
+  "espece_id": "SPECIES_FOONGUS",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 591,
+  "pokemon": "Gaulet",
+  "espece_id": "SPECIES_AMOONGUSS",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Trompignon → Gaulet"
+ },
+ {
+  "num": 592,
+  "pokemon": "Viskuse",
+  "espece_id": "SPECIES_FRILLISH",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 593,
+  "pokemon": "Moyade",
+  "espece_id": "SPECIES_JELLICENT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Viskuse → Moyade"
+ },
+ {
+  "num": 594,
+  "pokemon": "Mamanbo",
+  "espece_id": "SPECIES_ALOMOMOLA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 595,
+  "pokemon": "Statitik",
+  "espece_id": "SPECIES_JOLTIK",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 596,
+  "pokemon": "Mygavolt",
+  "espece_id": "SPECIES_GALVANTULA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Statitik → Mygavolt"
+ },
+ {
+  "num": 597,
+  "pokemon": "Grindur",
+  "espece_id": "SPECIES_FERROSEED",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 598,
+  "pokemon": "Noacier",
+  "espece_id": "SPECIES_FERROTHORN",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Grindur → Noacier"
+ },
+ {
+  "num": 599,
+  "pokemon": "Tic",
+  "espece_id": "SPECIES_KLINK",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 600,
+  "pokemon": "Clic",
+  "espece_id": "SPECIES_KLANG",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Tic → Clic"
+ },
+ {
+  "num": 601,
+  "pokemon": "Cliticlic",
+  "espece_id": "SPECIES_KLINKLANG",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Tic → Clic → Cliticlic"
+ },
+ {
+  "num": 602,
+  "pokemon": "Anchwatt",
+  "espece_id": "SPECIES_TYNAMO",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 603,
+  "pokemon": "Lampéroie",
+  "espece_id": "SPECIES_EELEKTRIK",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Anchwatt → Lampéroie"
+ },
+ {
+  "num": 604,
+  "pokemon": "Ohmassacre",
+  "espece_id": "SPECIES_EELEKTROSS",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 605,
+  "pokemon": "Lewsor",
+  "espece_id": "SPECIES_ELGYEM",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 606,
+  "pokemon": "Neitram",
+  "espece_id": "SPECIES_BEHEEYEM",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Lewsor → Neitram"
+ },
+ {
+  "num": 607,
+  "pokemon": "Funécire",
+  "espece_id": "SPECIES_LITWICK",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 608,
+  "pokemon": "Mélancolux",
+  "espece_id": "SPECIES_LAMPENT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Funécire → Mélancolux"
+ },
+ {
+  "num": 609,
+  "pokemon": "Lugulabre",
+  "espece_id": "SPECIES_CHANDELURE",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 610,
+  "pokemon": "Coupenotte",
+  "espece_id": "SPECIES_AXEW",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 611,
+  "pokemon": "Incisache",
+  "espece_id": "SPECIES_FRAXURE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Coupenotte → Incisache"
+ },
+ {
+  "num": 612,
+  "pokemon": "Tranchodon",
+  "espece_id": "SPECIES_HAXORUS",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 613,
+  "pokemon": "Polarhume",
+  "espece_id": "SPECIES_CUBCHOO",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 614,
+  "pokemon": "Polagriffe",
+  "espece_id": "SPECIES_BEARTIC",
+  "nb_apparitions": 2,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 615,
+  "pokemon": "Hexagel",
+  "espece_id": "SPECIES_CRYOGONAL",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 616,
+  "pokemon": "Escargaume",
+  "espece_id": "SPECIES_SHELMET",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 617,
+  "pokemon": "Limaspeed",
+  "espece_id": "SPECIES_ACCELGOR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Escargaume → Limaspeed"
+ },
+ {
+  "num": 618,
+  "pokemon": "Limonde",
+  "espece_id": "SPECIES_STUNFISK",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 619,
+  "pokemon": "Kungfouine",
+  "espece_id": "SPECIES_MIENFOO",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 620,
+  "pokemon": "Shaofouine",
+  "espece_id": "SPECIES_MIENSHAO",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Kungfouine → Shaofouine"
+ },
+ {
+  "num": 621,
+  "pokemon": "Drakkarmin",
+  "espece_id": "SPECIES_DRUDDIGON",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 622,
+  "pokemon": "Gringolem",
+  "espece_id": "SPECIES_GOLETT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 623,
+  "pokemon": "Golemastoc",
+  "espece_id": "SPECIES_GOLURK",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Gringolem → Golemastoc"
+ },
+ {
+  "num": 624,
+  "pokemon": "Scalpion",
+  "espece_id": "SPECIES_PAWNIARD",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 625,
+  "pokemon": "Scalproie",
+  "espece_id": "SPECIES_BISHARP",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 626,
+  "pokemon": "Frison",
+  "espece_id": "SPECIES_BOUFFALANT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 627,
+  "pokemon": "Furaiglon",
+  "espece_id": "SPECIES_RUFFLET",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 628,
+  "pokemon": "Gueriaigle",
+  "espece_id": "SPECIES_BRAVIARY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Furaiglon → Gueriaigle"
+ },
+ {
+  "num": 629,
+  "pokemon": "Vostourno",
+  "espece_id": "SPECIES_VULLABY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 630,
+  "pokemon": "Vaututrice",
+  "espece_id": "SPECIES_MANDIBUZZ",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Vostourno → Vaututrice"
+ },
+ {
+  "num": 631,
+  "pokemon": "Aflamanoir",
+  "espece_id": "SPECIES_HEATMOR",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 632,
+  "pokemon": "Fermite",
+  "espece_id": "SPECIES_DURANT",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 633,
+  "pokemon": "Solochi",
+  "espece_id": "SPECIES_DEINO",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 634,
+  "pokemon": "Diamat",
+  "espece_id": "SPECIES_ZWEILOUS",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Solochi → Diamat"
+ },
+ {
+  "num": 635,
+  "pokemon": "Trioxhydre",
+  "espece_id": "SPECIES_HYDREIGON",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 636,
+  "pokemon": "Pyronille",
+  "espece_id": "SPECIES_LARVESTA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 637,
+  "pokemon": "Pyrax",
+  "espece_id": "SPECIES_VOLCARONA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Pyronille → Pyrax"
+ },
+ {
+  "num": 638,
+  "pokemon": "Cobaltium",
+  "espece_id": "SPECIES_COBALION",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 639,
+  "pokemon": "Terrakium",
+  "espece_id": "SPECIES_TERRAKION",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 640,
+  "pokemon": "Viridium",
+  "espece_id": "SPECIES_VIRIZION",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 641,
+  "pokemon": "Boréas",
+  "espece_id": "SPECIES_TORNADUS_INCARNATE",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 642,
+  "pokemon": "Fulguris",
+  "espece_id": "SPECIES_THUNDURUS_INCARNATE",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 643,
+  "pokemon": "Reshiram",
+  "espece_id": "SPECIES_RESHIRAM",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 644,
+  "pokemon": "Zekrom",
+  "espece_id": "SPECIES_ZEKROM",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 645,
+  "pokemon": "Démétéros",
+  "espece_id": "SPECIES_LANDORUS_INCARNATE",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 646,
+  "pokemon": "Kyurem",
+  "espece_id": "SPECIES_KYUREM",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 647,
+  "pokemon": "Keldeo",
+  "espece_id": "SPECIES_KELDEO_ORDINARY",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 648,
+  "pokemon": "Meloetta",
+  "espece_id": "SPECIES_MELOETTA_ARIA",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 649,
+  "pokemon": "Genesect",
+  "espece_id": "SPECIES_GENESECT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 650,
+  "pokemon": "Marisson",
+  "espece_id": "SPECIES_CHESPIN",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 651,
+  "pokemon": "Boguérisse",
+  "espece_id": "SPECIES_QUILLADIN",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Marisson → Boguérisse"
+ },
+ {
+  "num": 652,
+  "pokemon": "Blindépique",
+  "espece_id": "SPECIES_CHESNAUGHT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Marisson → Boguérisse → Blindépique"
+ },
+ {
+  "num": 653,
+  "pokemon": "Feunnec",
+  "espece_id": "SPECIES_FENNEKIN",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 654,
+  "pokemon": "Roussil",
+  "espece_id": "SPECIES_BRAIXEN",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Feunnec → Roussil"
+ },
+ {
+  "num": 655,
+  "pokemon": "Goupelin",
+  "espece_id": "SPECIES_DELPHOX",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Feunnec → Roussil → Goupelin"
+ },
+ {
+  "num": 656,
+  "pokemon": "Grenousse",
+  "espece_id": "SPECIES_FROAKIE",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 657,
+  "pokemon": "Croâporal",
+  "espece_id": "SPECIES_FROGADIER",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Grenousse → Croâporal"
+ },
+ {
+  "num": 658,
+  "pokemon": "Amphinobi",
+  "espece_id": "SPECIES_GRENINJA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Grenousse → Croâporal → Amphinobi"
+ },
+ {
+  "num": 659,
+  "pokemon": "Sapereau",
+  "espece_id": "SPECIES_BUNNELBY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 660,
+  "pokemon": "Excavarenne",
+  "espece_id": "SPECIES_DIGGERSBY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Sapereau → Excavarenne"
+ },
+ {
+  "num": 661,
+  "pokemon": "Passerouge",
+  "espece_id": "SPECIES_FLETCHLING",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 662,
+  "pokemon": "Braisillon",
+  "espece_id": "SPECIES_FLETCHINDER",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Passerouge → Braisillon"
+ },
+ {
+  "num": 663,
+  "pokemon": "Flambusard",
+  "espece_id": "SPECIES_TALONFLAME",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Passerouge → Braisillon → Flambusard"
+ },
+ {
+  "num": 664,
+  "pokemon": "Lépidonille",
+  "espece_id": "SPECIES_SCATTERBUG_ICY_SNOW",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 665,
+  "pokemon": "Pérégrain",
+  "espece_id": "SPECIES_SPEWPA_ICY_SNOW",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 666,
+  "pokemon": "Prismillon",
+  "espece_id": "SPECIES_VIVILLON_ICY_SNOW",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 667,
+  "pokemon": "Hélionceau",
+  "espece_id": "SPECIES_LITLEO",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 668,
+  "pokemon": "Némélios",
+  "espece_id": "SPECIES_PYROAR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Hélionceau → Némélios"
+ },
+ {
+  "num": 669,
+  "pokemon": "Flabébé",
+  "espece_id": "SPECIES_FLABEBE_RED",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 670,
+  "pokemon": "Floette",
+  "espece_id": "SPECIES_FLOETTE_RED",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 671,
+  "pokemon": "Florges",
+  "espece_id": "SPECIES_FLORGES_RED",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 672,
+  "pokemon": "Cabriolaine",
+  "espece_id": "SPECIES_SKIDDO",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 673,
+  "pokemon": "Chevroum",
+  "espece_id": "SPECIES_GOGOAT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Cabriolaine → Chevroum"
+ },
+ {
+  "num": 674,
+  "pokemon": "Pandespiègle",
+  "espece_id": "SPECIES_PANCHAM",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 675,
+  "pokemon": "Pandarbare",
+  "espece_id": "SPECIES_PANGORO",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 676,
+  "pokemon": "Couafarel",
+  "espece_id": "SPECIES_FURFROU_NATURAL",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 677,
+  "pokemon": "Psystigri",
+  "espece_id": "SPECIES_ESPURR",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 678,
+  "pokemon": "Mistigrix",
+  "espece_id": "SPECIES_MEOWSTIC_M",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Psystigri → Mistigrix"
+ },
+ {
+  "num": 679,
+  "pokemon": "Monorpale",
+  "espece_id": "SPECIES_HONEDGE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 680,
+  "pokemon": "Dimoclès",
+  "espece_id": "SPECIES_DOUBLADE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Monorpale → Dimoclès"
+ },
+ {
+  "num": 681,
+  "pokemon": "Exagide",
+  "espece_id": "SPECIES_AEGISLASH_SHIELD",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Monorpale → Dimoclès → Exagide"
+ },
+ {
+  "num": 682,
+  "pokemon": "Fluvetin",
+  "espece_id": "SPECIES_SPRITZEE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 683,
+  "pokemon": "Cocotine",
+  "espece_id": "SPECIES_AROMATISSE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Fluvetin → Cocotine"
+ },
+ {
+  "num": 684,
+  "pokemon": "Sucroquin",
+  "espece_id": "SPECIES_SWIRLIX",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 685,
+  "pokemon": "Cupcanaille",
+  "espece_id": "SPECIES_SLURPUFF",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Sucroquin → Cupcanaille"
+ },
+ {
+  "num": 686,
+  "pokemon": "Sepiatop",
+  "espece_id": "SPECIES_INKAY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 687,
+  "pokemon": "Sepiatroce",
+  "espece_id": "SPECIES_MALAMAR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Sepiatop → Sepiatroce"
+ },
+ {
+  "num": 688,
+  "pokemon": "Opermine",
+  "espece_id": "SPECIES_BINACLE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 689,
+  "pokemon": "Golgopathe",
+  "espece_id": "SPECIES_BARBARACLE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Opermine → Golgopathe"
+ },
+ {
+  "num": 690,
+  "pokemon": "Venalgue",
+  "espece_id": "SPECIES_SKRELP",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 691,
+  "pokemon": "Kravarech",
+  "espece_id": "SPECIES_DRAGALGE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Venalgue → Kravarech"
+ },
+ {
+  "num": 692,
+  "pokemon": "Flingouste",
+  "espece_id": "SPECIES_CLAUNCHER",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 693,
+  "pokemon": "Gamblast",
+  "espece_id": "SPECIES_CLAWITZER",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Flingouste → Gamblast"
+ },
+ {
+  "num": 694,
+  "pokemon": "Galvaran",
+  "espece_id": "SPECIES_HELIOPTILE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 695,
+  "pokemon": "Iguolta",
+  "espece_id": "SPECIES_HELIOLISK",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Galvaran → Iguolta"
+ },
+ {
+  "num": 696,
+  "pokemon": "Ptyranidur",
+  "espece_id": "SPECIES_TYRUNT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 697,
+  "pokemon": "Rexillius",
+  "espece_id": "SPECIES_TYRANTRUM",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ptyranidur → Rexillius"
+ },
+ {
+  "num": 698,
+  "pokemon": "Amagara",
+  "espece_id": "SPECIES_AMAURA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 699,
+  "pokemon": "Dragmara",
+  "espece_id": "SPECIES_AURORUS",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Amagara → Dragmara"
+ },
+ {
+  "num": 700,
+  "pokemon": "Nymphali",
+  "espece_id": "SPECIES_SYLVEON",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 701,
+  "pokemon": "Brutalibré",
+  "espece_id": "SPECIES_HAWLUCHA",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 702,
+  "pokemon": "Dedenne",
+  "espece_id": "SPECIES_DEDENNE",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 703,
+  "pokemon": "Strassie",
+  "espece_id": "SPECIES_CARBINK",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 704,
+  "pokemon": "Mucuscule",
+  "espece_id": "SPECIES_GOOMY",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 705,
+  "pokemon": "Colimucus",
+  "espece_id": "SPECIES_SLIGGOO",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Mucuscule → Colimucus"
+ },
+ {
+  "num": 706,
+  "pokemon": "Muplodocus",
+  "espece_id": "SPECIES_GOODRA",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 707,
+  "pokemon": "Trousselin",
+  "espece_id": "SPECIES_KLEFKI",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 708,
+  "pokemon": "Brocélôme",
+  "espece_id": "SPECIES_PHANTUMP",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 709,
+  "pokemon": "Desséliande",
+  "espece_id": "SPECIES_TREVENANT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Brocélôme → Desséliande"
+ },
+ {
+  "num": 710,
+  "pokemon": "Pitrouille",
+  "espece_id": "SPECIES_PUMPKABOO_AVERAGE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 711,
+  "pokemon": "Banshitrouye",
+  "espece_id": "SPECIES_GOURGEIST_AVERAGE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Pitrouille → Banshitrouye"
+ },
+ {
+  "num": 712,
+  "pokemon": "Grelaçon",
+  "espece_id": "SPECIES_BERGMITE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 713,
+  "pokemon": "Séracrawl",
+  "espece_id": "SPECIES_AVALUGG",
+  "nb_apparitions": 3,
+  "regions": "Svalbard, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 714,
+  "pokemon": "Sonistrelle",
+  "espece_id": "SPECIES_NOIBAT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 715,
+  "pokemon": "Bruyverne",
+  "espece_id": "SPECIES_NOIVERN",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Sonistrelle → Bruyverne"
+ },
+ {
+  "num": 716,
+  "pokemon": "Xerneas",
+  "espece_id": "SPECIES_XERNEAS_NEUTRAL",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 717,
+  "pokemon": "Yveltal",
+  "espece_id": "SPECIES_YVELTAL",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 718,
+  "pokemon": "Zygarde",
+  "espece_id": "SPECIES_ZYGARDE_50",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 719,
+  "pokemon": "Diancie",
+  "espece_id": "SPECIES_DIANCIE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 720,
+  "pokemon": "Hoopa",
+  "espece_id": "SPECIES_HOOPA_CONFINED",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 721,
+  "pokemon": "Volcanion",
+  "espece_id": "SPECIES_VOLCANION",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 722,
+  "pokemon": "Brindibou",
+  "espece_id": "SPECIES_ROWLET",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 723,
+  "pokemon": "Efflèche",
+  "espece_id": "SPECIES_DARTRIX",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Brindibou → Efflèche"
+ },
+ {
+  "num": 724,
+  "pokemon": "Archéduc",
+  "espece_id": "SPECIES_DECIDUEYE",
+  "nb_apparitions": 3,
+  "regions": "Groix, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 725,
+  "pokemon": "Flamiaou",
+  "espece_id": "SPECIES_LITTEN",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 726,
+  "pokemon": "Matoufeu",
+  "espece_id": "SPECIES_TORRACAT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Flamiaou → Matoufeu"
+ },
+ {
+  "num": 727,
+  "pokemon": "Félinferno",
+  "espece_id": "SPECIES_INCINEROAR",
+  "nb_apparitions": 3,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 728,
+  "pokemon": "Otaquin",
+  "espece_id": "SPECIES_POPPLIO",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 729,
+  "pokemon": "Otarlette",
+  "espece_id": "SPECIES_BRIONNE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Otaquin → Otarlette"
+ },
+ {
+  "num": 730,
+  "pokemon": "Oratoria",
+  "espece_id": "SPECIES_PRIMARINA",
+  "nb_apparitions": 3,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 731,
+  "pokemon": "Picassaut",
+  "espece_id": "SPECIES_PIKIPEK",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Bazoucan et un Métamorph à la PENSION"
+ },
+ {
+  "num": 732,
+  "pokemon": "Piclairon",
+  "espece_id": "SPECIES_TRUMBEAK",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Bazoucan et un Métamorph à la PENSION"
+ },
+ {
+  "num": 733,
+  "pokemon": "Bazoucan",
+  "espece_id": "SPECIES_TOUCANNON",
+  "nb_apparitions": 4,
+  "regions": "Groix, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 734,
+  "pokemon": "Manglouton",
+  "espece_id": "SPECIES_YUNGOOS",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Argouste et un Métamorph à la PENSION"
+ },
+ {
+  "num": 735,
+  "pokemon": "Argouste",
+  "espece_id": "SPECIES_GUMSHOOS",
+  "nb_apparitions": 3,
+  "regions": "Groix, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 736,
+  "pokemon": "Larvibule",
+  "espece_id": "SPECIES_GRUBBIN",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Lucanon et un Métamorph à la PENSION"
+ },
+ {
+  "num": 737,
+  "pokemon": "Chrysapile",
+  "espece_id": "SPECIES_CHARJABUG",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Lucanon et un Métamorph à la PENSION"
+ },
+ {
+  "num": 738,
+  "pokemon": "Lucanon",
+  "espece_id": "SPECIES_VIKAVOLT",
+  "nb_apparitions": 2,
+  "regions": "Groix, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 739,
+  "pokemon": "Crabagarre",
+  "espece_id": "SPECIES_CRABRAWLER",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Crabominable et un Métamorph à la PENSION"
+ },
+ {
+  "num": 740,
+  "pokemon": "Crabominable",
+  "espece_id": "SPECIES_CRABOMINABLE",
+  "nb_apparitions": 6,
+  "regions": "Groix, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 741,
+  "pokemon": "Plumeline",
+  "espece_id": "SPECIES_ORICORIO_BAILE",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 742,
+  "pokemon": "Bombydou",
+  "espece_id": "SPECIES_CUTIEFLY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Rubombelle et un Métamorph à la PENSION"
+ },
+ {
+  "num": 743,
+  "pokemon": "Rubombelle",
+  "espece_id": "SPECIES_RIBOMBEE",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 744,
+  "pokemon": "Rocabot",
+  "espece_id": "SPECIES_ROCKRUFF",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Lougaroc et un Métamorph à la PENSION"
+ },
+ {
+  "num": 745,
+  "pokemon": "Lougaroc",
+  "espece_id": "SPECIES_LYCANROC_MIDDAY",
+  "nb_apparitions": 4,
+  "regions": "Groix, Svalbard, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 746,
+  "pokemon": "Froussardine",
+  "espece_id": "SPECIES_WISHIWASHI_SOLO",
+  "nb_apparitions": 18,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 747,
+  "pokemon": "Vorastérie",
+  "espece_id": "SPECIES_MAREANIE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Prédastérie et un Métamorph à la PENSION"
+ },
+ {
+  "num": 748,
+  "pokemon": "Prédastérie",
+  "espece_id": "SPECIES_TOXAPEX",
+  "nb_apparitions": 9,
+  "regions": "Groix, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 749,
+  "pokemon": "Tiboudet",
+  "espece_id": "SPECIES_MUDBRAY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 750,
+  "pokemon": "Bourrinos",
+  "espece_id": "SPECIES_MUDSDALE",
+  "nb_apparitions": 3,
+  "regions": "Groix, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 751,
+  "pokemon": "Araqua",
+  "espece_id": "SPECIES_DEWPIDER",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Tarenbulle et un Métamorph à la PENSION"
+ },
+ {
+  "num": 752,
+  "pokemon": "Tarenbulle",
+  "espece_id": "SPECIES_ARAQUANID",
+  "nb_apparitions": 9,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 753,
+  "pokemon": "Mimantis",
+  "espece_id": "SPECIES_FOMANTIS",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Floramantis et un Métamorph à la PENSION"
+ },
+ {
+  "num": 754,
+  "pokemon": "Floramantis",
+  "espece_id": "SPECIES_LURANTIS",
+  "nb_apparitions": 2,
+  "regions": "Groix, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 755,
+  "pokemon": "Spododo",
+  "espece_id": "SPECIES_MORELULL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Lampignon et un Métamorph à la PENSION"
+ },
+ {
+  "num": 756,
+  "pokemon": "Lampignon",
+  "espece_id": "SPECIES_SHIINOTIC",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 757,
+  "pokemon": "Tritox",
+  "espece_id": "SPECIES_SALANDIT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Malamandre et un Métamorph à la PENSION"
+ },
+ {
+  "num": 758,
+  "pokemon": "Malamandre",
+  "espece_id": "SPECIES_SALAZZLE",
+  "nb_apparitions": 4,
+  "regions": "Groix, Svalbard, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 759,
+  "pokemon": "Nounourson",
+  "espece_id": "SPECIES_STUFFUL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Chelours et un Métamorph à la PENSION"
+ },
+ {
+  "num": 760,
+  "pokemon": "Chelours",
+  "espece_id": "SPECIES_BEWEAR",
+  "nb_apparitions": 3,
+  "regions": "Groix, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 761,
+  "pokemon": "Croquine",
+  "espece_id": "SPECIES_BOUNSWEET",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 762,
+  "pokemon": "Candine",
+  "espece_id": "SPECIES_STEENEE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Croquine → Candine"
+ },
+ {
+  "num": 763,
+  "pokemon": "Sucreine",
+  "espece_id": "SPECIES_TSAREENA",
+  "nb_apparitions": 2,
+  "regions": "Groix, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 764,
+  "pokemon": "Guérilande",
+  "espece_id": "SPECIES_COMFEY",
+  "nb_apparitions": 3,
+  "regions": "Groix, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 765,
+  "pokemon": "Gouroutan",
+  "espece_id": "SPECIES_ORANGURU",
+  "nb_apparitions": 2,
+  "regions": "Groix, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 766,
+  "pokemon": "Quartermac",
+  "espece_id": "SPECIES_PASSIMIAN",
+  "nb_apparitions": 2,
+  "regions": "Groix, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 767,
+  "pokemon": "Sovkipou",
+  "espece_id": "SPECIES_WIMPOD",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Sarmuraï et un Métamorph à la PENSION"
+ },
+ {
+  "num": 768,
+  "pokemon": "Sarmuraï",
+  "espece_id": "SPECIES_GOLISOPOD",
+  "nb_apparitions": 9,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 769,
+  "pokemon": "Bacabouh",
+  "espece_id": "SPECIES_SANDYGAST",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Trépassable et un Métamorph à la PENSION"
+ },
+ {
+  "num": 770,
+  "pokemon": "Trépassable",
+  "espece_id": "SPECIES_PALOSSAND",
+  "nb_apparitions": 2,
+  "regions": "Groix, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 771,
+  "pokemon": "Concombaffe",
+  "espece_id": "SPECIES_PYUKUMUKU",
+  "nb_apparitions": 8,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 772,
+  "pokemon": "Type:0",
+  "espece_id": "SPECIES_TYPE_NULL",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 773,
+  "pokemon": "Silvallié",
+  "espece_id": "SPECIES_SILVALLY_NORMAL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Type:0 → Silvallié"
+ },
+ {
+  "num": 774,
+  "pokemon": "Météno",
+  "espece_id": "SPECIES_MINIOR_METEOR_RED",
+  "nb_apparitions": 3,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 775,
+  "pokemon": "Dodoala",
+  "espece_id": "SPECIES_KOMALA",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 776,
+  "pokemon": "Boumata",
+  "espece_id": "SPECIES_TURTONATOR",
+  "nb_apparitions": 2,
+  "regions": "Groix, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 777,
+  "pokemon": "Togedemaru",
+  "espece_id": "SPECIES_TOGEDEMARU",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 778,
+  "pokemon": "Mimiqui",
+  "espece_id": "SPECIES_MIMIKYU_DISGUISED",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 779,
+  "pokemon": "Denticrisse",
+  "espece_id": "SPECIES_BRUXISH",
+  "nb_apparitions": 21,
+  "regions": "Groix, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 780,
+  "pokemon": "Draïeul",
+  "espece_id": "SPECIES_DRAMPA",
+  "nb_apparitions": 3,
+  "regions": "Groix, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 781,
+  "pokemon": "Sinistrail",
+  "espece_id": "SPECIES_DHELMISE",
+  "nb_apparitions": 7,
+  "regions": "Groix, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 782,
+  "pokemon": "Bébécaille",
+  "espece_id": "SPECIES_JANGMO_O",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 783,
+  "pokemon": "Écaïd",
+  "espece_id": "SPECIES_HAKAMO_O",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Bébécaille → Écaïd"
+ },
+ {
+  "num": 784,
+  "pokemon": "Ékaïser",
+  "espece_id": "SPECIES_KOMMO_O",
+  "nb_apparitions": 4,
+  "regions": "Groix, Svalbard, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 785,
+  "pokemon": "Tokorico",
+  "espece_id": "SPECIES_TAPU_KOKO",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 786,
+  "pokemon": "Tokopiyon",
+  "espece_id": "SPECIES_TAPU_LELE",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 787,
+  "pokemon": "Tokotoro",
+  "espece_id": "SPECIES_TAPU_BULU",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 788,
+  "pokemon": "Tokopisco",
+  "espece_id": "SPECIES_TAPU_FINI",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 789,
+  "pokemon": "Cosmog",
+  "espece_id": "SPECIES_COSMOG",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 790,
+  "pokemon": "Cosmovum",
+  "espece_id": "SPECIES_COSMOEM",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Cosmog → Cosmovum"
+ },
+ {
+  "num": 791,
+  "pokemon": "Solgaleo",
+  "espece_id": "SPECIES_SOLGALEO",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 792,
+  "pokemon": "Lunala",
+  "espece_id": "SPECIES_LUNALA",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 793,
+  "pokemon": "Zéroïd",
+  "espece_id": "SPECIES_NIHILEGO",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 794,
+  "pokemon": "Mouscoto",
+  "espece_id": "SPECIES_BUZZWOLE",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 795,
+  "pokemon": "Cancrelove",
+  "espece_id": "SPECIES_PHEROMOSA",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 796,
+  "pokemon": "Câblifère",
+  "espece_id": "SPECIES_XURKITREE",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 797,
+  "pokemon": "Bamboiselle",
+  "espece_id": "SPECIES_CELESTEELA",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 798,
+  "pokemon": "Katagami",
+  "espece_id": "SPECIES_KARTANA",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 799,
+  "pokemon": "Engloutyran",
+  "espece_id": "SPECIES_GUZZLORD",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 800,
+  "pokemon": "Necrozma",
+  "espece_id": "SPECIES_NECROZMA",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 801,
+  "pokemon": "Magearna",
+  "espece_id": "SPECIES_MAGEARNA",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 802,
+  "pokemon": "Marshadow",
+  "espece_id": "SPECIES_MARSHADOW",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 803,
+  "pokemon": "Vémini",
+  "espece_id": "SPECIES_POIPOLE",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 804,
+  "pokemon": "Mandrillon",
+  "espece_id": "SPECIES_NAGANADEL",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 805,
+  "pokemon": "Ama-Ama",
+  "espece_id": "SPECIES_STAKATAKA",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 806,
+  "pokemon": "Pierroteknik",
+  "espece_id": "SPECIES_BLACEPHALON",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 807,
+  "pokemon": "Zeraora",
+  "espece_id": "SPECIES_ZERAORA",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 808,
+  "pokemon": "Meltan",
+  "espece_id": "SPECIES_MELTAN",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 809,
+  "pokemon": "Melmetal",
+  "espece_id": "SPECIES_MELMETAL",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 810,
+  "pokemon": "Ouistempo",
+  "espece_id": "SPECIES_GROOKEY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 811,
+  "pokemon": "Badabouin",
+  "espece_id": "SPECIES_THWACKEY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ouistempo → Badabouin"
+ },
+ {
+  "num": 812,
+  "pokemon": "Gorythmic",
+  "espece_id": "SPECIES_RILLABOOM",
+  "nb_apparitions": 3,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 813,
+  "pokemon": "Flambino",
+  "espece_id": "SPECIES_SCORBUNNY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 814,
+  "pokemon": "Lapyro",
+  "espece_id": "SPECIES_RABOOT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Flambino → Lapyro"
+ },
+ {
+  "num": 815,
+  "pokemon": "Pyrobut",
+  "espece_id": "SPECIES_CINDERACE",
+  "nb_apparitions": 2,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 816,
+  "pokemon": "Larméléon",
+  "espece_id": "SPECIES_SOBBLE",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 817,
+  "pokemon": "Arrozard",
+  "espece_id": "SPECIES_DRIZZILE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Larméléon → Arrozard"
+ },
+ {
+  "num": 818,
+  "pokemon": "Lézargus",
+  "espece_id": "SPECIES_INTELEON",
+  "nb_apparitions": 2,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 819,
+  "pokemon": "Rongourmand",
+  "espece_id": "SPECIES_SKWOVET",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Rongrigou et un Métamorph à la PENSION"
+ },
+ {
+  "num": 820,
+  "pokemon": "Rongrigou",
+  "espece_id": "SPECIES_GREEDENT",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 821,
+  "pokemon": "Minisange",
+  "espece_id": "SPECIES_ROOKIDEE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Corvaillus et un Métamorph à la PENSION"
+ },
+ {
+  "num": 822,
+  "pokemon": "Bleuseille",
+  "espece_id": "SPECIES_CORVISQUIRE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Corvaillus et un Métamorph à la PENSION"
+ },
+ {
+  "num": 823,
+  "pokemon": "Corvaillus",
+  "espece_id": "SPECIES_CORVIKNIGHT",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 824,
+  "pokemon": "Larvadar",
+  "espece_id": "SPECIES_BLIPBUG",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 825,
+  "pokemon": "Coléodôme",
+  "espece_id": "SPECIES_DOTTLER",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Larvadar → Coléodôme"
+ },
+ {
+  "num": 826,
+  "pokemon": "Astronelle",
+  "espece_id": "SPECIES_ORBEETLE",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 827,
+  "pokemon": "Goupilou",
+  "espece_id": "SPECIES_NICKIT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Roublenard et un Métamorph à la PENSION"
+ },
+ {
+  "num": 828,
+  "pokemon": "Roublenard",
+  "espece_id": "SPECIES_THIEVUL",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 829,
+  "pokemon": "Tournicoton",
+  "espece_id": "SPECIES_GOSSIFLEUR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Blancoton et un Métamorph à la PENSION"
+ },
+ {
+  "num": 830,
+  "pokemon": "Blancoton",
+  "espece_id": "SPECIES_ELDEGOSS",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 831,
+  "pokemon": "Moumouton",
+  "espece_id": "SPECIES_WOOLOO",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Moumouflon et un Métamorph à la PENSION"
+ },
+ {
+  "num": 832,
+  "pokemon": "Moumouflon",
+  "espece_id": "SPECIES_DUBWOOL",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 833,
+  "pokemon": "Khélocrok",
+  "espece_id": "SPECIES_CHEWTLE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Torgamord et un Métamorph à la PENSION"
+ },
+ {
+  "num": 834,
+  "pokemon": "Torgamord",
+  "espece_id": "SPECIES_DREDNAW",
+  "nb_apparitions": 11,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 835,
+  "pokemon": "Voltoutou",
+  "espece_id": "SPECIES_YAMPER",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Fulgudog et un Métamorph à la PENSION"
+ },
+ {
+  "num": 836,
+  "pokemon": "Fulgudog",
+  "espece_id": "SPECIES_BOLTUND",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 837,
+  "pokemon": "Charbi",
+  "espece_id": "SPECIES_ROLYCOLY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Monthracite et un Métamorph à la PENSION"
+ },
+ {
+  "num": 838,
+  "pokemon": "Wagomine",
+  "espece_id": "SPECIES_CARKOL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Monthracite et un Métamorph à la PENSION"
+ },
+ {
+  "num": 839,
+  "pokemon": "Monthracite",
+  "espece_id": "SPECIES_COALOSSAL",
+  "nb_apparitions": 2,
+  "regions": "Groix, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 840,
+  "pokemon": "Verpom",
+  "espece_id": "SPECIES_APPLIN",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 841,
+  "pokemon": "Pomdrapi",
+  "espece_id": "SPECIES_FLAPPLE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Verpom → Pomdrapi"
+ },
+ {
+  "num": 842,
+  "pokemon": "Dratatin",
+  "espece_id": "SPECIES_APPLETUN",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Verpom → Dratatin"
+ },
+ {
+  "num": 843,
+  "pokemon": "Dunaja",
+  "espece_id": "SPECIES_SILICOBRA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Dunaconda et un Métamorph à la PENSION"
+ },
+ {
+  "num": 844,
+  "pokemon": "Dunaconda",
+  "espece_id": "SPECIES_SANDACONDA",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 845,
+  "pokemon": "Nigosier",
+  "espece_id": "SPECIES_CRAMORANT",
+  "nb_apparitions": 8,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 846,
+  "pokemon": "Embrochet",
+  "espece_id": "SPECIES_ARROKUDA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Hastacuda et un Métamorph à la PENSION"
+ },
+ {
+  "num": 847,
+  "pokemon": "Hastacuda",
+  "espece_id": "SPECIES_BARRASKEWDA",
+  "nb_apparitions": 16,
+  "regions": "Groix, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 848,
+  "pokemon": "Toxizap",
+  "espece_id": "SPECIES_TOXEL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Salarsen et un Métamorph à la PENSION"
+ },
+ {
+  "num": 849,
+  "pokemon": "Salarsen",
+  "espece_id": "SPECIES_TOXTRICITY_AMPED",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 850,
+  "pokemon": "Grillepattes",
+  "espece_id": "SPECIES_SIZZLIPEDE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Scolocendre et un Métamorph à la PENSION"
+ },
+ {
+  "num": 851,
+  "pokemon": "Scolocendre",
+  "espece_id": "SPECIES_CENTISKORCH",
+  "nb_apparitions": 2,
+  "regions": "Groix, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 852,
+  "pokemon": "Poulpaf",
+  "espece_id": "SPECIES_CLOBBOPUS",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Krakos et un Métamorph à la PENSION"
+ },
+ {
+  "num": 853,
+  "pokemon": "Krakos",
+  "espece_id": "SPECIES_GRAPPLOCT",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 854,
+  "pokemon": "Théffroi",
+  "espece_id": "SPECIES_SINISTEA_PHONY",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 855,
+  "pokemon": "Polthégeist",
+  "espece_id": "SPECIES_POLTEAGEIST_PHONY",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Théffroi → Polthégeist"
+ },
+ {
+  "num": 856,
+  "pokemon": "Bibichut",
+  "espece_id": "SPECIES_HATENNA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Sorcilence et un Métamorph à la PENSION"
+ },
+ {
+  "num": 857,
+  "pokemon": "Chapotus",
+  "espece_id": "SPECIES_HATTREM",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Sorcilence et un Métamorph à la PENSION"
+ },
+ {
+  "num": 858,
+  "pokemon": "Sorcilence",
+  "espece_id": "SPECIES_HATTERENE",
+  "nb_apparitions": 2,
+  "regions": "Groix, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 859,
+  "pokemon": "Grimalin",
+  "espece_id": "SPECIES_IMPIDIMP",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Angoliath et un Métamorph à la PENSION"
+ },
+ {
+  "num": 860,
+  "pokemon": "Fourbelin",
+  "espece_id": "SPECIES_MORGREM",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Angoliath et un Métamorph à la PENSION"
+ },
+ {
+  "num": 861,
+  "pokemon": "Angoliath",
+  "espece_id": "SPECIES_GRIMMSNARL",
+  "nb_apparitions": 2,
+  "regions": "Groix, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 862,
+  "pokemon": "Ixon",
+  "espece_id": "SPECIES_OBSTAGOON",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 863,
+  "pokemon": "Berserkatt",
+  "espece_id": "SPECIES_PERRSERKER",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 864,
+  "pokemon": "Corayôme",
+  "espece_id": "SPECIES_CURSOLA",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 865,
+  "pokemon": "Palarticho",
+  "espece_id": "SPECIES_SIRFETCHD",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 866,
+  "pokemon": "M. Glaquette",
+  "espece_id": "SPECIES_MR_RIME",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Mime Jr. → M. Mime → M. Glaquette"
+ },
+ {
+  "num": 867,
+  "pokemon": "Tutétékri",
+  "espece_id": "SPECIES_RUNERIGUS",
+  "nb_apparitions": 1,
+  "regions": "Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 868,
+  "pokemon": "Crèmy",
+  "espece_id": "SPECIES_MILCERY",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 869,
+  "pokemon": "Charmilly",
+  "espece_id": "SPECIES_ALCREMIE_STRAWBERRY_VANILLA_CREAM",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Crèmy → Charmilly"
+ },
+ {
+  "num": 870,
+  "pokemon": "Hexadron",
+  "espece_id": "SPECIES_FALINKS",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 871,
+  "pokemon": "Wattapik",
+  "espece_id": "SPECIES_PINCURCHIN",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 872,
+  "pokemon": "Frissonille",
+  "espece_id": "SPECIES_SNOM",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Beldeneige et un Métamorph à la PENSION"
+ },
+ {
+  "num": 873,
+  "pokemon": "Beldeneige",
+  "espece_id": "SPECIES_FROSMOTH",
+  "nb_apparitions": 3,
+  "regions": "Groix, Svalbard, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 874,
+  "pokemon": "Dolman",
+  "espece_id": "SPECIES_STONJOURNER",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 875,
+  "pokemon": "Bekaglaçon",
+  "espece_id": "SPECIES_EISCUE_ICE",
+  "nb_apparitions": 2,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 876,
+  "pokemon": "Wimessir",
+  "espece_id": "SPECIES_INDEEDEE_M",
+  "nb_apparitions": 2,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 877,
+  "pokemon": "Morpeko",
+  "espece_id": "SPECIES_MORPEKO_FULL_BELLY",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 878,
+  "pokemon": "Charibari",
+  "espece_id": "SPECIES_CUFANT",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 879,
+  "pokemon": "Pachyradjah",
+  "espece_id": "SPECIES_COPPERAJAH",
+  "nb_apparitions": 2,
+  "regions": "Groix, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 880,
+  "pokemon": "Galvagon",
+  "espece_id": "SPECIES_DRACOZOLT",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 881,
+  "pokemon": "Galvagla",
+  "espece_id": "SPECIES_ARCTOZOLT",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 882,
+  "pokemon": "Hydragon",
+  "espece_id": "SPECIES_DRACOVISH",
+  "nb_apparitions": 9,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 883,
+  "pokemon": "Hydragla",
+  "espece_id": "SPECIES_ARCTOVISH",
+  "nb_apparitions": 7,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 884,
+  "pokemon": "Duralugon",
+  "espece_id": "SPECIES_DURALUDON",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 885,
+  "pokemon": "Fantyrm",
+  "espece_id": "SPECIES_DREEPY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 886,
+  "pokemon": "Dispareptil",
+  "espece_id": "SPECIES_DRAKLOAK",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Fantyrm → Dispareptil"
+ },
+ {
+  "num": 887,
+  "pokemon": "Lanssorien",
+  "espece_id": "SPECIES_DRAGAPULT",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 888,
+  "pokemon": "Zacian",
+  "espece_id": "SPECIES_ZACIAN_HERO",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 889,
+  "pokemon": "Zamazenta",
+  "espece_id": "SPECIES_ZAMAZENTA_HERO",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 890,
+  "pokemon": "Éthernatos",
+  "espece_id": "SPECIES_ETERNATUS",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 891,
+  "pokemon": "Wushours",
+  "espece_id": "SPECIES_KUBFU",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 892,
+  "pokemon": "Shifours",
+  "espece_id": "SPECIES_URSHIFU_SINGLE_STRIKE",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 893,
+  "pokemon": "Zarude",
+  "espece_id": "SPECIES_ZARUDE",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 894,
+  "pokemon": "Regieleki",
+  "espece_id": "SPECIES_REGIELEKI",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 895,
+  "pokemon": "Regidrago",
+  "espece_id": "SPECIES_REGIDRAGO",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 896,
+  "pokemon": "Blizzeval",
+  "espece_id": "SPECIES_GLASTRIER",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 897,
+  "pokemon": "Spectreval",
+  "espece_id": "SPECIES_SPECTRIER",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 898,
+  "pokemon": "Sylveroy",
+  "espece_id": "SPECIES_CALYREX",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 899,
+  "pokemon": "Cerbyllin",
+  "espece_id": "SPECIES_WYRDEER",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Cerfrousse → Cerbyllin"
+ },
+ {
+  "num": 900,
+  "pokemon": "Hachécateur",
+  "espece_id": "SPECIES_KLEAVOR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Insécateur → Hachécateur"
+ },
+ {
+  "num": 901,
+  "pokemon": "Ursaking",
+  "espece_id": "SPECIES_URSALUNA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Ursaring → Ursaking"
+ },
+ {
+  "num": 902,
+  "pokemon": "Paragruel",
+  "espece_id": "SPECIES_BASCULEGION_M",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 903,
+  "pokemon": "Farfurex",
+  "espece_id": "SPECIES_SNEASLER",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 904,
+  "pokemon": "Qwilpik",
+  "espece_id": "SPECIES_OVERQWIL",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 905,
+  "pokemon": "Amovénus",
+  "espece_id": "SPECIES_ENAMORUS_INCARNATE",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 906,
+  "pokemon": "Poussacha",
+  "espece_id": "SPECIES_SPRIGATITO",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 907,
+  "pokemon": "Matourgeon",
+  "espece_id": "SPECIES_FLORAGATO",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Poussacha → Matourgeon"
+ },
+ {
+  "num": 908,
+  "pokemon": "Miascarade",
+  "espece_id": "SPECIES_MEOWSCARADA",
+  "nb_apparitions": 2,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 909,
+  "pokemon": "Chochodile",
+  "espece_id": "SPECIES_FUECOCO",
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 910,
+  "pokemon": "Crocogril",
+  "espece_id": "SPECIES_CROCALOR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Chochodile → Crocogril"
+ },
+ {
+  "num": 911,
+  "pokemon": "Flâmigator",
+  "espece_id": "SPECIES_SKELEDIRGE",
+  "nb_apparitions": 3,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 912,
+  "pokemon": "Coiffeton",
+  "espece_id": "SPECIES_QUAXLY",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 913,
+  "pokemon": "Canarbello",
+  "espece_id": "SPECIES_QUAXWELL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Coiffeton → Canarbello"
+ },
+ {
+  "num": 914,
+  "pokemon": "Palmaval",
+  "espece_id": "SPECIES_QUAQUAVAL",
+  "nb_apparitions": 2,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 915,
+  "pokemon": "Gourmelet",
+  "espece_id": "SPECIES_LECHONK",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Fragroin et un Métamorph à la PENSION"
+ },
+ {
+  "num": 916,
+  "pokemon": "Fragroin",
+  "espece_id": "SPECIES_OINKOLOGNE_M",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 917,
+  "pokemon": "Tissenboule",
+  "espece_id": "SPECIES_TAROUNTULA",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Filentrappe et un Métamorph à la PENSION"
+ },
+ {
+  "num": 918,
+  "pokemon": "Filentrappe",
+  "espece_id": "SPECIES_SPIDOPS",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 919,
+  "pokemon": "Lilliterelle",
+  "espece_id": "SPECIES_NYMBLE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Gambex et un Métamorph à la PENSION"
+ },
+ {
+  "num": 920,
+  "pokemon": "Gambex",
+  "espece_id": "SPECIES_LOKIX",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 921,
+  "pokemon": "Pohm",
+  "espece_id": "SPECIES_PAWMI",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Pohmarmotte et un Métamorph à la PENSION"
+ },
+ {
+  "num": 922,
+  "pokemon": "Pohmotte",
+  "espece_id": "SPECIES_PAWMO",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Pohmarmotte et un Métamorph à la PENSION"
+ },
+ {
+  "num": 923,
+  "pokemon": "Pohmarmotte",
+  "espece_id": "SPECIES_PAWMOT",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 924,
+  "pokemon": "Compagnol",
+  "espece_id": "SPECIES_TANDEMAUS",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 925,
+  "pokemon": "Famignol",
+  "espece_id": "SPECIES_MAUSHOLD_THREE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Compagnol → Famignol"
+ },
+ {
+  "num": 926,
+  "pokemon": "Pâtachiot",
+  "espece_id": "SPECIES_FIDOUGH",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Briochien et un Métamorph à la PENSION"
+ },
+ {
+  "num": 927,
+  "pokemon": "Briochien",
+  "espece_id": "SPECIES_DACHSBUN",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 928,
+  "pokemon": "Olivini",
+  "espece_id": "SPECIES_SMOLIV",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Arboliva et un Métamorph à la PENSION"
+ },
+ {
+  "num": 929,
+  "pokemon": "Olivado",
+  "espece_id": "SPECIES_DOLLIV",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Arboliva et un Métamorph à la PENSION"
+ },
+ {
+  "num": 930,
+  "pokemon": "Arboliva",
+  "espece_id": "SPECIES_ARBOLIVA",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 931,
+  "pokemon": "Tapatoès",
+  "espece_id": "SPECIES_SQUAWKABILLY_GREEN",
+  "nb_apparitions": 2,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 932,
+  "pokemon": "Selutin",
+  "espece_id": "SPECIES_NACLI",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 933,
+  "pokemon": "Amassel",
+  "espece_id": "SPECIES_NACLSTACK",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Selutin → Amassel"
+ },
+ {
+  "num": 934,
+  "pokemon": "Gigansel",
+  "espece_id": "SPECIES_GARGANACL",
+  "nb_apparitions": 2,
+  "regions": "Groix, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 935,
+  "pokemon": "Charbambin",
+  "espece_id": "SPECIES_CHARCADET",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 936,
+  "pokemon": "Carmadura",
+  "espece_id": "SPECIES_ARMAROUGE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Charbambin → Carmadura"
+ },
+ {
+  "num": 937,
+  "pokemon": "Malvalame",
+  "espece_id": "SPECIES_CERULEDGE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Charbambin → Malvalame"
+ },
+ {
+  "num": 938,
+  "pokemon": "Têtampoule",
+  "espece_id": "SPECIES_TADBULB",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 939,
+  "pokemon": "Ampibidou",
+  "espece_id": "SPECIES_BELLIBOLT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Têtampoule → Ampibidou"
+ },
+ {
+  "num": 940,
+  "pokemon": "Zapétrel",
+  "espece_id": "SPECIES_WATTREL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Fulgulairo et un Métamorph à la PENSION"
+ },
+ {
+  "num": 941,
+  "pokemon": "Fulgulairo",
+  "espece_id": "SPECIES_KILOWATTREL",
+  "nb_apparitions": 2,
+  "regions": "Groix, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 942,
+  "pokemon": "Grondogue",
+  "espece_id": "SPECIES_MASCHIFF",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Dogrino et un Métamorph à la PENSION"
+ },
+ {
+  "num": 943,
+  "pokemon": "Dogrino",
+  "espece_id": "SPECIES_MABOSSTIFF",
+  "nb_apparitions": 2,
+  "regions": "Groix, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 944,
+  "pokemon": "Gribouraigne",
+  "espece_id": "SPECIES_SHROODLE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Tag-Tag et un Métamorph à la PENSION"
+ },
+ {
+  "num": 945,
+  "pokemon": "Tag-Tag",
+  "espece_id": "SPECIES_GRAFAIAI",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 946,
+  "pokemon": "Virovent",
+  "espece_id": "SPECIES_BRAMBLIN",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 947,
+  "pokemon": "Virevorreur",
+  "espece_id": "SPECIES_BRAMBLEGHAST",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 948,
+  "pokemon": "Terracool",
+  "espece_id": "SPECIES_TOEDSCOOL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Terracruel et un Métamorph à la PENSION"
+ },
+ {
+  "num": 949,
+  "pokemon": "Terracruel",
+  "espece_id": "SPECIES_TOEDSCRUEL",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 950,
+  "pokemon": "Craparoi",
+  "espece_id": "SPECIES_KLAWF",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 951,
+  "pokemon": "Pimito",
+  "espece_id": "SPECIES_CAPSAKID",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 952,
+  "pokemon": "Scovilain",
+  "espece_id": "SPECIES_SCOVILLAIN",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Pimito → Scovilain"
+ },
+ {
+  "num": 953,
+  "pokemon": "Léboulérou",
+  "espece_id": "SPECIES_RELLOR",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Bérasca et un Métamorph à la PENSION"
+ },
+ {
+  "num": 954,
+  "pokemon": "Bérasca",
+  "espece_id": "SPECIES_RABSCA",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 955,
+  "pokemon": "Flotillon",
+  "espece_id": "SPECIES_FLITTLE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Cléopsytra et un Métamorph à la PENSION"
+ },
+ {
+  "num": 956,
+  "pokemon": "Cléopsytra",
+  "espece_id": "SPECIES_ESPATHRA",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 957,
+  "pokemon": "Forgerette",
+  "espece_id": "SPECIES_TINKATINK",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Forgelina et un Métamorph à la PENSION"
+ },
+ {
+  "num": 958,
+  "pokemon": "Forgella",
+  "espece_id": "SPECIES_TINKATUFF",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Forgelina et un Métamorph à la PENSION"
+ },
+ {
+  "num": 959,
+  "pokemon": "Forgelina",
+  "espece_id": "SPECIES_TINKATON",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 960,
+  "pokemon": "Taupikeau",
+  "espece_id": "SPECIES_WIGLETT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Triopikeau et un Métamorph à la PENSION"
+ },
+ {
+  "num": 961,
+  "pokemon": "Triopikeau",
+  "espece_id": "SPECIES_WUGTRIO",
+  "nb_apparitions": 7,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 962,
+  "pokemon": "Lestombaile",
+  "espece_id": "SPECIES_BOMBIRDIER",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 963,
+  "pokemon": "Dofin",
+  "espece_id": "SPECIES_FINIZEN",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Superdofin et un Métamorph à la PENSION"
+ },
+ {
+  "num": 964,
+  "pokemon": "Superdofin",
+  "espece_id": "SPECIES_PALAFIN_ZERO",
+  "nb_apparitions": 7,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 965,
+  "pokemon": "Vrombi",
+  "espece_id": "SPECIES_VAROOM",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Vrombotor et un Métamorph à la PENSION"
+ },
+ {
+  "num": 966,
+  "pokemon": "Vrombotor",
+  "espece_id": "SPECIES_REVAVROOM",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 967,
+  "pokemon": "Motorizard",
+  "espece_id": "SPECIES_CYCLIZAR",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 968,
+  "pokemon": "Ferdeter",
+  "espece_id": "SPECIES_ORTHWORM",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 969,
+  "pokemon": "Germéclat",
+  "espece_id": "SPECIES_GLIMMET",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 970,
+  "pokemon": "Floréclat",
+  "espece_id": "SPECIES_GLIMMORA",
+  "nb_apparitions": 2,
+  "regions": "Groix, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 971,
+  "pokemon": "Toutombe",
+  "espece_id": "SPECIES_GREAVARD",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "Œuf : laisser un Tomberro et un Métamorph à la PENSION"
+ },
+ {
+  "num": 972,
+  "pokemon": "Tomberro",
+  "espece_id": "SPECIES_HOUNDSTONE",
+  "nb_apparitions": 2,
+  "regions": "Groix, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 973,
+  "pokemon": "Flamenroule",
+  "espece_id": "SPECIES_FLAMIGO",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 974,
+  "pokemon": "Piétacé",
+  "espece_id": "SPECIES_CETODDLE",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 975,
+  "pokemon": "Balbalèze",
+  "espece_id": "SPECIES_CETITAN",
+  "nb_apparitions": 2,
+  "regions": "Svalbard, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 976,
+  "pokemon": "Délestin",
+  "espece_id": "SPECIES_VELUZA",
+  "nb_apparitions": 9,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 977,
+  "pokemon": "Oyacata",
+  "espece_id": "SPECIES_DONDOZO",
+  "nb_apparitions": 23,
+  "regions": "Groix, Svalbard, Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 978,
+  "pokemon": "Nigirigon",
+  "espece_id": "SPECIES_TATSUGIRI_CURLY",
+  "nb_apparitions": 6,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 979,
+  "pokemon": "Courrousinge",
+  "espece_id": "SPECIES_ANNIHILAPE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Férosinge → Colossinge → Courrousinge"
+ },
+ {
+  "num": 980,
+  "pokemon": "Terraiste",
+  "espece_id": "SPECIES_CLODSIRE",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 981,
+  "pokemon": "Farigiraf",
+  "espece_id": "SPECIES_FARIGIRAF",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Girafarig → Farigiraf"
+ },
+ {
+  "num": 982,
+  "pokemon": "Deusolourdo",
+  "espece_id": "SPECIES_DUDUNSPARCE_TWO_SEGMENT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Insolourdo → Deusolourdo"
+ },
+ {
+  "num": 983,
+  "pokemon": "Scalpereur",
+  "espece_id": "SPECIES_KINGAMBIT",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Scalproie → Scalpereur"
+ },
+ {
+  "num": 984,
+  "pokemon": "Fort-Ivoire",
+  "espece_id": "SPECIES_GREAT_TUSK",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 985,
+  "pokemon": "Hurle-Queue",
+  "espece_id": "SPECIES_SCREAM_TAIL",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 986,
+  "pokemon": "Fongus-Furie",
+  "espece_id": "SPECIES_BRUTE_BONNET",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 987,
+  "pokemon": "Flotte-Mèche",
+  "espece_id": "SPECIES_FLUTTER_MANE",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 988,
+  "pokemon": "Rampe-Ailes",
+  "espece_id": "SPECIES_SLITHER_WING",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 989,
+  "pokemon": "Pelage-Sablé",
+  "espece_id": "SPECIES_SANDY_SHOCKS",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 990,
+  "pokemon": "Roue-de-Fer",
+  "espece_id": "SPECIES_IRON_TREADS",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 991,
+  "pokemon": "Hotte-de-Fer",
+  "espece_id": "SPECIES_IRON_BUNDLE",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 992,
+  "pokemon": "Paume-de-Fer",
+  "espece_id": "SPECIES_IRON_HANDS",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 993,
+  "pokemon": "Têtes-de-Fer",
+  "espece_id": "SPECIES_IRON_JUGULIS",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 994,
+  "pokemon": "Mite-de-Fer",
+  "espece_id": "SPECIES_IRON_MOTH",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 995,
+  "pokemon": "Épine-de-Fer",
+  "espece_id": "SPECIES_IRON_THORNS",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 996,
+  "pokemon": "Frigodo",
+  "espece_id": "SPECIES_FRIGIBAX",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 997,
+  "pokemon": "Cryodo",
+  "espece_id": "SPECIES_ARCTIBAX",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Frigodo → Cryodo"
+ },
+ {
+  "num": 998,
+  "pokemon": "Glaivodo",
+  "espece_id": "SPECIES_BAXCALIBUR",
+  "nb_apparitions": 2,
+  "regions": "Groix, Svalbard",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 999,
+  "pokemon": "Mordudor",
+  "espece_id": "SPECIES_GIMMIGHOUL_CHEST",
+  "nb_apparitions": 2,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1000,
+  "pokemon": "Gromago",
+  "espece_id": "SPECIES_GHOLDENGO",
+  "nb_apparitions": 1,
+  "regions": "Groix",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1001,
+  "pokemon": "Chongjian",
+  "espece_id": "SPECIES_WO_CHIEN",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1002,
+  "pokemon": "Baojian",
+  "espece_id": "SPECIES_CHIEN_PAO",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1003,
+  "pokemon": "Dinglu",
+  "espece_id": "SPECIES_TING_LU",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1004,
+  "pokemon": "Yuyu",
+  "espece_id": "SPECIES_CHI_YU",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1005,
+  "pokemon": "Rugit-Lune",
+  "espece_id": "SPECIES_ROARING_MOON",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1006,
+  "pokemon": "Garde-de-Fer",
+  "espece_id": "SPECIES_IRON_VALIANT",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1007,
+  "pokemon": "Koraidon",
+  "espece_id": "SPECIES_KORAIDON",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1008,
+  "pokemon": "Miraidon",
+  "espece_id": "SPECIES_MIRAIDON",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1009,
+  "pokemon": "Serpente-Eau",
+  "espece_id": "SPECIES_WALKING_WAKE",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1010,
+  "pokemon": "Vert-de-Fer",
+  "espece_id": "SPECIES_IRON_LEAVES",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1011,
+  "pokemon": "Pomdramour",
+  "espece_id": "SPECIES_DIPPLIN",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Verpom → Pomdramour"
+ },
+ {
+  "num": 1012,
+  "pokemon": "Poltchageist",
+  "espece_id": "SPECIES_POLTCHAGEIST_COUNTERFEIT",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1013,
+  "pokemon": "Théffroyable",
+  "espece_id": "SPECIES_SINISTCHA_UNREMARKABLE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Poltchageist → Théffroyable"
+ },
+ {
+  "num": 1014,
+  "pokemon": "Félicanis",
+  "espece_id": "SPECIES_OKIDOGI",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1015,
+  "pokemon": "Fortusimia",
+  "espece_id": "SPECIES_MUNKIDORI",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1016,
+  "pokemon": "Favianos",
+  "espece_id": "SPECIES_FEZANDIPITI",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1017,
+  "pokemon": "Ogerpon",
+  "espece_id": "SPECIES_OGERPON_TEAL",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "non trouvé"
+ },
+ {
+  "num": 1018,
+  "pokemon": "Pondralugon",
+  "espece_id": "SPECIES_ARCHALUDON",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Duralugon → Pondralugon"
+ },
+ {
+  "num": 1019,
+  "pokemon": "Pomdorochi",
+  "espece_id": "SPECIES_HYDRAPPLE",
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Verpom → Pomdramour → Pomdorochi"
+ },
+ {
+  "num": 1020,
+  "pokemon": "Feu-Perçant",
+  "espece_id": "SPECIES_GOUGING_FIRE",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1021,
+  "pokemon": "Ire-Foudre",
+  "espece_id": "SPECIES_RAGING_BOLT",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1022,
+  "pokemon": "Roc-de-Fer",
+  "espece_id": "SPECIES_IRON_BOULDER",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1023,
+  "pokemon": "Chef-de-Fer",
+  "espece_id": "SPECIES_IRON_CROWN",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1024,
+  "pokemon": "Terapagos",
+  "espece_id": "SPECIES_TERAPAGOS_NORMAL",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ },
+ {
+  "num": 1025,
+  "pokemon": "Pêchaminus",
+  "espece_id": "SPECIES_PECHARUNT",
+  "nb_apparitions": 1,
+  "regions": "Hawaï",
+  "obtention_sans_apparition": ""
+ }
+]

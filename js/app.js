@@ -279,7 +279,7 @@ function encountersHtml(p, version) {
     const loc = LOCS.locations[locId];
     return `<tr data-loc="${locId}"><th>${esc(loc?.[0] || "?")}</th><td><ul class="enc">${entries.map((e) => `
       <li>${e.sub ? `<span class="sub">${esc(e.sub.toUpperCase())}</span> ` : ""}${esc(DB.methods[e.method] || e.method)}
-        ${e.min ? `· niv. ${e.min === e.max ? e.min : `${e.min}–${e.max}`}` : ""}${e.chance && e.chance < 100 ? ` · ${e.chance} %` : ""}
+        ${e.min ? `· niv. ${e.min === e.max ? e.min : `${e.min}–${e.max}`}` : ""}${e.chance && e.chance < 100 ? ` · ${String(e.chance).replace(".", ",")} %` : ""}
         ${e.conds.length ? `<span class="muted">(${e.conds.map(esc).join(", ")})</span>` : ""}</li>`).join("")}</ul></td></tr>`;
   }).join("");
   return `${mapHtml([...byLoc.keys()], version)}
@@ -290,6 +290,12 @@ function encountersHtml(p, version) {
 // ROM perso : tous les Pokémon sont obtenables. Sans lieu de capture, on explique comment
 // (comme le menu « Où trouver un Pokémon ? » du jeu).
 function customHowTo(p, version) {
+  const how = p.howto?.[version.key];
+  if (how === "non trouvé") return `<p class="muted">${esc(p.name)} n'est nulle part dans ${esc(version.name)}.</p>`;
+  if (how?.startsWith("Œuf")) {
+    const what = how.replace(/^Œuf\s*:\s*/, "").replace(/^laisser/, "laisse").replace("PENSION", "Pension");
+    return `<p>${esc(p.name)} sort d'un Œuf : ${esc(what)}.</p>`;
+  }
   const parentOf = (n, target, parent = null) => {
     if (n.s === target) return parent;
     for (const c of n.to) { const r = parentOf(c, target, n); if (r !== undefined) return r; }
@@ -329,7 +335,7 @@ function mapHtml(locIds, version) {
     return `<button type="button" class="chip" data-loc="${id}" data-name="${esc(name)}">${esc(name)}</button>`;
   }).join(" ")}</p>` : "";
   if (!shown.length) return offHtml;
-  return `<div class="maps">${shown.map((r) => mapSvg(DB.regions[r] || r, MAPS[r], LOCNAMES, found)).join("")}</div>
+  return `<div class="maps">${shown.map((r) => mapSvg(MAPS[r].img.title || DB.regions[r] || r, MAPS[r], LOCNAMES, found)).join("")}</div>
     <p class="map-caption muted small" id="map-caption">Touchez la carte pour voir le nom d'un lieu.</p>${offHtml}`;
 }
 

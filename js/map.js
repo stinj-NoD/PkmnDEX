@@ -17,7 +17,7 @@ function shape(n, pad) {
 // map : {img, nodes}; names : clé -> [id, nom]; found : Set des clés à mettre en avant.
 export function mapSvg(title, map, names, found) {
   const { img } = map;
-  const u = (img.vb ? img.vb[2] : img.w) / 100; // unité relative à la taille de l'image
+  const u = Math.max(...(img.vb ? img.vb.slice(2) : [img.w, img.h])) / 100; // unité relative à la taille de l'image
   const hits = [], marks = [], labels = [];
   for (const n of map.nodes) {
     const info = names.get(n.k);

@@ -1,0 +1,116 @@
+{
+"ballimere-lake": {
+"p": [
+127.4,
+267.5
+]
+},
+"crown-shrine": {
+"p": [
+153.7,
+43.2
+]
+},
+"dyna-tree-hill": {
+"p": [
+154.6,
+267.2
+]
+},
+"freezington": {
+"p": [
+89.3,
+145.8
+]
+},
+"frigid-sea": {
+"p": [
+269.1,
+132.8
+]
+},
+"frostpoint-field": {
+"p": [
+101.2,
+161.8
+]
+},
+"giants-bed": {
+"p": [
+143.1,
+178.0
+]
+},
+"galar-iceberg-ruins": {
+"p": [
+158.0,
+117.0
+]
+},
+"galar-iron-ruins": {
+"p": [
+143.1,
+178.0
+]
+},
+"lakeside-cave": {
+"p": [
+196.0,
+232.0
+]
+},
+"max-lair": {
+"p": [
+89.5,
+123.0
+]
+},
+"old-cemetery": {
+"p": [
+143.1,
+196.0
+]
+},
+"path-to-the-peak": {
+"p": [
+163.5,
+56.7
+]
+},
+"roaring-sea-caves": {
+"p": [
+206.8,
+140.8
+]
+},
+"galar-rock-peak-ruins": {
+"p": [
+143.1,
+178.0
+]
+},
+"slippery-slope": {
+"p": [
+89.3,
+123.0
+]
+},
+"snowslide-slope": {
+"p": [
+158.0,
+116.8
+]
+},
+"three-point-pass": {
+"p": [
+247.5,
+163.8
+]
+},
+"tunnel-to-the-top": {
+"p": [
+173.7,
+77.1
+]
+}
+}

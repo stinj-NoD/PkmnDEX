@@ -20,6 +20,12 @@ GENS = {"generation-i": 1, "generation-ii": 2, "generation-iii": 3, "generation-
         "generation-ix": 9}
 
 
+# Cartes d'extensions (voir scripts/build_maps.py) : les îles Sevii s'ajoutent à Kanto ;
+# les extensions d'Épée/Bouclier ont leur propre carte (Galar reste montrée si besoin).
+EXTRA_MAPS = {"firered-leafgreen": ["sevii"]}
+OWN_MAPS = {"the-isle-of-armor": ["isle-of-armor"], "the-crown-tundra": ["crown-tundra"]}
+
+
 def load(kind, ident):
     with open(SRC / kind / str(ident) / "index.json", encoding="utf-8") as f:
         return json.load(f)
@@ -71,7 +77,7 @@ def main():
         versions.append({
             "id": v["id"], "key": v["name"], "name": name_in(v["names"], fallback=v["name"]),
             "vg": v["version_group"]["name"], "gen": vg["gen"], "order": vg["order"],
-            "regions": vg["regions"],
+            "regions": OWN_MAPS.get(v["version_group"]["name"]) or vg["regions"] + EXTRA_MAPS.get(v["version_group"]["name"], []),
         })
     versions.sort(key=lambda v: (v["order"], v["id"]))
 

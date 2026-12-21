@@ -34,6 +34,8 @@ Position des lieux sur chaque image (`data/maps/<région>.json`, en pixels de l'
   recalées sur l'illustration par des points de repère (`CONTROL` dans `scripts/build_maps.py`) ;
 - Unys, Kalos et Alola : repérées automatiquement sur les images « Localisation » de Poképédia
   (`scripts/map_positions/`) ;
+- Îles Sevii : grille de Rouge Feu / Vert Feuille ; Isolarmure et Couronneige : curseur repéré sur
+  les captures « Localisation » de Poképédia (`scripts/map_positions/locate_dlc_*.py`) ;
 - quelques lieux sont placés à la main (`EXTRA` dans `scripts/build_maps.py`).
 
 `python3 scripts/build_maps.py` régénère `data/maps/`.
@@ -44,9 +46,9 @@ Le sélecteur de jeu propose aussi « Émeraude Stinj », la ROM perso tirée du
 PkmnEmeraude (pokeemerald-expansion). Les 1 025 Pokémon y sont obtenables. Les données sont
 lues dans le code de la ROM par `scripts/build_stinj.py` :
 
-- rencontres sauvages (`src/data/wild_encounters.json`), cadeaux, Œufs et rencontres uniques
-  (`src/data/ou_trouver.h`) ; sans lieu de capture, la fiche dit quel Pokémon faire évoluer ou
-  quel Pokémon laisser à la Pension ;
+- lieux d'apparition : `scripts/stinj/apparitions.json` et `especes.json`, générés dans le dépôt
+  du jeu (rencontres, cadeaux, Œufs, échanges, Ultra-Brèche, légendaires « après le 5e badge ») ;
+  sans lieu, la fiche dit quel Pokémon faire évoluer ou laisser à la Pension ;
 - attaques par niveau (`level_up_learnsets/gen_9.h`) et évolutions de la ROM ;
 - cartes de l'Île de Groix, du Svalbard et d'Hawaï : rendues à partir des vraies cartes du jeu,
   assemblées par leurs connexions (`assets/maps/`).
@@ -76,8 +78,7 @@ Dans les réglages du dépôt, **Settings → Pages**, choisir « Deploy from a 
 
 ## Limites connues
 
-- Les îles Sevii (Rouge Feu / Vert Feuille) et les extensions d'Épée/Bouclier n'ont pas encore
-  de carte : leurs lieux sont listés sous la carte. Hisui et Paldea n'ont pas de carte, faute
+- Hisui et Paldea n'ont pas de carte, faute
   de données de capture dans PokeAPI.
 - Les lieux de capture s'arrêtent à Épée/Bouclier ; Écarlate/Violet, Légendes Arceus et
   Légendes Z-A n'ont pas encore ces données dans PokeAPI.

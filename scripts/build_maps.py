@@ -282,6 +282,12 @@ IMAGES = {
     "kalos": {"src": PP + "2/2d/Carte_Kalos_XY.png", "w": 320, "h": 210, "pixel": True, "credit": "Kalos (X / Y)"},
     "alola": {"src": PP + "9/92/Carte_Alola_SL.png", "w": 400, "h": 240, "pixel": True, "credit": "Alola (Soleil / Lune)"},
     "galar": {"src": PP + "b/bc/Galar_-_EB.png", "w": 1061, "h": 1500, "credit": "Galar (Épée / Bouclier)"},
+    "sevii": {"src": PP + "b/bc/Iles_sevii.png", "w": 192, "h": 432, "pixel": True,
+              "credit": "Îles Sevii (Rouge Feu / Vert Feuille)", "title": "Îles Sevii"},
+    "isle-of-armor": {"src": PP + "7/7f/Carte_Isolarmure_EB.png", "w": 300, "h": 300,
+                      "credit": "Isolarmure (Épée / Bouclier)", "title": "Isolarmure"},
+    "crown-tundra": {"src": PP + "d/d9/Carte_Couronneige_EB.png", "w": 300, "h": 322,
+                     "credit": "Couronneige (Épée / Bouclier)", "title": "Couronneige"},
 }
 
 # Points de calage (coordonnée de grille -> pixel de l'illustration), relevés à la main.
@@ -404,8 +410,14 @@ def build_all():
     for region, panels in GRID.items():
         T = TRANSFORMS.get(region) or warp(CONTROL[region])
         write(region, add_extra(region, to_image(region, panels[0], T)))  # panneaux annexes (îles Sevii, DLC) : hors carte
+    # Îles Sevii : les trois panneaux de la carte de Rouge Feu / Vert Feuille, empilés
+    # (144 px chacun) dans l'image de Poképédia.
+    sevii = []
+    for i, panel in enumerate(GRID["kanto"][1:4]):
+        sevii += to_image("sevii", panel, lambda x, y, i=i: ((x + 1) * 8, (y + 2) * 8 + 144 * i))
+    write("sevii", sevii)
     # Régions repérées sur les images de localisation de Poképédia (voir map_positions/).
-    for region in ("unova", "kalos", "alola"):
+    for region in ("unova", "kalos", "alola", "isle-of-armor", "crown-tundra"):
         pos = json.load(open(Path(__file__).parent / "map_positions" / f"{region}.json", encoding="utf-8"))
         nodes = []
         for k, v in pos.items():

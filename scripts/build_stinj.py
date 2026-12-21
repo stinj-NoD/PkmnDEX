@@ -9,9 +9,9 @@ data/locations.json et data/pokemon/*.json, et crée les cartes des îles d'apr�
 (Groix, Svalbard, Hawaï), rendues à partir des vraies cartes du jeu. Il peut être
 relancé : les anciennes données du jeu sont d'abord retirées.
 
-Lu dans la ROM :
-- rencontres sauvages : src/data/wild_encounters.json (cartes de Kanto ignorées) ;
-- cadeaux, Œufs et rencontres uniques : src/data/ou_trouver.h ;
+Lieux d'apparition : scripts/stinj/apparitions.json et especes.json, générés dans le dépôt du
+jeu par son script genere_donnees.py (rencontres, cadeaux, Œufs, échanges, Ultra-Brèche,
+légendaires « après le 5e badge »…). Lu directement dans la ROM :
 - attaques par niveau : src/data/pokemon/level_up_learnsets/gen_9.h ;
 - évolutions : src/data/pokemon/species_info/gen_*_families.h.
 """
@@ -402,75 +402,43 @@ def parse_learnsets():
     return out
 
 
-# ---------------------------------------------------------------- rencontres
-SLOT_RATES = {"land_mons": [20, 20, 10, 10, 10, 10, 5, 5, 4, 4, 1, 1], "water_mons": [60, 30, 5, 4, 1],
-              "rock_smash_mons": [60, 30, 5, 4, 1], "fishing_mons": [70, 30, 60, 20, 20, 40, 40, 15, 4, 1]}
-FISH = [("old-rod", 0, 2), ("good-rod", 2, 5), ("super-rod", 5, 10)]
-LAND_METHOD = {True: "walk"}
+# ---------------------------------------------------------------- lieux d'apparition
+METHODS = {"Herbes": "walk", "Grotte": "walk", "Bâtiment": "walk", "Surf": "surf",
+           "Plongée (algues)": "stinj-dive", "Éclate-Roc": "rock-smash", "Canne": "old-rod",
+           "Super Canne": "good-rod", "Méga Canne": "super-rod", "Canne (toutes)": "stinj-all-rods",
+           "Œuf (cadeau)": "stinj-egg", "Cadeau": "stinj-gift", "Rencontre unique": "stinj-static",
+           "Échange": "stinj-trade", "Apparition massive (télé)": "stinj-outbreak",
+           "Pokémon errant": "stinj-roaming", "Ultra-Brèche (1 Pokémon par visite)": "stinj-breche"}
+METHOD_NAMES = {"stinj-dive": "En plongée, dans les algues", "stinj-all-rods": "En pêchant (toutes les cannes)",
+                "stinj-egg": "Œuf offert", "stinj-gift": "Cadeau", "stinj-static": "Rencontre unique",
+                "stinj-trade": "Échange", "stinj-outbreak": "Apparition massive (annoncée à la télé)",
+                "stinj-roaming": "Pokémon errant", "stinj-breche": "Ultra-Brèche (1 Pokémon par visite)"}
 
 
-def wild_rows(place_ids):
-    """-> {espèce: [[zone, méthode, min, max, %, conditions]]}"""
-    groups = load(ROM / "src/data/wild_encounters.json")["wild_encounter_groups"]
-    head = next(g for g in groups if g["label"] == "gWildMonHeaders")
-    for f in head["fields"]:
-        SLOT_RATES[f["type"]] = f["encounter_rates"]
+def apparition_rows(area_id):
+    """Lit les données d'apparition fournies avec la ROM (scripts/stinj/apparitions.json,
+    générées par genere_donnees.py dans le dépôt du jeu)."""
     rows = defaultdict(list)
-    for e in head["encounters"]:
-        name = BYID.get(e["map"])
-        if not name or MAPJ[name].get("region") != "REGION_HOENN":
-            continue  # cartes de Kanto présentes dans les tables mais inaccessibles
-        area = place_ids(name)
-        if area is None:
-            continue
-        for field, data in e.items():
-            if not field.endswith("_mons"):
+    for a in load(Path(__file__).parent / "stinj" / "apparitions.json"):
+        sp = species_of(a["espece_id"])
+        sid = a["num"]
+        method = METHODS.get(a["methode"], "stinj-static")
+        conds = [c for c in (sp[1] if sp else "", a["zone"], a["condition"], a["remarque"]) if c]
+        seen = set()
+        for m in a["cartes"].split("|"):
+            name = BYID.get(m)
+            if not name:
                 continue
-            mons = data["mons"]
-            rates = SLOT_RATES[field]
-            if field == "fishing_mons":
-                slices = [(m, a, b) for m, a, b in FISH]
-            else:
-                method = {"land_mons": "walk", "water_mons": "surf", "rock_smash_mons": "rock-smash"}[field]
-                slices = [(method, 0, len(mons))]
-            for method, a, b in slices:
-                acc = {}
-                total = sum(rates[a:b])
-                for i in range(a, min(b, len(mons))):
-                    mon = mons[i]
-                    sp = species_of(mon["species"])
-                    if not sp:
-                        continue
-                    k = (sp[0], sp[1])
-                    lo, hi, ch = acc.get(k, (99, 0, 0))
-                    acc[k] = (min(lo, mon["min_level"]), max(hi, mon["max_level"]), ch + rates[i] * 100 / total)
-                for (sid, note), (lo, hi, ch) in acc.items():
-                    rows[sid].append([area, method, lo, hi, round(ch), [note] if note else []])
-    return rows
-
-
-def special_rows(find_area):
-    """Cadeaux, Œufs et rencontres uniques (src/data/ou_trouver.h)."""
-    src = (ROM / "src/data/ou_trouver.h").read_text(encoding="utf-8")
-    rows = defaultdict(list)
-    for const, text in re.findall(r"\{(SPECIES_\w+),\s*COMPOUND_STRING\(\"(.*?)\"\)\}", src):
-        sp = species_of(const)
-        if not sp:
-            continue
-        text = text.replace("\\n", " ")
-        method = "stinj-egg" if "Œuf" in text else "stinj-gift" if "Cadeau" in text else "stinj-static"
-        area = None
-        for cand in re.findall(r"[A-ZÀ-Ý][A-ZÀ-Ý0-9'. -]{2,}", text):
-            area = find_area(cand.strip(" .-"))
-            if area is not None:
-                break
-        if area is None and "Seko" in text:
-            area = find_area("BOURG-EN-VOL")  # le laboratoire du Prof. Seko
-        plain = re.fullmatch(r"Rencontre unique : [^()]*", text)
-        note = "" if plain and area is not None else text
-        if area is None:
-            area = find_area(None)
-        rows[sp[0]].append([area, method, 0, 0, 100, [note.strip()] if note else []])
+            area = area_id(name)
+            if area is None:
+                continue
+            loc = (area_id.locs["areas"][str(area)][0])
+            if loc in seen:
+                continue
+            seen.add(loc)
+            t = a["taux"]
+            chance = 100 if t is None else (round(t) if t >= 10 or t == int(t) else round(t, 1))
+            rows[sid].append([area, method, a["niveau_min"] or 0, a["niveau_max"] or 0, chance, conds])
     return rows
 
 
@@ -492,7 +460,7 @@ def main():
     index["versions"].insert(0, {"id": 9000, "key": KEY, "name": NAME, "vg": KEY, "gen": 9, "order": 9999,
                                  "regions": ["hoenn", "groix", "svalbard", "hawaii"], "custom": True})
     index["regions"].update(REGION_NAMES)
-    index["methods"].update({"stinj-gift": "Cadeau", "stinj-egg": "Œuf offert", "stinj-static": "Rencontre unique"})
+    index["methods"].update(METHOD_NAMES)
     for s in index["species"]:
         if vg_id not in s[5]:
             s[5].append(vg_id)  # les 1 025 Pokémon sont obtenables dans la ROM
@@ -521,30 +489,10 @@ def main():
             locs["areas"][str(next_id[0])] = [lid, sub]
         return areas[k]
 
-    sec_by_name = {}
-    for n, j in MAPJ.items():
-        if j.get("region") == "REGION_HOENN":
-            nm = SECTIONS.get(j["region_map_section"], {}).get("name")
-            if nm:
-                sec_by_name.setdefault(nm.upper(), n)
-    other = [None]
-
-    def find_area(where):
-        if where is None:
-            if other[0] is None:
-                other[0] = loc_id("hoenn", "stinj-autre", "Autre (voir la note)")
-                next_id[0] += 1
-                locs["areas"][str(next_id[0])] = [other[0], ""]
-                other[0] = next_id[0]
-            return other[0]
-        w = where.split("(")[0].strip().upper()
-        for nm, n in sec_by_name.items():
-            if nm and (w == nm or w.startswith(nm) or nm in w):
-                return area_id(n)
-        return None
-
-    wild = wild_rows(area_id)
-    special = special_rows(find_area)
+    area_id.locs = locs
+    wild = apparition_rows(area_id)
+    howto = {e["num"]: e["obtention_sans_apparition"] for e in load(Path(__file__).parent / "stinj" / "especes.json")
+             if e["obtention_sans_apparition"]}
     learnset_of, evos = parse_families()
     learnsets = parse_learnsets()
 
@@ -554,7 +502,7 @@ def main():
         sid = s[0]
         path = DATA / "pokemon" / f"{sid}.json"
         p = load(path)
-        rows = wild.get(sid, []) + special.get(sid, [])
+        rows = wild.get(sid, [])
         if rows:
             p["enc"][KEY] = rows
             used.update(locs["areas"][str(r[0])][0] for r in rows)
@@ -566,6 +514,10 @@ def main():
             p["moves"][KEY] = ls
         else:
             p["moves"].pop(KEY, None)
+        if sid in howto:
+            p.setdefault("howto", {})[KEY] = howto[sid]
+        elif "howto" in p:
+            p["howto"].pop(KEY, None)
         if p.get("evo"):
             add_evos(p["evo"], evos)
         dump(path, p)
@@ -619,7 +571,7 @@ def main():
             "nodes": nodes})
     regions = sorted(p.stem for p in (DATA / "maps").glob("*.json") if p.stem != "index")
     dump(DATA / "maps" / "index.json", regions)
-    print(f"{len(wild)} espèces sauvages, {len(special)} avec cadeau/rencontre unique, "
+    print(f"{len(wild)} espèces avec un lieu, {len(howto)} par évolution ou Œuf, "
           f"{sum(1 for s in index['species'] if KEY in load(DATA / 'pokemon' / f'{s[0]}.json')['moves'])} listes d'attaques, "
           f"{len(evos)} évolutions, {len(new_loc)} lieux propres à la ROM")
 
