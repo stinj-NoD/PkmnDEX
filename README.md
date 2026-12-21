@@ -52,6 +52,8 @@ lues dans le code de la ROM par `scripts/build_stinj.py` :
 - attaques par niveau (`level_up_learnsets/gen_9.h`) et évolutions de la ROM ;
 - cartes de l'Île de Groix, du Svalbard et d'Hawaï : rendues à partir des vraies cartes du jeu,
   assemblées par leurs connexions (`assets/maps/`).
+- lieux des îles nommés comme dans la ROM : Routes 135 à 155 avec le texte de leur panneau
+  (`tools/ile/routes_iles.py`), secteurs de Groix en sous-zones.
 
 ## Mettre à jour les données
 
