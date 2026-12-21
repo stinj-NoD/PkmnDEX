@@ -84,6 +84,17 @@ Dans les réglages du dépôt, **Settings → Pages**, choisir « Deploy from a 
   Légendes Z-A n'ont pas encore ces données dans PokeAPI.
 - Seule la forme par défaut de chaque espèce est affichée (pas les formes régionales ni Méga).
 
+## Sur chaque fiche
+
+Pour le jeu choisi : faiblesses et résistances (table des types de la génération, types d'origine
+comme Mélofée Normal avant la 6G), talents (dont le talent caché à partir de la 5G), évolutions, lieux de
+capture, capture et élevage (taux de capture, sexe, groupes d'Œufs, éclosion, chance chromatique) et
+attaques. L'illustration a une version chromatique et le cri du Pokémon.
+
+Pour Émeraude Stinj, `scripts/build_stinj.py` lit aussi dans la ROM les types, talents et données
+d'élevage (`species_info`) et la chance chromatique (`SHINY_ODDS_JOUEUR`, Charme Chroma).
+Les conditions de rencontre que PokeAPI n'a qu'en anglais sont traduites par `scripts/conditions_fr.py`.
+
 ## Design
 
 Design « Stinj », d'après le graffeur de la ROM perso : verts et crème de sa tenue, rose
