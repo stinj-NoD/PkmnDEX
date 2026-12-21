@@ -32,6 +32,7 @@ let LOCS = null; // locations.json (chargé à la demande)
 let LOCNAMES = null; // clé de lieu -> [id, nom]
 let MAPS = null; // région -> carte
 let ABILITIES = null; // abilities.json : id -> [nom, description]
+let MACHINES = null; // machines.json : jeu -> {attaque: "CT01"}
 const pokemonCache = new Map();
 const listState = { q: "", gen: "", type: "", game: "", own: "" };
 let currentKey = localStorage.getItem("pkmndex.game") || "emeraude-stinj";
@@ -224,7 +225,7 @@ async function renderPokemon(id) {
   const sp = species(id);
   if (!sp) { app.innerHTML = `<p>Pokémon introuvable. <a href="#/">Retour à la liste</a></p>`; return; }
   app.innerHTML = `<p class="loading">Chargement de ${esc(sp[1])}…</p>`;
-  const [p] = await Promise.all([loadPokemon(id), ensureMoves(), ensureLocations(), ensureAbilities()]);
+  const [p] = await Promise.all([loadPokemon(id), ensureMoves(), ensureLocations(), ensureAbilities(), ensureMachines()]);
   document.title = `${p.name} · PkmnDEX`;
   const prev = species(id - 1), next = species(id + 1);
   // Jeu affiché : le dernier choisi s'il contient ce Pokémon, sinon la ROM perso (qui les a tous).
@@ -328,7 +329,8 @@ function drawPerGame(p) {
     <section><h2>Évolutions</h2>${evolutionHtml(p, version)}</section>
     <section><h2>Où le capturer</h2>${encountersHtml(p, version)}</section>
     <section><h2>Capture et élevage</h2>${breedingHtml(p, version)}</section>
-    <section><h2>Attaques apprises par niveau</h2>${movesHtml(p, version)}</section>`;
+    <section><h2>Attaques</h2>${movesHtml(p, version)}</section>`;
+  bindMoveTabs();
   document.getElementById("own-mon").addEventListener("change", (e) => {
     setCaught(version.key, p.id, e.target.checked);
     document.querySelector(`.game-chip[data-game="${version.key}"]`)?.classList.toggle("caught", e.target.checked);
@@ -577,22 +579,55 @@ function bindMap() {
 }
 
 // ---------------------------------------------------------------- attaques
+const moveCells = (id) => {
+  const m = MOVES[id] || [`#${id}`];
+  return `<td>${esc(m[0])}</td><td>${m[1] ? typeBadge(m[1]) : ""}</td>
+    <td>${esc(DAMAGE_CLASS[m[5]] || "")}</td><td>${m[2] ?? "—"}</td><td>${m[3] ?? "—"}</td><td>${m[4] ?? "—"}</td>`;
+};
+const MOVE_HEAD = "<th>Attaque</th><th>Type</th><th>Catégorie</th><th>Puiss.</th><th>Préc.</th><th>PP</th>";
+const byName = (a, b) => (MOVES[a]?.[0] || "").localeCompare(MOVES[b]?.[0] || "", "fr");
+
+// Attaques du jeu : par niveau, CT/CS, reproduction et tuteur (onglets).
 function movesHtml(p, version) {
-  const vg = movesVg(version);
-  const list = p.moves[vg];
-  if (!list) return `<p class="muted">${esc(p.name)} n'apprend aucune attaque par niveau dans ce jeu (absent du jeu ou donnée manquante).</p>`;
-  return `<table class="moves"><thead><tr><th>Niv.</th><th>Attaque</th><th>Type</th><th>Catégorie</th><th>Puiss.</th><th>Préc.</th><th>PP</th></tr></thead><tbody>
-    ${list.map(([lvl, id]) => {
-      const m = MOVES[id] || [`#${id}`];
-      return `<tr><td>${lvl === 0 ? "Évol." : lvl === 1 ? "Départ" : lvl}</td><td>${esc(m[0])}</td><td>${m[1] ? typeBadge(m[1]) : ""}</td>
-        <td>${esc(DAMAGE_CLASS[m[5]] || "")}</td><td>${m[2] ?? "—"}</td><td>${m[3] ?? "—"}</td><td>${m[4] ?? "—"}</td></tr>`;
-    }).join("")}</tbody></table>
-    <p class="muted small">« Départ » : attaque connue dès le niveau 1. « Évol. » : apprise au moment de l'évolution.</p>`;
+  const pick = (field) => field[version.vg] || field[movesVg(version)] || [];
+  const level = p.moves[movesVg(version)] || p.moves[version.vg] || [];
+  const mach = MACHINES[version.vg] || MACHINES[movesVg(version)] || {};
+  const num = (id) => mach[id] || "";
+  const rank = (id) => { const n = num(id); return n ? `${{ CT: 1, DT: 2, CS: 3 }[n.slice(0, 2)] || 4}${n.slice(2).padStart(3, "0")}` : "9"; };
+  const tm = [...pick(p.tm || {})].sort((a, b) => rank(a).localeCompare(rank(b)) || byName(a, b));
+  const egg = [...pick(p.egg || {})].sort(byName), tutor = [...pick(p.tutor || {})].sort(byName);
+  const tabs = [
+    ["level", "Par niveau", level.length, () => `<table class="moves"><thead><tr><th>Niv.</th>${MOVE_HEAD}</tr></thead><tbody>
+      ${level.map(([lvl, id]) => `<tr><td>${lvl === 0 ? "Évol." : lvl === 1 ? "Départ" : lvl}</td>${moveCells(id)}</tr>`).join("")}</tbody></table>
+      <p class="muted small">« Départ » : attaque connue dès le niveau 1. « Évol. » : apprise au moment de l'évolution.</p>`],
+    ["tm", "CT / CS", tm.length, () => `<table class="moves"><thead><tr><th>N°</th>${MOVE_HEAD}</tr></thead><tbody>
+      ${tm.map((id) => `<tr><td>${esc(num(id)) || "—"}</td>${moveCells(id)}</tr>`).join("")}</tbody></table>`],
+    ["egg", "Reproduction", egg.length, () => `<table class="moves"><thead><tr>${MOVE_HEAD}</tr></thead><tbody>
+      ${egg.map((id) => `<tr>${moveCells(id)}</tr>`).join("")}</tbody></table>
+      <p class="muted small">Attaques Œuf : transmises par un parent qui les connaît (à la Pension).</p>`],
+    ["tutor", "Tuteur", tutor.length, () => `<table class="moves"><thead><tr>${MOVE_HEAD}</tr></thead><tbody>
+      ${tutor.map((id) => `<tr>${moveCells(id)}</tr>`).join("")}</tbody></table>
+      <p class="muted small">Attaques enseignées par un Donneur de Capacités.</p>`],
+  ];
+  if (!tabs.some(([, , n]) => n)) return `<p class="muted">Aucune attaque connue pour ${esc(p.name)} dans ce jeu (absent du jeu ou donnée manquante).</p>`;
+  const first = tabs.find(([, , n]) => n)[0];
+  return `<div class="move-tabs" role="tablist">${tabs.map(([k, label, n]) =>
+      `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === first}" ${n ? "" : "disabled"}>${label} <span>${n}</span></button>`).join("")}</div>
+    ${tabs.map(([k, , n, html]) => `<div class="move-panel" data-panel="${k}" ${k === first ? "" : "hidden"}>${n ? html() : ""}</div>`).join("")}`;
+}
+
+function bindMoveTabs() {
+  const tabs = document.querySelectorAll(".move-tabs button");
+  for (const t of tabs) t.addEventListener("click", () => {
+    for (const b of tabs) b.setAttribute("aria-selected", b === t);
+    for (const panel of document.querySelectorAll(".move-panel")) panel.hidden = panel.dataset.panel !== t.dataset.tab;
+  });
 }
 
 // ---------------------------------------------------------------- routeur
 async function ensureMoves() { MOVES ??= await getJSON("data/moves.json"); }
 async function ensureAbilities() { ABILITIES ??= await getJSON("data/abilities.json"); }
+async function ensureMachines() { MACHINES ??= await getJSON("data/machines.json"); }
 async function ensureLocations() {
   if (LOCS) return;
   LOCS = await getJSON("data/locations.json");
@@ -625,7 +660,7 @@ function setupOffline() {
   navigator.serviceWorker.register("sw.js").catch((e) => console.warn("Service worker :", e));
   const done = localStorage.getItem("pkmndex.offline");
   box.innerHTML = `<button type="button" id="dl">${done ? "Mettre à jour les données hors ligne" : "Tout télécharger pour l'utiliser sans internet"}</button>
-    <span id="dl-status" class="muted">${done ? `Tout le Pokédex est disponible hors ligne (téléchargé le ${new Date(+done).toLocaleDateString("fr-FR")}).` : "Les fiches déjà consultées restent disponibles hors ligne. Téléchargement complet : environ 15 Mo."}</span>`;
+    <span id="dl-status" class="muted">${done ? `Tout le Pokédex est disponible hors ligne (téléchargé le ${new Date(+done).toLocaleDateString("fr-FR")}).` : "Les fiches déjà consultées restent disponibles hors ligne. Téléchargement complet : environ 20 Mo."}</span>`;
   document.getElementById("dl").addEventListener("click", downloadAll);
 }
 
