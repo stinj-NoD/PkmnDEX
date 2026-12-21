@@ -33,7 +33,7 @@ let LOCNAMES = null; // clé de lieu -> [id, nom]
 let MAPS = null; // région -> carte
 let ABILITIES = null; // abilities.json : id -> [nom, description]
 const pokemonCache = new Map();
-const listState = { q: "", gen: "", type: "", game: "" };
+const listState = { q: "", gen: "", type: "", game: "", own: "" };
 let currentKey = localStorage.getItem("pkmndex.game") || "emeraude-stinj";
 
 // ---------------------------------------------------------------- utilitaires
@@ -70,6 +70,42 @@ function vgOrder(vgName) {
   return v ? v.order : 0;
 }
 
+// ---------------------------------------------------------------- collection
+// Pokémon attrapés, par jeu : { clé du jeu: [numéros] }, gardé sur l'appareil.
+const COLL_KEY = "pkmndex.collection";
+let COLL = (() => {
+  try { return Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem(COLL_KEY)) || {}).map(([k, v]) => [k, new Set(v)])); }
+  catch { return {}; }
+})();
+const saveColl = () => localStorage.setItem(COLL_KEY, JSON.stringify(Object.fromEntries(
+  Object.entries(COLL).filter(([, v]) => v.size).map(([k, v]) => [k, [...v].sort((a, b) => a - b)]))));
+const isCaught = (key, id) => !!COLL[key]?.has(id);
+function setCaught(key, id, on) {
+  COLL[key] ??= new Set();
+  if (on) COLL[key].add(id); else COLL[key].delete(id);
+  saveColl();
+}
+
+function exportCollection() {
+  const blob = new Blob([localStorage.getItem(COLL_KEY) || "{}"], { type: "application/json" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `pkmndex-collection-${new Date().toISOString().slice(0, 10)}.json` });
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importCollection(file, done) {
+  file.text().then((text) => {
+    const data = JSON.parse(text);
+    if (typeof data !== "object" || Array.isArray(data)) throw new Error("format");
+    for (const [k, ids] of Object.entries(data)) {
+      if (!DB.versions.some((v) => v.key === k) || !Array.isArray(ids)) continue;
+      COLL[k] ??= new Set();
+      for (const id of ids) if (DB.speciesById.has(+id)) COLL[k].add(+id);
+    }
+    saveColl();
+    done("Collection restaurée.");
+  }).catch(() => done("Ce fichier n'est pas une sauvegarde de collection PkmnDEX."));
+}
+
 // ---------------------------------------------------------------- jeux
 // Jeux groupés : la ROM perso d'abord, puis par génération.
 function groupedVersions(filter = () => true) {
@@ -97,6 +133,7 @@ function renderList() {
       <select id="game"><option value="">Tous les jeux</option>${groupedVersions().map(([g, vs]) =>
         `<optgroup label="${g}">${vs.map((v) => `<option value="${v.key}">${esc(v.name)}</option>`).join("")}</optgroup>`).join("")}</select>
     </section>
+    <section id="coll" class="coll" hidden></section>
     <p id="count" class="muted"></p>
     <ul id="grid" class="grid"></ul>`;
   const $ = (id) => document.getElementById(id);
@@ -110,8 +147,51 @@ function renderList() {
     drawGrid();
   };
   ["q", "gen", "type", "game"].forEach((id) => $(id).addEventListener("input", update));
+  // Pokéball d'une carte : marque le Pokémon comme attrapé dans le jeu filtré.
+  $("grid").addEventListener("click", (e) => {
+    const ball = e.target.closest(".ball");
+    if (!ball) return;
+    e.preventDefault();
+    const id = +ball.dataset.id, on = !isCaught(listState.game, id);
+    setCaught(listState.game, id, on);
+    if (listState.own) drawGrid();
+    else { ball.setAttribute("aria-pressed", on); ball.closest(".card").classList.toggle("caught", on); drawCollBar(); }
+  });
   drawGrid();
   $("q").focus({ preventScroll: true });
+}
+
+// Barre de collection : progression dans le jeu filtré, filtre « il me manque », sauvegarde.
+function drawCollBar() {
+  const box = document.getElementById("coll");
+  const v = listState.game && DB.versions.find((x) => x.key === listState.game);
+  box.hidden = !v;
+  if (!v) return;
+  const vgId = DB.versionGroups[movesVg(v)];
+  const all = DB.species.filter((s) => s[5].includes(vgId));
+  const got = all.filter((s) => isCaught(v.key, s[0])).length;
+  const pct = all.length ? Math.round((got / all.length) * 100) : 0;
+  box.innerHTML = `
+    <div class="coll-head"><strong>Ma collection dans ${esc(v.name.replace(" (ROM perso)", ""))}</strong>
+      <span>${got} / ${all.length} attrapés (${pct} %)</span></div>
+    <div class="progress"><span style="width:${pct}%"></span></div>
+    <div class="coll-tools">
+      <label>Afficher <select id="own">
+        <option value="">tous</option><option value="missing">il me manque</option><option value="caught">déjà attrapés</option>
+      </select></label>
+      <span class="muted small">Touchez la Poké Ball d'un Pokémon pour le marquer.</span>
+      <span class="coll-save"><button type="button" id="coll-export">Sauvegarder</button>
+      <label class="button">Restaurer<input type="file" id="coll-import" accept="application/json,.json" hidden></label></span>
+    </div>
+    <p id="coll-msg" class="muted small" hidden></p>`;
+  const own = document.getElementById("own");
+  own.value = listState.own;
+  own.addEventListener("input", () => { listState.own = own.value; drawGrid(); });
+  document.getElementById("coll-export").addEventListener("click", exportCollection);
+  document.getElementById("coll-import").addEventListener("change", (e) => {
+    const f = e.target.files[0];
+    if (f) importCollection(f, (msg) => { drawGrid(); const m = document.getElementById("coll-msg"); m.textContent = msg; m.hidden = false; });
+  });
 }
 
 function drawGrid() {
@@ -122,12 +202,16 @@ function drawGrid() {
     if (listState.gen && gen !== +listState.gen) return false;
     if (listState.type && !types.includes(listState.type)) return false;
     if (vgId && !vgs.includes(vgId)) return false;
+    if (vgId && listState.own && isCaught(listState.game, id) !== (listState.own === "caught")) return false;
     if (q && !(norm(fr).includes(q) || norm(en).includes(q) || String(id) === q.replace(/^#?0*/, ""))) return false;
     return true;
   });
   document.getElementById("count").textContent = `${list.length} Pokémon`;
+  drawCollBar();
+  const key = filterGame && listState.game;
   document.getElementById("grid").innerHTML = list.map(([id, fr, , types]) => `
-    <li><a class="card" href="#/pokemon/${id}">
+    <li><a class="card${key && isCaught(key, id) ? " caught" : ""}" href="#/pokemon/${id}">
+      ${key ? `<button type="button" class="ball" data-id="${id}" aria-pressed="${isCaught(key, id)}" aria-label="Attrapé dans ce jeu"></button>` : ""}
       <img crossorigin="anonymous" src="${SPRITE(id)}" alt="" loading="lazy" width="96" height="96">
       <span class="num">#${pad(id)}</span>
       <span class="name">${esc(fr)}</span>
@@ -229,7 +313,7 @@ function gamesHtml(p, sp) {
       <span class="dot"></span>. Touchez un jeu pour voir ses évolutions, lieux et attaques.</p>
     <div class="game-groups">${groups.map(([g, vs]) => `
       <div class="game-group${vs[0].custom ? " rom" : ""}"><span class="game-gen">${g.replace("Génération ", "Gén. ")}</span>
-        ${vs.map((v) => `<button type="button" class="game-chip" data-game="${v.key}" aria-pressed="false">${esc(v.name.replace(" (ROM perso)", ""))}${
+        ${vs.map((v) => `<button type="button" class="game-chip${isCaught(v.key, p.id) ? " caught" : ""}" data-game="${v.key}" aria-pressed="false">${esc(v.name.replace(" (ROM perso)", ""))}${
           v.custom || (p.enc[v.key] || []).length ? '<span class="dot" title="Lieu de capture connu"></span>' : ""}</button>`).join("")}
       </div>`).join("")}</div>`;
 }
@@ -237,13 +321,18 @@ function gamesHtml(p, sp) {
 function drawPerGame(p) {
   const version = currentVersion();
   document.getElementById("per-game").innerHTML = `
-    <p class="game-banner">Informations pour <strong>Pokémon ${esc(version.name)}</strong></p>
+    <p class="game-banner">Informations pour <strong>Pokémon ${esc(version.name)}</strong>
+      <label class="own"><input type="checkbox" id="own-mon" ${isCaught(version.key, p.id) ? "checked" : ""}> Je l'ai attrapé dans ce jeu</label></p>
     <section><h2>Faiblesses et résistances</h2>${matchupHtml(p, version)}</section>
     <section><h2>Talents</h2>${abilitiesHtml(p, version)}</section>
     <section><h2>Évolutions</h2>${evolutionHtml(p, version)}</section>
     <section><h2>Où le capturer</h2>${encountersHtml(p, version)}</section>
     <section><h2>Capture et élevage</h2>${breedingHtml(p, version)}</section>
     <section><h2>Attaques apprises par niveau</h2>${movesHtml(p, version)}</section>`;
+  document.getElementById("own-mon").addEventListener("change", (e) => {
+    setCaught(version.key, p.id, e.target.checked);
+    document.querySelector(`.game-chip[data-game="${version.key}"]`)?.classList.toggle("caught", e.target.checked);
+  });
   bindMap();
 }
 
