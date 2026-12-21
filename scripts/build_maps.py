@@ -66,14 +66,14 @@ def rect_node(key, x, y, w, h, water=()):
     return {"k": key, "t": t, "r": [x, y, w, h]}
 
 
+GRID = {}  # région -> panneaux, en coordonnées de grille
+
+
 def dump(region, panels):
-    OUT.mkdir(parents=True, exist_ok=True)
     for p in panels:
         missing = [n["k"] for n in p["nodes"] if n["k"] not in KEYS]
         assert not missing, (region, missing)
-    with open(OUT / f"{region}.json", "w", encoding="utf-8") as f:
-        json.dump({"panels": panels}, f, ensure_ascii=False, separators=(",", ":"))
-    print(region, sum(len(p["nodes"]) for p in panels), "lieux")
+    GRID[region] = panels
 
 
 # ---------------------------------------------------------------- Kanto (Rouge Feu / Vert Feuille)
@@ -259,33 +259,167 @@ def sinnoh():
     dump("sinnoh", [{"name": "Sinnoh", "nodes": nodes}])
 
 
-# ---------------------------------------------------------------- régions placées à la main
-def manual():
-    from maps_manual import REGIONS
-    for region, panels in REGIONS.items():
-        out = []
-        for name, places, routes in panels:
-            pos = lambda p: list(places[p]) if isinstance(p, str) else list(p)
-            nodes = [{"k": k, "t": kind_for(k), "l": [pos(p) for p in pts]} for k, pts in routes.items()]
-            for k, (x, y) in places.items():
-                t = kind_for(k)
-                nodes.append({"k": k, "t": t, "r": [x - 0.4, y - 0.4, 1.3, 1.3]} if t == "city" else {"k": k, "t": t, "p": [x, y]})
-            # Sous-lieux de PokeAPI (ex. « hauoli-city--marina ») : même position que leur lieu.
-            for k in sorted(KEYS):
-                if "--" in k and k.split("--")[0] in places and k not in places:
-                    x, y = places[k.split("--")[0]]
-                    nodes.append({"k": k, "t": "place", "p": [x + 0.3, y + 0.3]})
-                elif "--" in k and k.split("--")[0] in routes:
-                    x, y = pos(routes[k.split("--")[0]][0])
-                    nodes.append({"k": k, "t": "place", "p": [x + 0.5, y]})
-            out.append({"name": name, "approx": True, "nodes": nodes})
-        dump(region, out)
+# ---------------------------------------------------------------- Galar (grille placée à la main)
+def galar():
+    from maps_manual import GALAR
+    name, places, routes = GALAR[0]
+    pos = lambda p: list(places[p]) if isinstance(p, str) else list(p)
+    nodes = [{"k": k, "t": kind_for(k), "l": [pos(p) for p in pts]} for k, pts in routes.items()]
+    for k, (x, y) in places.items():
+        nodes.append({"k": k, "t": kind_for(k), "p": [x, y]})
+    dump("galar", [{"name": name, "nodes": nodes}])
 
 
-if __name__ == "__main__":
+# ---------------------------------------------------------------- report sur les vraies cartes
+# Cartes : Poképédia (https://www.pokepedia.fr). Les images restent hébergées là-bas.
+PP = "https://www.pokepedia.fr/images/"
+IMAGES = {
+    "kanto": {"src": PP + "0/04/Kanto_RFVF.png", "w": 1000, "h": 668, "credit": "Kanto (Rouge Feu / Vert Feuille)"},
+    "johto": {"src": PP + "f/f2/Johto_HGSS.jpg", "w": 1941, "h": 1313, "credit": "Johto (Or HeartGold / Argent SoulSilver)"},
+    "hoenn": {"src": PP + "1/1c/Carte_Hoenn_E.png", "w": 257, "h": 159, "pixel": True, "credit": "Hoenn (Émeraude)"},
+    "sinnoh": {"src": PP + "7/7d/Carte_Sinnoh_Jeux.png", "w": 256, "h": 168, "ih": 192, "vb": [20, 0, 216, 168], "pixel": True, "credit": "Sinnoh (Diamant / Perle)"},
+    "unova": {"src": PP + "8/8f/Carte_Unys_N2B2.png", "w": 256, "h": 168, "pixel": True, "credit": "Unys (Noir 2 / Blanc 2)"},
+    "kalos": {"src": PP + "2/2d/Carte_Kalos_XY.png", "w": 320, "h": 210, "pixel": True, "credit": "Kalos (X / Y)"},
+    "alola": {"src": PP + "9/92/Carte_Alola_SL.png", "w": 400, "h": 240, "pixel": True, "credit": "Alola (Soleil / Lune)"},
+    "galar": {"src": PP + "b/bc/Galar_-_EB.png", "w": 1061, "h": 1500, "credit": "Galar (Épée / Bouclier)"},
+}
+
+# Points de calage (coordonnée de grille -> pixel de l'illustration), relevés à la main.
+CONTROL = {
+    "kanto": [((2.5, 4.5), (78, 140)), ((2.5, 7.5), (85, 300)), ((4.5, 11.5), (240, 455)), ((4.5, 8.5), (235, 340)), ((4.5, 4.5), (225, 150)), ((14.5, 3.5), (665, 125)),
+              ((18.5, 6.5), (835, 265)), ((14.5, 9.5), (650, 385)), ((11.5, 6.5), (490, 240)), ((12.5, 12.5), (560, 540)),
+              ((4.5, 14.5), (220, 620)), ((2.5, 3.5), (75, 60)), ((14.5, 6.5), (680, 250)), ((7.5, 9), (365, 400)),
+              ((18.5, 9), (850, 380)), ((8.5, 14.5), (400, 630)), ((14.5, 1.5), (670, 70))],
+    "johto": [((35, 25), (1420, 875)), ((25, 25), (1170, 880)), ((21, 15), (975, 600)), ((13, 23), (735, 830)),
+              ((17, 11), (800, 455)), ((9, 15), (530, 610)), ((5, 25), (170, 700)), ((27, 11), (1100, 440)),
+              ((33, 11), (1375, 425)), ((27, 7), (1068, 226)), ((17, 31), (840, 1050)), ((13, 15), (730, 570)),
+              ((7, 23), (480, 810)), ((37, 17), (1800, 380)), ((17.5, 10.5), (800, 330)), ((33, 16), (1370, 650)),
+              ((31, 22), (1340, 800))],
+    "galar": [((10, 1.5), (530, 227)), ((10, 10.5), (495, 495)), ((10, 18.5), (455, 790)), ((10, 27.5), (500, 1240)),
+              ((10, 31), (530, 1350)), ((3.5, 17), (380, 710)), ((15, 19), (727, 651)), ((6.5, 17.5), (311, 727)),
+              ((14, 17), (667, 682)), ((4, 10), (333, 500)), ((3, 5.5), (364, 409)), ((3.5, 7.5), (326, 455)),
+              ((14, 5.5), (743, 470)), ((18, 7.5), (925, 447)), ((10, 21.8), (455, 970)), ((8.5, 25), (424, 1060)),
+              ((12.5, 11.5), (606, 591)), ((7.5, 31), (394, 1318))],
+}
+
+
+def linear(fx, fy):
+    return lambda x, y: (fx(x), fy(y))
+
+
+def warp(points):
+    """Transformation affine ajustée sur les points de calage, corrigée localement
+    (pondération inverse de la distance) pour passer exactement par chacun d'eux."""
+    import numpy as np
+    src = np.array([p[0] for p in points], float); dst = np.array([p[1] for p in points], float)
+    A = np.hstack([src, np.ones((len(src), 1))])
+    coef, *_ = np.linalg.lstsq(A, dst, rcond=None)
+    resid = dst - A @ coef
+
+    def f(x, y):
+        base = np.array([x, y, 1.0]) @ coef
+        d2 = ((src - [x, y]) ** 2).sum(axis=1)
+        if d2.min() < 1e-9:
+            return tuple(base + resid[d2.argmin()])
+        w = 1 / d2 ** 1.5
+        return tuple(base + (w[:, None] * resid).sum(axis=0) / w.sum())
+    return f
+
+
+TRANSFORMS = {
+    # Émeraude : cases de 8 px, décalées d'une case à gauche et de deux en haut.
+    "hoenn": lambda x, y: ((x + 1) * 8, (y + 2) * 8),
+    # Platine/DP : un bloc de carte = 7 px.
+    "sinnoh": lambda x, y: (7 * x + 21, 7 * y - 39),
+}
+
+
+def to_image(region, panel, T):
+    """Convertit les formes d'un panneau (grille) en pixels de l'image."""
+    nodes = []
+    # Johto et Galar sont décrits par des points (pas des cases) : pas de demi-case à ajouter.
+    h = 0 if region in ("johto", "galar") else 0.5
+    r2 = lambda v: round(v, 1)
+    for n in panel["nodes"]:
+        o = {"k": n["k"], "t": n["t"]}
+        if "p" in n:
+            x, y = T(n["p"][0] + h, n["p"][1] + h); o["p"] = [r2(x), r2(y)]
+        elif "r" in n:
+            x, y, w, hh = n["r"]
+            pts = [T(x, y), T(x + w, y), T(x, y + hh), T(x + w, y + hh)]
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            o["b"] = [r2(min(xs)), r2(min(ys)), r2(max(xs)), r2(max(ys))]
+            c = T(x + w / 2, y + hh / 2); o["p"] = [r2(c[0]), r2(c[1])]
+        elif "l" in n:
+            pts = [T(x + h, y + h) for x, y in n["l"]]
+            o["l"] = [[r2(a), r2(b)] for a, b in pts]
+            mid = pts[len(pts) // 2] if len(pts) % 2 else ((pts[0][0] + pts[-1][0]) / 2, (pts[0][1] + pts[-1][1]) / 2) if len(pts) == 2 else pts[len(pts) // 2]
+            o["p"] = [r2(mid[0]), r2(mid[1])]
+        elif "c" in n:
+            boxes = []
+            for x, y in n["c"]:
+                a, b = T(x, y), T(x + 1, y + 1); boxes.append([r2(a[0]), r2(a[1]), r2(b[0]), r2(b[1])])
+            o["c"] = boxes
+            cx = sum((b[0] + b[2]) / 2 for b in boxes) / len(boxes); cy = sum((b[1] + b[3]) / 2 for b in boxes) / len(boxes)
+            o["p"] = [r2(cx), r2(cy)]
+        nodes.append(o)
+    return nodes
+
+
+def write(region, nodes):
+    OUT.mkdir(parents=True, exist_ok=True)
+    img = IMAGES[region]
+    with open(OUT / f"{region}.json", "w", encoding="utf-8") as f:
+        json.dump({"img": img, "nodes": nodes}, f, ensure_ascii=False, separators=(",", ":"))
+    print(region, len(nodes), "lieux")
+
+
+# Lieux absents des données de grille ou des images de localisation, placés à la main
+# (coordonnées en pixels de l'image de la carte).
+EXTRA = {
+    "johto": {
+        "kanto-route-27": {"l": [[1460, 880], [1600, 880], [1800, 875]]},
+        "kanto-route-26": {"l": [[1800, 870], [1800, 750], [1800, 640]]},
+        "kanto-route-28": {"l": [[1840, 625], [1935, 625]]},
+    },
+    "unova": {"floccesy-ranch": {"p": [32, 117]}},
+}
+
+
+def add_extra(region, nodes):
+    extra = EXTRA.get(region, {})
+    nodes = [n for n in nodes if n["k"] not in extra]  # la position manuelle remplace celle de la grille
+    for k, v in extra.items():
+        o = {"k": k, "t": kind_for(k), **v}
+        if "l" in v and "p" not in v:
+            o["p"] = v["l"][len(v["l"]) // 2]
+        nodes.append(o)
+    return nodes
+
+
+def build_all():
     import sys
     sys.path.insert(0, str(Path(__file__).parent))
-    kanto(); hoenn(); johto(); sinnoh(); manual()
+    kanto(); hoenn(); johto(); sinnoh(); galar()
+    for region, panels in GRID.items():
+        T = TRANSFORMS.get(region) or warp(CONTROL[region])
+        write(region, add_extra(region, to_image(region, panels[0], T)))  # panneaux annexes (îles Sevii, DLC) : hors carte
+    # Régions repérées sur les images de localisation de Poképédia (voir map_positions/).
+    for region in ("unova", "kalos", "alola"):
+        pos = json.load(open(Path(__file__).parent / "map_positions" / f"{region}.json", encoding="utf-8"))
+        nodes = []
+        for k, v in pos.items():
+            if k not in KEYS:
+                continue
+            o = {"k": k, "t": kind_for(k), "p": v["p"]}
+            if "b" in v:
+                o["b"] = v["b"]
+            nodes.append(o)
+        write(region, add_extra(region, nodes))
     regions = sorted(p.stem for p in OUT.glob("*.json") if p.stem != "index")
     with open(OUT / "index.json", "w", encoding="utf-8") as f:
         json.dump(regions, f)
+
+
+if __name__ == "__main__":
+    build_all()

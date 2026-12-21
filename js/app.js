@@ -1,7 +1,7 @@
 // PkmnDEX : Pokédex statique. Toutes les données viennent de data/ (générées
 // depuis PokeAPI par scripts/build_data.py), les images du dépôt PokeAPI/sprites.
 
-import { panelSvg } from "./map.js";
+import { mapSvg } from "./map.js";
 
 const SPRITE = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
 const ARTWORK = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
@@ -289,34 +289,33 @@ function mapHtml(locIds, version) {
   const found = new Set(locIds.map((id) => LOCS.locations[id]?.[2]).filter(Boolean));
   const inGame = new Set((LOCS.byVersion[version.key] || []).map((id) => LOCS.locations[id]?.[2]));
   const placed = new Set();
-  const panels = [];
+  const shown = [];
   const order = [...version.regions.filter((r) => MAPS[r]), ...Object.keys(MAPS).filter((r) => !version.regions.includes(r))];
   for (const region of order) {
-    for (const panel of MAPS[region].panels) {
-      const keys = panel.nodes.map((n) => n.k);
-      keys.forEach((k) => found.has(k) && placed.add(k));
-      const hasFound = keys.some((k) => found.has(k));
-      const ofGame = version.regions.includes(region) && keys.some((k) => inGame.has(k));
-      if (hasFound || ofGame) panels.push(panel);
-    }
+    const keys = MAPS[region].nodes.map((n) => n.k);
+    keys.forEach((k) => found.has(k) && placed.add(k));
+    const hasFound = keys.some((k) => found.has(k));
+    const ofGame = version.regions.includes(region) && keys.some((k) => inGame.has(k));
+    if (hasFound || ofGame) shown.push(region);
   }
   const off = [...found].filter((k) => !placed.has(k));
   const offHtml = off.length ? `<p class="off-map"><span class="muted">Hors carte :</span> ${off.map((k) => {
     const [id, name] = LOCNAMES.get(k);
-    return `<button type="button" class="chip" data-loc="${id}">${esc(name)}</button>`;
+    return `<button type="button" class="chip" data-loc="${id}" data-name="${esc(name)}">${esc(name)}</button>`;
   }).join(" ")}</p>` : "";
-  if (!panels.length) return offHtml;
-  return `<div class="maps">${panels.map((p) => panelSvg(p, LOCNAMES, found)).join("")}</div>
-    <p class="map-caption muted small" id="map-caption">Touchez un lieu de la carte pour voir son nom.</p>${offHtml}`;
+  if (!shown.length) return offHtml;
+  return `<div class="maps">${shown.map((r) => mapSvg(DB.regions[r] || r, MAPS[r], LOCNAMES, found)).join("")}</div>
+    <p class="map-caption muted small" id="map-caption">Touchez la carte pour voir le nom d'un lieu.</p>${offHtml}`;
 }
 
 function bindMap() {
   const caption = document.getElementById("map-caption");
-  app.querySelectorAll(".region-map .node, .off-map .chip").forEach((t) => t.addEventListener("click", () => {
-    if (caption && t.dataset.name) caption.textContent = t.dataset.name + (t.classList.contains("on") ? "" : " : pas de rencontre ici");
+  app.querySelectorAll(".region-map .hit, .region-map .mark, .off-map .chip").forEach((t) => t.addEventListener("click", () => {
+    const here = app.querySelector(`.enc-table tr[data-loc="${t.dataset.loc}"]`);
+    if (caption && t.dataset.name) caption.textContent = t.dataset.name + (here ? "" : " : pas de rencontre ici");
     const row = app.querySelector(`.enc-table tr[data-loc="${t.dataset.loc}"]`);
     if (!row) return;
-    app.querySelectorAll(".enc-table tr.hl, .node.sel").forEach((e) => e.classList.remove("hl", "sel"));
+    app.querySelectorAll(".enc-table tr.hl, .mark.sel").forEach((e) => e.classList.remove("hl", "sel"));
     row.classList.add("hl"); t.classList.add("sel");
     row.scrollIntoView({ behavior: "smooth", block: "center" });
   }));
@@ -375,6 +374,7 @@ function setupOffline() {
 }
 
 async function downloadAll() {
+  await ensureLocations();
   const btn = document.getElementById("dl"), status = document.getElementById("dl-status");
   btn.disabled = true;
   const data = await caches.open("pkmndex-data"), img = await caches.open("pkmndex-img");
@@ -394,6 +394,10 @@ async function downloadAll() {
     }
   };
   await Promise.all(Array.from({ length: 6 }, worker));
+  // Cartes de région.
+  for (const map of Object.values(MAPS || {})) {
+    try { if (!(await img.match(map.img.src))) await img.put(map.img.src, await fetch(map.img.src, { mode: "no-cors" })); } catch { failed++; }
+  }
   if (failed) status.textContent = `${failed} fiche(s) n'ont pas pu être téléchargées. Réessayez avec une meilleure connexion.`;
   else { localStorage.setItem("pkmndex.offline", Date.now()); status.textContent = "Terminé : tout le Pokédex est disponible hors ligne."; }
   btn.disabled = false;

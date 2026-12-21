@@ -81,29 +81,20 @@ h2 { margin: 0 0 12px; font-size: 1.2rem; }
 .sheet section:has(.evo-tree) { overflow-x: auto; }
 
 /* Cartes de région */
-.maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; margin-bottom: 6px; }
+.maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 14px; margin-bottom: 6px; }
 .region-map { margin: 0; }
 .region-map figcaption { font-weight: 700; margin-bottom: 4px; }
-.region-map svg { width: 100%; height: auto; display: block; max-height: 70vh; }
-.region-map .sea { fill: #8ecdf0; }
-.region-map .land { fill: #cfe7a6; stroke: #cfe7a6; }
-.node { cursor: pointer; outline: none; }
-.node.n-route rect, .node.n-route polyline { fill: #f4e2a1; stroke: #f4e2a1; }
-.node.n-route polyline { stroke-width: 9px; fill: none; }
-.node.n-water polyline { stroke: #e3f4ff; stroke-width: 7px; stroke-dasharray: 2 6; fill: none; }
-.node.n-water rect { fill: #b9e2f8; }
-.node.n-zone rect { fill: #a9d18a; }
-.node.n-city rect { fill: #4a6fa5; stroke: #fff; stroke-width: 2px; }
-.node.n-place circle { fill: #8a5a3c; stroke: #fff; stroke-width: 2px; }
-.node.on rect, .node.on circle { fill: #e3350d !important; stroke: #fff; stroke-width: 2.5px; }
-.node.on polyline { stroke: #e3350d !important; stroke-dasharray: none !important; }
-.node.on { animation: pulse 1.6s ease-in-out infinite; }
-.node.sel rect, .node.sel circle, .node.sel polyline { stroke: #ffd400 !important; }
-.node.on.n-route polyline, .node.on.n-water polyline { stroke-width: 11px; }
-@keyframes pulse { 50% { opacity: .65; } }
-@media (prefers-reduced-motion: reduce) { .node.on { animation: none; } }
-.lbl { font-size: var(--fs, 11px); font-weight: 600; fill: #26323f; text-anchor: middle; paint-order: stroke; stroke: #ffffffcc; stroke-width: 3px; pointer-events: none; }
-.lbl.on { font-size: calc(var(--fs, 11px) * 1.15); font-weight: 800; fill: #b0200a; }
+.region-map svg { width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 10px; }
+.region-map .credit { font-size: .72rem; color: var(--muted); }
+.hit { fill: transparent; cursor: pointer; }
+.mark { cursor: pointer; outline: none; }
+.mark .area rect { fill: #e3350d33; stroke: #e3350d; }
+.mark .area polyline { fill: none; stroke: #e3350dcc; stroke-linecap: round; stroke-linejoin: round; }
+.mark .pin { fill: #e3350d; stroke: #fff; animation: pulse 1.6s ease-in-out infinite; }
+.mark.sel .pin { fill: #ffd400; stroke: #222; }
+@keyframes pulse { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .mark .pin { animation: none; } }
+.labels text { font-weight: 800; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #b0200a; pointer-events: none; font-family: system-ui, sans-serif; }
 .map-caption { margin: 0 0 10px; min-height: 1.2em; }
 .off-map { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .chip { font: inherit; font-size: .8rem; border: 0; border-radius: 999px; padding: 4px 10px; background: #e3350d; color: #fff; cursor: pointer; }

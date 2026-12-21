@@ -2,7 +2,7 @@
 // - Fichiers du site et données : « stale-while-revalidate » (réponse immédiate
 //   depuis le cache, mise à jour en arrière-plan quand le réseau est là).
 // - Images (dépôt PokeAPI/sprites) : cache d'abord.
-const SHELL_CACHE = "pkmndex-shell-v3";
+const SHELL_CACHE = "pkmndex-shell-v5";
 const DATA_CACHE = "pkmndex-data";
 const IMG_CACHE = "pkmndex-img";
 const SHELL = [
@@ -39,12 +39,12 @@ async function staleWhileRevalidate(request, cacheName) {
   return cached || (await network) || (request.mode === "navigate" ? caches.match("index.html") : Response.error());
 }
 
-async function cacheFirst(request) {
+async function cacheFirst(request, allowOpaque = false) {
   const cached = await caches.match(request);
   if (cached) return cached;
   try {
     const res = await fetch(request);
-    if (res.ok) (await caches.open(IMG_CACHE)).put(request, res.clone());
+    if (res.ok || (allowOpaque && res.type === "opaque")) (await caches.open(IMG_CACHE)).put(request, res.clone());
     return res;
   } catch {
     return Response.error();
@@ -60,5 +60,8 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(staleWhileRevalidate(request, cacheName));
   } else if (url.hostname === "raw.githubusercontent.com") {
     event.respondWith(cacheFirst(request));
+  } else if (url.hostname === "www.pokepedia.fr") {
+    // Cartes de région (Poképédia ne renvoie pas d'en-tête CORS : réponse opaque).
+    event.respondWith(cacheFirst(request, true));
   }
 });

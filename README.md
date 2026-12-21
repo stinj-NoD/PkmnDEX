@@ -21,11 +21,20 @@ télécharger » en bas de la liste enregistre tout le Pokédex (environ 15 Mo).
 
 ## Cartes
 
-Les cartes sont dessinées par le site à partir de coordonnées :
+Chaque fiche affiche la vraie carte de la région, tirée des jeux et hébergée par
+[Poképédia](https://www.pokepedia.fr/), avec les lieux de capture marqués par-dessus.
+Les images ne sont pas copiées dans le dépôt : le site les charge depuis Poképédia et le
+service worker les garde en cache pour l'usage hors ligne.
 
-- Kanto, Hoenn, Johto et Sinnoh : positions issues des données de carte des jeux
-  (projets [pret](https://github.com/pret) : pokefirered, pokeemerald, pokecrystal, pokeplatinum) ;
-- Unys, Kalos, Alola et Galar : positions placées à la main dans `scripts/maps_manual.py` (approximatives).
+Position des lieux sur chaque image (`data/maps/<région>.json`, en pixels de l'image) :
+
+- Hoenn et Sinnoh : grille exacte des cartes du jeu (projets [pret](https://github.com/pret)
+  pokeemerald et pokeplatinum) ;
+- Kanto, Johto et Galar : grille des jeux (pokefirered, pokecrystal) ou positions à la main,
+  recalées sur l'illustration par des points de repère (`CONTROL` dans `scripts/build_maps.py`) ;
+- Unys, Kalos et Alola : repérées automatiquement sur les images « Localisation » de Poképédia
+  (`scripts/map_positions/`) ;
+- quelques lieux sont placés à la main (`EXTRA` dans `scripts/build_maps.py`).
 
 `python3 scripts/build_maps.py` régénère `data/maps/`.
 
@@ -53,8 +62,9 @@ Dans les réglages du dépôt, **Settings → Pages**, choisir « Deploy from a 
 
 ## Limites connues
 
-- Les cartes d'Unys, Kalos, Alola et Galar sont approximatives. Hisui et Paldea n'ont pas de
-  carte, faute de données de capture dans PokeAPI.
+- Les îles Sevii (Rouge Feu / Vert Feuille) et les extensions d'Épée/Bouclier n'ont pas encore
+  de carte : leurs lieux sont listés sous la carte. Hisui et Paldea n'ont pas de carte, faute
+  de données de capture dans PokeAPI.
 - Les lieux de capture s'arrêtent à Épée/Bouclier ; Écarlate/Violet, Légendes Arceus et
   Légendes Z-A n'ont pas encore ces données dans PokeAPI.
 - Seule la forme par défaut de chaque espèce est affichée (pas les formes régionales ni Méga).
