@@ -94,7 +94,7 @@ h2 { margin: 0 0 12px; font-size: 1.2rem; }
 .mark.sel .pin { fill: #ffd400; stroke: #222; }
 @keyframes pulse { 50% { opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .mark .pin { animation: none; } }
-.labels text { font-weight: 800; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #b0200a; pointer-events: none; font-family: system-ui, sans-serif; }
+.labels text { font-weight: 800; fill: #fff; paint-order: stroke; stroke: #b0200a; pointer-events: none; font-family: system-ui, sans-serif; }
 .map-caption { margin: 0 0 10px; min-height: 1.2em; }
 .off-map { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .chip { font: inherit; font-size: .8rem; border: 0; border-radius: 999px; padding: 4px 10px; background: #e3350d; color: #fff; cursor: pointer; }

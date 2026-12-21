@@ -31,7 +31,29 @@ export function mapSvg(title, map, names, found) {
     marks.push(`<g class="mark" data-loc="${id}" data-name="${esc(name)}" tabindex="0"><title>${esc(name)}</title>
       <g class="area" style="stroke-width:${(u * 0.9).toFixed(1)}px">${shape(n, u * 0.4)}</g>
       <circle class="pin" cx="${x}" cy="${y}" r="${(u * 1.1).toFixed(1)}" style="stroke-width:${(u * 0.35).toFixed(1)}px"/></g>`);
-    labels.push(`<text x="${x}" y="${(y - u * 1.8).toFixed(1)}" style="font-size:${(u * 2.6).toFixed(1)}px;stroke-width:${(u * 0.7).toFixed(1)}px">${esc(name)}</text>`);
+    labels.push({ x, y, name });
+  }
+  // Étiquettes : on essaie au-dessus, au-dessous, à droite puis à gauche du repère, et on
+  // n'affiche pas celles qui chevaucheraient une autre (le nom reste visible au toucher).
+  const fs = u * 2.6, placed = [], texts = [];
+  const free = (r) => r[0] >= 0 && r[2] <= (img.vb ? img.vb[0] + img.vb[2] : img.w) && r[1] >= 0 &&
+    placed.every((q) => r[2] < q[0] || r[0] > q[2] || r[3] < q[1] || r[1] > q[3]);
+  for (const { x, y } of labels) placed.push([x - u * 1.2, y - u * 1.2, x + u * 1.2, y + u * 1.2]); // les repères
+  for (const { x, y, name } of labels) {
+    const w = name.length * fs * 0.56, h = fs;
+    const tries = [
+      [x - w / 2, y - u * 1.6 - h, "middle", x, y - u * 1.8],
+      [x - w / 2, y + u * 1.6, "middle", x, y + u * 1.6 + h * 0.85],
+      [x + u * 1.6, y - h / 2, "start", x + u * 1.6, y + h * 0.35],
+      [x - u * 1.6 - w, y - h / 2, "end", x - u * 1.6, y + h * 0.35],
+    ];
+    for (const [rx, ry, anchor, tx, ty] of tries) {
+      const r = [rx, ry, rx + w, ry + h];
+      if (!free(r)) continue;
+      placed.push(r);
+      texts.push(`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" style="font-size:${fs.toFixed(1)}px;stroke-width:${(u * 0.7).toFixed(1)}px">${esc(name)}</text>`);
+      break;
+    }
   }
   const [, , vw, vh] = img.vb || [0, 0, img.w, img.h];
   // Les cartes hautes (Galar) ne doivent pas dépasser l'écran : on limite la largeur.
@@ -42,7 +64,7 @@ export function mapSvg(title, map, names, found) {
       <image href="${img.src}" x="0" y="0" width="${img.w}" height="${img.ih || img.h}" preserveAspectRatio="none" ${img.pixel ? 'style="image-rendering:pixelated"' : ""}/>
       <g class="hits">${hits.join("")}</g>
       <g class="marks">${marks.join("")}</g>
-      <g class="labels">${labels.join("")}</g>
+      <g class="labels">${texts.join("")}</g>
     </svg>
     <span class="credit">Carte : ${esc(img.credit)}, via <a href="https://www.pokepedia.fr/" target="_blank" rel="noopener">Poképédia</a></span>
   </figure>`;
