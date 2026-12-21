@@ -1,14 +1,14 @@
 # Données d'apparition — Pokémon Émeraude, version Stinj
 
 Base de données pour un Pokédex externe. Tout est lu dans le code du jeu (dépôt `stinj-NoD/PkmnEmeraude`,
-commit `661b8ffa` du 20/12/2026) par `genere_donnees.py`. Rien n'est saisi à la main, sauf quelques
+commit `97efddf4` du 21/12/2026) par `genere_donnees.py`. Rien n'est saisi à la main, sauf quelques
 sources décrites plus bas (Pokémon de départ, Barpau, Pokémon errant, Kecleon).
 
 ## Fichiers
 
 | Fichier | Contenu |
 |---|---|
-| `apparitions.csv` / `.json` | une ligne par Pokémon × lieu × méthode (1 732 lignes) |
+| `apparitions.csv` / `.json` | une ligne par Pokémon × lieu × méthode (1 733 lignes) |
 | `especes.csv` / `.json` | une ligne par n° du Pokédex national (1 025) : nombre d'apparitions, régions, et sinon comment l'obtenir (évolution ou Œuf) |
 | `genere_donnees.py` | le script qui refait tout depuis le dépôt du jeu |
 
@@ -52,9 +52,9 @@ sources décrites plus bas (Pokémon de départ, Barpau, Pokémon errant, Kecleo
 
 ## Bilan (`especes`)
 
-- 696 espèces ont au moins une apparition ;
+- 697 espèces ont au moins une apparition ;
 - 270 s'obtiennent seulement par évolution, 58 seulement par Œuf (Pension) ;
-- **1 espèce introuvable : Ogerpon (n° 1017)**. Il n'est nulle part dans le jeu.
+- les 1 025 espèces sont donc obtenables (Ogerpon, longtemps introuvable, est dans l'Ultra-Brèche depuis le 21/12/2026).
 
 ## Refaire les données
 
