@@ -38,12 +38,26 @@ Position des lieux sur chaque image (`data/maps/<région>.json`, en pixels de l'
 
 `python3 scripts/build_maps.py` régénère `data/maps/`.
 
+## Émeraude Stinj (ROM perso)
+
+Le sélecteur de jeu propose aussi « Émeraude Stinj », la ROM perso tirée du dépôt privé
+PkmnEmeraude (pokeemerald-expansion). Les 1 025 Pokémon y sont obtenables. Les données sont
+lues dans le code de la ROM par `scripts/build_stinj.py` :
+
+- rencontres sauvages (`src/data/wild_encounters.json`), cadeaux, Œufs et rencontres uniques
+  (`src/data/ou_trouver.h`) ; sans lieu de capture, la fiche dit quel Pokémon faire évoluer ou
+  quel Pokémon laisser à la Pension ;
+- attaques par niveau (`level_up_learnsets/gen_9.h`) et évolutions de la ROM ;
+- cartes de l'Île de Groix, du Svalbard et d'Hawaï : rendues à partir des vraies cartes du jeu,
+  assemblées par leurs connexions (`assets/maps/`).
+
 ## Mettre à jour les données
 
 ```sh
 git clone --depth 1 https://github.com/PokeAPI/api-data.git /tmp/api-data
 python3 scripts/build_data.py /tmp/api-data
 python3 scripts/build_maps.py
+python3 scripts/build_stinj.py /chemin/vers/PkmnEmeraude /tmp/api-data
 ```
 
 Après une mise à jour du site, changer le numéro de version de `SHELL_CACHE` dans `sw.js`.

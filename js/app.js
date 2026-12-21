@@ -64,11 +64,12 @@ function fillGameSelect() {
   const byGen = new Map();
   for (const v of DB.versions) {
     if (HIDDEN_VERSIONS.has(v.key)) continue;
-    if (!byGen.has(v.gen)) byGen.set(v.gen, []);
-    byGen.get(v.gen).push(v);
+    const group = v.custom ? "ROM perso" : `Génération ${GEN_LABEL[v.gen]}`;
+    if (!byGen.has(group)) byGen.set(group, []);
+    byGen.get(group).push(v);
   }
-  gameSelect.innerHTML = [...byGen].map(([gen, vs]) =>
-    `<optgroup label="Génération ${GEN_LABEL[gen]}">${vs.map((v) => `<option value="${v.key}">${esc(v.name)}</option>`).join("")}</optgroup>`
+  gameSelect.innerHTML = [...byGen].map(([group, vs]) =>
+    `<optgroup label="${group}">${vs.map((v) => `<option value="${v.key}">${esc(v.name)}</option>`).join("")}</optgroup>`
   ).join("");
   gameSelect.value = localStorage.getItem("pkmndex.game") || "scarlet";
   if (!gameSelect.value) gameSelect.value = "red";
@@ -229,6 +230,8 @@ function describeEvolution(d) {
   if (d.min_steps) parts.push(`après ${d.min_steps} pas`);
   if (d.min_damage_taken) parts.push(`après avoir subi ${d.min_damage_taken} PV de dégâts`);
   if (d.needs_multiplayer) parts.push("en mode multijoueur");
+  if (d.note) parts.push(esc(d.note));
+  if (d.form_note) parts.push(`(${esc(d.form_note)})`);
   return parts.join(", ");
 }
 
@@ -256,6 +259,7 @@ function evolutionHtml(p, version) {
 // ---------------------------------------------------------------- lieux et carte
 function encountersHtml(p, version) {
   const list = p.enc[version.key] || [];
+  if (!list.length && version.custom) return customHowTo(p, version);
   if (!list.length) {
     const known = Object.keys(p.enc).filter((k) => !HIDDEN_VERSIONS.has(k));
     const names = DB.versions.filter((v) => known.includes(v.key)).map((v) => esc(v.name));
@@ -275,12 +279,32 @@ function encountersHtml(p, version) {
     const loc = LOCS.locations[locId];
     return `<tr data-loc="${locId}"><th>${esc(loc?.[0] || "?")}</th><td><ul class="enc">${entries.map((e) => `
       <li>${e.sub ? `<span class="sub">${esc(e.sub.toUpperCase())}</span> ` : ""}${esc(DB.methods[e.method] || e.method)}
-        · niv. ${e.min === e.max ? e.min : `${e.min}–${e.max}`}${e.chance && e.chance < 100 ? ` · ${e.chance} %` : ""}
+        ${e.min ? `· niv. ${e.min === e.max ? e.min : `${e.min}–${e.max}`}` : ""}${e.chance && e.chance < 100 ? ` · ${e.chance} %` : ""}
         ${e.conds.length ? `<span class="muted">(${e.conds.map(esc).join(", ")})</span>` : ""}</li>`).join("")}</ul></td></tr>`;
   }).join("");
   return `${mapHtml([...byLoc.keys()], version)}
     <table class="enc-table">${rows}</table>
     <p class="muted small">Le pourcentage indique la probabilité de rencontre dans la zone pour la méthode indiquée.</p>`;
+}
+
+// ROM perso : tous les Pokémon sont obtenables. Sans lieu de capture, on explique comment
+// (comme le menu « Où trouver un Pokémon ? » du jeu).
+function customHowTo(p, version) {
+  const parentOf = (n, target, parent = null) => {
+    if (n.s === target) return parent;
+    for (const c of n.to) { const r = parentOf(c, target, n); if (r !== undefined) return r; }
+    return undefined;
+  };
+  const nodeOf = (n, target) => n.s === target ? n : n.to.map((c) => nodeOf(c, target)).find(Boolean);
+  const parent = p.evo ? parentOf(p.evo, p.id) : null;
+  if (parent) return `<p>Fais évoluer <a href="#/pokemon/${parent.s}">${esc(species(parent.s)?.[1])}</a>.</p>`;
+  const me = p.evo && nodeOf(p.evo, p.id);
+  const kids = me ? me.to.map((c) => c.s) : [];
+  if (kids.length) {
+    const names = kids.map((k) => `<a href="#/pokemon/${k}">${esc(species(k)?.[1])}</a>`).join(" ou ");
+    return `<p>${esc(p.name)} sort d'un Œuf : laisse un ${names} et un Métamorph à la Pension.</p>`;
+  }
+  return `<p class="muted">Pas de lieu de capture connu dans ${esc(version.name)}.</p>`;
 }
 
 // Cartes de région : on montre les cartes (et panneaux) du jeu choisi, plus toute
@@ -295,7 +319,8 @@ function mapHtml(locIds, version) {
     const keys = MAPS[region].nodes.map((n) => n.k);
     keys.forEach((k) => found.has(k) && placed.add(k));
     const hasFound = keys.some((k) => found.has(k));
-    const ofGame = version.regions.includes(region) && keys.some((k) => inGame.has(k));
+    const ofGame = version.regions.includes(region) && keys.some((k) => inGame.has(k)) &&
+      (!version.custom || (region === version.regions[0] && !found.size));
     if (hasFound || ofGame) shown.push(region);
   }
   const off = [...found].filter((k) => !placed.has(k));

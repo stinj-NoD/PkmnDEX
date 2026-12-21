@@ -66,6 +66,6 @@ export function mapSvg(title, map, names, found) {
       <g class="marks">${marks.join("")}</g>
       <g class="labels">${texts.join("")}</g>
     </svg>
-    <span class="credit">Carte : ${esc(img.credit)}, via <a href="https://www.pokepedia.fr/" target="_blank" rel="noopener">Poképédia</a></span>
+    <span class="credit">Carte : ${esc(img.credit)}${img.local ? "" : `, via <a href="https://www.pokepedia.fr/" target="_blank" rel="noopener">Poképédia</a>`}</span>
   </figure>`;
 }
