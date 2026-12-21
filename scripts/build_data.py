@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Génère les données statiques du Pokédex (dossier data/) à partir d'une copie
+locale du dépôt PokeAPI/api-data (https://github.com/PokeAPI/api-data).
+
+Usage : python3 scripts/build_data.py /chemin/vers/api-data [dossier_sortie]
+
+Les données sont réduites au strict nécessaire et traduites en français quand
+PokeAPI fournit la traduction (sinon on garde le nom anglais).
+"""
+import json
+import os
+import sys
+from pathlib import Path
+
+SRC = Path(sys.argv[1]) / "data" / "api" / "v2"
+OUT = Path(sys.argv[2] if len(sys.argv) > 2 else Path(__file__).resolve().parent.parent / "data")
+
+GENS = {"generation-i": 1, "generation-ii": 2, "generation-iii": 3, "generation-iv": 4,
+        "generation-v": 5, "generation-vi": 6, "generation-vii": 7, "generation-viii": 8,
+        "generation-ix": 9}
+
+
+def load(kind, ident):
+    with open(SRC / kind / str(ident) / "index.json", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def ids(kind):
+    return sorted(int(p.name) for p in (SRC / kind).iterdir() if p.name.isdigit())
+
+
+def url_id(url):
+    return int(url.rstrip("/").rsplit("/", 1)[1])
+
+
+def name_in(names, lang="fr", fallback=None):
+    by = {n["language"]["name"]: n["name"] for n in names}
+    return by.get(lang) or by.get("en") or fallback
+
+
+def dump(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def main():
+    # --- Petites tables de référence -------------------------------------
+    types = {}
+    for i in ids("type"):
+        t = load("type", i)
+        types[t["name"]] = name_in(t["names"], fallback=t["name"])
+
+    regions = {}
+    for i in ids("region"):
+        r = load("region", i)
+        regions[r["name"]] = name_in(r["names"], fallback=r["name"].capitalize())
+
+    version_groups = {}
+    for i in ids("version-group"):
+        vg = load("version-group", i)
+        version_groups[vg["name"]] = {
+            "id": vg["id"], "order": vg["order"], "gen": GENS[vg["generation"]["name"]],
+            "regions": [r["name"] for r in vg["regions"]],
+        }
+
+    versions = []
+    for i in ids("version"):
+        v = load("version", i)
+        vg = version_groups[v["version_group"]["name"]]
+        versions.append({
+            "id": v["id"], "key": v["name"], "name": name_in(v["names"], fallback=v["name"]),
+            "vg": v["version_group"]["name"], "gen": vg["gen"], "order": vg["order"],
+            "regions": vg["regions"],
+        })
+    versions.sort(key=lambda v: (v["order"], v["id"]))
+
+    items = {}
+    for i in ids("item"):
+        it = load("item", i)
+        items[it["name"]] = name_in(it["names"], fallback=it["name"])
+
+    methods = {}
+    for i in ids("encounter-method"):
+        m = load("encounter-method", i)
+        methods[m["name"]] = name_in(m["names"], fallback=m["name"])
+
+    conditions = {}
+    for i in ids("encounter-condition-value"):
+        c = load("encounter-condition-value", i)
+        conditions[c["name"]] = name_in(c["names"], fallback=c["name"])
+
+    # Lieux : id -> [nom fr, région, [ids des zones]]
+    locations = {}
+    for i in ids("location"):
+        loc = load("location", i)
+        locations[loc["id"]] = {
+            "name": name_in(loc["names"], fallback=loc["name"]),
+            "region": loc["region"]["name"] if loc["region"] else None,
+            "key": loc["name"],
+        }
+    areas = {}
+    for i in ids("location-area"):
+        a = load("location-area", i)
+        loc_id = url_id(a["location"]["url"])
+        # Le nom de zone traduit contient souvent le nom du lieu ; on garde le
+        # suffixe anglais (ex. « 1f ») quand il n'y a pas de traduction.
+        area_name = name_in(a["names"], fallback="")
+        loc_en = a["location"]["name"]
+        suffix = a["name"][len(loc_en):].strip("-") if a["name"].startswith(loc_en) else a["name"]
+        areas[a["id"]] = {"loc": loc_id, "sub": suffix.replace("-", " ").replace("area", "").strip(),
+                          "name": area_name}
+
+    # --- Espèces -----------------------------------------------------------
+    species_ids = ids("pokemon-species")
+    species_names = {}
+    species_index = []
+    species_cache = {}
+    for sid in species_ids:
+        s = load("pokemon-species", sid)
+        species_cache[sid] = s
+        species_names[s["name"]] = sid
+    used_moves = set()
+
+    def species_ref(ref):
+        return species_names.get(ref["name"]) if ref else None
+
+    def evo_details(d):
+        out = {"t": d["trigger"]["name"] if d.get("trigger") else None}
+        if d.get("version_group"):
+            out["vg"] = d["version_group"]["name"]
+        simple = ["min_level", "min_happiness", "min_beauty", "min_affection", "gender",
+                  "relative_physical_stats", "time_of_day", "needs_overworld_rain",
+                  "turn_upside_down", "min_steps", "min_move_count", "min_damage_taken",
+                  "needs_multiplayer"]
+        for k in simple:
+            if d.get(k) not in (None, "", False):
+                out[k] = d[k]
+        for k in ("item", "held_item"):
+            if d.get(k):
+                out[k] = items.get(d[k]["name"], d[k]["name"])
+        if d.get("known_move"):
+            out["known_move"] = url_id(d["known_move"]["url"]); used_moves.add(out["known_move"])
+        if d.get("used_move"):
+            out["used_move"] = url_id(d["used_move"]["url"]); used_moves.add(out["used_move"])
+        for k in ("known_move_type", "party_type"):
+            if d.get(k):
+                out[k] = types.get(d[k]["name"], d[k]["name"])
+        for k in ("party_species", "trade_species"):
+            if d.get(k):
+                out[k] = species_ref(d[k])
+        if d.get("location"):
+            out["location"] = url_id(d["location"]["url"])
+        if d.get("region"):
+            out["region"] = regions.get(d["region"]["name"], d["region"]["name"])
+        if d.get("evolved_pokemon_form"):
+            out["form"] = d["evolved_pokemon_form"]["name"]
+        return out
+
+    def evo_tree(node):
+        return {"s": species_ref(node["species"]),
+                "d": [evo_details(d) for d in node["evolution_details"]],
+                "to": [evo_tree(n) for n in node["evolves_to"]]}
+
+    chains = {}
+    version_locations = {}  # version -> lieux où au moins un Pokémon apparaît
+    for sid in species_ids:
+        s = species_cache[sid]
+        default = next(v for v in s["varieties"] if v["is_default"])
+        p = load("pokemon", url_id(default["pokemon"]["url"]))
+        gen = GENS[s["generation"]["name"]]
+        tps = [t["type"]["name"] for t in sorted(p["types"], key=lambda t: t["slot"])]
+        name_fr = name_in(s["names"], fallback=s["name"])
+        name_en = name_in(s["names"], "en", s["name"])
+        entry = [sid, name_fr, name_en, tps, gen]
+        species_index.append(entry)
+
+        # Attaques par niveau, par groupe de versions : {vg: [[niveau, id], ...]}
+        moves = {}
+        for m in p["moves"]:
+            mid = url_id(m["move"]["url"])
+            for d in m["version_group_details"]:
+                if d["move_learn_method"]["name"] != "level-up":
+                    continue
+                moves.setdefault(d["version_group"]["name"], []).append([d["level_learned_at"], mid])
+                used_moves.add(mid)
+        for vg in moves:
+            moves[vg].sort()
+        # Groupes de versions où l'espèce est présente (attaques connues) : sert
+        # au filtre « présents dans ce jeu » de la liste.
+        entry.append(sorted(version_groups[vg]["id"] for vg in moves))
+
+        # Rencontres : {version: [[zone, méthode, min, max, chance, [conditions]], ...]}
+        enc = {}
+        enc_path = SRC / "pokemon" / str(p["id"]) / "encounters" / "index.json"
+        if enc_path.exists():
+            for e in json.load(open(enc_path, encoding="utf-8")):
+                aid = url_id(e["location_area"]["url"])
+                for vd in e["version_details"]:
+                    merged = {}
+                    for ed in vd["encounter_details"]:
+                        conds = sorted(conditions.get(c["name"], c["name"]) for c in ed["condition_values"])
+                        key = (ed["method"]["name"], tuple(conds))
+                        cur = merged.get(key)
+                        if cur:
+                            cur[2] = min(cur[2], ed["min_level"]); cur[3] = max(cur[3], ed["max_level"])
+                            cur[4] += ed["chance"]
+                        else:
+                            merged[key] = [aid, ed["method"]["name"], ed["min_level"], ed["max_level"], ed["chance"], conds]
+                    enc.setdefault(vd["version"]["name"], []).extend(merged.values())
+                    version_locations.setdefault(vd["version"]["name"], set()).add(areas[aid]["loc"])
+
+        chain_id = url_id(s["evolution_chain"]["url"]) if s["evolution_chain"] else None
+        if chain_id and chain_id not in chains:
+            chains[chain_id] = evo_tree(load("evolution-chain", chain_id)["chain"])
+
+        flavor = [f for f in s["flavor_text_entries"] if f["language"]["name"] == "fr"]
+        genus = name_in([{"name": g["genus"], "language": g["language"]} for g in s["genera"]], fallback="")
+        dump(OUT / "pokemon" / f"{sid}.json", {
+            "id": sid, "name": name_fr, "en": name_en, "genus": genus, "gen": gen,
+            "types": tps, "height": p["height"], "weight": p["weight"],
+            "stats": [st["base_stat"] for st in p["stats"]],
+            "flavor": flavor[-1]["flavor_text"].replace("\n", " ").replace("\f", " ") if flavor else "",
+            "evo": chains.get(chain_id), "moves": moves, "enc": enc,
+        })
+
+    # --- Attaques utilisées ------------------------------------------------
+    moves_out = {}
+    for mid in sorted(used_moves):
+        m = load("move", mid)
+        moves_out[mid] = [name_in(m["names"], fallback=m["name"]), m["type"]["name"],
+                          m["power"], m["accuracy"], m["pp"],
+                          m["damage_class"]["name"] if m["damage_class"] else None]
+
+    # --- Lieux utilisés (+ tous les lieux de chaque région pour la carte) ---
+    dump(OUT / "index.json", {
+        "species": species_index, "types": types, "regions": regions, "versions": versions,
+        "versionGroups": {k: v["id"] for k, v in version_groups.items()},
+        "methods": methods,
+    })
+    dump(OUT / "moves.json", moves_out)
+    dump(OUT / "locations.json", {
+        "locations": {i: [l["name"], l["region"], l["key"]] for i, l in locations.items()},
+        "areas": {i: [a["loc"], a["sub"]] for i, a in areas.items()},
+        "byVersion": {v: sorted(l) for v, l in version_locations.items()},
+    })
+    print(f"{len(species_index)} espèces, {len(moves_out)} attaques, {len(locations)} lieux -> {OUT}")
+
+
+if __name__ == "__main__":
+    main()
