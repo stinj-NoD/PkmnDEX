@@ -83,3 +83,10 @@ Dans les réglages du dépôt, **Settings → Pages**, choisir « Deploy from a 
 - Les lieux de capture s'arrêtent à Épée/Bouclier ; Écarlate/Violet, Légendes Arceus et
   Légendes Z-A n'ont pas encore ces données dans PokeAPI.
 - Seule la forme par défaut de chaque espèce est affichée (pas les formes régionales ni Méga).
+
+## Design
+
+Design « Stinj », d'après le graffeur de la ROM perso : verts et crème de sa tenue, rose
+« bombe de peinture » et vert fluo, blocs façon autocollants, coulures sous l'en-tête. Les couleurs
+sont des variables en tête de `css/style.css`. Polices hébergées dans `assets/fonts/` :
+Permanent Marker (licence Apache 2.0) et Rubik (licence SIL OFL).

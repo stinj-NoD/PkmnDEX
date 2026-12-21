@@ -8,12 +8,13 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
-  <meta name="theme-color" content="#e3350d">
+  <meta name="theme-color" content="#08382a">
+  <link rel="preload" href="assets/fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#/"><img src="assets/icon.svg" alt="" width="28" height="28"> PkmnDEX <span id="net" class="net" hidden>hors ligne</span></a>
+    <a class="brand" href="#/"><img src="assets/icon.svg" alt="" width="30" height="30"><span class="tag">PkmnDEX</span> <span id="net" class="net" hidden>hors ligne</span></a>
     <label class="game-picker">
       <span>Jeu</span>
       <select id="game"></select>
@@ -25,6 +26,7 @@
     Données : <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokeAPI</a>.
     Pokémon et les noms associés sont des marques de Nintendo, Game Freak et The Pokémon Company.
     Site de fan non officiel.
+    <span class="sign"><img src="assets/stinj.png" alt="" width="64" height="64"> tagué par Stinj</span>
   </footer>
   <script src="js/app.js" type="module"></script>
 </body>
