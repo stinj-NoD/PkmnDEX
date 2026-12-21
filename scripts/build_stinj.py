@@ -154,6 +154,27 @@ HOENN_OVER = {"safari-zone": "hoenn-safari-zone", "battle-frontier": "hoenn-batt
               "underwater-128": "hoenn-route-128"}
 
 
+def route_subtitles():
+    """Deuxième ligne des panneaux des routes des îles (PANNEAUX de tools/ile/routes_iles.py,
+    lu sans exécuter le script) : MAPSEC -> « Port-Tudy – Locmaria »."""
+    import ast
+    path = ROM / "tools/ile/routes_iles.py"
+    if not path.exists():
+        return {}
+    for node in ast.parse(path.read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "PANNEAUX" for t in node.targets):
+            raw = ast.literal_eval(node.value)
+            out = {}
+            for sec, text in raw.items():
+                text = re.sub(r"\{UP_ARROW\}\s*(.*?)\s*\{DOWN_ARROW\}\s*(.*)", r"\1 – \2", text)
+                out[sec] = nice(text)
+            return out
+    return {}
+
+
+ROUTE_SUB = route_subtitles()
+
+
 def place_of(mapname):
     """Carte du jeu -> (région, clé du lieu, nom français, sous-zone)."""
     j = MAPJ[mapname]
@@ -164,6 +185,8 @@ def place_of(mapname):
         return region, f"stinj-groix-{part.lower().replace(' ', '-').replace('é', 'e')}", f"Groix : {part}", ""
     if region:
         name = nice(SECTIONS.get(sec, {}).get("name", sec[7:]))
+        if sec in ROUTE_SUB and ROUTE_SUB[sec].lower() != name.lower():
+            name = f"{name} · {ROUTE_SUB[sec]}"
         return region, "stinj-" + sec[7:].lower().replace("_", "-"), name, ""
     key = build_maps.key_for(sec[7:], "hoenn", HOENN_OVER)
     sub = ""
@@ -595,8 +618,10 @@ def apparition_rows(area_id):
         sp = species_of(a["espece_id"])
         sid = a["num"]
         method = METHODS.get(a["methode"], "stinj-static")
-        conds = [c for c in (sp[1] if sp else "", a["zone"], a["condition"], a["remarque"]) if c]
-        seen = set()
+        groix_zone = a["region"] == "Groix" and all(
+            z.strip().replace("Melite", "Mélite") in GROIX_PARTS.values() for z in a["zone"].split(",") if z.strip())
+        base = [c for c in (sp[1] if sp else "", "" if groix_zone else a["zone"], a["condition"], a["remarque"]) if c]
+        by_loc = {}
         for m in a["cartes"].split("|"):
             name = BYID.get(m)
             if not name:
@@ -605,11 +630,15 @@ def apparition_rows(area_id):
             if area is None:
                 continue
             loc = (area_id.locs["areas"][str(area)][0])
-            if loc in seen:
-                continue
-            seen.add(loc)
-            t = a["taux"]
-            chance = 100 if t is None else (round(t) if t >= 10 or t == int(t) else round(t, 1))
+            # Groix : les routes regroupent plusieurs secteurs ; on garde le nom du secteur de chaque carte.
+            part = GROIX_PARTS.get(name[len("Groix"):]) if groix_zone and name.startswith("Groix") else None
+            entry = by_loc.setdefault(loc, [area, []])
+            if part and part not in entry[1]:
+                entry[1].append(part)
+        t = a["taux"]
+        chance = 100 if t is None else (round(t) if t >= 10 or t == int(t) else round(t, 1))
+        for area, parts in by_loc.values():
+            conds = ([", ".join(parts)] if parts else []) + base
             rows[sid].append([area, method, a["niveau_min"] or 0, a["niveau_max"] or 0, chance, conds])
     return rows
 
@@ -787,7 +816,7 @@ def main():
     for (region, key), shapes in by_region.items():
         boxes = [[round(v, 1) for v in s] for t, s in shapes if t == "r"]
         pts = [s for t, s in shapes if t == "p"]
-        node = {"k": key, "t": "city" if len(boxes) == 1 and key.endswith(("tudy", "locmaria", "longyearbyen", "hilo"))
+        node = {"k": key, "t": "city" if key.endswith(("tudy", "locmaria", "longyearbyen", "hilo"))
                 else "route"}
         if boxes:
             node["c"] = boxes
