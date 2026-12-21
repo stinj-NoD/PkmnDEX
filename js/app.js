@@ -1,6 +1,8 @@
 // PkmnDEX : Pokédex statique. Toutes les données viennent de data/ (générées
 // depuis PokeAPI par scripts/build_data.py), les images du dépôt PokeAPI/sprites.
 
+import { panelSvg } from "./map.js";
+
 const SPRITE = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
 const ARTWORK = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
 
@@ -24,6 +26,8 @@ const gameSelect = document.getElementById("game");
 let DB = null; // index.json
 let MOVES = null; // moves.json (chargé à la demande)
 let LOCS = null; // locations.json (chargé à la demande)
+let LOCNAMES = null; // clé de lieu -> [id, nom]
+let MAPS = null; // région -> carte
 const pokemonCache = new Map();
 const listState = { q: "", gen: "", type: "", onlyGame: false };
 
@@ -117,7 +121,7 @@ function drawGrid() {
   document.getElementById("count").textContent = `${list.length} Pokémon`;
   document.getElementById("grid").innerHTML = list.map(([id, fr, , types]) => `
     <li><a class="card" href="#/pokemon/${id}">
-      <img src="${SPRITE(id)}" alt="" loading="lazy" width="96" height="96">
+      <img crossorigin="anonymous" src="${SPRITE(id)}" alt="" loading="lazy" width="96" height="96">
       <span class="num">#${pad(id)}</span>
       <span class="name">${esc(fr)}</span>
       <span class="types">${types.map(typeBadge).join("")}</span>
@@ -143,7 +147,7 @@ async function renderPokemon(id) {
     </nav>
     <article class="sheet">
       <header class="hero">
-        <img src="${ARTWORK(id)}" alt="${esc(p.name)}" width="220" height="220">
+        <img crossorigin="anonymous" src="${ARTWORK(id)}" alt="${esc(p.name)}" width="220" height="220" onerror="this.onerror=null;this.src='${SPRITE(id)}';this.classList.add('pixel')">
         <div>
           <p class="num">#${pad(id)} · Génération ${GEN_LABEL[p.gen]}</p>
           <h1>${esc(p.name)} <small>${esc(p.en)}</small></h1>
@@ -241,7 +245,7 @@ function evolutionHtml(p, version) {
     return `<li class="${absent ? "absent" : ""}">
       ${isRoot ? "" : `<div class="evo-cond">${absent || parentAbsent ? "Pas dans ce jeu" : (conds.length ? conds.map(describeEvolution).join("<br>ou ") : "Condition inconnue")}</div>`}
       <a class="evo-mon ${n.s === p.id ? "current" : ""}" href="#/pokemon/${n.s}">
-        <img src="${SPRITE(n.s)}" alt="" width="72" height="72" loading="lazy"><span>${esc(sp[1])}</span></a>
+        <img crossorigin="anonymous" src="${SPRITE(n.s)}" alt="" width="72" height="72" loading="lazy"><span>${esc(sp[1])}</span></a>
       ${children.length ? `<ul>${children.join("")}</ul>` : ""}
     </li>`;
   };
@@ -279,42 +283,40 @@ function encountersHtml(p, version) {
     <p class="muted small">Le pourcentage indique la probabilité de rencontre dans la zone pour la méthode indiquée.</p>`;
 }
 
-// Carte schématique : PokeAPI ne donne pas de coordonnées. On représente tous les
-// lieux de la région (villes, routes, autres lieux) et on allume ceux où le
-// Pokémon se trouve.
+// Cartes de région : on montre les cartes (et panneaux) du jeu choisi, plus toute
+// carte qui contient un lieu où le Pokémon se trouve.
 function mapHtml(locIds, version) {
-  const found = new Set(locIds.map(String));
-  const regions = new Set(version.regions);
-  for (const id of found) { const r = LOCS.locations[id]?.[1]; if (r) regions.add(r); }
-  const blocks = [...regions].map((region) => {
-    // Seulement les lieux où ce jeu a des rencontres connues (sinon toute la région).
-    const inGame = new Set((LOCS.byVersion[version.key] || []).map(String));
-    const locs = Object.entries(LOCS.locations).filter(([id, l]) => l[1] === region && (!inGame.size || inGame.has(id) || found.has(id)));
-    if (!locs.length) return "";
-    const kind = ([, l]) => /(^|-)(city|town|village)$/.test(l[2]) || /^(Bourg|Ville)/.test(l[0]) ? 0 : /route|sea-route/.test(l[2]) ? 1 : 2;
-    const routeNum = (l) => +(l[0].match(/\d+/)?.[0] || 999);
-    const groups = [[], [], []];
-    for (const e of locs) groups[kind(e)].push(e);
-    groups[1].sort((a, b) => routeNum(a[1]) - routeNum(b[1]));
-    groups[0].sort((a, b) => a[1][0].localeCompare(b[1][0], "fr"));
-    groups[2].sort((a, b) => (found.has(b[0]) - found.has(a[0])) || a[1][0].localeCompare(b[1][0], "fr"));
-    const tiles = (g, cls) => g.map(([id, l]) => `<button type="button" class="tile ${cls} ${found.has(id) ? "on" : ""}" data-loc="${id}" title="${esc(l[0])}" ${found.has(id) ? "" : "tabindex=-1"}>${esc(cls === "route" ? (l[0].match(/\d+/)?.[0] || l[0]) : l[0])}</button>`).join("");
-    const count = locs.filter(([id]) => found.has(id)).length;
-    return `<div class="map-region">
-      <h3>${esc(DB.regions[region] || region)} <span class="muted">· ${count} lieu${count > 1 ? "x" : ""}</span></h3>
-      ${groups[0].length ? `<div class="map-row"><span class="map-label">Villes</span><div class="tiles">${tiles(groups[0], "city")}</div></div>` : ""}
-      ${groups[1].length ? `<div class="map-row"><span class="map-label">Routes</span><div class="tiles">${tiles(groups[1], "route")}</div></div>` : ""}
-      ${groups[2].length ? `<div class="map-row"><span class="map-label">Lieux</span><div class="tiles">${tiles(groups[2], "place")}</div></div>` : ""}
-    </div>`;
-  }).join("");
-  return `<div class="map" aria-label="Carte schématique des lieux">${blocks}</div>`;
+  const found = new Set(locIds.map((id) => LOCS.locations[id]?.[2]).filter(Boolean));
+  const inGame = new Set((LOCS.byVersion[version.key] || []).map((id) => LOCS.locations[id]?.[2]));
+  const placed = new Set();
+  const panels = [];
+  const order = [...version.regions.filter((r) => MAPS[r]), ...Object.keys(MAPS).filter((r) => !version.regions.includes(r))];
+  for (const region of order) {
+    for (const panel of MAPS[region].panels) {
+      const keys = panel.nodes.map((n) => n.k);
+      keys.forEach((k) => found.has(k) && placed.add(k));
+      const hasFound = keys.some((k) => found.has(k));
+      const ofGame = version.regions.includes(region) && keys.some((k) => inGame.has(k));
+      if (hasFound || ofGame) panels.push(panel);
+    }
+  }
+  const off = [...found].filter((k) => !placed.has(k));
+  const offHtml = off.length ? `<p class="off-map"><span class="muted">Hors carte :</span> ${off.map((k) => {
+    const [id, name] = LOCNAMES.get(k);
+    return `<button type="button" class="chip" data-loc="${id}">${esc(name)}</button>`;
+  }).join(" ")}</p>` : "";
+  if (!panels.length) return offHtml;
+  return `<div class="maps">${panels.map((p) => panelSvg(p, LOCNAMES, found)).join("")}</div>
+    <p class="map-caption muted small" id="map-caption">Touchez un lieu de la carte pour voir son nom.</p>${offHtml}`;
 }
 
 function bindMap() {
-  app.querySelectorAll(".tile.on").forEach((t) => t.addEventListener("click", () => {
+  const caption = document.getElementById("map-caption");
+  app.querySelectorAll(".region-map .node, .off-map .chip").forEach((t) => t.addEventListener("click", () => {
+    if (caption && t.dataset.name) caption.textContent = t.dataset.name + (t.classList.contains("on") ? "" : " : pas de rencontre ici");
     const row = app.querySelector(`.enc-table tr[data-loc="${t.dataset.loc}"]`);
     if (!row) return;
-    app.querySelectorAll(".enc-table tr.hl, .tile.sel").forEach((e) => e.classList.remove("hl", "sel"));
+    app.querySelectorAll(".enc-table tr.hl, .node.sel").forEach((e) => e.classList.remove("hl", "sel"));
     row.classList.add("hl"); t.classList.add("sel");
     row.scrollIntoView({ behavior: "smooth", block: "center" });
   }));
@@ -336,7 +338,14 @@ function movesHtml(p, version) {
 
 // ---------------------------------------------------------------- routeur
 async function ensureMoves() { MOVES ??= await getJSON("data/moves.json"); }
-async function ensureLocations() { LOCS ??= await getJSON("data/locations.json"); }
+async function ensureLocations() {
+  if (LOCS) return;
+  LOCS = await getJSON("data/locations.json");
+  LOCNAMES = new Map(Object.entries(LOCS.locations).map(([id, l]) => [l[2], [id, l[0]]]));
+  const regions = await getJSON("data/maps/index.json");
+  const maps = await Promise.all(regions.map((r) => getJSON(`data/maps/${r}.json`)));
+  MAPS = Object.fromEntries(regions.map((r, i) => [r, maps[i]]));
+}
 
 async function route() {
   const m = location.hash.match(/^#\/pokemon\/(\d+)/);
@@ -345,14 +354,56 @@ async function route() {
     else renderList();
   } catch (e) {
     console.error(e);
-    app.innerHTML = `<p class="warn">Erreur de chargement : ${esc(e.message)}</p>`;
+    app.innerHTML = navigator.onLine
+      ? `<p class="warn">Erreur de chargement : ${esc(e.message)}</p>`
+      : `<p class="warn">Pas de connexion et cette fiche n'est pas encore enregistrée sur cet appareil. Utilisez « Tout télécharger » en bas de la liste quand vous êtes en ligne. <a href="#/">Retour à la liste</a></p>`;
   }
+}
+
+// ---------------------------------------------------------------- hors ligne
+function setupOffline() {
+  const net = document.getElementById("net");
+  const updateNet = () => { net.hidden = navigator.onLine; };
+  window.addEventListener("online", updateNet); window.addEventListener("offline", updateNet); updateNet();
+  const box = document.getElementById("offline");
+  if (!("serviceWorker" in navigator) || !("caches" in window)) return;
+  navigator.serviceWorker.register("sw.js").catch((e) => console.warn("Service worker :", e));
+  const done = localStorage.getItem("pkmndex.offline");
+  box.innerHTML = `<button type="button" id="dl">${done ? "Mettre à jour les données hors ligne" : "Tout télécharger pour l'utiliser sans internet"}</button>
+    <span id="dl-status" class="muted">${done ? `Tout le Pokédex est disponible hors ligne (téléchargé le ${new Date(+done).toLocaleDateString("fr-FR")}).` : "Les fiches déjà consultées restent disponibles hors ligne. Téléchargement complet : environ 15 Mo."}</span>`;
+  document.getElementById("dl").addEventListener("click", downloadAll);
+}
+
+async function downloadAll() {
+  const btn = document.getElementById("dl"), status = document.getElementById("dl-status");
+  btn.disabled = true;
+  const data = await caches.open("pkmndex-data"), img = await caches.open("pkmndex-img");
+  const ids = DB.species.map((s) => s[0]);
+  let n = 0, failed = 0;
+  const queue = [...ids];
+  const worker = async () => {
+    while (queue.length) {
+      const id = queue.shift();
+      try {
+        await data.add(`data/pokemon/${id}.json`);
+        const sprite = SPRITE(id);
+        if (!(await img.match(sprite))) await img.put(sprite, await fetch(sprite));
+      } catch { failed++; }
+      n++;
+      if (n % 10 === 0 || n === ids.length) status.textContent = `Téléchargement… ${n} / ${ids.length}`;
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, worker));
+  if (failed) status.textContent = `${failed} fiche(s) n'ont pas pu être téléchargées. Réessayez avec une meilleure connexion.`;
+  else { localStorage.setItem("pkmndex.offline", Date.now()); status.textContent = "Terminé : tout le Pokédex est disponible hors ligne."; }
+  btn.disabled = false;
 }
 
 async function init() {
   DB = await getJSON("data/index.json");
   DB.speciesById = new Map(DB.species.map((s) => [s[0], s]));
   fillGameSelect();
+  setupOffline();
   window.addEventListener("hashchange", route);
   route();
 }
