@@ -713,12 +713,19 @@ def main():
     dump(DATA / "machines.json", mach)
     # Attaques de la ROM absentes de moves.json (rangées sous d'autres jeux dans PokeAPI).
     moves_json = load(DATA / "moves.json")
+    move_desc = load(DATA / "move_desc.json")
     for mid in used_moves:
         if str(mid) not in moves_json:
             m = load(API / "move" / str(mid) / "index.json")
             moves_json[str(mid)] = [fr_name(m), m["type"]["name"], m["power"], m["accuracy"], m["pp"],
                                     m["damage_class"]["name"] if m["damage_class"] else None]
+        if str(mid) not in move_desc:
+            m = load(API / "move" / str(mid) / "index.json")
+            flavor = [f for f in m["flavor_text_entries"] if f["language"]["name"] == "fr"]
+            gen = "i ii iii iv v vi vii viii ix".split().index(m["generation"]["name"].split("-")[1]) + 1
+            move_desc[str(mid)] = [" ".join(flavor[-1]["flavor_text"].split()) if flavor else "", gen]
     dump(DATA / "moves.json", moves_json)
+    dump(DATA / "move_desc.json", move_desc)
 
     # Cartes des îles.
     geo = island_maps()

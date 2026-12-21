@@ -247,3 +247,21 @@ h2 { margin: 0 0 14px; font-family: var(--marker); font-weight: 400; font-size: 
 .move-tabs button span { font-size: .75rem; opacity: .7; }
 .move-tabs button[aria-selected="true"] { background: var(--g900); border-color: var(--g900); color: var(--cream); box-shadow: 3px 3px 0 var(--fluo); }
 .move-tabs button:disabled { opacity: .4; cursor: default; }
+
+/* Pages Attaque, Talent, Lieu */
+.page-head { padding: 18px; margin-bottom: 18px; }
+.page-head h1 { margin: 2px 0 6px; font-family: var(--marker); font-weight: 400; font-size: 2.3rem; color: var(--g900); }
+@media (prefers-color-scheme: dark) { .page-head h1 { color: var(--fluo); } }
+.page-head .types { justify-content: flex-start; align-items: center; }
+.badge.soft { background: var(--mint); color: var(--g900); }
+.page-game { display: flex; gap: 8px; align-items: center; font-weight: 700; margin: 6px 0 10px; }
+.page-game select { font: inherit; padding: 6px 10px; border-radius: 10px; border: 2px solid var(--g900); background: var(--panel); color: var(--ink); max-width: 70vw; }
+.sheet h3 { margin: 14px 0 6px; font-size: 1rem; }
+.mons { display: flex; flex-wrap: wrap; gap: 6px; }
+.mon { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px 2px 2px; border-radius: 999px; border: 2px solid var(--line);
+  text-decoration: none; color: var(--ink); font-weight: 600; font-size: .9rem; background: var(--panel); }
+.mon:hover { border-color: var(--spray); }
+.mon img { image-rendering: pixelated; }
+.mon small { color: var(--muted); font-weight: 500; }
+.place-table th { width: 1%; white-space: nowrap; }
+.moves td a, .enc-table th a, .abilities a { color: inherit; text-decoration-color: var(--spray); text-underline-offset: 3px; }
