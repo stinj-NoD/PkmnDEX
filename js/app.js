@@ -81,6 +81,9 @@ let COLL = (() => {
 const saveColl = () => localStorage.setItem(COLL_KEY, JSON.stringify(Object.fromEntries(
   Object.entries(COLL).filter(([, v]) => v.size).map(([k, v]) => [k, [...v].sort((a, b) => a - b)]))));
 const isCaught = (key, id) => !!COLL[key]?.has(id);
+// Jeu où l'on coche les Pokémon depuis la liste (choisi une fois, retenu).
+let collKey = localStorage.getItem("pkmndex.collGame") || "";
+const setCollKey = (k) => { collKey = k; localStorage.setItem("pkmndex.collGame", k); };
 function setCaught(key, id, on) {
   COLL[key] ??= new Set();
   if (on) COLL[key].add(id); else COLL[key].delete(id);
@@ -144,7 +147,7 @@ function renderList() {
   const update = () => {
     listState.q = $("q").value; listState.gen = $("gen").value;
     listState.type = $("type").value; listState.game = $("game").value;
-    if (listState.game) setGame(listState.game);
+    if (listState.game) { setGame(listState.game); setCollKey(listState.game); }
     drawGrid();
   };
   ["q", "gen", "type", "game"].forEach((id) => $(id).addEventListener("input", update));
@@ -153,8 +156,8 @@ function renderList() {
     const ball = e.target.closest(".ball");
     if (!ball) return;
     e.preventDefault();
-    const id = +ball.dataset.id, on = !isCaught(listState.game, id);
-    setCaught(listState.game, id, on);
+    const id = +ball.dataset.id, on = !isCaught(collKey, id);
+    setCaught(collKey, id, on);
     if (listState.own) drawGrid();
     else { ball.setAttribute("aria-pressed", on); ball.closest(".card").classList.toggle("caught", on); drawCollBar(); }
   });
@@ -165,26 +168,28 @@ function renderList() {
 // Barre de collection : progression dans le jeu filtré, filtre « il me manque », sauvegarde.
 function drawCollBar() {
   const box = document.getElementById("coll");
-  const v = listState.game && DB.versions.find((x) => x.key === listState.game);
-  box.hidden = !v;
-  if (!v) return;
+  if (!DB.versions.some((x) => x.key === collKey)) setCollKey(listState.game || currentKey);
+  const v = DB.versions.find((x) => x.key === collKey);
   const vgId = DB.versionGroups[movesVg(v)];
   const all = DB.species.filter((s) => s[5].includes(vgId));
   const got = all.filter((s) => isCaught(v.key, s[0])).length;
   const pct = all.length ? Math.round((got / all.length) * 100) : 0;
+  box.hidden = false;
   box.innerHTML = `
-    <div class="coll-head"><strong>Ma collection dans ${esc(v.name.replace(" (ROM perso)", ""))}</strong>
+    <div class="coll-head"><label><strong>Ma collection dans</strong> <select id="coll-game">${groupedVersions().map(([g, vs]) =>
+        `<optgroup label="${g}">${vs.map((x) => `<option value="${x.key}" ${x.key === v.key ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
       <span>${got} / ${all.length} attrapés (${pct} %)</span></div>
     <div class="progress"><span style="width:${pct}%"></span></div>
     <div class="coll-tools">
       <label>Afficher <select id="own">
         <option value="">tous</option><option value="missing">il me manque</option><option value="caught">déjà attrapés</option>
       </select></label>
-      <span class="muted small">Touchez la Poké Ball d'un Pokémon pour le marquer.</span>
+      <span class="muted small">Touchez la Poké Ball d'une carte pour cocher le Pokémon dans ce jeu.</span>
       <span class="coll-save"><button type="button" id="coll-export">Sauvegarder</button>
       <label class="button">Restaurer<input type="file" id="coll-import" accept="application/json,.json" hidden></label></span>
     </div>
     <p id="coll-msg" class="muted small" hidden></p>`;
+  document.getElementById("coll-game").addEventListener("change", (e) => { setCollKey(e.target.value); drawGrid(); });
   const own = document.getElementById("own");
   own.value = listState.own;
   own.addEventListener("input", () => { listState.own = own.value; drawGrid(); });
@@ -199,20 +204,22 @@ function drawGrid() {
   const filterGame = listState.game && DB.versions.find((v) => v.key === listState.game);
   const vgId = filterGame && DB.versionGroups[movesVg(filterGame)];
   const q = norm(listState.q.trim());
+  if (!DB.versions.some((x) => x.key === collKey)) setCollKey(listState.game || currentKey);
+  const collVg = DB.versionGroups[movesVg(DB.versions.find((x) => x.key === collKey))];
   const list = DB.species.filter(([id, fr, en, types, gen, vgs]) => {
     if (listState.gen && gen !== +listState.gen) return false;
     if (listState.type && !types.includes(listState.type)) return false;
     if (vgId && !vgs.includes(vgId)) return false;
-    if (vgId && listState.own && isCaught(listState.game, id) !== (listState.own === "caught")) return false;
+    if (listState.own && (!vgs.includes(collVg) || isCaught(collKey, id) !== (listState.own === "caught"))) return false;
     if (q && !(norm(fr).includes(q) || norm(en).includes(q) || String(id) === q.replace(/^#?0*/, ""))) return false;
     return true;
   });
   document.getElementById("count").textContent = `${list.length} Pokémon`;
   drawCollBar();
-  const key = filterGame && listState.game;
-  document.getElementById("grid").innerHTML = list.map(([id, fr, , types]) => `
+  const key = collKey;
+  document.getElementById("grid").innerHTML = list.map(([id, fr, , types, , vgs]) => `
     <li><a class="card${key && isCaught(key, id) ? " caught" : ""}" href="#/pokemon/${id}">
-      ${key ? `<button type="button" class="ball" data-id="${id}" aria-pressed="${isCaught(key, id)}" aria-label="Attrapé dans ce jeu"></button>` : ""}
+      ${vgs.includes(collVg) ? `<button type="button" class="ball" data-id="${id}" aria-pressed="${isCaught(key, id)}" aria-label="Attrapé dans ce jeu" title="Attrapé dans ce jeu"></button>` : ""}
       <img crossorigin="anonymous" src="${SPRITE(id)}" alt="" loading="lazy" width="96" height="96">
       <span class="num">#${pad(id)}</span>
       <span class="name">${esc(fr)}</span>
@@ -242,6 +249,7 @@ async function renderPokemon(id) {
         <div class="art">
           <img id="artwork" crossorigin="anonymous" src="${ARTWORK(id)}" alt="${esc(p.name)}" width="220" height="220">
           <p class="art-tools">
+            <button type="button" id="coll-btn" aria-expanded="false" title="Cocher les jeux où je l'ai attrapé">◓ Collection <span id="coll-n"></span></button>
             <button type="button" id="shiny" aria-pressed="false" title="Voir la version chromatique">✨ Chromatique</button>
             ${p.cry?.[0] || p.cry?.[1] ? `<button type="button" id="cry" title="Écouter le cri">🔊 Cri</button>` : ""}
           </p>
@@ -255,6 +263,7 @@ async function renderPokemon(id) {
           <p class="flavor">${esc(p.flavor)}</p>
         </div>
         <div class="stats">${statsHtml(p.stats)}</div>
+        <div id="coll-panel" class="coll-panel" hidden></div>
       </header>
       <section class="games"><h2>Jeux</h2>${gamesHtml(p, sp)}</section>
       <div id="per-game"></div>
@@ -272,7 +281,38 @@ async function renderPokemon(id) {
   });
   pick(currentKey);
   bindArt(p);
+  bindCollPanel(p, sp);
   window.scrollTo(0, 0);
+}
+
+// Panneau « Collection » de la fiche : un bouton par jeu où le Pokémon existe.
+function bindCollPanel(p, sp) {
+  const btn = document.getElementById("coll-btn"), panel = document.getElementById("coll-panel");
+  const groups = groupedVersions((v) => inGame(sp, v));
+  const count = () => {
+    const n = groups.flatMap(([, vs]) => vs).filter((v) => isCaught(v.key, p.id)).length;
+    document.getElementById("coll-n").textContent = n ? `✓ ${n}` : "";
+    btn.classList.toggle("on", n > 0);
+  };
+  panel.innerHTML = `<p class="small"><strong>Je l'ai attrapé dans :</strong></p>
+    <div class="coll-games">${groups.map(([g, vs]) => vs.map((v) =>
+      `<button type="button" data-game="${v.key}" aria-pressed="${isCaught(v.key, p.id)}">${esc(v.name.replace(" (ROM perso)", ""))}</button>`).join("")).join("")}</div>`;
+  panel.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-game]");
+    if (!b) return;
+    const on = b.getAttribute("aria-pressed") !== "true";
+    setCaught(b.dataset.game, p.id, on);
+    b.setAttribute("aria-pressed", on);
+    document.querySelector(`.game-chip[data-game="${b.dataset.game}"]`)?.classList.toggle("caught", on);
+    const own = document.getElementById("own-mon");
+    if (own && b.dataset.game === currentKey) own.checked = on;
+    count();
+  });
+  btn.addEventListener("click", () => {
+    panel.hidden = !panel.hidden;
+    btn.setAttribute("aria-expanded", !panel.hidden);
+  });
+  count();
 }
 
 // Illustration normale / chromatique, et cri.
@@ -335,6 +375,11 @@ function drawPerGame(p) {
   document.getElementById("own-mon").addEventListener("change", (e) => {
     setCaught(version.key, p.id, e.target.checked);
     document.querySelector(`.game-chip[data-game="${version.key}"]`)?.classList.toggle("caught", e.target.checked);
+    const pb = document.querySelector(`#coll-panel button[data-game="${version.key}"]`);
+    if (pb) { pb.setAttribute("aria-pressed", e.target.checked); }
+    const n = document.querySelectorAll('#coll-panel button[aria-pressed="true"]').length;
+    document.getElementById("coll-n").textContent = n ? `✓ ${n}` : "";
+    document.getElementById("coll-btn").classList.toggle("on", n > 0);
   });
   bindMap();
 }

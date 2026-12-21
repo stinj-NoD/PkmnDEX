@@ -278,3 +278,17 @@ h2 { margin: 0 0 14px; font-family: var(--marker); font-weight: 400; font-size: 
 .form-card abbr { text-decoration: none; color: var(--muted); }
 @media (prefers-color-scheme: dark) { .form-card .ok { color: var(--fluo); } }
 @media (max-width: 600px) { .forms { grid-template-columns: 1fr; } .form-card img { width: 72px; height: 72px; } }
+
+/* Collection depuis la fiche */
+.coll-panel { grid-column: 1 / -1; border-top: 2px dashed var(--g300); padding-top: 10px; }
+.coll-panel p { margin: 0 0 6px; }
+.coll-games { display: flex; flex-wrap: wrap; gap: 6px; }
+.coll-games button { font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 10px; border-radius: 999px;
+  border: 2px solid var(--g300); background: var(--panel); color: var(--ink); }
+.coll-games button[aria-pressed="true"] { background: var(--spray); border-color: var(--spray); color: #fff; }
+.coll-games button[aria-pressed="true"]::before { content: "✓ "; }
+.art-tools #coll-btn.on { border-color: var(--spray); color: var(--spray); }
+.coll-head label { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.coll-head select { font: inherit; padding: 4px 8px; border-radius: 8px; border: 2px solid var(--g900); background: var(--panel); color: var(--ink); max-width: 100%; }
+.coll-head > label { min-width: 0; max-width: 100%; }
+@media (max-width: 600px) { .coll-head > label { flex: 1 1 100%; } .coll-head select { width: 100%; } }
