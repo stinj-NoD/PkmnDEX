@@ -2,14 +2,14 @@
 // - Fichiers du site et données : « stale-while-revalidate » (réponse immédiate
 //   depuis le cache, mise à jour en arrière-plan quand le réseau est là).
 // - Images (dépôt PokeAPI/sprites) : cache d'abord.
-const SHELL_CACHE = "pkmndex-shell-v14";
+const SHELL_CACHE = "pkmndex-shell-v17";
 const DATA_CACHE = "pkmndex-data";
 const IMG_CACHE = "pkmndex-img";
 const SHELL = [
   "./", "index.html", "css/style.css", "js/app.js", "js/map.js", "assets/icon.svg",
   "assets/icon-192.png", "assets/icon-512.png", "manifest.webmanifest", "assets/stinj.png",
   "assets/fonts/permanent-marker.woff2", "assets/fonts/rubik-latin.woff2", "assets/fonts/rubik-latin-ext.woff2",
-  "data/index.json", "data/moves.json", "data/abilities.json", "data/locations.json", "data/maps/index.json",
+  "data/index.json", "data/moves.json", "data/abilities.json", "data/machines.json", "data/move_desc.json", "data/ability_users.json", "data/locations.json", "data/maps/index.json",
 ];
 
 self.addEventListener("install", (event) => {
@@ -57,7 +57,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin === location.origin) {
-    const cacheName = url.pathname.includes("/data/pokemon/") ? DATA_CACHE : SHELL_CACHE;
+    const cacheName = /\/data\/(pokemon|learn|places)\//.test(url.pathname) ? DATA_CACHE : SHELL_CACHE;
     event.respondWith(staleWhileRevalidate(request, cacheName));
   } else if (url.hostname === "raw.githubusercontent.com") {
     event.respondWith(cacheFirst(request));

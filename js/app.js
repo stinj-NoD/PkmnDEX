@@ -32,6 +32,7 @@ let LOCS = null; // locations.json (chargé à la demande)
 let LOCNAMES = null; // clé de lieu -> [id, nom]
 let MAPS = null; // région -> carte
 let ABILITIES = null; // abilities.json : id -> [nom, description]
+let MACHINES = null; // machines.json : jeu -> {attaque: "CT01"}
 const pokemonCache = new Map();
 const listState = { q: "", gen: "", type: "", game: "", own: "" };
 let currentKey = localStorage.getItem("pkmndex.game") || "emeraude-stinj";
@@ -224,7 +225,7 @@ async function renderPokemon(id) {
   const sp = species(id);
   if (!sp) { app.innerHTML = `<p>Pokémon introuvable. <a href="#/">Retour à la liste</a></p>`; return; }
   app.innerHTML = `<p class="loading">Chargement de ${esc(sp[1])}…</p>`;
-  const [p] = await Promise.all([loadPokemon(id), ensureMoves(), ensureLocations(), ensureAbilities()]);
+  const [p] = await Promise.all([loadPokemon(id), ensureMoves(), ensureLocations(), ensureAbilities(), ensureMachines()]);
   document.title = `${p.name} · PkmnDEX`;
   const prev = species(id - 1), next = species(id + 1);
   // Jeu affiché : le dernier choisi s'il contient ce Pokémon, sinon la ROM perso (qui les a tous).
@@ -323,12 +324,14 @@ function drawPerGame(p) {
   document.getElementById("per-game").innerHTML = `
     <p class="game-banner">Informations pour <strong>Pokémon ${esc(version.name)}</strong>
       <label class="own"><input type="checkbox" id="own-mon" ${isCaught(version.key, p.id) ? "checked" : ""}> Je l'ai attrapé dans ce jeu</label></p>
+    ${p.forms?.length ? `<section><h2>Formes</h2>${formsHtml(p, version)}</section>` : ""}
     <section><h2>Faiblesses et résistances</h2>${matchupHtml(p, version)}</section>
     <section><h2>Talents</h2>${abilitiesHtml(p, version)}</section>
     <section><h2>Évolutions</h2>${evolutionHtml(p, version)}</section>
     <section><h2>Où le capturer</h2>${encountersHtml(p, version)}</section>
     <section><h2>Capture et élevage</h2>${breedingHtml(p, version)}</section>
-    <section><h2>Attaques apprises par niveau</h2>${movesHtml(p, version)}</section>`;
+    <section><h2>Attaques</h2>${movesHtml(p, version)}</section>`;
+  bindMoveTabs();
   document.getElementById("own-mon").addEventListener("change", (e) => {
     setCaught(version.key, p.id, e.target.checked);
     document.querySelector(`.game-chip[data-game="${version.key}"]`)?.classList.toggle("caught", e.target.checked);
@@ -360,13 +363,47 @@ function matchupHtml(p, version) {
     <p class="muted small">Dégâts reçus des attaques de chaque type (sans tenir compte des talents).</p>`;
 }
 
+// Multiplicateurs de dégâts reçus pour une liste de types.
+function weaknesses(types, gen) {
+  const chart = DB.typeCharts[gen] || DB.typeCharts[9];
+  const mult = {};
+  for (const atk of Object.keys(chart)) mult[atk] = types.filter((t) => chart[t]).reduce((m, def) => m * (chart[atk][def] ?? 1), 1);
+  return mult;
+}
+
+const FORM_KIND = { mega: "Méga-Évolution", primal: "Primo-Résurgence", gmax: "Gigamax", alola: "Forme d'Alola",
+  galar: "Forme de Galar", hisui: "Forme de Hisui", paldea: "Forme de Paldea", other: "Autre forme" };
+function formsHtml(p, version) {
+  const here = (f) => f.vgs.includes(version.vg) || f.vgs.includes(movesVg(version));
+  const forms = [...p.forms].sort((a, b) => here(b) - here(a));
+  return `<div class="forms">${forms.map((f) => {
+    const mult = weaknesses(f.types, version.custom ? 9 : version.gen);
+    const weak = Object.keys(mult).filter((t) => mult[t] >= 2).sort((a, b) => mult[b] - mult[a]);
+    const total = f.stats.reduce((a, b) => a + b, 0);
+    const diff = total - p.stats.reduce((a, b) => a + b, 0);
+    return `<article class="form-card${here(f) ? "" : " absent"}">
+      <img crossorigin="anonymous" src="${ARTWORK(f.id)}" alt="" width="96" height="96" loading="lazy"
+        onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${f.id}.png';this.classList.add('pixel')">
+      <div>
+        <p class="num">${FORM_KIND[f.kind]} · ${here(f) ? '<strong class="ok">dans ce jeu</strong>' : "pas dans ce jeu"}</p>
+        <h3>${esc(f.name)}</h3>
+        <p class="types">${f.types.map(typeBadge).join("")}</p>
+        <p class="small">Statistiques : ${f.stats.map((v, i) => `<abbr title="${STAT_LABELS[i]}">${["PV", "Att", "Déf", "AtS", "DéS", "Vit"][i]}</abbr> ${v}`).join(" · ")}
+          · <strong>Total ${total}</strong>${diff ? ` (${diff > 0 ? "+" : ""}${diff})` : ""}</p>
+        ${f.abil.length ? `<p class="small">Talents : ${f.abil.map(([id, h]) => `<a href="#/talent/${id}">${esc(ABILITIES[id]?.[0] || "?")}</a>${h ? " (caché)" : ""}`).join(", ")}</p>` : ""}
+        ${weak.length ? `<p class="small">Faible face à : ${weak.map((t) => `${typeBadge(t)}${mult[t] === 4 ? "<small>×4</small>" : ""}`).join(" ")}</p>` : ""}
+      </div>
+    </article>`;
+  }).join("")}</div>`;
+}
+
 function abilitiesHtml(p, version) {
   if (version.gen < 3) return `<p class="muted">Les talents n'existent pas encore dans ce jeu (ils arrivent en 3<sup>e</sup> génération).</p>`;
   const list = abilitiesIn(p, version).filter(([, hidden]) => !hidden || version.gen >= 5);
   if (!list.length) return `<p class="muted">Aucun talent connu.</p>`;
   return `<ul class="abilities">${list.map(([id, hidden]) => {
     const [name, desc] = ABILITIES[id] || ["?", ""];
-    return `<li><strong>${esc(name)}</strong>${hidden ? ' <span class="badge">Talent caché</span>' : ""}<br><span class="muted">${esc(desc)}</span></li>`;
+    return `<li><a href="#/talent/${id}"><strong>${esc(name)}</strong></a>${hidden ? ' <span class="badge">Talent caché</span>' : ""}<br><span class="muted">${esc(desc)}</span></li>`;
   }).join("")}</ul>`;
 }
 
@@ -501,7 +538,7 @@ function encountersHtml(p, version) {
   }
   const rows = [...byLoc].map(([locId, entries]) => {
     const loc = LOCS.locations[locId];
-    return `<tr data-loc="${locId}"><th>${esc(loc?.[0] || "?")}</th><td><ul class="enc">${entries.map((e) => `
+    return `<tr data-loc="${locId}"><th><a href="#/lieu/${locId}">${esc(loc?.[0] || "?")}</a></th><td><ul class="enc">${entries.map((e) => `
       <li>${e.sub ? `<span class="sub">${esc(e.sub.toUpperCase())}</span> ` : ""}${esc(DB.methods[e.method] || e.method)}
         ${e.min ? `· niv. ${e.min === e.max ? e.min : `${e.min}–${e.max}`}` : ""}${e.chance && e.chance < 100 ? ` · ${String(e.chance).replace(".", ",")} %` : ""}
         ${e.conds.length ? `<span class="muted">(${e.conds.map(esc).join(", ")})</span>` : ""}</li>`).join("")}</ul></td></tr>`;
@@ -567,7 +604,7 @@ function bindMap() {
   const caption = document.getElementById("map-caption");
   app.querySelectorAll(".region-map .hit, .region-map .mark, .off-map .chip").forEach((t) => t.addEventListener("click", () => {
     const here = app.querySelector(`.enc-table tr[data-loc="${t.dataset.loc}"]`);
-    if (caption && t.dataset.name) caption.textContent = t.dataset.name + (here ? "" : " : pas de rencontre ici");
+    if (caption && t.dataset.name) caption.innerHTML = `<a href="#/lieu/${t.dataset.loc}">${esc(t.dataset.name)}</a>${here ? "" : " : pas de rencontre ici"}`;
     const row = app.querySelector(`.enc-table tr[data-loc="${t.dataset.loc}"]`);
     if (!row) return;
     app.querySelectorAll(".enc-table tr.hl, .mark.sel").forEach((e) => e.classList.remove("hl", "sel"));
@@ -577,22 +614,55 @@ function bindMap() {
 }
 
 // ---------------------------------------------------------------- attaques
+const moveCells = (id) => {
+  const m = MOVES[id] || [`#${id}`];
+  return `<td><a href="#/attaque/${id}">${esc(m[0])}</a></td><td>${m[1] ? typeBadge(m[1]) : ""}</td>
+    <td>${esc(DAMAGE_CLASS[m[5]] || "")}</td><td>${m[2] ?? "—"}</td><td>${m[3] ?? "—"}</td><td>${m[4] ?? "—"}</td>`;
+};
+const MOVE_HEAD = "<th>Attaque</th><th>Type</th><th>Catégorie</th><th>Puiss.</th><th>Préc.</th><th>PP</th>";
+const byName = (a, b) => (MOVES[a]?.[0] || "").localeCompare(MOVES[b]?.[0] || "", "fr");
+
+// Attaques du jeu : par niveau, CT/CS, reproduction et tuteur (onglets).
 function movesHtml(p, version) {
-  const vg = movesVg(version);
-  const list = p.moves[vg];
-  if (!list) return `<p class="muted">${esc(p.name)} n'apprend aucune attaque par niveau dans ce jeu (absent du jeu ou donnée manquante).</p>`;
-  return `<table class="moves"><thead><tr><th>Niv.</th><th>Attaque</th><th>Type</th><th>Catégorie</th><th>Puiss.</th><th>Préc.</th><th>PP</th></tr></thead><tbody>
-    ${list.map(([lvl, id]) => {
-      const m = MOVES[id] || [`#${id}`];
-      return `<tr><td>${lvl === 0 ? "Évol." : lvl === 1 ? "Départ" : lvl}</td><td>${esc(m[0])}</td><td>${m[1] ? typeBadge(m[1]) : ""}</td>
-        <td>${esc(DAMAGE_CLASS[m[5]] || "")}</td><td>${m[2] ?? "—"}</td><td>${m[3] ?? "—"}</td><td>${m[4] ?? "—"}</td></tr>`;
-    }).join("")}</tbody></table>
-    <p class="muted small">« Départ » : attaque connue dès le niveau 1. « Évol. » : apprise au moment de l'évolution.</p>`;
+  const pick = (field) => field[version.vg] || field[movesVg(version)] || [];
+  const level = p.moves[movesVg(version)] || p.moves[version.vg] || [];
+  const mach = MACHINES[version.vg] || MACHINES[movesVg(version)] || {};
+  const num = (id) => mach[id] || "";
+  const rank = (id) => { const n = num(id); return n ? `${{ CT: 1, DT: 2, CS: 3 }[n.slice(0, 2)] || 4}${n.slice(2).padStart(3, "0")}` : "9"; };
+  const tm = [...pick(p.tm || {})].sort((a, b) => rank(a).localeCompare(rank(b)) || byName(a, b));
+  const egg = [...pick(p.egg || {})].sort(byName), tutor = [...pick(p.tutor || {})].sort(byName);
+  const tabs = [
+    ["level", "Par niveau", level.length, () => `<table class="moves"><thead><tr><th>Niv.</th>${MOVE_HEAD}</tr></thead><tbody>
+      ${level.map(([lvl, id]) => `<tr><td>${lvl === 0 ? "Évol." : lvl === 1 ? "Départ" : lvl}</td>${moveCells(id)}</tr>`).join("")}</tbody></table>
+      <p class="muted small">« Départ » : attaque connue dès le niveau 1. « Évol. » : apprise au moment de l'évolution.</p>`],
+    ["tm", "CT / CS", tm.length, () => `<table class="moves"><thead><tr><th>N°</th>${MOVE_HEAD}</tr></thead><tbody>
+      ${tm.map((id) => `<tr><td>${esc(num(id)) || "—"}</td>${moveCells(id)}</tr>`).join("")}</tbody></table>`],
+    ["egg", "Reproduction", egg.length, () => `<table class="moves"><thead><tr>${MOVE_HEAD}</tr></thead><tbody>
+      ${egg.map((id) => `<tr>${moveCells(id)}</tr>`).join("")}</tbody></table>
+      <p class="muted small">Attaques Œuf : transmises par un parent qui les connaît (à la Pension).</p>`],
+    ["tutor", "Tuteur", tutor.length, () => `<table class="moves"><thead><tr>${MOVE_HEAD}</tr></thead><tbody>
+      ${tutor.map((id) => `<tr>${moveCells(id)}</tr>`).join("")}</tbody></table>
+      <p class="muted small">Attaques enseignées par un Donneur de Capacités.</p>`],
+  ];
+  if (!tabs.some(([, , n]) => n)) return `<p class="muted">Aucune attaque connue pour ${esc(p.name)} dans ce jeu (absent du jeu ou donnée manquante).</p>`;
+  const first = tabs.find(([, , n]) => n)[0];
+  return `<div class="move-tabs" role="tablist">${tabs.map(([k, label, n]) =>
+      `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === first}" ${n ? "" : "disabled"}>${label} <span>${n}</span></button>`).join("")}</div>
+    ${tabs.map(([k, , n, html]) => `<div class="move-panel" data-panel="${k}" ${k === first ? "" : "hidden"}>${n ? html() : ""}</div>`).join("")}`;
+}
+
+function bindMoveTabs() {
+  const tabs = document.querySelectorAll(".move-tabs button");
+  for (const t of tabs) t.addEventListener("click", () => {
+    for (const b of tabs) b.setAttribute("aria-selected", b === t);
+    for (const panel of document.querySelectorAll(".move-panel")) panel.hidden = panel.dataset.panel !== t.dataset.tab;
+  });
 }
 
 // ---------------------------------------------------------------- routeur
 async function ensureMoves() { MOVES ??= await getJSON("data/moves.json"); }
 async function ensureAbilities() { ABILITIES ??= await getJSON("data/abilities.json"); }
+async function ensureMachines() { MACHINES ??= await getJSON("data/machines.json"); }
 async function ensureLocations() {
   if (LOCS) return;
   LOCS = await getJSON("data/locations.json");
@@ -603,16 +673,134 @@ async function ensureLocations() {
 }
 
 async function route() {
-  const m = location.hash.match(/^#\/pokemon\/(\d+)/);
+  const m = location.hash.match(/^#\/(pokemon|attaque|talent|lieu)\/(\d+)/);
   try {
-    if (m) await renderPokemon(+m[1]);
-    else renderList();
+    if (!m) renderList();
+    else await { pokemon: renderPokemon, attaque: renderMove, talent: renderAbility, lieu: renderPlace }[m[1]](+m[2]);
   } catch (e) {
     console.error(e);
     app.innerHTML = navigator.onLine
       ? `<p class="warn">Erreur de chargement : ${esc(e.message)}</p>`
       : `<p class="warn">Pas de connexion et cette fiche n'est pas encore enregistrée sur cet appareil. Utilisez « Tout télécharger » en bas de la liste quand vous êtes en ligne. <a href="#/">Retour à la liste</a></p>`;
   }
+}
+
+// ---------------------------------------------------------------- pages Attaque, Talent, Lieu
+const monLink = (id, extra = "") => {
+  const sp = species(id);
+  return `<a class="mon" href="#/pokemon/${id}"><img crossorigin="anonymous" src="${SPRITE(id)}" alt="" width="48" height="48" loading="lazy"><span>${esc(sp?.[1] || `#${id}`)}</span>${extra}</a>`;
+};
+function gameSelectHtml(versions, label = "Jeu") {
+  const groups = groupedVersions((v) => versions.includes(v));
+  return `<label class="page-game">${label} <select id="page-game">${groups.map(([g, vs]) =>
+    `<optgroup label="${g}">${vs.map((v) => `<option value="${v.key}" ${v.key === currentKey ? "selected" : ""}>${esc(v.name)}</option>`).join("")}</optgroup>`).join("")}</select></label>`;
+}
+function bindPageGame(redraw) {
+  const sel = document.getElementById("page-game");
+  sel?.addEventListener("change", () => { setGame(sel.value); redraw(); });
+}
+const backNav = `<nav class="pager"><span></span><a href="#/">Liste</a><span></span></nav>`;
+
+async function renderMove(id) {
+  await Promise.all([ensureMoves(), ensureMachines()]);
+  const DESC = await getJSON("data/move_desc.json");
+  const m = MOVES[id];
+  if (!m) { app.innerHTML = `<p>Attaque introuvable. <a href="#/">Retour à la liste</a></p>`; return; }
+  const [name, type, power, acc, pp, cls] = m;
+  const [desc, gen] = DESC[id] || ["", 0];
+  document.title = `${name} · PkmnDEX`;
+  const versions = visibleVersions().filter((v) => v.gen >= gen);
+  if (!versions.some((v) => v.key === currentKey)) setGame((versions.find((v) => v.custom) || versions[0]).key);
+  app.innerHTML = `${backNav}
+    <article class="sheet">
+      <header class="page-head sticker">
+        <p class="num">Attaque${gen ? ` · Génération ${GEN_LABEL[gen]}` : ""}</p>
+        <h1>${esc(name)}</h1>
+        <p class="types">${type ? typeBadge(type) : ""} <span class="badge soft">${esc(DAMAGE_CLASS[cls] || "")}</span></p>
+        <p>Puissance <strong>${power ?? "—"}</strong> · Précision <strong>${acc ?? "—"}</strong> · PP <strong>${pp ?? "—"}</strong></p>
+        ${desc ? `<p class="flavor">${esc(desc)}</p>` : ""}
+      </header>
+      <section><h2>Pokémon qui l'apprennent</h2>${gameSelectHtml(versions)}<div id="learners"><p class="loading">Chargement…</p></div></section>
+    </article>`;
+  const draw = async () => {
+    const v = currentVersion();
+    const box = document.getElementById("learners");
+    let data = {};
+    try { data = await getJSON(`data/learn/${movesVg(v)}.json`); } catch { /* jeu sans données */ }
+    const rows = data[id] || [];
+    const mach = (MACHINES[v.vg] || MACHINES[movesVg(v)] || {})[id];
+    const groups = [[0, "Par niveau"], [1, mach ? `Par ${mach}` : "Par CT / CS"], [2, "Par reproduction"], [3, "Par tuteur"]]
+      .map(([code, label]) => [label, rows.filter((r) => r[1] === code)]).filter(([, rs]) => rs.length);
+    box.innerHTML = groups.length ? groups.map(([label, rs]) => `<h3>${label} <span class="muted">(${new Set(rs.map((r) => r[0])).size})</span></h3>
+      <div class="mons">${[...new Map(rs.map((r) => [r[0], r])).values()].map(([pid, code, lvl]) =>
+        monLink(pid, code === 0 ? `<small>${lvl === 0 ? "Évol." : lvl === 1 ? "Départ" : `Niv. ${lvl}`}</small>` : "")).join("")}</div>`).join("")
+      : `<p class="muted">Aucun Pokémon n'apprend cette attaque dans ${esc(v.name)}.</p>`;
+  };
+  bindPageGame(draw);
+  await draw();
+  window.scrollTo(0, 0);
+}
+
+async function renderAbility(id) {
+  await ensureAbilities();
+  const USERS = await getJSON("data/ability_users.json");
+  const a = ABILITIES[id];
+  if (!a) { app.innerHTML = `<p>Talent introuvable. <a href="#/">Retour à la liste</a></p>`; return; }
+  document.title = `${a[0]} · PkmnDEX`;
+  const users = USERS[id] || [];
+  const normal = users.filter(([, h]) => !h), hidden = users.filter(([, h]) => h);
+  app.innerHTML = `${backNav}
+    <article class="sheet">
+      <header class="page-head sticker">
+        <p class="num">Talent</p>
+        <h1>${esc(a[0])}</h1>
+        <p class="flavor">${esc(a[1])}</p>
+      </header>
+      <section><h2>Pokémon avec ce talent</h2>
+        ${normal.length ? `<h3>Talent normal <span class="muted">(${normal.length})</span></h3><div class="mons">${normal.map(([pid]) => monLink(pid)).join("")}</div>` : ""}
+        ${hidden.length ? `<h3>Talent caché <span class="muted">(${hidden.length})</span></h3><div class="mons">${hidden.map(([pid]) => monLink(pid)).join("")}</div>` : ""}
+        ${users.length ? "" : `<p class="muted">Aucun Pokémon (forme de base) n'a ce talent.</p>`}
+        <p class="muted small">Talents actuels des formes de base ; le talent caché existe depuis la 5<sup>e</sup> génération.</p>
+      </section>
+    </article>`;
+  window.scrollTo(0, 0);
+}
+
+async function renderPlace(id) {
+  await ensureLocations();
+  const loc = LOCS.locations[id];
+  if (!loc) { app.innerHTML = `<p>Lieu introuvable. <a href="#/">Retour à la liste</a></p>`; return; }
+  document.title = `${loc[0]} · PkmnDEX`;
+  const versions = visibleVersions().filter((v) => (LOCS.byVersion[v.key] || []).includes(+id));
+  if (versions.length && !versions.some((v) => v.key === currentKey)) setGame((versions.find((v) => v.custom) || versions[0]).key);
+  app.innerHTML = `${backNav}
+    <article class="sheet">
+      <header class="page-head sticker">
+        <p class="num">Lieu${loc[1] ? ` · ${esc(DB.regions[loc[1]] || loc[1])}` : ""}</p>
+        <h1>${esc(loc[0])}</h1>
+      </header>
+      ${versions.length ? `<section><h2>Pokémon sauvages</h2>${gameSelectHtml(versions)}<div id="place"></div></section>`
+        : `<p class="muted">Aucune rencontre connue dans ce lieu.</p>`}
+    </article>`;
+  if (!versions.length) return;
+  const draw = async () => {
+    const v = currentVersion();
+    const rows = (await getJSON(`data/places/${v.key}.json`))[id] || [];
+    const byMon = new Map();
+    for (const [pid, area, method, mn, mx, chance, conds] of rows) {
+      if (!byMon.has(pid)) byMon.set(pid, []);
+      byMon.get(pid).push({ sub: LOCS.areas[area]?.[1], method, mn, mx, chance, conds });
+    }
+    document.getElementById("place").innerHTML = `${mapHtml([+id], v)}
+      <table class="enc-table place-table">${[...byMon].map(([pid, es]) => `<tr><th>${monLink(pid)}</th><td><ul class="enc">${es.map((e) => `
+        <li>${e.sub ? `<span class="sub">${esc(e.sub.toUpperCase())}</span> ` : ""}${esc(DB.methods[e.method] || e.method)}
+        ${e.mn ? `· niv. ${e.mn === e.mx ? e.mn : `${e.mn}–${e.mx}`}` : ""}${e.chance && e.chance < 100 ? ` · ${String(e.chance).replace(".", ",")} %` : ""}
+        ${e.conds.length ? `<span class="muted">(${e.conds.map(esc).join(", ")})</span>` : ""}</li>`).join("")}</ul></td></tr>`).join("")}</table>`;
+    bindMap();
+  };
+  bindPageGame(draw);
+  await draw();
+  window.scrollTo(0, 0);
 }
 
 // ---------------------------------------------------------------- hors ligne
@@ -625,7 +813,7 @@ function setupOffline() {
   navigator.serviceWorker.register("sw.js").catch((e) => console.warn("Service worker :", e));
   const done = localStorage.getItem("pkmndex.offline");
   box.innerHTML = `<button type="button" id="dl">${done ? "Mettre à jour les données hors ligne" : "Tout télécharger pour l'utiliser sans internet"}</button>
-    <span id="dl-status" class="muted">${done ? `Tout le Pokédex est disponible hors ligne (téléchargé le ${new Date(+done).toLocaleDateString("fr-FR")}).` : "Les fiches déjà consultées restent disponibles hors ligne. Téléchargement complet : environ 15 Mo."}</span>`;
+    <span id="dl-status" class="muted">${done ? `Tout le Pokédex est disponible hors ligne (téléchargé le ${new Date(+done).toLocaleDateString("fr-FR")}).` : "Les fiches déjà consultées restent disponibles hors ligne. Téléchargement complet : environ 20 Mo."}</span>`;
   document.getElementById("dl").addEventListener("click", downloadAll);
 }
 

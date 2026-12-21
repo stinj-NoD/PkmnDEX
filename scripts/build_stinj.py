@@ -347,6 +347,10 @@ def parse_families():
                     continue
             if sp[0] not in infos:
                 infos[sp[0]] = parse_info(body)
+                em = re.search(r"\.eggMoveLearnset\s*=\s*(\w+)", body)
+                tt = re.search(r"\.teachingType\s*=\s*(\w+)", body)
+                infos[sp[0]]["eggset"] = em.group(1) if em else None
+                infos[sp[0]]["teaching"] = tt.group(1) if tt else "DEFAULT_LEARNING"
             ls = re.search(r"\.levelUpLearnset\s*=\s*(\w+)", body)
             if ls:
                 learnset_of.setdefault(sp[0], ls.group(1))
@@ -500,6 +504,63 @@ def parse_evolution(s):
     return out
 
 
+def parse_teachables():
+    """CT/CS (ordre de FOREACH_TM / FOREACH_HM), tuteurs (scripts du jeu), attaques
+    apprenables par espèce (all_learnables.json) et attaques Œuf (egg_moves.h)."""
+    src = (ROM / "include/constants/tms_hms.h").read_text(encoding="utf-8")
+    def block(name):
+        m = re.search(rf"#define {name}\(F\)(.*?)(?:\n\s*\n|#define)", src, re.S)
+        return re.findall(r"F\((\w+)\)", m.group(1)) if m else []
+    machines = {}
+    for prefix, consts in (("CT", block("FOREACH_TM")), ("CS", block("FOREACH_HM"))):
+        for i, c in enumerate(consts, 1):
+            mid = move_of("MOVE_" + c)
+            if mid:
+                machines[mid] = f"{prefix}{i:02d}"
+    tutors = set()
+    for f in list((ROM / "data/scripts").glob("*.inc")) + list((ROM / "data/maps").glob("*/scripts.inc")):
+        text = f.read_text(encoding="utf-8", errors="replace")
+        found = re.findall(r"move_tutor (MOVE_[A-Z_]*)", text)
+        if re.search(r"special ChooseMonForMoveTutor|chooseboxmon SELECT_PC_MON_MOVE_TUTOR", text):
+            found += re.findall(r"setvar VAR_0x8005, (MOVE_[A-Z_]*)", text)
+        tutors.update(m for m in (move_of(c) for c in found) if m)
+    learnables = load(ROM / "src/data/pokemon/all_learnables.json")
+    egg_src = (ROM / "src/data/pokemon/egg_moves.h").read_text(encoding="utf-8")
+    eggs = {name: [m for m in (move_of(c) for c in re.findall(r"MOVE_\w+", body)) if m]
+            for name, body in re.findall(r"static const u16 (\w+)\[\] = \{(.*?)\};", egg_src, re.S)}
+    return machines, tutors, learnables, eggs
+
+
+def rom_forms():
+    """Formes régionales obtenables dans la ROM : celles des rencontres et des scripts, puis
+    leurs évolutions (hors conditions « dans une autre région »). Clés PokeAPI : « golem-alola »."""
+    pat = re.compile(r"SPECIES_([A-Z0-9_]+?_(?:ALOLA|GALAR|HISUI|PALDEA)[A-Z_]*)")
+    files = [ROM / "src/data/wild_encounters.json", ROM / "src/data/ou_trouver.h"]
+    files += list((ROM / "data/scripts").glob("*.inc")) + list((ROM / "data/maps").glob("*/scripts.inc"))
+    found = set()
+    for f in files:
+        found.update(pat.findall(f.read_text(encoding="utf-8", errors="replace")))
+    # Évolutions : [SPECIES_X] = { ... .evolutions = EVOLUTION({EVO_.., .., SPECIES_Y, CONDITIONS(..)}, ...) }
+    evo = defaultdict(set)
+    for f in (ROM / "src/data/pokemon/species_info").glob("gen_*_families.h"):
+        src = preprocess(f.read_text(encoding="utf-8"))
+        for m in re.finditer(r"\n    \[SPECIES_(\w+)\]\s*=\s*\{(.*?)\n    \},", src, re.S):
+            ev = re.search(r"\.evolutions\s*=\s*EVOLUTION\((.*?)\),\s*(?:\n|$)", m.group(2), re.S)
+            if not ev:
+                continue
+            for e in split_top(ev.group(1)):
+                tgt = re.search(r"SPECIES_(\w+)", e)
+                region = re.search(r"IF_REGION,\s*(REGION_\w+)", e)
+                if tgt and not (region and "HOENN" not in region.group(1)):
+                    evo[m.group(1)].add(tgt.group(1))
+    todo = list(found)
+    while todo:
+        for t in evo.get(todo.pop(), ()):
+            if pat.fullmatch("SPECIES_" + t) and t not in found:
+                found.add(t); todo.append(t)
+    return {c.lower().replace("_", "-") for c in found}
+
+
 def parse_learnsets():
     src = (ROM / "src/data/pokemon/level_up_learnsets/gen_9.h").read_text(encoding="utf-8")
     out = {}
@@ -607,9 +668,16 @@ def main():
              if e["obtention_sans_apparition"]}
     learnset_of, evos, infos = parse_families()
     learnsets = parse_learnsets()
+    machines, tutors, learnables, eggsets = parse_teachables()
+    forms_in_rom = rom_forms()
+    tm_ids = set(machines)
+    all_learnable = {}
+    for k, lst in learnables.items():
+        all_learnable[k] = {m for m in (move_of(c) for c in lst) if m}
 
     # Fiches.
     used = set()
+    used_moves = set()
     for s in index["species"]:
         sid = s[0]
         path = DATA / "pokemon" / f"{sid}.json"
@@ -632,6 +700,26 @@ def main():
             p["howto"].pop(KEY, None)
         if p.get("evo"):
             add_evos(p["evo"], evos)
+        for f in p.get("forms", []):
+            f["vgs"] = [v for v in f["vgs"] if v != KEY] + ([KEY] if f["k"] in forms_in_rom else [])
+        # CT/CS, tuteurs, attaques Œuf de la ROM.
+        info = infos.get(sid, {})
+        can = all_learnable.get(IDENT[sid], set())
+        teaching = info.get("teaching", "DEFAULT_LEARNING")
+        if teaching == "ALL_TEACHABLES":
+            can = tm_ids | tutors
+        tm = sorted((m for m in can & tm_ids if teaching != "TM_ILLITERATE"), key=lambda m: machines[m])
+        tut = sorted(can & tutors - set(tm))
+        eggset = info.get("eggset")
+        if not eggset and p.get("evo"):
+            eggset = infos.get(p["evo"]["s"], {}).get("eggset")  # attaques Œuf de la base de la famille
+        egg = eggsets.get(eggset or "", [])
+        for field, val in (("tm", tm), ("tutor", tut), ("egg", egg)):
+            if val:
+                p[field][KEY] = val
+            else:
+                p[field].pop(KEY, None)
+        used_moves.update(tm + tut + egg)
         # Ce qui diffère de PokeAPI dans la ROM (types, talents, élevage).
         rom = {}
         info = infos.get(sid, {})
@@ -653,6 +741,24 @@ def main():
     locs["byVersion"][KEY] = sorted(used)
     dump(DATA / "index.json", index)
     dump(DATA / "locations.json", locs)
+    mach = load(DATA / "machines.json")
+    mach[KEY] = {str(k): v for k, v in machines.items()}
+    dump(DATA / "machines.json", mach)
+    # Attaques de la ROM absentes de moves.json (rangées sous d'autres jeux dans PokeAPI).
+    moves_json = load(DATA / "moves.json")
+    move_desc = load(DATA / "move_desc.json")
+    for mid in used_moves:
+        if str(mid) not in moves_json:
+            m = load(API / "move" / str(mid) / "index.json")
+            moves_json[str(mid)] = [fr_name(m), m["type"]["name"], m["power"], m["accuracy"], m["pp"],
+                                    m["damage_class"]["name"] if m["damage_class"] else None]
+        if str(mid) not in move_desc:
+            m = load(API / "move" / str(mid) / "index.json")
+            flavor = [f for f in m["flavor_text_entries"] if f["language"]["name"] == "fr"]
+            gen = "i ii iii iv v vi vii viii ix".split().index(m["generation"]["name"].split("-")[1]) + 1
+            move_desc[str(mid)] = [" ".join(flavor[-1]["flavor_text"].split()) if flavor else "", gen]
+    dump(DATA / "moves.json", moves_json)
+    dump(DATA / "move_desc.json", move_desc)
 
     # Cartes des îles.
     geo = island_maps()

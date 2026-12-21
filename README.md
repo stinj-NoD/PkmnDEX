@@ -60,6 +60,7 @@ git clone --depth 1 https://github.com/PokeAPI/api-data.git /tmp/api-data
 python3 scripts/build_data.py /tmp/api-data
 python3 scripts/build_maps.py
 python3 scripts/build_stinj.py /chemin/vers/PkmnEmeraude /tmp/api-data
+python3 scripts/build_index.py
 ```
 
 Après une mise à jour du site, changer le numéro de version de `SHELL_CACHE` dans `sw.js`.
@@ -89,10 +90,12 @@ Dans les réglages du dépôt, **Settings → Pages**, choisir « Deploy from a 
 Pour le jeu choisi : faiblesses et résistances (table des types de la génération, types d'origine
 comme Mélofée Normal avant la 6G), talents (dont le talent caché à partir de la 5G), évolutions, lieux de
 capture, capture et élevage (taux de capture, sexe, groupes d'Œufs, éclosion, chance chromatique) et
-attaques. L'illustration a une version chromatique et le cri du Pokémon.
+attaques (par niveau, CT/CS avec leur numéro, reproduction, tuteur). Les formes (régionales, Méga,
+Gigamax, autres) ont chacune leur carte : types, statistiques, talents, faiblesses, et si elles existent dans le jeu. L'illustration a une version chromatique et le cri du Pokémon.
 
 Pour Émeraude Stinj, `scripts/build_stinj.py` lit aussi dans la ROM les types, talents et données
-d'élevage (`species_info`) et la chance chromatique (`SHINY_ODDS_JOUEUR`, Charme Chroma).
+d'élevage (`species_info`), la chance chromatique (`SHINY_ODDS_JOUEUR`, Charme Chroma), les CT/CS
+(`tms_hms.h`), les tuteurs (scripts du jeu), les attaques apprenables (`all_learnables.json`) et Œuf (`egg_moves.h`), ainsi que les formes régionales obtenables (rencontres, scripts et leurs évolutions).
 Les conditions de rencontre que PokeAPI n'a qu'en anglais sont traduites par `scripts/conditions_fr.py`.
 
 ## Ma collection
@@ -101,6 +104,17 @@ Dans la liste, choisissez un jeu : une barre montre la progression (« 12 / 151 
 « il me manque » liste ce qu'il reste à attraper, et la Poké Ball de chaque carte marque un Pokémon.
 Sur la fiche, la case « Je l'ai attrapé dans ce jeu » fait de même. La collection est gardée sur
 l'appareil (`localStorage`) ; « Sauvegarder » et « Restaurer » l'exportent en fichier JSON.
+
+## Pages Attaque, Talent et Lieu
+
+Les noms d'attaques, de talents et de lieux de la fiche mènent à leur page :
+- **Attaque** (`#/attaque/<id>`) : caractéristiques, description et Pokémon qui l'apprennent dans le jeu choisi
+  (par niveau, CT/CS, reproduction, tuteur) ;
+- **Talent** (`#/talent/<id>`) : description et Pokémon qui l'ont (normal ou caché) ;
+- **Lieu** (`#/lieu/<id>`) : carte et Pokémon sauvages du lieu dans le jeu choisi.
+
+Leurs index inverses (`data/learn/`, `data/places/`, `data/ability_users.json`) sont produits par
+`scripts/build_index.py`, à lancer après les autres scripts.
 
 ## Design
 

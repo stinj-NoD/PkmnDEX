@@ -177,6 +177,40 @@ def main():
     for k, en in conditions_en.items():
         conditions[k] = translate(k, species_fr, items) or en
 
+    vg_order = {k: v["order"] for k, v in version_groups.items()}
+    mega_vgs = ["x-y", "omega-ruby-alpha-sapphire", "sun-moon", "ultra-sun-ultra-moon",
+                "lets-go-pikachu-lets-go-eevee", "legends-za", "mega-dimension"]
+    gmax_vgs = ["sword-shield", "the-isle-of-armor", "the-crown-tundra"]
+    skip = ("-totem", "-cap", "-starter", "-rock-star", "-belle", "-pop-star", "-phd", "-libre", "-cosplay")
+
+    def species_forms(s, ability_list):
+        """Formes (régionales, Méga, Gigamax, autres) : une entrée par variété non par défaut."""
+        out = []
+        for var in s["varieties"]:
+            if var["is_default"] or any(x in var["pokemon"]["name"] for x in skip):
+                continue
+            fp = load("pokemon", url_id(var["pokemon"]["url"]))
+            key = fp["name"]
+            kind = next((k for k in ("mega", "primal", "gmax", "alola", "galar", "hisui", "paldea") if f"-{k}" in key), "other")
+            form = load("pokemon-form", url_id(fp["forms"][0]["url"])) if fp["forms"] else {}
+            name = name_in(form.get("names", []), fallback=None) if form.get("names") else None
+            if not name or name == name_in(s["names"], fallback=s["name"]):
+                fn = name_in(form.get("form_names", []), fallback=key)
+                name = f"{name_in(s['names'], fallback=s['name'])} ({fn})"
+            vgs = sorted({d["version_group"]["name"] for m in fp["moves"] for d in m["version_group_details"]})
+            first = form.get("version_group", {}).get("name") if form.get("version_group") else None
+            if kind in ("mega", "primal"):
+                vgs = sorted(set(vgs) | {v for v in mega_vgs if v in vg_order and (not first or vg_order[v] >= vg_order.get(first, 0))})
+            elif kind == "gmax":
+                vgs = sorted(set(vgs) | set(gmax_vgs))
+            elif first and not vgs:
+                vgs = [first]
+            out.append({"id": fp["id"], "k": key, "name": name, "kind": kind,
+                        "types": [t["type"]["name"] for t in sorted(fp["types"], key=lambda t: t["slot"])],
+                        "stats": [st["base_stat"] for st in fp["stats"]],
+                        "abil": ability_list(fp["abilities"]), "vgs": vgs})
+        return out
+
     def species_ref(ref):
         return species_names.get(ref["name"]) if ref else None
 
@@ -231,14 +265,22 @@ def main():
         species_index.append(entry)
 
         # Attaques par niveau, par groupe de versions : {vg: [[niveau, id], ...]}
+        # et par CT/CS, reproduction et tuteur : {vg: [id, ...]}
         moves = {}
+        other = {"machine": {}, "egg": {}, "tutor": {}}
         for m in p["moves"]:
             mid = url_id(m["move"]["url"])
             for d in m["version_group_details"]:
-                if d["move_learn_method"]["name"] != "level-up":
-                    continue
-                moves.setdefault(d["version_group"]["name"], []).append([d["level_learned_at"], mid])
-                used_moves.add(mid)
+                method = d["move_learn_method"]["name"]
+                vg = d["version_group"]["name"]
+                if method == "level-up":
+                    moves.setdefault(vg, []).append([d["level_learned_at"], mid])
+                    used_moves.add(mid)
+                elif method in other:
+                    lst = other[method].setdefault(vg, [])
+                    if mid not in lst:
+                        lst.append(mid)
+                    used_moves.add(mid)
         for vg in moves:
             moves[vg].sort()
         # Groupes de versions où l'espèce est présente (attaques connues) : sert
@@ -288,12 +330,14 @@ def main():
         past_types = [[GENS[pt["generation"]["name"]], [t["type"]["name"] for t in sorted(pt["types"], key=lambda t: t["slot"])]]
                       for pt in sorted(p.get("past_types", []), key=lambda x: GENS[x["generation"]["name"]])]
         cries = p.get("cries") or {}
+        forms = species_forms(s, ability_list)
         dump(OUT / "pokemon" / f"{sid}.json", {
             "id": sid, "name": name_fr, "en": name_en, "genus": genus, "gen": gen,
             "types": tps, "height": p["height"], "weight": p["weight"],
             "stats": [st["base_stat"] for st in p["stats"]],
             "flavor": flavor[-1]["flavor_text"].replace("\n", " ").replace("\f", " ") if flavor else "",
             "evo": chains.get(chain_id), "moves": moves, "enc": enc,
+            "tm": other["machine"], "egg": other["egg"], "tutor": other["tutor"],
             "abil": cur_abil, "pastAbil": past_abil, "pastTypes": past_types,
             # Élevage : taux de capture, femelles en 1/8 (-1 = asexué), cycles d'éclosion,
             # groupes d'Œufs, bonheur de départ, courbe d'expérience.
@@ -301,12 +345,16 @@ def main():
                       [g["name"] for g in s["egg_groups"]], s["base_happiness"],
                       s["growth_rate"]["name"] if s.get("growth_rate") else None],
             "cry": [1 if cries.get("latest") else 0, 1 if cries.get("legacy") else 0],
+            "forms": forms,
         })
 
     # --- Attaques utilisées ------------------------------------------------
     moves_out = {}
+    move_desc = {}
     for mid in sorted(used_moves):
         m = load("move", mid)
+        flavor = [f for f in m["flavor_text_entries"] if f["language"]["name"] == "fr"]
+        move_desc[mid] = [" ".join(flavor[-1]["flavor_text"].split()) if flavor else "", GENS[m["generation"]["name"]]]
         moves_out[mid] = [name_in(m["names"], fallback=m["name"]), m["type"]["name"],
                           m["power"], m["accuracy"], m["pp"],
                           m["damage_class"]["name"] if m["damage_class"] else None]
@@ -318,7 +366,18 @@ def main():
         "methods": methods, "eggGroups": egg_groups, "typeCharts": type_charts,
     })
     dump(OUT / "abilities.json", abilities)
+    # Numéros des CT/CS/DT : {vg: {attaque: "CT01"}}
+    machines = {}
+    prefix = {"tm": "CT", "hm": "CS", "tr": "DT"}
+    for i in ids("machine"):
+        m = load("machine", i)
+        item = m["item"]["name"]
+        kind, num = item[:2], item[2:]
+        if kind in prefix and num.isdigit():
+            machines.setdefault(m["version_group"]["name"], {})[url_id(m["move"]["url"])] = prefix[kind] + num
+    dump(OUT / "machines.json", machines)
     dump(OUT / "moves.json", moves_out)
+    dump(OUT / "move_desc.json", move_desc)
     dump(OUT / "locations.json", {
         "locations": {i: [l["name"], l["region"], l["key"]] for i, l in locations.items()},
         "areas": {i: [a["loc"], a["sub"]] for i, a in areas.items()},
