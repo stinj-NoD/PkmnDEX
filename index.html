@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PkmnDEX · Pokédex</title>
+  <meta name="description" content="Pokédex web : évolutions, lieux de capture et attaques par niveau, jeu par jeu.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/"><img src="assets/icon.svg" alt="" width="28" height="28"> PkmnDEX</a>
+    <label class="game-picker">
+      <span>Jeu</span>
+      <select id="game"></select>
+    </label>
+  </header>
+  <main id="app" aria-live="polite"><p class="loading">Chargement…</p></main>
+  <footer class="footer">
+    Données : <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokeAPI</a>.
+    Pokémon et les noms associés sont des marques de Nintendo, Game Freak et The Pokémon Company.
+    Site de fan non officiel.
+  </footer>
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>
