@@ -1,0 +1,104 @@
+{
+"brawlers-cave": {
+"p": [
+201.0,
+138.1
+]
+},
+"challenge-beach": {
+"p": [
+111.4,
+148.6
+]
+},
+"challenge-road": {
+"p": [
+206.2,
+109.0
+]
+},
+"courageous-cavern": {
+"p": [
+135.6,
+172.8
+]
+},
+"fields-of-honor": {
+"p": [
+162.5,
+201.0
+]
+},
+"forest-of-focus": {
+"p": [
+135.6,
+135.6
+]
+},
+"honeycalm-island": {
+"p": [
+111.1,
+74.2
+]
+},
+"honeycalm-sea": {
+"p": [
+141.4,
+53.8
+]
+},
+"insular-sea": {
+"p": [
+69.5,
+82.9
+]
+},
+"loop-lagoon": {
+"p": [
+105.5,
+193.3
+]
+},
+"master-dojo": {
+"p": [
+180.0,
+178.0
+]
+},
+"potbottom-desert": {
+"p": [
+182.7,
+73.9
+]
+},
+"soothing-wetlands": {
+"p": [
+162.5,
+162.9
+]
+},
+"stepping-stone-sea": {
+"p": [
+56.2,
+162.9
+]
+},
+"training-lowlands": {
+"p": [
+168.7,
+109.0
+]
+},
+"warm-up-tunnel": {
+"p": [
+168.7,
+86.0
+]
+},
+"workout-sea": {
+"p": [
+201.0,
+221.8
+]
+}
+}

@@ -6,11 +6,14 @@
   <title>PkmnDEX · Pokédex</title>
   <meta name="description" content="Pokédex web : évolutions, lieux de capture et attaques par niveau, jeu par jeu.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="theme-color" content="#e3350d">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#/"><img src="assets/icon.svg" alt="" width="28" height="28"> PkmnDEX</a>
+    <a class="brand" href="#/"><img src="assets/icon.svg" alt="" width="28" height="28"> PkmnDEX <span id="net" class="net" hidden>hors ligne</span></a>
     <label class="game-picker">
       <span>Jeu</span>
       <select id="game"></select>
@@ -18,6 +21,7 @@
   </header>
   <main id="app" aria-live="polite"><p class="loading">Chargement…</p></main>
   <footer class="footer">
+    <div class="offline" id="offline"></div>
     Données : <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokeAPI</a>.
     Pokémon et les noms associés sont des marques de Nintendo, Game Freak et The Pokémon Company.
     Site de fan non officiel.

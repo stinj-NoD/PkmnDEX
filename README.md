@@ -5,7 +5,7 @@ Pokédex web en français, hébergé sur GitHub Pages. Toutes les générations 
 Pour chaque Pokémon, et **selon le jeu choisi** en haut de la page :
 
 - l'arbre d'évolution avec le niveau ou la condition d'évolution valable dans ce jeu ;
-- les lieux de capture (méthode, niveaux, probabilité) avec une carte schématique de la région ;
+- les lieux de capture (méthode, niveaux, probabilité) avec la carte de la région, où les lieux sont allumés ;
 - les attaques apprises par niveau (type, catégorie, puissance, précision, PP).
 
 ## Fonctionnement
@@ -15,12 +15,54 @@ pré-calculées dans `data/` à partir de [PokeAPI](https://pokeapi.co/) : le si
 donc pas de la disponibilité de l'API. Les images viennent du dépôt
 [PokeAPI/sprites](https://github.com/PokeAPI/sprites).
 
+Le site s'installe comme une application (mobile ou ordinateur) et fonctionne sans
+internet : les fiches consultées sont gardées sur l'appareil, et le bouton « Tout
+télécharger » en bas de la liste enregistre tout le Pokédex (environ 15 Mo).
+
+## Cartes
+
+Chaque fiche affiche la vraie carte de la région, tirée des jeux et hébergée par
+[Poképédia](https://www.pokepedia.fr/), avec les lieux de capture marqués par-dessus.
+Les images ne sont pas copiées dans le dépôt : le site les charge depuis Poképédia et le
+service worker les garde en cache pour l'usage hors ligne.
+
+Position des lieux sur chaque image (`data/maps/<région>.json`, en pixels de l'image) :
+
+- Hoenn et Sinnoh : grille exacte des cartes du jeu (projets [pret](https://github.com/pret)
+  pokeemerald et pokeplatinum) ;
+- Kanto, Johto et Galar : grille des jeux (pokefirered, pokecrystal) ou positions à la main,
+  recalées sur l'illustration par des points de repère (`CONTROL` dans `scripts/build_maps.py`) ;
+- Unys, Kalos et Alola : repérées automatiquement sur les images « Localisation » de Poképédia
+  (`scripts/map_positions/`) ;
+- Îles Sevii : grille de Rouge Feu / Vert Feuille ; Isolarmure et Couronneige : curseur repéré sur
+  les captures « Localisation » de Poképédia (`scripts/map_positions/locate_dlc_*.py`) ;
+- quelques lieux sont placés à la main (`EXTRA` dans `scripts/build_maps.py`).
+
+`python3 scripts/build_maps.py` régénère `data/maps/`.
+
+## Émeraude Stinj (ROM perso)
+
+Le sélecteur de jeu propose aussi « Émeraude Stinj », la ROM perso tirée du dépôt privé
+PkmnEmeraude (pokeemerald-expansion). Les 1 025 Pokémon y sont obtenables. Les données sont
+lues dans le code de la ROM par `scripts/build_stinj.py` :
+
+- lieux d'apparition : `scripts/stinj/apparitions.json` et `especes.json`, générés dans le dépôt
+  du jeu (rencontres, cadeaux, Œufs, échanges, Ultra-Brèche, légendaires « après le 5e badge ») ;
+  sans lieu, la fiche dit quel Pokémon faire évoluer ou laisser à la Pension ;
+- attaques par niveau (`level_up_learnsets/gen_9.h`) et évolutions de la ROM ;
+- cartes de l'Île de Groix, du Svalbard et d'Hawaï : rendues à partir des vraies cartes du jeu,
+  assemblées par leurs connexions (`assets/maps/`).
+
 ## Mettre à jour les données
 
 ```sh
 git clone --depth 1 https://github.com/PokeAPI/api-data.git /tmp/api-data
 python3 scripts/build_data.py /tmp/api-data
+python3 scripts/build_maps.py
+python3 scripts/build_stinj.py /chemin/vers/PkmnEmeraude /tmp/api-data
 ```
+
+Après une mise à jour du site, changer le numéro de version de `SHELL_CACHE` dans `sw.js`.
 
 ## Tester en local
 
@@ -36,8 +78,8 @@ Dans les réglages du dépôt, **Settings → Pages**, choisir « Deploy from a 
 
 ## Limites connues
 
-- PokeAPI ne fournit pas de coordonnées de lieux : la carte est schématique (villes, routes
-  et autres lieux de la région, ceux où le Pokémon apparaît sont en vert).
+- Hisui et Paldea n'ont pas de carte, faute
+  de données de capture dans PokeAPI.
 - Les lieux de capture s'arrêtent à Épée/Bouclier ; Écarlate/Violet, Légendes Arceus et
   Légendes Z-A n'ont pas encore ces données dans PokeAPI.
 - Seule la forme par défaut de chaque espèce est affichée (pas les formes régionales ni Méga).
