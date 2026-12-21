@@ -90,11 +90,12 @@ Dans les réglages du dépôt, **Settings → Pages**, choisir « Deploy from a 
 Pour le jeu choisi : faiblesses et résistances (table des types de la génération, types d'origine
 comme Mélofée Normal avant la 6G), talents (dont le talent caché à partir de la 5G), évolutions, lieux de
 capture, capture et élevage (taux de capture, sexe, groupes d'Œufs, éclosion, chance chromatique) et
-attaques (par niveau, CT/CS avec leur numéro, reproduction, tuteur). L'illustration a une version chromatique et le cri du Pokémon.
+attaques (par niveau, CT/CS avec leur numéro, reproduction, tuteur). Les formes (régionales, Méga,
+Gigamax, autres) ont chacune leur carte : types, statistiques, talents, faiblesses, et si elles existent dans le jeu. L'illustration a une version chromatique et le cri du Pokémon.
 
 Pour Émeraude Stinj, `scripts/build_stinj.py` lit aussi dans la ROM les types, talents et données
 d'élevage (`species_info`), la chance chromatique (`SHINY_ODDS_JOUEUR`, Charme Chroma), les CT/CS
-(`tms_hms.h`), les tuteurs (scripts du jeu), les attaques apprenables (`all_learnables.json`) et Œuf (`egg_moves.h`).
+(`tms_hms.h`), les tuteurs (scripts du jeu), les attaques apprenables (`all_learnables.json`) et Œuf (`egg_moves.h`), ainsi que les formes régionales obtenables (rencontres, scripts et leurs évolutions).
 Les conditions de rencontre que PokeAPI n'a qu'en anglais sont traduites par `scripts/conditions_fr.py`.
 
 ## Ma collection

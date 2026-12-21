@@ -177,6 +177,40 @@ def main():
     for k, en in conditions_en.items():
         conditions[k] = translate(k, species_fr, items) or en
 
+    vg_order = {k: v["order"] for k, v in version_groups.items()}
+    mega_vgs = ["x-y", "omega-ruby-alpha-sapphire", "sun-moon", "ultra-sun-ultra-moon",
+                "lets-go-pikachu-lets-go-eevee", "legends-za", "mega-dimension"]
+    gmax_vgs = ["sword-shield", "the-isle-of-armor", "the-crown-tundra"]
+    skip = ("-totem", "-cap", "-starter", "-rock-star", "-belle", "-pop-star", "-phd", "-libre", "-cosplay")
+
+    def species_forms(s, ability_list):
+        """Formes (régionales, Méga, Gigamax, autres) : une entrée par variété non par défaut."""
+        out = []
+        for var in s["varieties"]:
+            if var["is_default"] or any(x in var["pokemon"]["name"] for x in skip):
+                continue
+            fp = load("pokemon", url_id(var["pokemon"]["url"]))
+            key = fp["name"]
+            kind = next((k for k in ("mega", "primal", "gmax", "alola", "galar", "hisui", "paldea") if f"-{k}" in key), "other")
+            form = load("pokemon-form", url_id(fp["forms"][0]["url"])) if fp["forms"] else {}
+            name = name_in(form.get("names", []), fallback=None) if form.get("names") else None
+            if not name or name == name_in(s["names"], fallback=s["name"]):
+                fn = name_in(form.get("form_names", []), fallback=key)
+                name = f"{name_in(s['names'], fallback=s['name'])} ({fn})"
+            vgs = sorted({d["version_group"]["name"] for m in fp["moves"] for d in m["version_group_details"]})
+            first = form.get("version_group", {}).get("name") if form.get("version_group") else None
+            if kind in ("mega", "primal"):
+                vgs = sorted(set(vgs) | {v for v in mega_vgs if v in vg_order and (not first or vg_order[v] >= vg_order.get(first, 0))})
+            elif kind == "gmax":
+                vgs = sorted(set(vgs) | set(gmax_vgs))
+            elif first and not vgs:
+                vgs = [first]
+            out.append({"id": fp["id"], "k": key, "name": name, "kind": kind,
+                        "types": [t["type"]["name"] for t in sorted(fp["types"], key=lambda t: t["slot"])],
+                        "stats": [st["base_stat"] for st in fp["stats"]],
+                        "abil": ability_list(fp["abilities"]), "vgs": vgs})
+        return out
+
     def species_ref(ref):
         return species_names.get(ref["name"]) if ref else None
 
@@ -296,6 +330,7 @@ def main():
         past_types = [[GENS[pt["generation"]["name"]], [t["type"]["name"] for t in sorted(pt["types"], key=lambda t: t["slot"])]]
                       for pt in sorted(p.get("past_types", []), key=lambda x: GENS[x["generation"]["name"]])]
         cries = p.get("cries") or {}
+        forms = species_forms(s, ability_list)
         dump(OUT / "pokemon" / f"{sid}.json", {
             "id": sid, "name": name_fr, "en": name_en, "genus": genus, "gen": gen,
             "types": tps, "height": p["height"], "weight": p["weight"],
@@ -310,6 +345,7 @@ def main():
                       [g["name"] for g in s["egg_groups"]], s["base_happiness"],
                       s["growth_rate"]["name"] if s.get("growth_rate") else None],
             "cry": [1 if cries.get("latest") else 0, 1 if cries.get("legacy") else 0],
+            "forms": forms,
         })
 
     # --- Attaques utilisées ------------------------------------------------
