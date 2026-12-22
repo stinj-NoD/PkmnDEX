@@ -33,7 +33,7 @@ main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 18px 16
 
 /* En-tête : le mur vert de Stinj, avec des coulures de peinture. */
 .topbar { position: sticky; top: 0; z-index: 5; display: flex; gap: 16px; align-items: center; justify-content: space-between;
-  padding: 10px 18px 12px; background: var(--g900); color: var(--cream); }
+  height: 52px; padding: 10px 18px 12px; background: var(--g900); color: var(--cream); }
 .topbar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='16' viewBox='0 0 240 16'%3E%3Cpath fill='%2308382a' d='M0 0h240v3c-6 0-7 2-8 6s-3 5-4 0-2-6-9-6H170c-4 0-5 1-5 5s-1 7-3 7-2-4-2-7-1-5-6-5H96c-5 0-6 2-6 4s-2 3-3 0-2-4-7-4H40c-4 0-5 2-5 6s-1 6-3 6-3-3-3-6-1-6-5-6H0z'/%3E%3C/svg%3E") repeat-x; }
 .brand { display: flex; gap: 10px; align-items: center; text-decoration: none; }
@@ -54,10 +54,15 @@ h2 { margin: 0 0 14px; font-family: var(--marker); font-weight: 400; font-size: 
 @media (prefers-color-scheme: dark) { .card, .sheet section, .hero, .pager a, .offline button { border-color: var(--g300); } }
 
 /* Liste */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+/* Recherche et filtres restent collés sous l'en-tête pendant le défilement (fond étiré sur toute la largeur). */
+.filters { position: sticky; top: 52px; z-index: 4; display: flex; gap: 8px; align-items: center; margin: -18px 0 10px; padding: 18px 0 10px;
+  background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
+html:has(.filters) { scroll-padding-top: 135px; }
 .filters input[type=search], .filters select { font: inherit; padding: 9px 12px; border: 2px solid var(--g900); border-radius: 10px;
   background: var(--panel); color: var(--ink); }
-.filters input[type=search] { flex: 1 1 220px; }
+.filters input[type=search] { flex: 2 1 220px; min-width: 0; }
+.filters select { flex: 1 1 0; min-width: 0; text-overflow: ellipsis; }
+.filters select:has(option:not([value=""]):checked) { border-color: var(--spray); font-weight: 600; }
 .check { display: flex; gap: 6px; align-items: center; font-weight: 500; }
 .check input { accent-color: var(--spray); width: 18px; height: 18px; }
 #count { font-family: var(--marker); color: var(--g500); font-size: 1.05rem; }
@@ -156,11 +161,23 @@ h2 { margin: 0 0 14px; font-family: var(--marker); font-weight: 400; font-size: 
 .moves tbody tr:hover { background: color-mix(in srgb, var(--fluo) 18%, transparent); }
 .sheet section:has(.moves) { overflow-x: auto; }
 
+/* Petit écran : sur la liste, seul le bloc recherche + filtres reste en haut, le logo défile. */
+@media (max-width: 640px), (max-height: 500px) {
+  body:has(.filters) .topbar { position: relative; }
+  .filters { top: 0; }
+  .filters select { flex-basis: 92px; padding: 9px 2px 9px 4px; font-size: .875rem; }
+}
+
 /* Mobile */
 @media (max-width: 640px) {
   main { padding: 12px 10px; }
-  .topbar { flex-wrap: wrap; gap: 8px; padding: 8px 10px 10px; }
+  .topbar { gap: 8px; padding: 8px 10px 10px; }
   .brand .tag { font-size: 1.45rem; }
+  .filters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: -12px; padding: 14px 0 8px; }
+  .filters input[type=search], .filters select { width: 100%; height: 40px; }
+  .filters input[type=search] { padding: 7px 8px; }
+  .filters input[type=search] { grid-column: span 4; }
+  .filters select { grid-column: span 2; }
     .grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
   .card img { width: 72px; height: 72px; }
   .card .name { font-size: .9rem; }
