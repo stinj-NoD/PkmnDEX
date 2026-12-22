@@ -849,47 +849,85 @@ async function renderPlace(id) {
 }
 
 // ---------------------------------------------------------------- hors ligne
+const OFFLINE_KEY = "pkmndex.offline";
+let downloading = false;
+
 function setupOffline() {
-  const net = document.getElementById("net");
-  const updateNet = () => { net.hidden = navigator.onLine; };
+  const $ = (id) => document.getElementById(id);
+  // Ancien index.html encore en cache : le service worker rechargera la page complète.
+  if (!$("version") || !self.APP_VERSION) { navigator.serviceWorker?.register("sw.js", { updateViaCache: "none" }).catch(() => {}); return; }
+  $("version").textContent = `v${self.APP_VERSION}`;
+  $("version").title = `Version ${self.APP_VERSION} du ${self.APP_DATE}`;
+  const canStore = "serviceWorker" in navigator && "caches" in window;
+  const updateNet = () => {
+    $("net").hidden = navigator.onLine;
+    $("dl").hidden = !canStore || (!navigator.onLine && !localStorage.getItem(OFFLINE_KEY));
+  };
   window.addEventListener("online", updateNet); window.addEventListener("offline", updateNet); updateNet();
-  const box = document.getElementById("offline");
-  if (!("serviceWorker" in navigator) || !("caches" in window)) return;
-  navigator.serviceWorker.register("sw.js").catch((e) => console.warn("Service worker :", e));
-  const done = localStorage.getItem("pkmndex.offline");
-  box.innerHTML = `<button type="button" id="dl">${done ? "Mettre à jour les données hors ligne" : "Tout télécharger pour l'utiliser sans internet"}</button>
-    <span id="dl-status" class="muted">${done ? `Tout le Pokédex est disponible hors ligne (téléchargé le ${new Date(+done).toLocaleDateString("fr-FR")}).` : "Les fiches déjà consultées restent disponibles hors ligne. Téléchargement complet : environ 20 Mo."}</span>`;
-  document.getElementById("dl").addEventListener("click", downloadAll);
+  if (!canStore) return;
+  drawOffline();
+  $("dl").addEventListener("click", downloadAll);
+  $("update").addEventListener("click", () => location.reload());
+  setupUpdates();
+}
+
+// Nouvelle version installée : recharger tout de suite si rien n'est en cours, sinon le proposer en haut.
+function setupUpdates() {
+  const sw = navigator.serviceWorker;
+  let known = !!sw.controller;
+  sw.addEventListener("controllerchange", () => {
+    if (!known) { known = true; return; } // toute première visite
+    if (!downloading && scrollY < 50 && !Object.values(listState).some(Boolean)) location.reload();
+    else document.getElementById("update").hidden = false;
+  });
+  sw.register("sw.js", { updateViaCache: "none" }).then((reg) => {
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
+  }).catch((e) => console.warn("Service worker :", e));
+}
+
+// Bouton « stockage local » de l'en-tête et détail en pied de page.
+function drawOffline(message) {
+  const done = localStorage.getItem(OFFLINE_KEY), btn = document.getElementById("dl");
+  btn.textContent = done ? "✓ En local" : "⬇ En local · 20 Mo";
+  btn.title = done ? "Fiches stockées sur cet appareil. Toucher pour les mettre à jour." : "Stocker toutes les fiches sur cet appareil pour les lire sans internet";
+  btn.classList.toggle("done", !!done);
+  document.getElementById("dl-status").textContent = `Version ${self.APP_VERSION} du ${self.APP_DATE}. ` + (message || (done
+    ? `Toutes les fiches sont stockées sur cet appareil (le ${new Date(+done).toLocaleDateString("fr-FR")}).`
+    : "Les fiches déjà consultées restent disponibles hors ligne."));
 }
 
 async function downloadAll() {
-  await ensureLocations();
-  const btn = document.getElementById("dl"), status = document.getElementById("dl-status");
-  btn.disabled = true;
-  const data = await caches.open("pkmndex-data"), img = await caches.open("pkmndex-img");
-  const ids = DB.species.map((s) => s[0]);
-  let n = 0, failed = 0;
-  const queue = [...ids];
-  const worker = async () => {
-    while (queue.length) {
-      const id = queue.shift();
-      try {
-        await data.add(`data/pokemon/${id}.json`);
-        const sprite = SPRITE(id);
-        if (!(await img.match(sprite))) await img.put(sprite, await fetch(sprite));
-      } catch { failed++; }
-      n++;
-      if (n % 10 === 0 || n === ids.length) status.textContent = `Téléchargement… ${n} / ${ids.length}`;
+  const btn = document.getElementById("dl"), refresh = !!localStorage.getItem(OFFLINE_KEY);
+  btn.disabled = downloading = true;
+  btn.textContent = "0 %";
+  let failed = 0;
+  try {
+    navigator.storage?.persist?.().catch(() => {}); // demander au navigateur de ne pas purger
+    await ensureLocations();
+    const data = await caches.open("pkmndex-data"), img = await caches.open("pkmndex-img");
+    const ids = DB.species.map((s) => s[0]), queue = [...ids];
+    let n = 0;
+    const worker = async () => {
+      while (queue.length) {
+        const id = queue.shift(), url = `data/pokemon/${id}.json`, sprite = SPRITE(id);
+        try {
+          if (refresh || !(await data.match(url))) await data.add(new Request(url, { cache: "reload" }));
+          if (!(await img.match(sprite))) await img.add(sprite);
+        } catch { failed++; }
+        n++;
+        btn.textContent = `${Math.floor((n / ids.length) * 100)} %`;
+      }
+    };
+    await Promise.all(Array.from({ length: 6 }, worker));
+    // Cartes de région.
+    for (const map of Object.values(MAPS || {})) {
+      try { if (!(await img.match(map.img.src))) await img.put(map.img.src, await fetch(map.img.src, { mode: "no-cors" })); } catch { failed++; }
     }
-  };
-  await Promise.all(Array.from({ length: 6 }, worker));
-  // Cartes de région.
-  for (const map of Object.values(MAPS || {})) {
-    try { if (!(await img.match(map.img.src))) await img.put(map.img.src, await fetch(map.img.src, { mode: "no-cors" })); } catch { failed++; }
-  }
-  if (failed) status.textContent = `${failed} fiche(s) n'ont pas pu être téléchargées. Réessayez avec une meilleure connexion.`;
-  else { localStorage.setItem("pkmndex.offline", Date.now()); status.textContent = "Terminé : tout le Pokédex est disponible hors ligne."; }
-  btn.disabled = false;
+  } catch { failed++; }
+  if (!failed) localStorage.setItem(OFFLINE_KEY, Date.now());
+  btn.disabled = downloading = false;
+  drawOffline(failed ? "Le téléchargement n'est pas complet. Réessayez avec une meilleure connexion." : "");
+  if (failed) btn.textContent = "⚠ Réessayer";
 }
 
 async function init() {
