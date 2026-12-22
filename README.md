@@ -65,7 +65,7 @@ python3 scripts/build_stinj.py /chemin/vers/PkmnEmeraude /tmp/api-data
 python3 scripts/build_index.py
 ```
 
-Après une mise à jour du site, changer le numéro de version de `SHELL_CACHE` dans `sw.js`.
+Après une mise à jour du site, augmenter `APP_VERSION` (et la date) dans `version.js` : le numéro s'affiche en haut de page et les appareils déjà passés sur le site téléchargent alors les nouveaux fichiers.
 
 ## Tester en local
 
