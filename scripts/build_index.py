@@ -6,6 +6,7 @@
 - data/learn/<groupe de versions>.json : {attaque: [[pokémon, méthode, niveau], ...]}
   méthode : 0 niveau, 1 CT/CS, 2 reproduction, 3 tuteur ;
 - data/places/<version>.json : {lieu: [[pokémon, zone, méthode, min, max, chance, [conditions]], ...]} ;
+- data/index.json : ajoute à chaque espèce ses statistiques de base ;
 - data/ability_users.json : {talent: [[pokémon, caché], ...]} (talents actuels).
 """
 import json
@@ -35,6 +36,7 @@ def main():
     for s in index["species"]:
         pid = s[0]
         p = load(DATA / "pokemon" / f"{pid}.json")
+        s[6:] = [p["stats"]]  # statistiques de base : tri de la liste, comparateur
         for vg, lst in p["moves"].items():
             for lvl, mid in lst:
                 learn[vg][mid].append([pid, 0, lvl])
@@ -56,6 +58,7 @@ def main():
     for version, by_loc in places.items():
         dump(DATA / "places" / f"{version}.json", by_loc)
     dump(DATA / "ability_users.json", users)
+    dump(DATA / "index.json", index)
     print(f"{len(learn)} groupes de versions, {len(places)} versions, {len(users)} talents")
 
 

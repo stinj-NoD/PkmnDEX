@@ -2,8 +2,10 @@
 // depuis PokeAPI par scripts/build_data.py), les images du dépôt PokeAPI/sprites.
 
 import { mapSvg } from "./map.js";
+import { renderCompare, renderTeam, renderCalc, addToTeam } from "./tools.js";
+import { renderRom, drawRomPlace } from "./rom.js";
 
-const SPRITE = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+export const SPRITE = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
 const ARTWORK = (id, shiny) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${shiny ? "shiny/" : ""}${id}.png`;
 const SHINY_SPRITE = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/${id}.png`;
 const CRY = (id, legacy) => `https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/${legacy ? "legacy" : "latest"}/${id}.ogg`;
@@ -21,49 +23,49 @@ const VG_FALLBACK = {
 // Versions japonaises ou sans région : masquées du sélecteur.
 const HIDDEN_VERSIONS = new Set(["red-japan", "green-japan", "blue-japan", "champions"]);
 const GEN_LABEL = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
-const STAT_LABELS = ["PV", "Attaque", "Défense", "Atq. Spé.", "Déf. Spé.", "Vitesse"];
-const DAMAGE_CLASS = { physical: "Physique", special: "Spéciale", status: "Statut" };
+export const STAT_LABELS = ["PV", "Attaque", "Défense", "Atq. Spé.", "Déf. Spé.", "Vitesse"];
+export const DAMAGE_CLASS = { physical: "Physique", special: "Spéciale", status: "Statut" };
 
-const app = document.getElementById("app");
+export const app = document.getElementById("app");
 
-let DB = null; // index.json
-let MOVES = null; // moves.json (chargé à la demande)
+export let DB = null; // index.json
+export let MOVES = null; // moves.json (chargé à la demande)
 let LOCS = null; // locations.json (chargé à la demande)
 let LOCNAMES = null; // clé de lieu -> [id, nom]
 let MAPS = null; // région -> carte
-let ABILITIES = null; // abilities.json : id -> [nom, description]
+export let ABILITIES = null; // abilities.json : id -> [nom, description]
 let MACHINES = null; // machines.json : jeu -> {attaque: "CT01"}
 const pokemonCache = new Map();
-const listState = { q: "", gen: "", type: "", game: "", own: "" };
+const listState = { q: "", gen: "", type: "", game: "", own: "", sort: "" };
 let currentKey = localStorage.getItem("pkmndex.game") || "emeraude-stinj";
 
 // ---------------------------------------------------------------- utilitaires
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const pad = (n) => String(n).padStart(4, "0");
-const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+export const pad = (n) => String(n).padStart(4, "0");
+export const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-async function getJSON(path) {
+export async function getJSON(path) {
   const r = await fetch(path);
   if (!r.ok) throw new Error(`${path} : ${r.status}`);
   return r.json();
 }
-async function loadPokemon(id) {
+export async function loadPokemon(id) {
   if (!pokemonCache.has(id)) pokemonCache.set(id, getJSON(`data/pokemon/${id}.json`));
   return pokemonCache.get(id);
 }
-const species = (id) => DB.speciesById.get(id);
-const typeBadge = (t) => `<span class="type t-${t}">${esc(DB.types[t] || t)}</span>`;
+export const species = (id) => DB.speciesById.get(id);
+export const typeBadge = (t) => `<span class="type t-${t}">${esc(DB.types[t] || t)}</span>`;
 
-function currentVersion() {
+export function currentVersion() {
   return DB.versions.find((v) => v.key === currentKey) || DB.versions[0];
 }
-function setGame(key) {
+export function setGame(key) {
   currentKey = key;
   localStorage.setItem("pkmndex.game", key);
 }
-const visibleVersions = () => DB.versions.filter((v) => !HIDDEN_VERSIONS.has(v.key));
-const inGame = (sp, v) => sp[5].includes(DB.versionGroups[movesVg(v)]);
-function movesVg(version) {
+export const visibleVersions = () => DB.versions.filter((v) => !HIDDEN_VERSIONS.has(v.key));
+export const inGame = (sp, v) => sp[5].includes(DB.versionGroups[movesVg(v)]);
+export function movesVg(version) {
   return VG_FALLBACK[version.vg] || version.vg;
 }
 function vgOrder(vgName) {
@@ -133,6 +135,7 @@ function renderList() {
     <section class="filters" aria-label="Recherche et filtres">
       <input id="q" type="search" placeholder="Nom ou numéro…" aria-label="Nom ou numéro" autocomplete="off" value="${esc(listState.q)}">
       <select id="own" aria-label="Collection"><option value="">Collection</option><option value="missing">Manquants</option><option value="caught">Attrapés</option></select>
+      <select id="sort" aria-label="Tri"><option value="">Tri</option><option value="name">Nom (A à Z)</option><option value="total">Total des stats</option>${STAT_LABELS.map((l, i) => `<option value="${i}">${l}</option>`).join("")}</select>
       <select id="gen" aria-label="Génération"><option value="">Génération</option>${GEN_LABEL.slice(1).map((g, i) => `<option value="${i + 1}">Gén. ${g}</option>`).join("")}</select>
       <select id="type" aria-label="Type"><option value="">Type</option>${typeOptions}</select>
       <select id="game" aria-label="Jeu"><option value="">Jeu</option>${groupedVersions().map(([g, vs]) =>
@@ -143,20 +146,21 @@ function renderList() {
     <ul id="grid" class="grid"></ul>`;
   const $ = (id) => document.getElementById(id);
   $("own").value = listState.own;
+  $("sort").value = listState.sort;
   $("gen").value = listState.gen;
   $("type").value = listState.type;
   $("game").value = listState.game;
   const update = () => {
     listState.q = $("q").value; listState.gen = $("gen").value;
     listState.type = $("type").value; listState.game = $("game").value;
-    listState.own = $("own").value;
+    listState.own = $("own").value; listState.sort = $("sort").value;
     if (listState.game) { setGame(listState.game); setCollKey(listState.game); }
     drawGrid();
     // Filtré en cours de défilement : revenir au premier résultat, juste sous la barre.
     const gap = $("count").getBoundingClientRect().top - app.querySelector(".filters").getBoundingClientRect().bottom - 8;
     if (gap < 0) window.scrollBy(0, gap);
   };
-  ["q", "own", "gen", "type", "game"].forEach((id) => $(id).addEventListener("input", update));
+  ["q", "own", "sort", "gen", "type", "game"].forEach((id) => $(id).addEventListener("input", update));
   // Pokéball d'une carte : marque le Pokémon comme attrapé dans le jeu filtré.
   $("grid").addEventListener("click", (e) => {
     const ball = e.target.closest(".ball");
@@ -214,17 +218,23 @@ function drawGrid() {
     if (q && !(norm(fr).includes(q) || norm(en).includes(q) || String(id) === q.replace(/^#?0*/, ""))) return false;
     return true;
   });
+  // Tri par nom ou par statistique (la plus haute d'abord) ; sinon, l'ordre du Pokédex.
+  const value = listState.sort === "total" ? (s) => s[6].reduce((a, b) => a + b, 0) : /^\d$/.test(listState.sort) ? (s) => s[6][+listState.sort] : null;
+  if (value) list.sort((a, b) => value(b) - value(a) || a[0] - b[0]);
+  else if (listState.sort === "name") list.sort((a, b) => a[1].localeCompare(b[1], "fr"));
+  const label = listState.sort === "total" ? "Total" : STAT_LABELS[listState.sort];
   document.getElementById("count").textContent = `${list.length} Pokémon`;
   drawCollBar();
   const key = collKey;
-  document.getElementById("grid").innerHTML = list.map(([id, fr, , types, , vgs]) => `
+  document.getElementById("grid").innerHTML = list.map((s) => { const [id, fr, , types, , vgs] = s; return `
     <li><a class="card${key && isCaught(key, id) ? " caught" : ""}" href="#/pokemon/${id}">
       ${vgs.includes(collVg) ? `<button type="button" class="ball" data-id="${id}" aria-pressed="${isCaught(key, id)}" aria-label="Attrapé dans ce jeu" title="Attrapé dans ce jeu"></button>` : ""}
       <img crossorigin="anonymous" src="${SPRITE(id)}" alt="" loading="lazy" width="96" height="96">
       <span class="num">#${pad(id)}</span>
       <span class="name">${esc(fr)}</span>
       <span class="types">${types.map(typeBadge).join("")}</span>
-    </a></li>`).join("");
+      ${value ? `<span class="stat-pill">${label} <strong>${value(s)}</strong></span>` : ""}
+    </a></li>`; }).join("");
 }
 
 // ---------------------------------------------------------------- fiche
@@ -252,6 +262,8 @@ async function renderPokemon(id) {
             <button type="button" id="coll-btn" aria-expanded="false" title="Cocher les jeux où je l'ai attrapé">◓ Collection <span id="coll-n"></span></button>
             <button type="button" id="shiny" aria-pressed="false" title="Voir la version chromatique">✨ Chromatique</button>
             ${p.cry?.[0] || p.cry?.[1] ? `<button type="button" id="cry" title="Écouter le cri">🔊 Cri</button>` : ""}
+            <a class="button" href="#/comparer/${id}">⚖ Comparer</a>
+            <button type="button" id="team-btn" title="Ajouter à mon équipe dans le jeu affiché">＋ Équipe</button>
           </p>
         </div>
         <div>
@@ -282,6 +294,8 @@ async function renderPokemon(id) {
   pick(currentKey);
   bindArt(p);
   bindCollPanel(p, sp);
+  const teamBtn = document.getElementById("team-btn");
+  teamBtn.addEventListener("click", () => { teamBtn.textContent = addToTeam(currentKey, id); });
   window.scrollTo(0, 0);
 }
 
@@ -390,8 +404,8 @@ function pastValue(list, gen, current) {
   const hit = (list || []).find(([g]) => gen <= g);
   return hit ? hit[1] : current;
 }
-const typesIn = (p, v) => p.custom?.[v.key]?.types || pastValue(p.pastTypes, v.gen, p.types);
-const abilitiesIn = (p, v) => p.custom?.[v.key]?.abil || pastValue(p.pastAbil, v.gen, p.abil);
+export const typesIn = (p, v) => p.custom?.[v.key]?.types || pastValue(p.pastTypes, v.gen, p.types);
+export const abilitiesIn = (p, v) => p.custom?.[v.key]?.abil || pastValue(p.pastAbil, v.gen, p.abil);
 const breedIn = (p, v) => p.custom?.[v.key]?.breed || p.breed;
 
 function matchupHtml(p, version) {
@@ -409,7 +423,7 @@ function matchupHtml(p, version) {
 }
 
 // Multiplicateurs de dégâts reçus pour une liste de types.
-function weaknesses(types, gen) {
+export function weaknesses(types, gen) {
   const chart = DB.typeCharts[gen] || DB.typeCharts[9];
   const mult = {};
   for (const atk of Object.keys(chart)) mult[atk] = types.filter((t) => chart[t]).reduce((m, def) => m * (chart[atk][def] ?? 1), 1);
@@ -705,8 +719,8 @@ function bindMoveTabs() {
 }
 
 // ---------------------------------------------------------------- routeur
-async function ensureMoves() { MOVES ??= await getJSON("data/moves.json"); }
-async function ensureAbilities() { ABILITIES ??= await getJSON("data/abilities.json"); }
+export async function ensureMoves() { MOVES ??= await getJSON("data/moves.json"); }
+export async function ensureAbilities() { ABILITIES ??= await getJSON("data/abilities.json"); }
 async function ensureMachines() { MACHINES ??= await getJSON("data/machines.json"); }
 async function ensureLocations() {
   if (LOCS) return;
@@ -719,8 +733,14 @@ async function ensureLocations() {
 
 async function route() {
   const m = location.hash.match(/^#\/(pokemon|attaque|talent|lieu)\/(\d+)/);
+  const tool = location.hash.match(/^#\/(comparer|equipe|calcul|rom)(?:\/(.*))?$/);
+  for (const a of document.querySelectorAll(".mainnav a")) {
+    const here = a.getAttribute("href") === (tool ? `#/${tool[1]}` : "#/");
+    if (here) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  }
   try {
-    if (!m) renderList();
+    if (tool) await { comparer: renderCompare, equipe: renderTeam, calcul: renderCalc, rom: renderRom }[tool[1]](tool[2]);
+    else if (!m) renderList();
     else await { pokemon: renderPokemon, attaque: renderMove, talent: renderAbility, lieu: renderPlace }[m[1]](+m[2]);
   } catch (e) {
     console.error(e);
@@ -731,20 +751,20 @@ async function route() {
 }
 
 // ---------------------------------------------------------------- pages Attaque, Talent, Lieu
-const monLink = (id, extra = "") => {
+export const monLink = (id, extra = "") => {
   const sp = species(id);
   return `<a class="mon" href="#/pokemon/${id}"><img crossorigin="anonymous" src="${SPRITE(id)}" alt="" width="48" height="48" loading="lazy"><span>${esc(sp?.[1] || `#${id}`)}</span>${extra}</a>`;
 };
-function gameSelectHtml(versions, label = "Jeu") {
+export function gameSelectHtml(versions, label = "Jeu") {
   const groups = groupedVersions((v) => versions.includes(v));
   return `<label class="page-game">${label} <select id="page-game">${groups.map(([g, vs]) =>
     `<optgroup label="${g}">${vs.map((v) => `<option value="${v.key}" ${v.key === currentKey ? "selected" : ""}>${esc(v.name)}</option>`).join("")}</optgroup>`).join("")}</select></label>`;
 }
-function bindPageGame(redraw) {
+export function bindPageGame(redraw) {
   const sel = document.getElementById("page-game");
   sel?.addEventListener("change", () => { setGame(sel.value); redraw(); });
 }
-const backNav = `<nav class="pager"><span></span><a href="#/">Liste</a><span></span></nav>`;
+export const backNav = `<nav class="pager"><span></span><a href="#/">Liste</a><span></span></nav>`;
 
 async function renderMove(id) {
   await Promise.all([ensureMoves(), ensureMachines()]);
@@ -825,9 +845,12 @@ async function renderPlace(id) {
         <h1>${esc(loc[0])}</h1>
       </header>
       ${versions.length ? `<section><h2>Pokémon sauvages</h2>${gameSelectHtml(versions)}<div id="place"></div></section>`
-        : `<p class="muted">Aucune rencontre connue dans ce lieu.</p>`}
+        : `<p class="muted">Aucun Pokémon sauvage connu dans ce lieu.</p>`}
+      <div id="rom-here"></div>
     </article>`;
-  if (!versions.length) return;
+  // Dresseurs, objets et échanges de la ROM perso à cet endroit.
+  drawRomPlace(id, document.getElementById("rom-here")).catch((e) => console.warn("Guide de la ROM :", e));
+  if (!versions.length) { window.scrollTo(0, 0); return; }
   const draw = async () => {
     const v = currentVersion();
     const rows = (await getJSON(`data/places/${v.key}.json`))[id] || [];
