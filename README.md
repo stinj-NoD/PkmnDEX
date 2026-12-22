@@ -65,7 +65,7 @@ python3 scripts/build_stinj.py /chemin/vers/PkmnEmeraude /tmp/api-data
 python3 scripts/build_index.py
 ```
 
-Après une mise à jour du site, changer le numéro de version de `SHELL_CACHE` dans `sw.js`.
+Après une mise à jour du site, augmenter `APP_VERSION` (et la date) dans `version.js` : le numéro s'affiche en haut de page et les appareils déjà passés sur le site téléchargent alors les nouveaux fichiers.
 
 ## Tester en local
 
@@ -134,4 +134,4 @@ Permanent Marker (licence Apache 2.0) et Rubik (licence SIL OFL).
   pages Lieu. Les données `data/stinj/*.json` sont lues dans le code de la ROM.
 
 Après une mise à jour de la ROM, lancer dans cet ordre `build_stinj.py`, `build_rom_guide.py`
-(mêmes arguments) puis `build_index.py`, et augmenter `SHELL_CACHE` dans `sw.js`.
+(mêmes arguments) puis `build_index.py`, et augmenter `APP_VERSION` dans `version.js`.

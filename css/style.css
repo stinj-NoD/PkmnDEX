@@ -49,9 +49,9 @@ h2 { margin: 0 0 14px; font-family: var(--marker); font-weight: 400; font-size: 
 @media (prefers-color-scheme: dark) { h2 { color: var(--fluo); background: none; } }
 
 /* Effet « autocollant » commun aux blocs */
-.sticker, .card, .sheet section, .hero, .pager a, .offline button {
+.sticker, .card, .sheet section, .hero, .pager a {
   background: var(--panel); border: 2px solid var(--g900); border-radius: var(--radius); box-shadow: 4px 4px 0 var(--shadow); }
-@media (prefers-color-scheme: dark) { .card, .sheet section, .hero, .pager a, .offline button { border-color: var(--g300); } }
+@media (prefers-color-scheme: dark) { .card, .sheet section, .hero, .pager a { border-color: var(--g300); } }
 
 /* Liste */
 /* Recherche et filtres restent collés sous l'en-tête pendant le défilement (fond étiré sur toute la largeur). */
@@ -196,8 +196,15 @@ html:has(.filters) { scroll-padding-top: 135px; }
   .moves th:nth-child(4), .moves td:nth-child(4) { display: none; }
 }
 .offline { margin-top: 8px; }
-.offline button { font: inherit; font-weight: 600; padding: 7px 14px; color: var(--ink); cursor: pointer; box-shadow: 3px 3px 0 var(--shadow); }
-.offline button:hover { box-shadow: 3px 3px 0 var(--spray); }
+.version { font-size: .8rem; font-weight: 700; color: var(--mint); margin-right: auto; }
+.top-btn { font: inherit; font-size: .85rem; font-weight: 700; height: 34px; padding: 0 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  border: 2px solid var(--fluo); background: transparent; color: var(--fluo); font-variant-numeric: tabular-nums; }
+.top-btn:hover { background: var(--fluo); color: var(--g900); }
+.top-btn.done { border-color: var(--g300); color: var(--mint); }
+.top-btn.done:hover { background: var(--g300); color: var(--g900); }
+.top-btn.hot { background: var(--spray); border-color: var(--spray); color: var(--spray-ink); }
+#update:not([hidden]) ~ #dl { display: none; }
+.top-btn:disabled { cursor: default; background: transparent; color: var(--cream); }
 .net { font-size: .7rem; font-weight: 700; background: var(--spray); color: #fff; border-radius: 999px; padding: 2px 8px; }
 .hero img.pixel { image-rendering: pixelated; }
 #dl-status { display: block; margin-top: 6px; }
@@ -316,13 +323,28 @@ html:has(.filters) { scroll-padding-top: 135px; }
 .mainnav a { padding: 5px 11px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .92rem; white-space: nowrap; border: 2px solid transparent; }
 .mainnav a:hover { border-color: var(--g300); }
 .mainnav a[aria-current="page"] { background: var(--fluo); color: var(--g900); }
-@media (max-width: 760px) {
-  /* En défilant, le logo disparaît et le menu reste. */
-  .topbar { flex: none; height: auto; flex-direction: column; align-items: stretch; gap: 6px; top: -40px; }
-  body:has(.filters) .topbar { top: 0; }
-  .mainnav { justify-content: space-between; margin: 0 -4px; }
+/* Ordinateur : menu entre la version et le bouton « En local ». */
+.mainnav { order: 1; }
+.topbar > .net, .topbar > .top-btn { order: 2; }
+@media (max-width: 940px) {
+  /* Deux rangées ; en défilant, la première disparaît et le menu reste (52 px visibles). */
+  .topbar { flex: none; flex-wrap: wrap; align-content: space-between; gap: 0 8px; height: 92px; top: -40px; }
+  .mainnav { order: 3; flex: 0 0 100%; justify-content: space-between; }
+}
+@media (max-width: 640px), (max-height: 500px) and (max-width: 940px) { body:has(.filters) .topbar { top: 0; } }
+@media (max-width: 640px) {
+  .mainnav { flex-basis: calc(100% + 8px); margin: 0 -4px; }
   .mainnav a { font-size: .82rem; padding: 4px 7px; }
 }
+@media (max-width: 400px) {
+  .topbar { gap: 0 6px; }
+  .brand .tag { font-size: 1.3rem; }
+  .top-btn { font-size: .76rem; padding: 0 9px; }
+  .version:has(+ .net:not([hidden])) { display: none; }
+  .mainnav { gap: 0; }
+  .mainnav a { font-size: .78rem; padding: 4px 6px; }
+}
+@media (min-width: 641px) and (max-width: 940px) { .filters select { padding: 9px 4px; font-size: .875rem; } }
 
 /* Tri de la liste, boutons de la fiche */
 .stat-pill { font-size: .8rem; padding: 1px 9px; border-radius: 999px; background: var(--mint); color: var(--g900); }
