@@ -130,27 +130,33 @@ function renderList() {
     .filter(([k]) => !["unknown", "shadow", "stellar"].includes(k))
     .map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
   app.innerHTML = `
-    <section class="filters">
-      <input id="q" type="search" placeholder="Nom ou numéro…" autocomplete="off" value="${esc(listState.q)}">
-      <select id="gen"><option value="">Toutes les générations</option>${GEN_LABEL.slice(1).map((g, i) => `<option value="${i + 1}">Génération ${g}</option>`).join("")}</select>
-      <select id="type"><option value="">Tous les types</option>${typeOptions}</select>
-      <select id="game"><option value="">Tous les jeux</option>${groupedVersions().map(([g, vs]) =>
+    <section class="filters" aria-label="Recherche et filtres">
+      <input id="q" type="search" placeholder="Nom ou numéro…" aria-label="Nom ou numéro" autocomplete="off" value="${esc(listState.q)}">
+      <select id="own" aria-label="Collection"><option value="">Collection</option><option value="missing">Manquants</option><option value="caught">Attrapés</option></select>
+      <select id="gen" aria-label="Génération"><option value="">Génération</option>${GEN_LABEL.slice(1).map((g, i) => `<option value="${i + 1}">Gén. ${g}</option>`).join("")}</select>
+      <select id="type" aria-label="Type"><option value="">Type</option>${typeOptions}</select>
+      <select id="game" aria-label="Jeu"><option value="">Jeu</option>${groupedVersions().map(([g, vs]) =>
         `<optgroup label="${g}">${vs.map((v) => `<option value="${v.key}">${esc(v.name)}</option>`).join("")}</optgroup>`).join("")}</select>
     </section>
     <section id="coll" class="coll" hidden></section>
     <p id="count" class="muted"></p>
     <ul id="grid" class="grid"></ul>`;
   const $ = (id) => document.getElementById(id);
+  $("own").value = listState.own;
   $("gen").value = listState.gen;
   $("type").value = listState.type;
   $("game").value = listState.game;
   const update = () => {
     listState.q = $("q").value; listState.gen = $("gen").value;
     listState.type = $("type").value; listState.game = $("game").value;
+    listState.own = $("own").value;
     if (listState.game) { setGame(listState.game); setCollKey(listState.game); }
     drawGrid();
+    // Filtré en cours de défilement : revenir au premier résultat, juste sous la barre.
+    const gap = $("count").getBoundingClientRect().top - app.querySelector(".filters").getBoundingClientRect().bottom - 8;
+    if (gap < 0) window.scrollBy(0, gap);
   };
-  ["q", "gen", "type", "game"].forEach((id) => $(id).addEventListener("input", update));
+  ["q", "own", "gen", "type", "game"].forEach((id) => $(id).addEventListener("input", update));
   // Pokéball d'une carte : marque le Pokémon comme attrapé dans le jeu filtré.
   $("grid").addEventListener("click", (e) => {
     const ball = e.target.closest(".ball");
@@ -165,7 +171,7 @@ function renderList() {
   $("q").focus({ preventScroll: true });
 }
 
-// Barre de collection : progression dans le jeu filtré, filtre « il me manque », sauvegarde.
+// Barre de collection : progression dans le jeu filtré, sauvegarde.
 function drawCollBar() {
   const box = document.getElementById("coll");
   if (!DB.versions.some((x) => x.key === collKey)) setCollKey(listState.game || currentKey);
@@ -181,18 +187,12 @@ function drawCollBar() {
       <span>${got} / ${all.length} attrapés (${pct} %)</span></div>
     <div class="progress"><span style="width:${pct}%"></span></div>
     <div class="coll-tools">
-      <label>Afficher <select id="own">
-        <option value="">tous</option><option value="missing">il me manque</option><option value="caught">déjà attrapés</option>
-      </select></label>
       <span class="muted small">Touchez la Poké Ball d'une carte pour cocher le Pokémon dans ce jeu.</span>
       <span class="coll-save"><button type="button" id="coll-export">Sauvegarder</button>
       <label class="button">Restaurer<input type="file" id="coll-import" accept="application/json,.json" hidden></label></span>
     </div>
     <p id="coll-msg" class="muted small" hidden></p>`;
   document.getElementById("coll-game").addEventListener("change", (e) => { setCollKey(e.target.value); drawGrid(); });
-  const own = document.getElementById("own");
-  own.value = listState.own;
-  own.addEventListener("input", () => { listState.own = own.value; drawGrid(); });
   document.getElementById("coll-export").addEventListener("click", exportCollection);
   document.getElementById("coll-import").addEventListener("change", (e) => {
     const f = e.target.files[0];
