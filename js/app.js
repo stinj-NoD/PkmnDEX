@@ -172,7 +172,8 @@ function renderList() {
     else { ball.setAttribute("aria-pressed", on); ball.closest(".card").classList.toggle("caught", on); drawCollBar(); }
   });
   drawGrid();
-  $("q").focus({ preventScroll: true });
+  // Au doigt, ne pas ouvrir le clavier sans que la recherche ait été touchée.
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) $("q").focus({ preventScroll: true });
 }
 
 // Barre de collection : progression dans le jeu filtré, sauvegarde.
@@ -953,10 +954,24 @@ async function downloadAll() {
   if (failed) btn.textContent = "⚠ Réessayer";
 }
 
+// Clavier mobile : là où il recouvre la page au lieu de la réduire (iOS, anciens Android),
+// la partie visible glisse et emporte les barres collées. --vv les redescend d'autant.
+function followKeyboard() {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const place = () => {
+    const shift = vv.scale > 1.01 ? 0 : Math.max(0, Math.round(vv.offsetTop)); // pas pendant un zoom
+    document.documentElement.style.setProperty("--vv", `${shift}px`);
+  };
+  vv.addEventListener("resize", place);
+  vv.addEventListener("scroll", place);
+}
+
 async function init() {
   DB = await getJSON("data/index.json");
   DB.speciesById = new Map(DB.species.map((s) => [s[0], s]));
   setupOffline();
+  followKeyboard();
   window.addEventListener("hashchange", route);
   route();
 }

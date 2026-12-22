@@ -32,7 +32,7 @@ main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 18px 16
 :focus-visible { outline: 3px solid var(--spray); outline-offset: 2px; }
 
 /* En-tête : le mur vert de Stinj, avec des coulures de peinture. */
-.topbar { position: sticky; top: 0; z-index: 5; display: flex; gap: 16px; align-items: center; justify-content: space-between;
+.topbar { position: sticky; top: var(--vv, 0px); z-index: 5; display: flex; gap: 16px; align-items: center; justify-content: space-between;
   height: 52px; padding: 10px 18px 12px; background: var(--g900); color: var(--cream); }
 .topbar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='16' viewBox='0 0 240 16'%3E%3Cpath fill='%2308382a' d='M0 0h240v3c-6 0-7 2-8 6s-3 5-4 0-2-6-9-6H170c-4 0-5 1-5 5s-1 7-3 7-2-4-2-7-1-5-6-5H96c-5 0-6 2-6 4s-2 3-3 0-2-4-7-4H40c-4 0-5 2-5 6s-1 6-3 6-3-3-3-6-1-6-5-6H0z'/%3E%3C/svg%3E") repeat-x; }
@@ -55,7 +55,7 @@ h2 { margin: 0 0 14px; font-family: var(--marker); font-weight: 400; font-size: 
 
 /* Liste */
 /* Recherche et filtres restent collés sous l'en-tête pendant le défilement (fond étiré sur toute la largeur). */
-.filters { position: sticky; top: 52px; z-index: 4; display: flex; gap: 8px; align-items: center; margin: -18px 0 10px; padding: 18px 0 10px;
+.filters { position: sticky; top: calc(52px + var(--vv, 0px)); z-index: 4; display: flex; gap: 8px; align-items: center; margin: -18px 0 10px; padding: 18px 0 10px;
   background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
 html:has(.filters) { scroll-padding-top: 135px; }
 .filters input[type=search], .filters select { font: inherit; padding: 9px 12px; border: 2px solid var(--g900); border-radius: 10px;
@@ -164,7 +164,7 @@ html:has(.filters) { scroll-padding-top: 135px; }
 /* Petit écran : sur la liste, seul le bloc recherche + filtres reste en haut, le logo défile. */
 @media (max-width: 640px), (max-height: 500px) {
   body:has(.filters) .topbar { position: relative; }
-  .filters { top: 0; }
+  .filters { top: var(--vv, 0px); }
   .filters select { flex-basis: 92px; padding: 9px 2px 9px 4px; font-size: .875rem; }
 }
 
