@@ -124,3 +124,14 @@ Design « Stinj », d'après le graffeur de la ROM perso : verts et crème de sa
 « bombe de peinture » et vert fluo, blocs façon autocollants, coulures sous l'en-tête. Les couleurs
 sont des variables en tête de `css/style.css`. Polices hébergées dans `assets/fonts/` :
 Permanent Marker (licence Apache 2.0) et Rubik (licence SIL OFL).
+
+## Outils et guide de la ROM
+
+- `js/tools.js` : comparateur (`#/comparer/6/26f10100`, le `f` désigne une forme), équipe par jeu
+  (`#/equipe`, gardée sur l'appareil) et calculateur de statistiques et de dégâts (`#/calcul`,
+  règles des jeux récents, qui sont celles de la ROM).
+- `js/rom.js` : dresseurs, objets et échanges d'Émeraude Stinj (`#/rom`), aussi affichés sur les
+  pages Lieu. Les données `data/stinj/*.json` sont lues dans le code de la ROM.
+
+Après une mise à jour de la ROM, lancer dans cet ordre `build_stinj.py`, `build_rom_guide.py`
+(mêmes arguments) puis `build_index.py`, et augmenter `SHELL_CACHE` dans `sw.js`.
