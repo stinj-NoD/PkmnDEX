@@ -409,10 +409,25 @@ html:has(.filters) { scroll-padding-top: 135px; }
 @media (prefers-color-scheme: dark) {
   .sheet input[type=search], .sheet input[type=number], .slot select, .fields select, .versus select, .rom-tools select, .calc-head select { border-color: var(--g300); } }
 
+/* Recherche d'un Pokémon avec liste de choix. La liste prend la largeur du premier parent positionné. */
+.pick { width: 100%; min-width: 0; scroll-margin-top: 76px; }
+.sheet .pick input { width: 100%; }
+.pick-list { position: absolute; left: 0; right: 0; z-index: 4; margin: 6px 0 0; padding: 4px; list-style: none; max-height: 340px; overflow-y: auto; overscroll-behavior: contain;
+  text-align: left; background: var(--panel); border: 2px solid var(--g900); border-radius: 12px; box-shadow: 4px 4px 0 var(--shadow); }
+.pick-list li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 46px; padding: 2px 10px 2px 6px; border-radius: 8px;
+  font-size: 1rem; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pick-list small { font-weight: 400; color: var(--muted); }
+.pick-list li:active, .pick-list li[aria-selected="true"] { background: color-mix(in srgb, var(--fluo) 32%, var(--panel)); }
+@media (hover: hover) { .pick-list li:not(.none):hover { background: color-mix(in srgb, var(--fluo) 32%, var(--panel)); } }
+.pick-list .none { display: block; padding: 12px 10px; font-weight: 400; color: var(--muted); cursor: default; }
+@media (prefers-color-scheme: dark) { .pick-list { border-color: var(--g300); } }
+
 /* Comparateur */
-.vs-heads { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; }
+.vs-heads { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; }
 .vs-col { display: grid; gap: 8px; justify-items: center; align-self: start; min-width: 0; }
-.sheet .vs-col input, .versus .vs-col select { width: 100%; max-width: 260px; text-align: center; }
+.sheet .vs-col input, .versus .vs-col select { width: 100%; text-align: center; }
+.vs-col .pick, .versus .vs-col select { max-width: 260px; }
+@media (min-width: 641px) { .vs-col .pick { position: relative; } }
 .vs { font-family: var(--marker); font-size: 1.8rem; color: var(--spray); }
 .ghost { width: 96px; height: 96px; display: grid; place-items: center; font-family: var(--marker); font-size: 3rem; color: var(--g300); }
 .vs-table { width: 100%; border-collapse: collapse; margin-top: 14px; table-layout: fixed; }
@@ -430,7 +445,6 @@ html:has(.filters) { scroll-padding-top: 135px; }
 .slot select, .sheet .slot input { width: 100%; font-size: .85rem; }
 .slot.add { border-style: dashed; align-content: center; min-height: 160px; }
 .slot.add label { font-weight: 700; }
-.slot.add button { font: inherit; font-weight: 700; padding: 6px 16px; border-radius: 999px; border: 2px solid var(--g900); background: var(--fluo); color: var(--g900); cursor: pointer; }
 .slot-x { position: absolute; top: 2px; right: 2px; width: 40px; height: 40px; border: 0; background: none; font-size: 1.4rem; line-height: 1; color: var(--muted); cursor: pointer; }
 .scroll { overflow-x: auto; }
 .grid-def { border-collapse: collapse; }
@@ -442,9 +456,8 @@ html:has(.filters) { scroll-padding-top: 135px; }
 /* Calculateur */
 .duel { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .duel section { min-width: 0; }
-.calc-head { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.calc-head { position: relative; display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
 .calc-head > div { flex: 1; min-width: 0; display: grid; gap: 6px; }
-.calc-head input { width: 100%; }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px 12px; margin-bottom: 10px; }
 .fields label { display: grid; gap: 3px; font-weight: 600; font-size: .85rem; min-width: 0; }
 .fields .wide { grid-column: 1 / -1; }
