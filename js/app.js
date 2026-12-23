@@ -4,6 +4,7 @@
 import { mapSvg } from "./map.js";
 import { renderCompare, renderTeam, renderCalc, addToTeam } from "./tools.js";
 import { renderRom, drawRomPlace } from "./rom.js";
+import { renderCarte } from "./carte.js";
 
 export const SPRITE = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
 const ARTWORK = (id, shiny) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${shiny ? "shiny/" : ""}${id}.png`;
@@ -30,9 +31,9 @@ export const app = document.getElementById("app");
 
 export let DB = null; // index.json
 export let MOVES = null; // moves.json (chargé à la demande)
-let LOCS = null; // locations.json (chargé à la demande)
-let LOCNAMES = null; // clé de lieu -> [id, nom]
-let MAPS = null; // région -> carte
+export let LOCS = null; // locations.json (chargé à la demande)
+export let LOCNAMES = null; // clé de lieu -> [id, nom]
+export let MAPS = null; // région -> carte
 export let ABILITIES = null; // abilities.json : id -> [nom, description]
 let MACHINES = null; // machines.json : jeu -> {attaque: "CT01"}
 const pokemonCache = new Map();
@@ -82,11 +83,11 @@ let COLL = (() => {
 })();
 const saveColl = () => localStorage.setItem(COLL_KEY, JSON.stringify(Object.fromEntries(
   Object.entries(COLL).filter(([, v]) => v.size).map(([k, v]) => [k, [...v].sort((a, b) => a - b)]))));
-const isCaught = (key, id) => !!COLL[key]?.has(id);
+export const isCaught = (key, id) => !!COLL[key]?.has(id);
 // Jeu où l'on coche les Pokémon depuis la liste (choisi une fois, retenu).
 let collKey = localStorage.getItem("pkmndex.collGame") || "";
 const setCollKey = (k) => { collKey = k; localStorage.setItem("pkmndex.collGame", k); };
-function setCaught(key, id, on) {
+export function setCaught(key, id, on) {
   COLL[key] ??= new Set();
   if (on) COLL[key].add(id); else COLL[key].delete(id);
   saveColl();
@@ -723,7 +724,7 @@ function bindMoveTabs() {
 export async function ensureMoves() { MOVES ??= await getJSON("data/moves.json"); }
 export async function ensureAbilities() { ABILITIES ??= await getJSON("data/abilities.json"); }
 async function ensureMachines() { MACHINES ??= await getJSON("data/machines.json"); }
-async function ensureLocations() {
+export async function ensureLocations() {
   if (LOCS) return;
   LOCS = await getJSON("data/locations.json");
   LOCNAMES = new Map(Object.entries(LOCS.locations).map(([id, l]) => [l[2], [id, l[0]]]));
@@ -734,13 +735,13 @@ async function ensureLocations() {
 
 async function route() {
   const m = location.hash.match(/^#\/(pokemon|attaque|talent|lieu)\/(\d+)/);
-  const tool = location.hash.match(/^#\/(comparer|equipe|calcul|rom)(?:\/(.*))?$/);
+  const tool = location.hash.match(/^#\/(carte|comparer|equipe|calcul|rom)(?:\/(.*))?$/);
   for (const a of document.querySelectorAll(".mainnav a")) {
     const here = a.getAttribute("href") === (tool ? `#/${tool[1]}` : "#/");
     if (here) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
   try {
-    if (tool) await { comparer: renderCompare, equipe: renderTeam, calcul: renderCalc, rom: renderRom }[tool[1]](tool[2]);
+    if (tool) await { carte: renderCarte, comparer: renderCompare, equipe: renderTeam, calcul: renderCalc, rom: renderRom }[tool[1]](tool[2]);
     else if (!m) renderList();
     else await { pokemon: renderPokemon, attaque: renderMove, talent: renderAbility, lieu: renderPlace }[m[1]](+m[2]);
   } catch (e) {
@@ -845,7 +846,7 @@ async function renderPlace(id) {
         <p class="num">Lieu${loc[1] ? ` · ${esc(DB.regions[loc[1]] || loc[1])}` : ""}</p>
         <h1>${esc(loc[0])}</h1>
       </header>
-      ${versions.length ? `<section><h2>Pokémon sauvages</h2>${gameSelectHtml(versions)}<div id="place"></div></section>`
+      ${versions.length ? `<section><h2>Pokémon sauvages</h2>${gameSelectHtml(versions)}<p><a href="#/carte/${currentKey}/${id}">Voir sur la carte des rencontres</a></p><div id="place"></div></section>`
         : `<p class="muted">Aucun Pokémon sauvage connu dans ce lieu.</p>`}
       <div id="rom-here"></div>
     </article>`;
@@ -943,6 +944,12 @@ async function downloadAll() {
       }
     };
     await Promise.all(Array.from({ length: 6 }, worker));
+    // Rencontres par lieu (carte des rencontres et pages Lieu).
+    for (const v of visibleVersions()) {
+      const url = `data/places/${v.key}.json`;
+      if (!LOCS.byVersion[v.key]?.length) continue;
+      try { if (refresh || !(await data.match(url))) await data.add(new Request(url, { cache: "reload" })); } catch { failed++; }
+    }
     // Cartes de région.
     for (const map of Object.values(MAPS || {})) {
       try { if (!(await img.match(map.img.src))) await img.put(map.img.src, await fetch(map.img.src, { mode: "no-cors" })); } catch { failed++; }
