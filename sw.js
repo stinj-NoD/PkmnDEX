@@ -9,10 +9,10 @@ const SHELL_CACHE = `pkmndex-shell-${self.APP_VERSION}`;
 const DATA_CACHE = "pkmndex-data";
 const IMG_CACHE = "pkmndex-img";
 const SHELL = [
-  "./", "index.html", "css/style.css", "version.js", "js/app.js", "js/map.js", "js/tools.js", "js/rom.js", "js/carte.js", "assets/icon.svg",
+  "./", "index.html", "css/style.css", "version.js", "js/app.js", "js/map.js", "js/tools.js", "js/rom.js", "js/carte.js", "js/objets.js", "css/objets.css", "assets/bombe-peinture.png", "assets/icon.svg",
   "assets/icon-192.png", "assets/icon-512.png", "manifest.webmanifest", "assets/stinj.png",
   "assets/fonts/permanent-marker.woff2", "assets/fonts/rubik-latin.woff2", "assets/fonts/rubik-latin-ext.woff2",
-  "data/stinj/trainers.json", "data/stinj/items.json", "data/stinj/trades.json", "data/stinj/carte.json",
+  "data/stinj/trainers.json", "data/stinj/items.json", "data/stinj/trades.json", "data/stinj/carte.json", "data/stinj/objets.json", "data/items/index.json",
   "assets/maps/groix.png", "assets/maps/svalbard.png", "assets/maps/hawaii.png",
   "data/index.json", "data/moves.json", "data/abilities.json", "data/machines.json", "data/move_desc.json", "data/ability_users.json", "data/locations.json", "data/maps/index.json",
 ];
@@ -81,7 +81,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || request.cache === "reload") return;
   const url = new URL(request.url);
   if (url.origin === location.origin) {
-    const isData = /\/data\/(pokemon|learn|places)\//.test(url.pathname);
+    const isData = /\/data\/(pokemon|learn|places|items(?!\/index))\//.test(url.pathname);
     event.respondWith(isData ? staleWhileRevalidate(request, DATA_CACHE) : shellFirst(request));
   } else if (url.hostname === "raw.githubusercontent.com") {
     event.respondWith(cacheFirst(request));

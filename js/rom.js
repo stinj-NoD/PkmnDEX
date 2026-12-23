@@ -87,7 +87,7 @@ function itemsTab(box) {
       const byName = !q || norm(`${name} ${move ? MOVES[move]?.[0] : ""}`).includes(q);
       return [name, move, spots.filter((s) => (!how || s[4] === how) && (byName || norm(s[1]).includes(q)))];
     }).filter(([, , spots]) => spots.length);
-    $("it-n").textContent = `${list.length} objet${list.length > 1 ? "s" : ""}. Les objets vendus en boutique ne sont pas listés.`;
+    $("it-n").textContent = `${list.length} objet${list.length > 1 ? "s" : ""}. Boutiques, prix et échanges : rubrique Objets.`;
     $("it-list").innerHTML = list.map((it) => `<tr><th>${itemName(it)}</th><td><ul class="enc">${it[2].map((s) => `<li>${spotHtml(s)}</li>`).join("")}</ul></td></tr>`).join("");
   };
   $("it-q").addEventListener("input", draw);
