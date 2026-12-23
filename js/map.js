@@ -4,7 +4,7 @@
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-function shape(n, pad) {
+export function shape(n, pad) {
   if (n.l) return `<polyline points="${n.l.map((p) => p.join(",")).join(" ")}"/>`;
   if (n.c) return n.c.map(([x0, y0, x1, y1]) => `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx="${pad}"/>`).join("");
   if (n.b) {

@@ -62,6 +62,7 @@ git clone --depth 1 https://github.com/PokeAPI/api-data.git /tmp/api-data
 python3 scripts/build_data.py /tmp/api-data
 python3 scripts/build_maps.py
 python3 scripts/build_stinj.py /chemin/vers/PkmnEmeraude /tmp/api-data
+python3 scripts/build_rom_map.py /chemin/vers/PkmnEmeraude /tmp/api-data
 python3 scripts/build_index.py
 ```
 
@@ -118,6 +119,14 @@ Les noms d'attaques, de talents et de lieux de la fiche mènent à leur page :
 Leurs index inverses (`data/learn/`, `data/places/`, `data/ability_users.json`) sont produits par
 `scripts/build_index.py`, à lancer après les autres scripts.
 
+## Carte des rencontres
+
+`#/carte/<jeu>/<lieu>` (`js/carte.js`) : on touche une route, une ville ou une grotte, et le panneau liste les
+Pokémon sauvages par méthode, du plus fréquent au plus rare. Les jeux de PokeAPI lisent `data/places/`.
+Émeraude Stinj lit `data/stinj/carte.json` (`scripts/build_rom_map.py`) : taux par étage, par salle et par case
+des îles, nombre moyen de pas entre deux rencontres (`encounter_rate` de la ROM, à pied, sans objet ni talent), rencontres
+uniques à part. Une zone passe au vert quand tous ses Pokémon sont cochés dans la collection.
+
 ## Design
 
 Design « Stinj », d'après le graffeur de la ROM perso : verts et crème de sa tenue, rose
@@ -133,5 +142,5 @@ Permanent Marker (licence Apache 2.0) et Rubik (licence SIL OFL).
 - `js/rom.js` : dresseurs, objets et échanges d'Émeraude Stinj (`#/rom`), aussi affichés sur les
   pages Lieu. Les données `data/stinj/*.json` sont lues dans le code de la ROM.
 
-Après une mise à jour de la ROM, lancer dans cet ordre `build_stinj.py`, `build_rom_guide.py`
+Après une mise à jour de la ROM, lancer dans cet ordre `build_stinj.py`, `build_rom_map.py`, `build_rom_guide.py`
 (mêmes arguments) puis `build_index.py`, et augmenter `APP_VERSION` dans `version.js`.

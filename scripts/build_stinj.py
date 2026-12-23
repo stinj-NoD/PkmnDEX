@@ -792,6 +792,7 @@ def main():
     # Cartes des îles.
     geo = island_maps()
     by_region = defaultdict(list)
+    cells = defaultdict(list)  # carte du jeu de chaque case (voir build_rom_map.py)
     for n, j in MAPJ.items():
         region = island_of(n)
         if not region:
@@ -802,6 +803,7 @@ def main():
         g = geo[region]
         if n in g["rects"]:
             by_region[(region, key)].append(("r", g["rects"][n]))
+            cells[key].append(n)
         elif n in g["doors"]:
             by_region[(region, key)].append(("p", g["doors"][n]))
         elif n in NEAR:  # accès par un script (téléphérique, Brèche) : à côté de la carte voisine
@@ -820,6 +822,7 @@ def main():
                 else "route"}
         if boxes:
             node["c"] = boxes
+            node["m"] = cells[key]
             cx = sum((b[0] + b[2]) / 2 for b in boxes) / len(boxes)
             cy = sum((b[1] + b[3]) / 2 for b in boxes) / len(boxes)
             node["p"] = [round(cx, 1), round(cy, 1)]
