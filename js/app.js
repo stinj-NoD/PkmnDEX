@@ -740,6 +740,7 @@ async function route() {
     const here = a.getAttribute("href") === (tool ? `#/${tool[1]}` : "#/");
     if (here) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
+  document.getElementById("more")?.classList.toggle("here", !!document.querySelector('.more-panel [aria-current="page"]'));
   try {
     if (tool) await { carte: renderCarte, comparer: renderCompare, equipe: renderTeam, calcul: renderCalc, rom: renderRom }[tool[1]](tool[2]);
     else if (!m) renderList();
@@ -913,7 +914,7 @@ function setupUpdates() {
 // Bouton « stockage local » de l'en-tête et détail en pied de page.
 function drawOffline(message) {
   const done = localStorage.getItem(OFFLINE_KEY), btn = document.getElementById("dl");
-  btn.textContent = done ? "✓ En local" : "⬇ En local · 20 Mo";
+  btn.innerHTML = done ? "✓ En local" : `⬇ En local<span class="size"> · 20 Mo</span>`;
   btn.title = done ? "Fiches stockées sur cet appareil. Toucher pour les mettre à jour." : "Stocker toutes les fiches sur cet appareil pour les lire sans internet";
   btn.classList.toggle("done", !!done);
   document.getElementById("dl-status").textContent = `Version ${self.APP_VERSION} du ${self.APP_DATE}. ` + (message || (done
@@ -974,11 +975,46 @@ function followKeyboard() {
   vv.addEventListener("scroll", place);
 }
 
+// Barre d'onglets du téléphone : volet « Plus », retour en haut, effacement sous le clavier.
+function setupNav() {
+  const nav = document.querySelector(".mainnav"), more = document.getElementById("more");
+  if (!more) return; // ancien index.html encore en cache
+  const toggle = (open) => { nav.classList.toggle("open", open); more.setAttribute("aria-expanded", open); };
+  more.addEventListener("click", () => toggle(!nav.classList.contains("open")));
+  document.addEventListener("click", (e) => { if (!e.target.closest(".more-panel, #more")) toggle(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("open")) { toggle(false); more.focus(); }
+  });
+  nav.addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (!a) return;
+    toggle(false);
+    // Onglet de la page déjà affichée : remonter en haut.
+    if (a.getAttribute("href") === (location.hash || "#/")) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  });
+  // Clavier ouvert = un champ de saisie est actif et la hauteur visible a nettement baissé.
+  const vv = window.visualViewport;
+  if (!vv) return;
+  let full = 0, width = 0;
+  const check = () => {
+    if (vv.scale > 1.01) return; // pas pendant un zoom
+    if (innerWidth !== width) { width = innerWidth; full = 0; } // rotation
+    full = Math.max(full, vv.height);
+    const field = document.activeElement?.matches("input:not([type=checkbox]):not([type=file])");
+    document.documentElement.classList.toggle("typing", !!field && vv.height < full - 120);
+  };
+  vv.addEventListener("resize", check);
+  document.addEventListener("focusin", check);
+  document.addEventListener("focusout", () => setTimeout(check));
+  check();
+}
+
 async function init() {
   DB = await getJSON("data/index.json");
   DB.speciesById = new Map(DB.species.map((s) => [s[0], s]));
   setupOffline();
   followKeyboard();
+  setupNav();
   window.addEventListener("hashchange", route);
   route();
 }
