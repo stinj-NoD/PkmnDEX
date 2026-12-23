@@ -17,7 +17,7 @@ donc pas de la disponibilité de l'API. Les images viennent du dépôt
 
 Le site s'installe comme une application (mobile ou ordinateur) et fonctionne sans
 internet : les fiches consultées sont gardées sur l'appareil, et le bouton « Tout
-télécharger » en bas de la liste enregistre tout le Pokédex (environ 15 Mo).
+télécharger » en bas de la liste enregistre tout le Pokédex (environ 25 Mo).
 
 ## Cartes
 
@@ -63,6 +63,9 @@ python3 scripts/build_data.py /tmp/api-data
 python3 scripts/build_maps.py
 python3 scripts/build_stinj.py /chemin/vers/PkmnEmeraude /tmp/api-data
 python3 scripts/build_rom_map.py /chemin/vers/PkmnEmeraude /tmp/api-data
+python3 scripts/build_rom_guide.py /chemin/vers/PkmnEmeraude /tmp/api-data
+python3 scripts/build_items.py /tmp/api-data
+python3 scripts/build_rom_items.py /chemin/vers/PkmnEmeraude /tmp/api-data
 python3 scripts/build_index.py
 ```
 
@@ -127,6 +130,20 @@ Pokémon sauvages par méthode, du plus fréquent au plus rare. Les jeux de Poke
 des îles, nombre moyen de pas entre deux rencontres (`encounter_rate` de la ROM, à pied, sans objet ni talent), rencontres
 uniques à part. Une zone passe au vert quand tous ses Pokémon sont cochés dans la collection.
 
+## Objets
+
+`#/objets` (`js/objets.js`) : les objets de chaque jeu, avec prix d'achat et de revente, à filtrer par catégorie et à
+trier par prix. `#/objet/<clé>` : la fiche d'un objet, avec jeu par jeu le prix, les lieux, l'effet et les Pokémon sauvages
+qui le tiennent. Les pages Lieu montrent aussi les boutiques de la ROM.
+
+- Jeux officiels : `scripts/build_items.py` lit les pages de [Poképédia](https://www.pokepedia.fr/) (prix, lieux, effet ; textes
+  sous licence [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.fr), lien sur chaque fiche) et
+  PokeAPI (noms, descriptions, objets tenus) et écrit `data/items/`.
+- Émeraude Stinj : `scripts/build_rom_items.py` lit le code de la ROM (boutiques, distributeurs, échanges, Points de Combat,
+  arbres à Baies, Ramassage…) et écrit `data/stinj/objets.json`. À lancer après `build_items.py` et `build_rom_guide.py`.
+
+Un prix absent de Poképédia est affiché « Non renseigné ».
+
 ## Design
 
 Design « Stinj », d'après le graffeur de la ROM perso : verts et crème de sa tenue, rose
@@ -142,5 +159,5 @@ Permanent Marker (licence Apache 2.0) et Rubik (licence SIL OFL).
 - `js/rom.js` : dresseurs, objets et échanges d'Émeraude Stinj (`#/rom`), aussi affichés sur les
   pages Lieu. Les données `data/stinj/*.json` sont lues dans le code de la ROM.
 
-Après une mise à jour de la ROM, lancer dans cet ordre `build_stinj.py`, `build_rom_map.py`, `build_rom_guide.py`
-(mêmes arguments) puis `build_index.py`, et augmenter `APP_VERSION` dans `version.js`.
+Après une mise à jour de la ROM, lancer dans cet ordre `build_stinj.py`, `build_rom_map.py`, `build_rom_guide.py`,
+`build_rom_items.py` (mêmes arguments) puis `build_index.py`, et augmenter `APP_VERSION` dans `version.js`.

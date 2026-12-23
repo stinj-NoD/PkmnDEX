@@ -5,6 +5,7 @@ import { mapSvg } from "./map.js";
 import { renderCompare, renderTeam, renderCalc, addToTeam } from "./tools.js";
 import { renderRom, drawRomPlace } from "./rom.js";
 import { renderCarte } from "./carte.js";
+import { renderItems, renderItem, romShopsAt, ensureItems, ITEM_SPRITE } from "./objets.js";
 
 export const SPRITE = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
 const ARTWORK = (id, shiny) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${shiny ? "shiny/" : ""}${id}.png`;
@@ -115,7 +116,7 @@ function importCollection(file, done) {
 
 // ---------------------------------------------------------------- jeux
 // Jeux groupés : la ROM perso d'abord, puis par génération.
-function groupedVersions(filter = () => true) {
+export function groupedVersions(filter = () => true) {
   const groups = new Map();
   for (const v of visibleVersions()) {
     if (!filter(v)) continue;
@@ -735,14 +736,16 @@ export async function ensureLocations() {
 
 async function route() {
   const m = location.hash.match(/^#\/(pokemon|attaque|talent|lieu)\/(\d+)/);
-  const tool = location.hash.match(/^#\/(carte|comparer|equipe|calcul|rom)(?:\/(.*))?$/);
+  const tool = location.hash.match(/^#\/(carte|objets|comparer|equipe|calcul|rom)(?:\/(.*))?$/);
+  const item = location.hash.match(/^#\/objet\/([a-z0-9-]+)$/);
   for (const a of document.querySelectorAll(".mainnav a")) {
-    const here = a.getAttribute("href") === (tool ? `#/${tool[1]}` : "#/");
+    const here = a.getAttribute("href") === (tool ? `#/${tool[1]}` : item ? "#/objets" : "#/");
     if (here) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
   document.getElementById("more")?.classList.toggle("here", !!document.querySelector('.more-panel [aria-current="page"]'));
   try {
-    if (tool) await { carte: renderCarte, comparer: renderCompare, equipe: renderTeam, calcul: renderCalc, rom: renderRom }[tool[1]](tool[2]);
+    if (item) await renderItem(item[1]);
+    else if (tool) await { carte: renderCarte, objets: renderItems, comparer: renderCompare, equipe: renderTeam, calcul: renderCalc, rom: renderRom }[tool[1]](tool[2]);
     else if (!m) renderList();
     else await { pokemon: renderPokemon, attaque: renderMove, talent: renderAbility, lieu: renderPlace }[m[1]](+m[2]);
   } catch (e) {
@@ -849,10 +852,11 @@ async function renderPlace(id) {
       </header>
       ${versions.length ? `<section><h2>Pokémon sauvages</h2>${gameSelectHtml(versions)}<p><a href="#/carte/${currentKey}/${id}">Voir sur la carte des rencontres</a></p><div id="place"></div></section>`
         : `<p class="muted">Aucun Pokémon sauvage connu dans ce lieu.</p>`}
-      <div id="rom-here"></div>
+      <div id="rom-here"></div><div id="rom-shops"></div>
     </article>`;
   // Dresseurs, objets et échanges de la ROM perso à cet endroit.
   drawRomPlace(id, document.getElementById("rom-here")).catch((e) => console.warn("Guide de la ROM :", e));
+  romShopsAt(id).then((h) => { const box = document.getElementById("rom-shops"); if (box) box.innerHTML = h; }).catch((e) => console.warn("Boutiques de la ROM :", e));
   if (!versions.length) { window.scrollTo(0, 0); return; }
   const draw = async () => {
     const v = currentVersion();
@@ -914,7 +918,7 @@ function setupUpdates() {
 // Bouton « stockage local » de l'en-tête et détail en pied de page.
 function drawOffline(message) {
   const done = localStorage.getItem(OFFLINE_KEY), btn = document.getElementById("dl");
-  btn.innerHTML = done ? "✓ En local" : `⬇ En local<span class="size"> · 20 Mo</span>`;
+  btn.innerHTML = done ? "✓ En local" : `⬇ En local<span class="size"> · 25 Mo</span>`;
   btn.title = done ? "Fiches stockées sur cet appareil. Toucher pour les mettre à jour." : "Stocker toutes les fiches sur cet appareil pour les lire sans internet";
   btn.classList.toggle("done", !!done);
   document.getElementById("dl-status").textContent = `Version ${self.APP_VERSION} du ${self.APP_DATE}. ` + (message || (done
@@ -951,6 +955,16 @@ async function downloadAll() {
       if (!LOCS.byVersion[v.key]?.length) continue;
       try { if (refresh || !(await data.match(url))) await data.add(new Request(url, { cache: "reload" })); } catch { failed++; }
     }
+    // Objets : fiches, prix par jeu et images.
+    await ensureItems();
+    const { vgs, items } = await getJSON("data/items/index.json");
+    const files = [...new Set(items.map((x) => `data/items/p${x[5]}.json`)), ...vgs.map((vg) => `data/items/jeu-${vg}.json`)];
+    for (const url of files) try { if (refresh || !(await data.match(url))) await data.add(new Request(url, { cache: "reload" })); } catch { failed++; }
+    // Une image d'objet manquante ne rend pas le téléchargement incomplet : la fiche reste lisible.
+    const sprites = [...new Set([...items.map((x) => x[4]).filter(Boolean), ...Object.keys(DB.types).filter((t) => !["unknown", "shadow", "stellar"].includes(t)).map((t) => `tm-${t}`)])];
+    await Promise.all(Array.from({ length: 6 }, async () => {
+      while (sprites.length) { const src = ITEM_SPRITE(sprites.shift()); try { if (!(await img.match(src))) await img.add(src); } catch { /* voir ci-dessus */ } }
+    }));
     // Cartes de région.
     for (const map of Object.values(MAPS || {})) {
       try { if (!(await img.match(map.img.src))) await img.put(map.img.src, await fetch(map.img.src, { mode: "no-cors" })); } catch { failed++; }

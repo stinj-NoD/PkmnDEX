@@ -106,7 +106,11 @@ def item_names(machines):
         if n:
             names[m.group(1)] = n.group(1)
 
+    # Anciens noms gardés par le code (ITEM_X_DEFEND = ITEM_X_DEFENSE).
+    alias = dict(re.findall(r"^\s*(ITEM_\w+)\s*=\s*(ITEM_\w+),", read("include/constants/items.h"), re.M))
+
     def name(c):
+        c = alias.get(c, c) if c not in names else c
         m = re.match(r"ITEM_(?:TM|HM)_(\w+)", c)
         if m:
             mid = S.move_of("MOVE_" + m.group(1))

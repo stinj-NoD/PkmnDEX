@@ -1,0 +1,77 @@
+/* Rubrique Objets : liste (#/objets) et fiche (#/objet/…). Couleurs et blocs : style.css. */
+.it-filters #it-q { flex: 2 1 200px; }
+@media (max-width: 640px) {
+  .filters.it-filters input[type=search], .filters.it-filters select { grid-column: span 6; }
+}
+#it-list > .it-cat:first-child { margin-top: 0; }
+.it-cat { margin: 22px 0 10px; }
+.it-cat small, .item-sheet h2 small { font-family: "Rubik", system-ui, sans-serif; font-size: .8rem; font-weight: 600; color: var(--muted); }
+.it-list { list-style: none; margin: 0 0 18px; padding: 0; background: var(--panel); border: 2px solid var(--g900); border-radius: var(--radius);
+  box-shadow: 4px 4px 0 var(--shadow); overflow: hidden; }
+@media (prefers-color-scheme: dark) { .it-list { border-color: var(--g300); } }
+.it-list li { content-visibility: auto; contain-intrinsic-size: auto 64px; }
+.it-list li + li { border-top: 1.5px dashed var(--line); }
+.it-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 62px; padding: 8px 14px; text-decoration: none; }
+.it-row:hover { background: color-mix(in srgb, var(--fluo) 22%, transparent); }
+.it-row:focus-visible { outline-offset: -3px; }
+.it-img { image-rendering: pixelated; object-fit: contain; flex: none; }
+.it-none { display: inline-block; border: 2px dashed var(--line); border-radius: 10px; }
+.it-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.it-text strong { overflow-wrap: anywhere; line-height: 1.25; }
+.it-move { font-weight: 500; color: var(--g500); }
+@media (prefers-color-scheme: dark) { .it-move { color: var(--g300); } }
+.it-sum { font-size: .82rem; line-height: 1.35; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.it-price { display: flex; flex-direction: column; align-items: flex-end; text-align: right; font-variant-numeric: tabular-nums; max-width: 168px; }
+.it-price b { font-size: 1rem; }
+.it-price small { font-size: .75rem; color: var(--muted); }
+
+.it-head { display: flex; gap: 18px; align-items: center; }
+.it-head h1 { overflow-wrap: anywhere; }
+.it-head .it-move { display: block; font-size: .7em; }
+.it-head p { margin: 4px 0 0; }
+.it-head p.num { margin: 0; }
+/* Sur PC, les jeux à gauche et leur prix juste à côté. */
+@media (min-width: 900px) {
+  .it-cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 18px; align-items: start; }
+}
+/* Choix du jeu : puces sur PC, menu déroulant sur mobile pour garder le prix à l'écran. */
+#it-vg { display: none; }
+@media (max-width: 640px) {
+  .it-games { display: flex; align-items: center; gap: 14px; }
+  .it-games h2 { margin: 0; }
+  .it-games .game-groups { display: none; }
+  #it-vg { display: block; flex: 1; min-width: 0; height: 44px; font: inherit; font-weight: 600; padding: 0 8px; border: 2px solid var(--spray); border-radius: 10px;
+    background: var(--panel); color: var(--ink); text-overflow: ellipsis; }
+}
+.it-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.it-tile { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--mint) 30%, transparent); }
+.it-tile span { font-size: .8rem; color: var(--muted); font-weight: 600; }
+.it-tile strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.it-tile strong.alt { font-size: .95rem; font-weight: 600; }
+.it-tile em { font-style: normal; color: var(--muted); font-weight: 500; }
+
+.wiki { line-height: 1.55; overflow-wrap: anywhere; }
+.wiki p { margin: 0 0 8px; max-width: 75ch; }
+.wiki ul { margin: 0 0 10px; padding-left: 20px; }
+.wiki li { margin: 3px 0; max-width: 75ch; }
+.wiki h4 { margin: 14px 0 4px; font-size: .95rem; }
+.wiki h4:first-of-type { margin-top: 0; }
+.wiki a { text-decoration-color: var(--spray); text-underline-offset: 3px; }
+.wiki .only { font-size: .74rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--mint); color: var(--g900); }
+.wiki .cost { white-space: nowrap; }
+.wiki .it-held { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 4px 12px; }
+.it-held li { margin: 0; }
+.it-source { margin: 0 4px 18px; }
+
+.it-shop { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); column-gap: 24px; }
+.it-shop li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 5px 0; border-top: 1.5px dashed var(--line); }
+.it-shop a { display: flex; gap: 8px; align-items: center; min-height: 40px; min-width: 0; text-decoration: none; }
+.it-shop a:hover span { text-decoration: underline; text-decoration-color: var(--spray); }
+.it-shop small { display: block; color: var(--muted); }
+.it-shop b { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: .92rem; }
+@media (max-width: 640px) {
+  .it-row { gap: 10px; padding: 8px 10px; }
+  .it-price { max-width: 116px; }
+  .it-head { gap: 12px; align-items: flex-start; }
+  .it-head h1 { font-size: 1.8rem; }
+}
