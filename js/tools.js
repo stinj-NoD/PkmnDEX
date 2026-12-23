@@ -13,15 +13,91 @@ const times = (m) => ({ 0: "×0", 0.25: "×¼", 0.5: "×½", 1: "×1", 2: "×2",
 
 // ---------------------------------------------------------------- choix d'un Pokémon
 // Un Pokémon choisi = { s: numéro, f: forme (0 = forme de base) }.
-function findSpecies(text, ok = () => true) {
-  const q = norm(text.trim());
-  if (!q) return null;
-  const num = +q.replace(/^#?0*/, "");
-  const list = DB.species.filter(ok);
-  return (num && list.find((s) => s[0] === num)) || list.find((s) => norm(s[1]) === q || norm(s[2]) === q) ||
-    list.find((s) => norm(s[1]).startsWith(q)) || null;
+// Pokémon qui répondent à la saisie : numéro exact, puis début du nom, puis milieu du nom (français ou anglais).
+function searchSpecies(text, ok) {
+  const q = norm(text.trim()), list = DB.species.filter(ok);
+  if (!q) return list;
+  const num = /^#?\d+$/.test(q) ? +q.replace("#", "") : 0;
+  const rank = ([id, fr, en]) => {
+    const f = norm(fr), e = norm(en);
+    return id === num || f === q ? 0 : e === q ? 1 : f.startsWith(q) ? 2 : e.startsWith(q) ? 3 : f.includes(q) ? 4 : e.includes(q) ? 5 : 9;
+  };
+  return list.map((s) => [rank(s), s]).filter(([n]) => n < 9).sort((a, b) => a[0] - b[0]).map(([, s]) => s);
 }
-const monList = (id, ok = () => true) => `<datalist id="${id}">${DB.species.filter(ok).map((s) => `<option value="${esc(s[1])}">#${pad(s[0])}</option>`).join("")}</datalist>`;
+
+// Champ de recherche avec sa liste de choix. Liste faite maison : celle du navigateur (<datalist>)
+// ne s'affiche pas sur tous les téléphones.
+const pickInput = (id, label, value = "") => `<div class="pick"><input type="search" id="${id}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-list"
+  aria-label="${label}" placeholder="Nom ou numéro…" value="${esc(value)}" autocomplete="off" autocorrect="off" spellcheck="false">
+  <ul class="pick-list" id="${id}-list" role="listbox" aria-label="Pokémon proposés" aria-live="off" hidden></ul></div>`;
+
+// ok : espèces proposées ; pick : espèce choisie ; clear : champ vidé (sinon l'ancien nom revient).
+function bindPick(id, { ok = () => true, pick, clear }) {
+  const input = $(id), list = $(`${id}-list`), start = input.value;
+  let found = [], active = -1, done = false;
+  const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); };
+  const finish = (fn, arg) => { done = true; close(); input.blur(); fn(arg); };
+  // La liste tient entre le champ et le clavier (ou la barre du bas) ; s'il manque de la place, le champ remonte.
+  const fit = () => {
+    if (list.hidden) return;
+    const vv = window.visualViewport, root = document.documentElement;
+    const bar = root.classList.contains("typing") ? 0 : parseFloat(getComputedStyle(root).scrollPaddingBottom) || 0;
+    const room = () => (vv ? vv.offsetTop + vv.height : innerHeight) - bar - input.getBoundingClientRect().bottom - 14;
+    list.style.maxHeight = "340px";
+    if (room() < 230) input.parentElement.scrollIntoView({ block: "start" });
+    list.style.maxHeight = `${Math.max(130, Math.min(340, room()))}px`;
+  };
+  const mark = (n) => {
+    list.children[active]?.setAttribute("aria-selected", "false");
+    active = n;
+    const el = list.children[n];
+    if (!el) return;
+    el.setAttribute("aria-selected", "true");
+    el.scrollIntoView({ block: "nearest" });
+    input.setAttribute("aria-activedescendant", el.id);
+  };
+  const open = (text) => {
+    found = searchSpecies(text, ok);
+    active = -1;
+    input.removeAttribute("aria-activedescendant");
+    list.innerHTML = found.map(([n, fr], i) => `<li role="option" id="${id}-${i}" data-i="${i}" aria-selected="false">
+      <img class="pix" crossorigin="anonymous" loading="lazy" src="${SPRITE(n)}" alt="" width="40" height="40"><span>${esc(fr)}</span><small>#${pad(n)}</small></li>`).join("")
+      || `<li class="none" role="presentation">Aucun Pokémon trouvé</li>`;
+    list.scrollTop = 0;
+    const was = list.hidden;
+    list.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    if (was) fit();
+  };
+  input.addEventListener("focus", () => { input.select(); open(""); });
+  input.addEventListener("click", () => { if (list.hidden) open(input.value === start ? "" : input.value); });
+  input.addEventListener("input", () => open(input.value));
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (list.hidden) open(input.value === start ? "" : input.value);
+      if (found.length) mark(e.key === "ArrowDown" ? (active + 1) % found.length : (active > 0 ? active : found.length) - 1);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const s = found[active] || (input.value.trim() && input.value !== start ? found[0] : null);
+      if (s && !list.hidden) finish(pick, s);
+    } else if (e.key === "Escape" && !list.hidden) { e.preventDefault(); close(); }
+  });
+  list.addEventListener("mousedown", (e) => e.preventDefault()); // garde le champ actif pendant le choix
+  list.addEventListener("click", (e) => {
+    const li = e.target.closest("[data-i]");
+    if (li) finish(pick, found[+li.dataset.i]);
+  });
+  input.addEventListener("blur", () => {
+    if (done) return;
+    close();
+    if (!input.value.trim() && start && clear) finish(clear);
+    else input.value = start;
+  });
+  const vv = window.visualViewport;
+  const resize = () => { if (input.isConnected) fit(); else vv.removeEventListener("resize", resize); };
+  vv?.addEventListener("resize", resize);
+}
 
 // Données d'un Pokémon choisi, dans le jeu donné (ou les valeurs actuelles).
 async function resolve(mon, version = null) {
@@ -60,14 +136,13 @@ export async function renderCompare(arg) {
   await ensureAbilities();
   app.innerHTML = `${backNav}<article class="sheet">
     <header class="page-head sticker"><p class="num">Outil</p><h1>Comparer deux Pokémon</h1></header>
-    ${monList("mons")}
     <section class="versus" id="versus"></section></article>`;
   const draw = async () => {
     history.replaceState(null, "", `#/comparer/${mons.map(code).join("/")}`);
     const r = await Promise.all(mons.map((m) => m && resolve(m)));
     const head = (i) => `<div class="vs-col">
       ${r[i] ? `<a href="#/pokemon/${mons[i].s}">${sprite(r[i])}</a>` : `<div class="ghost">?</div>`}
-      <input type="search" list="mons" data-i="${i}" class="vs-name" placeholder="Nom ou numéro…" aria-label="Pokémon ${i + 1}" value="${esc(r[i]?.p.name || "")}" autocomplete="off">
+      ${pickInput(`vs-${i}`, `Pokémon ${i + 1}`, r[i]?.p.name)}
       ${r[i] ? formSelect(r[i].p, mons[i], null, `data-i="${i}" class="vs-form"`) + `<p class="types">${r[i].types.map(typeBadge).join("")}</p>` : ""}</div>`;
     const row = (label, a, b, best = 0) => `<tr><td class="${best > 0 ? "best" : ""}">${a}</td><th>${label}</th><td class="${best < 0 ? "best" : ""}">${b}</td></tr>`;
     const bar = (v) => `<span class="vbar"><span style="width:${Math.min(100, v / 2)}%"></span></span>`;
@@ -86,10 +161,9 @@ export async function renderCompare(arg) {
         <p class="muted small">La meilleure valeur est surlignée. Statistiques, types et talents actuels.</p>`;
     }
     $("versus").innerHTML = `<div class="vs-heads">${head(0)}<span class="vs">VS</span>${head(1)}</div>${table}`;
-    for (const el of app.querySelectorAll(".vs-name")) el.addEventListener("change", () => {
-      const s = findSpecies(el.value);
-      mons[+el.dataset.i] = s ? { s: s[0], f: 0 } : null;
-      draw();
+    for (const i of [0, 1]) bindPick(`vs-${i}`, {
+      pick: (s) => { mons[i] = { s: s[0], f: 0 }; draw(); },
+      clear: () => { mons[i] = null; draw(); },
     });
     for (const el of app.querySelectorAll(".vs-form")) el.addEventListener("change", () => { mons[+el.dataset.i].f = +el.value; draw(); });
   };
@@ -136,19 +210,12 @@ export async function renderTeam() {
         ${formSelect(x.p, m, v, `data-form="${i}"`)}
         ${[0, 1, 2, 3].map((k) => `<select data-mv="${i}" data-k="${k}" aria-label="Attaque ${k + 1} de ${esc(x.name)}">${opts(m.m[k])}</select>`).join("")}</article>`;
     };
-    $("team").innerHTML = `${monList("team-mons", ok)}
-      <div class="slots">${team.map(card).join("")}
-      ${team.length < TEAM_MAX ? `<form class="slot add" id="team-add"><label for="team-q">Ajouter un Pokémon</label>
-        <input type="search" id="team-q" list="team-mons" placeholder="Nom ou numéro…" autocomplete="off"><button type="submit">Ajouter</button>
-        <p class="small muted" id="team-msg">${team.length} / ${TEAM_MAX}</p></form>` : ""}</div>`;
+    $("team").innerHTML = `<div class="slots">${team.map(card).join("")}
+      ${team.length < TEAM_MAX ? `<div class="slot add"><label for="team-q">Ajouter un Pokémon</label>
+        ${pickInput("team-q", "Ajouter un Pokémon")}
+        <p class="small muted">${team.length} / ${TEAM_MAX}</p></div>` : ""}</div>`;
     $("team-info").innerHTML = team.length ? teamAnalysis(team, r, v) : "";
-    $("team-add")?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const s = findSpecies($("team-q").value, ok);
-      if (!s) { $("team-msg").textContent = `Pokémon introuvable dans ${v.name}.`; return; }
-      team.push({ s: s[0], f: 0, m: [] });
-      save();
-    });
+    if (team.length < TEAM_MAX) bindPick("team-q", { ok, pick: (s) => { team.push({ s: s[0], f: 0, m: [] }); save(); } });
     for (const b of app.querySelectorAll("[data-rm]")) b.addEventListener("click", () => { team.splice(+b.dataset.rm, 1); save(); });
     for (const b of app.querySelectorAll("[data-form]")) b.addEventListener("change", () => { team[+b.dataset.form].f = +b.value; save(); });
     for (const b of app.querySelectorAll("[data-mv]")) b.addEventListener("change", () => {
@@ -260,9 +327,9 @@ export async function renderCalc() {
     r[k] = await resolve(m, v);
     const items = k === "a" ? [["", "Aucun"], ["band", "Bandeau Choix"], ["specs", "Lunettes Choix"], ["orb", "Orbe Vie"], ["belt", "Ceinture Pro"]]
       : [["", "Aucun"], ["vest", "Veste de Combat"], ["evio", "Évoluroc"]];
-    box.innerHTML = `<h2>${k === "a" ? "Attaquant" : "Défenseur"}</h2>${monList(`calc-l${k}`, ok)}
+    box.innerHTML = `<h2>${k === "a" ? "Attaquant" : "Défenseur"}</h2>
       <div class="calc-head">${sprite(r[k], 80)}<div>
-        <input type="search" list="calc-l${k}" data-c="mon" value="${esc(p.name)}" aria-label="Pokémon" autocomplete="off">
+        ${pickInput(`calc-q${k}`, k === "a" ? "Pokémon attaquant" : "Pokémon défenseur", p.name)}
         ${formSelect(p, m, v, 'data-c="form"')}<p class="types left">${r[k].types.map(typeBadge).join("")}</p></div></div>
       <div class="fields">
         <label>Niveau <input type="number" data-c="l" min="1" max="${maxLevel(v)}" value="${m.l}" inputmode="numeric"></label>
@@ -275,17 +342,18 @@ export async function renderCalc() {
         <td><input type="number" data-c="ev" data-i="${i}" min="0" max="252" step="4" value="${m.ev[i]}" aria-label="EV ${l}" inputmode="numeric"></td>
         <td class="real" data-real="${i}"></td></tr>`).join("")}</tbody></table>
       <p class="small muted" data-ev></p>`;
-    for (const el of box.querySelectorAll("[data-c]")) el.addEventListener(el.tagName === "SELECT" || el.type === "search" ? "change" : "input", async () => {
+    const redo = async () => { await side(k); if (k === "a") moveBox(true); result(); };
+    for (const el of box.querySelectorAll("[data-c]")) el.addEventListener(el.tagName === "SELECT" ? "change" : "input", async () => {
       const c = el.dataset.c;
-      if (c === "mon") { const s = findSpecies(el.value, ok); if (s) Object.assign(m, { s: s[0], f: 0 }); }
-      else if (c === "form") m.f = +el.value;
+      if (c === "form") m.f = +el.value;
       else if (c === "l") m.l = num(el.value, 1, maxLevel(v));
       else if (c === "iv") m.iv[+el.dataset.i] = num(el.value, 0, 31);
       else if (c === "ev") m.ev[+el.dataset.i] = num(el.value, 0, 252);
       else m[c] = c === "it" ? el.value : +el.value;
-      if (c === "mon" || c === "form") { await side(k); if (k === "a") moveBox(true); }
-      result();
+      if (c === "form") await redo();
+      else result();
     });
+    bindPick(`calc-q${k}`, { ok, pick: (s) => { Object.assign(m, { s: s[0], f: 0 }); redo(); } });
   };
 
   const moveBox = (fresh = false) => { // fresh : nouvel attaquant, on lui choisit sa meilleure attaque
