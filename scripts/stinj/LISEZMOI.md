@@ -1,14 +1,15 @@
 # Données d'apparition — Pokémon Émeraude, version Stinj
 
 Base de données pour un Pokédex externe. Tout est lu dans le code du jeu (dépôt `stinj-NoD/PkmnEmeraude`,
-commit `97efddf4` du 21/12/2026) par `genere_donnees.py`. Rien n'est saisi à la main, sauf quelques
+commit `97efddf4` du 21/12/2026) par `genere_donnees.py`. Les rencontres sauvages suivent le commit
+`297815f2` du 23/12/2026 (taux propres à chaque lieu), par `scripts/update_rencontres.py`. Rien n'est saisi à la main, sauf quelques
 sources décrites plus bas (Pokémon de départ, Barpau, Pokémon errant, Kecleon).
 
 ## Fichiers
 
 | Fichier | Contenu |
 |---|---|
-| `apparitions.csv` / `.json` | une ligne par Pokémon × lieu × méthode (1 733 lignes) |
+| `apparitions.csv` / `.json` | une ligne par Pokémon × lieu × méthode (1 782 lignes) |
 | `especes.csv` / `.json` | une ligne par n° du Pokédex national (1 025) : nombre d'apparitions, régions, et sinon comment l'obtenir (évolution ou Œuf) |
 | `genere_donnees.py` | le script qui refait tout depuis le dépôt du jeu |
 
@@ -31,9 +32,9 @@ sources décrites plus bas (Pokémon de départ, Barpau, Pokémon errant, Kecleo
 
 ## Méthodes
 
-- **Herbes / Grotte / Bâtiment** : en marchant (hautes herbes dehors, n'importe où dans une grotte ou un bâtiment). 12 emplacements : 20, 20, 10, 10, 10, 10, 5, 5, 4, 4, 1, 1 %.
-- **Surf** et **Plongée (algues)** : 5 emplacements : 60, 30, 5, 4, 1 %.
-- **Éclate-Roc** : en cassant un rocher, mêmes taux que le Surf.
+- **Herbes / Grotte / Bâtiment** : en marchant (hautes herbes dehors, n'importe où dans une grotte ou un bâtiment). 12 emplacements : 20, 20, 10, 10, 10, 10, 5, 5, 4, 4, 1, 1 %, sauf si la table a ses propres taux (`slot_rates`, la plupart des lieux de Hoenn).
+- **Surf** et **Plongée (algues)** : 5 emplacements : 60, 30, 5, 4, 1 %, sauf taux propres à la table.
+- **Éclate-Roc** : en cassant un rocher, 60, 30, 5, 4, 1 %.
 - **Canne / Super Canne / Méga Canne** : chaque canne a sa propre table (70/30 ; 60/20/20 ; 40/40/15/4/1 %).
 - **Rencontre unique**, **Cadeau**, **Œuf (cadeau)**, **Échange** : une seule fois dans la partie (sauf indication).
 - **Apparition massive (télé)** : un jour, annoncée à la télé ; `taux` = chance pendant ce jour-là.
@@ -52,8 +53,8 @@ sources décrites plus bas (Pokémon de départ, Barpau, Pokémon errant, Kecleo
 
 ## Bilan (`especes`)
 
-- 697 espèces ont au moins une apparition ;
-- 270 s'obtiennent seulement par évolution, 58 seulement par Œuf (Pension) ;
+- 699 espèces ont au moins une apparition ;
+- 268 s'obtiennent seulement par évolution, 58 seulement par Œuf (Pension) ;
 - les 1 025 espèces sont donc obtenables (Ogerpon, longtemps introuvable, est dans l'Ultra-Brèche depuis le 21/12/2026).
 
 ## Refaire les données
@@ -64,3 +65,11 @@ python3 genere_donnees.py /chemin/vers/PkmnEmeraude [dossier_de_sortie]
 
 Il faut `arm-none-eabi-cpp` (fourni avec la chaîne de compilation GBA) : le script lit les fiches des
 espèces après résolution des macros, pour avoir les vrais noms et numéros des formes.
+
+Si seules les rencontres sauvages ont changé dans le jeu, cette commande suffit (sans chaîne de compilation) :
+
+```
+python3 scripts/update_rencontres.py /chemin/vers/PkmnEmeraude /chemin/vers/api-data
+```
+
+puis `build_stinj.py`, `build_rom_guide.py`, `build_rom_items.py`, `build_rom_map.py` et `build_index.py`.

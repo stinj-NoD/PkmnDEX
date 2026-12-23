@@ -275,9 +275,9 @@
   "num": 35,
   "pokemon": "Mélofée",
   "espece_id": "SPECIES_CLEFAIRY",
-  "nb_apparitions": 0,
-  "regions": "",
-  "obtention_sans_apparition": "évolution : Mélo → Mélofée"
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
  },
  {
   "num": 36,
@@ -323,7 +323,7 @@
   "num": 41,
   "pokemon": "Nosferapti",
   "espece_id": "SPECIES_ZUBAT",
-  "nb_apparitions": 18,
+  "nb_apparitions": 25,
   "regions": "Hoenn",
   "obtention_sans_apparition": ""
  },
@@ -331,7 +331,7 @@
   "num": 42,
   "pokemon": "Nosferalto",
   "espece_id": "SPECIES_GOLBAT",
-  "nb_apparitions": 20,
+  "nb_apparitions": 27,
   "regions": "Hoenn",
   "obtention_sans_apparition": ""
  },
@@ -523,7 +523,7 @@
   "num": 66,
   "pokemon": "Machoc",
   "espece_id": "SPECIES_MACHOP",
-  "nb_apparitions": 2,
+  "nb_apparitions": 3,
   "regions": "Hoenn",
   "obtention_sans_apparition": ""
  },
@@ -587,7 +587,7 @@
   "num": 74,
   "pokemon": "Racaillou",
   "espece_id": "SPECIES_GEODUDE",
-  "nb_apparitions": 11,
+  "nb_apparitions": 15,
   "regions": "Hoenn",
   "obtention_sans_apparition": ""
  },
@@ -595,7 +595,7 @@
   "num": 75,
   "pokemon": "Gravalanch",
   "espece_id": "SPECIES_GRAVELER",
-  "nb_apparitions": 7,
+  "nb_apparitions": 12,
   "regions": "Hoenn, Groix",
   "obtention_sans_apparition": ""
  },
@@ -755,7 +755,7 @@
   "num": 95,
   "pokemon": "Onix",
   "espece_id": "SPECIES_ONIX",
-  "nb_apparitions": 1,
+  "nb_apparitions": 2,
   "regions": "Hoenn",
   "obtention_sans_apparition": ""
  },
@@ -787,9 +787,9 @@
   "num": 99,
   "pokemon": "Krabboss",
   "espece_id": "SPECIES_KINGLER",
-  "nb_apparitions": 0,
-  "regions": "",
-  "obtention_sans_apparition": "évolution : Krabby → Krabboss"
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
  },
  {
   "num": 100,
@@ -867,7 +867,7 @@
   "num": 109,
   "pokemon": "Smogo",
   "espece_id": "SPECIES_KOFFING",
-  "nb_apparitions": 1,
+  "nb_apparitions": 2,
   "regions": "Hoenn",
   "obtention_sans_apparition": ""
  },
@@ -1739,7 +1739,7 @@
   "num": 218,
   "pokemon": "Limagma",
   "espece_id": "SPECIES_SLUGMA",
-  "nb_apparitions": 2,
+  "nb_apparitions": 4,
   "regions": "Hoenn",
   "obtention_sans_apparition": ""
  },
@@ -2363,7 +2363,7 @@
   "num": 296,
   "pokemon": "Makuhita",
   "espece_id": "SPECIES_MAKUHITA",
-  "nb_apparitions": 4,
+  "nb_apparitions": 5,
   "regions": "Hoenn",
   "obtention_sans_apparition": ""
  },
@@ -2411,7 +2411,7 @@
   "num": 302,
   "pokemon": "Ténéfix",
   "espece_id": "SPECIES_SABLEYE",
-  "nb_apparitions": 7,
+  "nb_apparitions": 8,
   "regions": "Hoenn",
   "obtention_sans_apparition": ""
  },
@@ -2571,7 +2571,7 @@
   "num": 322,
   "pokemon": "Chamallot",
   "espece_id": "SPECIES_NUMEL",
-  "nb_apparitions": 3,
+  "nb_apparitions": 5,
   "regions": "Hoenn",
   "obtention_sans_apparition": ""
  },
@@ -2587,7 +2587,7 @@
   "num": 324,
   "pokemon": "Chartor",
   "espece_id": "SPECIES_TORKOAL",
-  "nb_apparitions": 8,
+  "nb_apparitions": 11,
   "regions": "Hoenn, Svalbard, Hawaï",
   "obtention_sans_apparition": ""
  },
@@ -2643,7 +2643,7 @@
   "num": 331,
   "pokemon": "Cacnea",
   "espece_id": "SPECIES_CACNEA",
-  "nb_apparitions": 1,
+  "nb_apparitions": 2,
   "regions": "Hoenn",
   "obtention_sans_apparition": ""
  },
@@ -2691,7 +2691,7 @@
   "num": 337,
   "pokemon": "Séléroc",
   "espece_id": "SPECIES_LUNATONE",
-  "nb_apparitions": 1,
+  "nb_apparitions": 5,
   "regions": "Hoenn",
   "obtention_sans_apparition": ""
  },
@@ -2739,7 +2739,7 @@
   "num": 343,
   "pokemon": "Balbuto",
   "espece_id": "SPECIES_BALTOY",
-  "nb_apparitions": 1,
+  "nb_apparitions": 2,
   "regions": "Hoenn",
   "obtention_sans_apparition": ""
  },
@@ -2835,7 +2835,7 @@
   "num": 355,
   "pokemon": "Skelénox",
   "espece_id": "SPECIES_DUSKULL",
-  "nb_apparitions": 4,
+  "nb_apparitions": 6,
   "regions": "Hoenn",
   "obtention_sans_apparition": ""
  },
@@ -4459,9 +4459,9 @@
   "num": 558,
   "pokemon": "Crabaraque",
   "espece_id": "SPECIES_CRUSTLE",
-  "nb_apparitions": 0,
-  "regions": "",
-  "obtention_sans_apparition": "évolution : Crabicoque → Crabaraque"
+  "nb_apparitions": 2,
+  "regions": "Hoenn",
+  "obtention_sans_apparition": ""
  },
  {
   "num": 559,
@@ -5347,7 +5347,7 @@
   "num": 669,
   "pokemon": "Flabébé",
   "espece_id": "SPECIES_FLABEBE_RED",
-  "nb_apparitions": 1,
+  "nb_apparitions": 2,
   "regions": "Hoenn",
   "obtention_sans_apparition": ""
  },
@@ -5363,9 +5363,9 @@
   "num": 671,
   "pokemon": "Florges",
   "espece_id": "SPECIES_FLORGES_RED",
-  "nb_apparitions": 1,
-  "regions": "Hoenn",
-  "obtention_sans_apparition": ""
+  "nb_apparitions": 0,
+  "regions": "",
+  "obtention_sans_apparition": "évolution : Floette → Florges"
  },
  {
   "num": 672,
@@ -5619,7 +5619,7 @@
   "num": 703,
   "pokemon": "Strassie",
   "espece_id": "SPECIES_CARBINK",
-  "nb_apparitions": 1,
+  "nb_apparitions": 2,
   "regions": "Hoenn",
   "obtention_sans_apparition": ""
  },
