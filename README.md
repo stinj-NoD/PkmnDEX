@@ -43,14 +43,17 @@ Position des lieux sur chaque image (`data/maps/<région>.json`, en pixels de l'
 ## Émeraude Stinj (ROM perso)
 
 Le sélecteur de jeu propose aussi « Émeraude Stinj », la ROM perso tirée du dépôt privé
-PkmnEmeraude (pokeemerald-expansion). Les 1 025 Pokémon y sont obtenables. Les données sont
+PkmnEmeraude (pokeemerald-expansion). Les 1 025 Pokémon y existent ; ceux qui n'ont aucun moyen
+d'être obtenus (objet d'évolution que le jeu ne donne pas…) sont listés par `build_stinj.py`. Les données sont
 lues dans le code de la ROM par `scripts/build_stinj.py` :
 
 - lieux d'apparition : `scripts/stinj/apparitions.json` et `especes.json`, générés dans le dépôt
   du jeu (rencontres, cadeaux, Œufs, échanges, Ultra-Brèche, légendaires « après le 5e badge ») ;
   sans lieu, la fiche dit quel Pokémon faire évoluer ou laisser à la Pension ;
 - attaques par niveau (`level_up_learnsets/gen_9.h`) et évolutions de la ROM ;
-- cartes de l'Île de Groix, du Svalbard et d'Hawaï : rendues à partir des vraies cartes du jeu,
+- sans lieu, la fiche donne les étapes (Œuf, évolutions) et les lieux du Pokémon de départ (champ `get`) ;
+- `scripts/stinj/numeros.json` garde le numéro de chaque lieu : il ne change jamais, car les appareils gardent des fiches ;
+- cartes de l'Île de Groix, du Svalbard, d'Hawaï et de l'Île de Pâques : rendues à partir des vraies cartes du jeu,
   assemblées par leurs connexions (`assets/maps/`).
 - lieux des îles nommés comme dans la ROM : Routes 135 à 155 avec le texte de leur panneau
   (`tools/ile/routes_iles.py`), secteurs de Groix en sous-zones.
@@ -159,5 +162,5 @@ Permanent Marker (licence Apache 2.0) et Rubik (licence SIL OFL).
 - `js/rom.js` : dresseurs, objets et échanges d'Émeraude Stinj (`#/rom`), aussi affichés sur les
   pages Lieu. Les données `data/stinj/*.json` sont lues dans le code de la ROM.
 
-Après une mise à jour de la ROM, lancer dans cet ordre `build_stinj.py`, `build_rom_map.py`, `build_rom_guide.py`,
+Après une mise à jour de la ROM, lancer dans cet ordre `update_rencontres.py`, `build_stinj.py`, `build_rom_map.py`, `build_rom_guide.py`,
 `build_rom_items.py` (mêmes arguments) puis `build_index.py`, et augmenter `APP_VERSION` dans `version.js`.

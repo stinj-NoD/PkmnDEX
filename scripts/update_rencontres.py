@@ -7,7 +7,8 @@
 Refait dans scripts/stinj/apparitions.json les lignes des tables sauvages (marche, Surf, plongée,
 Éclate-Roc, cannes), avec les taux propres à chaque table (« slot_rates ») et les légendaires
 d'après le 5e badge (sLegendairesTardifs), puis le bilan par espèce de especes.json. Les autres lignes
-(cadeaux, Œufs, échanges, Ultra-Brèche…) ne changent pas : elles viennent de genere_donnees.py.
+(cadeaux, Œufs, échanges, Ultra-Brèche…) ne changent pas : elles viennent de genere_donnees.py, et de
+SOURCES ci-dessous pour ce qui a été ajouté au jeu depuis.
 
 Les noms des lieux et des zones sont repris des lignes existantes. Une carte qui n'y est pas encore
 est signalée et ignorée : cartes de Kanto, cartes inutilisées, ou nouvelle carte à ajouter à la main.
@@ -24,6 +25,19 @@ HERE = Path(__file__).parent / "stinj"
 RODS = {"old_rod": "Canne", "good_rod": "Super Canne", "super_rod": "Méga Canne"}
 WALK = {"Herbes", "Grotte", "Bâtiment"}
 WILD = WALK | {"Surf", "Plongée (algues)", "Éclate-Roc", *RODS.values()}
+
+# Cartes sauvages arrivées après genere_donnees.py : préfixe -> (région, condition).
+NEW_ISLANDS = {"Rapa": ("Île de Pâques", "après le MAGNAT VITRINE (Hawaï)")}
+# Cadeaux et rencontres uniques arrivés après genere_donnees.py, relevés dans les scripts du jeu :
+# (carte, script, espèce, méthode, condition, remarque). Le niveau est lu dans le script.
+SOURCES = [
+    ("MAP_RAPA_SANCTUAIRE", "data/maps/RapaSanctuaire/scripts.inc", "SPECIES_REGIGIGAS", "Rencontre unique",
+     "après MADAME TOUTÀMOI", "raté, il se rendort et on peut revenir le voir"),
+    ("MAP_RAPA_HANGA_ROA", "data/maps/RapaHangaRoa/scripts.inc", "SPECIES_NOSEPASS", "Cadeau",
+     "à la fête, après MADAME TOUTÀMOI", "chromatique, offert par Stinj"),
+    ("MAP_LITTLEROOT_TOWN", "data/scripts/enfants.inc", "SPECIES_TOGEPI", "Cadeau",
+     "après les quêtes de Nanou (Groix), Doudou (Svalbard) et Yuyu (Hawaï)", "chromatique, offert devant la maison du joueur"),
+]
 
 
 def save(path, obj):
@@ -75,7 +89,27 @@ def places(rows):
                 walk[m] = r["methode"]
         if len(maps) == 1 and r["zone"]:
             zone[maps[0]] = r["zone"]
+    for name, j in S.MAPJ.items():
+        for prefix, (region, cond) in NEW_ISLANDS.items():
+            if name.startswith(prefix):
+                info[j["id"]] = (region, S.SECTIONS[j["region_map_section"]]["name"], cond)
+                walk[j["id"]] = "Herbes"
     return info, zone, walk
+
+
+def source_rows(name_of, info):
+    """Lignes de SOURCES, au même format que les autres."""
+    out = []
+    for m, script, const, method, cond, note in SOURCES:
+        level = int(re.search(rf"^\s*(?:givemon|setwildbattle)\s+{const},\s*(\d+)",
+                              (S.ROM / script).read_text(encoding="utf-8"), re.M).group(1))
+        num = S.species_of(const)[0]
+        region = info[m][0] if m in info else "Hoenn"
+        lieu = S.SECTIONS[S.MAPJ[S.BYID[m]]["region_map_section"]]["name"]
+        out.append({"num": num, "pokemon": name_of[num], "espece_id": const, "region": region, "lieu": lieu, "zone": "",
+                    "methode": method, "taux": None, "niveau_min": level, "niveau_max": level, "condition": cond,
+                    "remarque": note, "cartes": m})
+    return out
 
 
 def zone_of(m, zone):
@@ -134,7 +168,9 @@ def main():
     tables, unknown = wild_tables(info, walk)
     late = late_legendaries()
 
-    rows = [r for r in old if r["methode"] not in WILD]
+    mine = {(m, const, method) for m, _, const, method, _, _ in SOURCES}
+    rows = [r for r in old if r["methode"] not in WILD and (r["cartes"], r["espece_id"], r["methode"]) not in mine]
+    rows += source_rows(name_of, info)
     for (lieu, method), maps in tables.items():
         same = defaultdict(list)  # cartes d'un même lieu qui ont la même table
         for m, table in maps:
@@ -157,10 +193,10 @@ def main():
                     legend, level = late[const]
                     legend_name, name = (name_of[S.species_of(c)[0]] for c in (legend, const))
                     note = f"après le 5e badge, laisse sa place à {legend_name} une fois sur deux"
-                    add(legend, rate / 2, level, level, "après le 5e badge",
+                    add(legend, rate / 2, level, level, cond or "après le 5e badge",
                         f"prend la place de {name} une fois sur deux")
                 add(const, rate, lo, hi, cond, note)
-    regions = ["Hoenn", "Groix", "Svalbard", "Hawaï"]
+    regions = ["Hoenn", "Groix", "Svalbard", "Hawaï", "Île de Pâques"]
     rows.sort(key=lambda r: (r["num"], regions.index(r["region"]), r["lieu"], r["zone"], r["methode"]))
     save(HERE / "apparitions.json", rows)
 

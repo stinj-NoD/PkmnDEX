@@ -6,7 +6,7 @@ Usage : python3 scripts/build_stinj.py /chemin/vers/PkmnEmeraude /chemin/vers/ap
 
 À lancer APRÈS build_data.py et build_maps.py : le script complète data/index.json,
 data/locations.json et data/pokemon/*.json, et crée les cartes des îles d'après-Ligue
-(Groix, Svalbard, Hawaï), rendues à partir des vraies cartes du jeu. Il peut être
+(Groix, Svalbard, Hawaï, île de Pâques), rendues à partir des vraies cartes du jeu. Il peut être
 relancé : les anciennes données du jeu sont d'abord retirées.
 
 Lieux d'apparition : scripts/stinj/apparitions.json et especes.json, générés dans le dépôt du
@@ -42,6 +42,9 @@ _odds = rom_define("include/constants/pokemon.h", "SHINY_ODDS_JOUEUR")
 _charm = rom_define("include/config/item.h", "I_SHINY_CHARM_ADDITIONAL_ROLLS")
 SHINY = [round(65536 / _odds), round(1 / (1 - (1 - _odds / 65536) ** (1 + _charm)))]
 LOC_BASE = 900000  # identifiants des lieux et zones propres à la ROM
+# Numéros déjà donnés ({"lieux": {clé: n}, "zones": {"clé/sous-zone": n}}) : ils ne changent jamais, sinon les
+# fiches gardées hors ligne par les appareils pointeraient vers un autre lieu, ou vers aucun.
+IDS_FILE = Path(__file__).resolve().parent / "stinj" / "numeros.json"
 
 
 def load(path):
@@ -128,9 +131,9 @@ for n in ALL_MAPS:
         MAPJ[n] = load(p)
         BYID[MAPJ[n]["id"]] = n
 
-ISLANDS = {"Groix": "groix", "GrotteGroix": "groix", "Svalbard": "svalbard", "Hawaii": "hawaii"}
-REGION_NAMES = {"groix": "Île de Groix", "svalbard": "Svalbard", "hawaii": "Hawaï"}
-SEEDS = {"groix": "GroixPortTudy", "svalbard": "SvalbardLongyearbyen", "hawaii": "HawaiiHilo"}
+ISLANDS = {"Groix": "groix", "GrotteGroix": "groix", "Svalbard": "svalbard", "Hawaii": "hawaii", "Rapa": "rapanui"}
+REGION_NAMES = {"groix": "Île de Groix", "svalbard": "Svalbard", "hawaii": "Hawaï", "rapanui": "Île de Pâques"}
+SEEDS = {"groix": "GroixPortTudy", "svalbard": "SvalbardLongyearbyen", "hawaii": "HawaiiHilo", "rapanui": "RapaHangaRoa"}
 GROIX_PARTS = {"PenMen": "Pen Men", "Kerlard": "Kerlard", "Kermarec": "Kermarec", "NordEst": "Nord-Est",
                "PointeNord": "Pointe Nord", "LandeOuest": "Lande Ouest", "Centre": "Centre",
                "Locqueltas": "Locqueltas", "LandeEst": "Lande Est", "SudOuest": "Sud-Ouest",
@@ -402,6 +405,25 @@ def split_top(s):
     return out
 
 
+def item_sources():
+    """Objets qu'on peut avoir dans la ROM : cités dans les scripts et les cartes de l'aventure, dans le code du jeu
+    (Ramassage, dames de Nénucrique…) ou tenus par un Pokémon sauvage. Un objet cité nulle part est introuvable."""
+    alias = dict(re.findall(r"^\s*(ITEM_\w+)\s*=\s*(ITEM_\w+),", (ROM / "include/constants/items.h").read_text(encoding="utf-8"), re.M))
+    files = [*(ROM / "data").rglob("*.inc"), *(ROM / "data/maps").glob("*/map.json"), *(ROM / "src").glob("*.c"),
+             *(ROM / "src/data").rglob("*.h")]
+    skip = ("frlg", "debug", "graphics", "trainer_tower", "pokedex", "/data/items.h")
+    out = set()
+    for f in files:
+        if any(x in f"/{f.relative_to(ROM)}".lower() for x in skip):
+            continue
+        text = f.read_text(encoding="utf-8", errors="replace")
+        if "species_info" in f.parts:
+            text = "\n".join(re.findall(r"\.item(?:Common|Rare)\s*=.*", text))
+        out.update(re.findall(r"\bITEM_\w+", text))
+    return out | {alias.get(i, i) for i in out} | {a for a, i in alias.items() if i in out}
+
+
+FOUND_ITEMS = item_sources()
 TIME = {"TIME_DAY": "day", "TIME_NIGHT": "night", "TIME_EVENING": "dusk", "TIME_MORNING": "day"}
 
 
@@ -417,6 +439,8 @@ def parse_evolution(s):
         if len(parts) < 3:
             continue
         method, param, target = parts[0], parts[1], parts[2]
+        if method in ("EVO_NONE", "EVO_SCRIPT_TRIGGER"):
+            continue  # lien d'affichage ou script d'une autre aventure : ne se produit pas dans la ROM
         tgt = species_of(target)
         if not tgt:
             continue
@@ -521,6 +545,10 @@ def parse_evolution(s):
                 notes.append(k.replace("IF_", "").replace("_", " ").lower())
         if d is None:
             continue
+        # Objet que le jeu ne donne nulle part : cette évolution ne peut pas se faire (« no » : son nom).
+        for const in re.findall(r"\bITEM_(?!COUNT\b)\w+", f"{param} {cond}"):
+            if const not in FOUND_ITEMS:
+                d["no"] = item_of(const)
         if notes:
             d["note"] = ", ".join(notes)
         out.append((tgt[0], d))
@@ -555,7 +583,7 @@ def parse_teachables():
 
 
 def rom_forms():
-    """Formes régionales obtenables dans la ROM : celles des rencontres et des scripts, puis
+    """Formes obtenables dans la ROM : Méga, Primo et formes régionales, celles des rencontres et des scripts, puis
     leurs évolutions (hors conditions « dans une autre région »). Clés PokeAPI : « golem-alola »."""
     pat = re.compile(r"SPECIES_([A-Z0-9_]+?_(?:ALOLA|GALAR|HISUI|PALDEA)[A-Z_]*)")
     files = [ROM / "src/data/wild_encounters.json", ROM / "src/data/ou_trouver.h"]
@@ -581,6 +609,11 @@ def rom_forms():
         for t in evo.get(todo.pop(), ()):
             if pat.fullmatch("SPECIES_" + t) and t not in found:
                 found.add(t); todo.append(t)
+    # Méga-Évolutions et Primo-Résurgences dont le jeu donne la gemme ou l'orbe.
+    table = (ROM / "src/data/pokemon/form_change_tables.h").read_text(encoding="utf-8")
+    for form, item in re.findall(r"\{FORM_CHANGE_(?:BATTLE_MEGA_EVOLUTION_ITEM|BATTLE_PRIMAL_REVERSION)\s*,\s*SPECIES_(\w+)\s*,\s*(ITEM_\w+)", table):
+        if item in FOUND_ITEMS:
+            found.add(re.sub(r"^MEOWSTIC_([MF])_", lambda m: f"MEOWSTIC_{'MALE' if m[1] == 'M' else 'FEMALE'}_", form))
     return {c.lower().replace("_", "-") for c in found}
 
 
@@ -643,6 +676,44 @@ def apparition_rows(area_id):
     return rows
 
 
+# ---------------------------------------------------------------- sans lieu : évolution ou Œuf
+# Évolutions écrites avec des macros, que parse_evolution ne lit pas : présentes dans la ROM.
+MACRO_EVOS = {(670, 671)}  # Florges
+if any(f"ITEM_{x}_SWEET" in FOUND_ITEMS for x in ("STRAWBERRY", "BERRY", "LOVE", "STAR", "CLOVER", "FLOWER", "RIBBON")):
+    MACRO_EVOS.add((868, 869))  # Charmilly : Crèmy doit tenir une sucrerie
+
+
+def family_links(tree):
+    """{évolution: (parent, possible dans la ROM, objet introuvable)} pour un arbre d'évolution déjà complété par add_evos."""
+    out = {}
+    for c in tree["to"]:
+        rom = [d for d in c["d"] if d.get("vg") == KEY]
+        possible = (tree["s"], c["s"]) in MACRO_EVOS or any(d["t"] != "none" and "no" not in d for d in rom)
+        out[c["s"]] = (tree["s"], possible, next((d["no"] for d in rom if "no" in d), ""))
+        out.update(family_links(c))
+    return out
+
+
+def how_to_get(sid, tree, wild, breed):
+    """Espèce sans lieu -> {"path": [départ, ..., espèce], "from": espèce à capturer, "egg": 1 si le départ
+    sort d'un Œuf, "rows": lieux de « from »}, ou {"none": [parent, évolution, objet introuvable]} si une étape est impossible."""
+    links = family_links(tree)
+    path = [sid]
+    while path[0] not in wild and path[0] in links:
+        parent, possible, item = links[path[0]]
+        if not possible:
+            return {"none": [parent, path[0], item]}
+        path.insert(0, parent)
+    if path[0] in wild:
+        return {"path": path, "from": path[0], "rows": wild[path[0]]}
+    # Aucun ancêtre dans la nature : l'Œuf d'une évolution qu'on peut capturer (et qui peut pondre).
+    after = [s for s in links if s in wild and "no-eggs" not in breed(s)]
+    near = [s for s in after if s in (c for c, (p, *_) in links.items() if p == sid)]
+    if not after:
+        raise SystemExit(f"aucun moyen d'obtenir l'espèce n° {sid}")
+    return {"path": path, "egg": 1, "from": (near or after)[0], "rows": wild[(near or after)[0]]}
+
+
 # ---------------------------------------------------------------- assemblage
 def main():
     index = load(DATA / "index.json")
@@ -659,7 +730,7 @@ def main():
     vg_id = max(index["versionGroups"].values()) + 1000
     index["versionGroups"][KEY] = vg_id
     index["versions"].insert(0, {"id": 9000, "key": KEY, "name": NAME, "vg": KEY, "gen": 9, "order": 9999,
-                                 "regions": ["hoenn", "groix", "svalbard", "hawaii"], "custom": True,
+                                 "regions": ["hoenn", "groix", "svalbard", "hawaii", "rapanui"], "custom": True,
                                  "shiny": SHINY})
     index["regions"].update(REGION_NAMES)
     index["methods"].update(METHOD_NAMES)
@@ -670,15 +741,21 @@ def main():
     # Lieux et zones.
     new_loc = {}
     areas = {}
-    next_id = [LOC_BASE]
+    ids = load(IDS_FILE)
+    next_id = [max([LOC_BASE, *ids["lieux"].values(), *ids["zones"].values()])]
+
+    def number(kind, key):
+        if key not in ids[kind]:
+            next_id[0] += 1
+            ids[kind][key] = next_id[0]
+        return ids[kind][key]
 
     def loc_id(region, key, name):
         if key in key_to_loc and name is None:
             return key_to_loc[key]
         if key not in new_loc:
-            next_id[0] += 1
-            new_loc[key] = next_id[0]
-            locs["locations"][str(next_id[0])] = [name or key, region, key]
+            new_loc[key] = number("lieux", key)
+            locs["locations"][str(new_loc[key])] = [name or key, region, key]
         return new_loc[key]
 
     def area_id(mapname):
@@ -686,13 +763,14 @@ def main():
         lid = loc_id(region, key, name)
         k = (lid, sub)
         if k not in areas:
-            next_id[0] += 1
-            areas[k] = next_id[0]
-            locs["areas"][str(next_id[0])] = [lid, sub]
+            areas[k] = number("zones", f"{key}/{sub}")
+            locs["areas"][str(areas[k])] = [lid, sub]
         return areas[k]
 
     area_id.locs = locs
     wild = apparition_rows(area_id)
+    with open(IDS_FILE, "w", encoding="utf-8") as f:
+        json.dump(ids, f, ensure_ascii=False, indent=1)
     howto = {e["num"]: e["obtention_sans_apparition"] for e in load(Path(__file__).parent / "stinj" / "especes.json")
              if e["obtention_sans_apparition"]}
     learnset_of, evos, infos = parse_families()
@@ -706,6 +784,7 @@ def main():
 
     # Fiches.
     used = set()
+    nowhere = []
     used_moves = set()
     for s in index["species"]:
         sid = s[0]
@@ -723,12 +802,16 @@ def main():
             p["moves"][KEY] = ls
         else:
             p["moves"].pop(KEY, None)
-        if sid in howto:
-            p.setdefault("howto", {})[KEY] = howto[sid]
-        elif "howto" in p:
-            p["howto"].pop(KEY, None)
         if p.get("evo"):
             add_evos(p["evo"], evos)
+        p.pop("howto", None)
+        p.pop("get", None)
+        if not rows:
+            get = how_to_get(sid, p["evo"], wild, lambda s: infos[s]["breed"][3] or [])
+            p["get"] = {KEY: get}
+            p["howto"] = {KEY: "non trouvé" if "none" in get else howto[sid]}
+            if "none" in get:
+                nowhere.append(f"{s[1]} ({get['none'][2] or 'évolution impossible'})")
         for f in p.get("forms", []):
             f["vgs"] = [v for v in f["vgs"] if v != KEY] + ([KEY] if f["k"] in forms_in_rom else [])
         # CT/CS, tuteurs, attaques Œuf de la ROM.
@@ -818,7 +901,7 @@ def main():
     for (region, key), shapes in by_region.items():
         boxes = [[round(v, 1) for v in s] for t, s in shapes if t == "r"]
         pts = [s for t, s in shapes if t == "p"]
-        node = {"k": key, "t": "city" if key.endswith(("tudy", "locmaria", "longyearbyen", "hilo"))
+        node = {"k": key, "t": "city" if key.endswith(("tudy", "locmaria", "longyearbyen", "hilo", "hanga-roa"))
                 else "route"}
         if boxes:
             node["c"] = boxes
@@ -841,6 +924,12 @@ def main():
     print(f"{len(wild)} espèces avec un lieu, {len(howto)} par évolution ou Œuf, "
           f"{sum(1 for s in index['species'] if KEY in load(DATA / 'pokemon' / f'{s[0]}.json')['moves'])} listes d'attaques, "
           f"{len(evos)} évolutions, {len(new_loc)} lieux propres à la ROM")
+    print("Introuvables dans la ROM :", ", ".join(nowhere) or "aucun")
+
+
+# Évolutions sans condition lue dans la ROM et qui ne peuvent pas s'y faire : une région que le jeu n'a pas
+# (IF_REGION Galar pour M. Glaquette, Hisui pour Ursaking), ou une sucrerie que rien ne donne (Charmilly).
+IMPOSSIBLE_EVOS = {866: {}, 901: {}, 869: {"no": "Fraise en Sucre ou autre sucrerie"}}
 
 
 def add_evos(node, evos):
@@ -849,7 +938,11 @@ def add_evos(node, evos):
     for tgt, d in evos.get(node["s"], []):
         rom.setdefault(tgt, []).append(d)
     for child in node["to"]:
-        child["d"] = [d for d in child["d"] if d.get("vg") != KEY] + rom.get(child["s"], [])
+        # Aucune condition possible (ex. réservée à la région de Hisui) et pas une forme régionale : on le dit.
+        found = rom.get(child["s"], [])
+        if not found and child["s"] in IMPOSSIBLE_EVOS and (node["s"], child["s"]) not in MACRO_EVOS:
+            found = [{"vg": KEY, "t": "none", **IMPOSSIBLE_EVOS[child["s"]]}]
+        child["d"] = [d for d in child["d"] if d.get("vg") != KEY] + found
         add_evos(child, evos)
 
 

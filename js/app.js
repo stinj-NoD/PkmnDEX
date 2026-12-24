@@ -362,17 +362,20 @@ function bindArt(p) {
   });
 }
 
+// Lieu ou marche à suivre connus dans ce jeu (la ROM dit comment obtenir ceux qui n'ont pas de lieu).
+const findable = (p, v) => !!(p.enc[v.key] || []).length || (!!v.custom && p.howto?.[v.key] !== "non trouvé");
+
 // Tous les jeux où le Pokémon est présent ; un point vert signale un lieu de capture.
 function gamesHtml(p, sp) {
   const groups = groupedVersions((v) => inGame(sp, v));
   const n = groups.reduce((a, [, vs]) => a + vs.length, 0);
-  const catchable = groups.flatMap(([, vs]) => vs).filter((v) => v.custom || (p.enc[v.key] || []).length).length;
+  const catchable = groups.flatMap(([, vs]) => vs).filter((v) => findable(p, v)).length;
   return `<p class="muted small">Présent dans ${n} jeu${n > 1 ? "x" : ""}, dont ${catchable} avec un lieu de capture
       <span class="dot"></span>. Touchez un jeu pour voir ses évolutions, lieux et attaques.</p>
     <div class="game-groups">${groups.map(([g, vs]) => `
       <div class="game-group${vs[0].custom ? " rom" : ""}"><span class="game-gen">${g.replace("Génération ", "Gén. ")}</span>
         ${vs.map((v) => `<button type="button" class="game-chip${isCaught(v.key, p.id) ? " caught" : ""}" data-game="${v.key}" aria-pressed="false">${esc(v.name.replace(" (ROM perso)", ""))}${
-          v.custom || (p.enc[v.key] || []).length ? '<span class="dot" title="Lieu de capture connu"></span>' : ""}</button>`).join("")}
+          findable(p, v) ? '<span class="dot" title="Lieu de capture connu"></span>' : ""}</button>`).join("")}
       </div>`).join("")}</div>`;
 }
 
@@ -516,7 +519,7 @@ function detailsForGame(details, version) {
 
 const TIME = { day: "le jour", night: "la nuit", dusk: "au crépuscule", "full-moon": "à la pleine lune" };
 const TRIGGER = {
-  "level-up": "Montée de niveau", trade: "Échange", "use-item": "Objet", shed: "Place libre dans l'équipe (et une Poké Ball)",
+  none: "Impossible dans ce jeu", "level-up": "Montée de niveau", trade: "Échange", "use-item": "Objet", shed: "Place libre dans l'équipe (et une Poké Ball)",
   spin: "Faire tourner le personnage", "tower-of-darkness": "Tour des Ténèbres", "tower-of-waters": "Tour des Eaux",
   "three-critical-hits": "3 coups critiques en un combat", "take-damage": "Subir des dégâts", other: "Condition spéciale",
   "agile-style-move": "Style Rapide", "strong-style-move": "Style Puissant", "recoil-damage": "Dégâts de recul",
@@ -525,7 +528,8 @@ const TRIGGER = {
 
 function describeEvolution(d) {
   const parts = [];
-  if (d.t === "level-up") parts.push(d.min_level ? `Niveau ${d.min_level}` : "Montée de niveau");
+  if (d.t === "none") parts.push(TRIGGER.none);
+  else if (d.t === "level-up") parts.push(d.min_level ? `Niveau ${d.min_level}` : "Montée de niveau");
   else if (d.t === "use-item") parts.push(d.item ? `Utiliser ${esc(d.item)}` : "Utiliser un objet");
   else if (d.t === "trade") parts.push("Échange");
   else parts.push(TRIGGER[d.t] || esc(d.t || "Condition spéciale"));
@@ -555,6 +559,7 @@ function describeEvolution(d) {
   if (d.needs_multiplayer) parts.push("en mode multijoueur");
   if (d.note) parts.push(esc(d.note));
   if (d.form_note) parts.push(`(${esc(d.form_note)})`);
+  if (d.no) parts.push(`<strong>objet introuvable dans ce jeu${d.t === "none" ? ` : ${esc(d.no)}` : ""}</strong>`);
   return parts.join(", ");
 }
 
@@ -569,7 +574,7 @@ function evolutionHtml(p, version) {
     if (!isRoot && !conds.length) conds = n.d; // pas de donnée pour ce jeu : on montre ce qu'on a
     const children = n.to.map((c) => node(c, false, sp)).filter(Boolean);
     return `<li class="${absent ? "absent" : ""}">
-      ${isRoot ? "" : `<div class="evo-cond">${absent || parentAbsent ? "Pas dans ce jeu" : (conds.length ? conds.map(describeEvolution).join("<br>ou ") : "Condition inconnue")}</div>`}
+      ${isRoot ? "" : `<div class="evo-cond">${absent || parentAbsent ? "Pas dans ce jeu" : (conds.length ? [...new Set(conds.map(describeEvolution))].join("<br>ou ") : "Condition inconnue")}</div>`}
       <a class="evo-mon ${n.s === p.id ? "current" : ""}" href="#/pokemon/${n.s}">
         <img crossorigin="anonymous" src="${SPRITE(n.s)}" alt="" width="72" height="72" loading="lazy"><span>${esc(sp[1])}</span></a>
       ${children.length ? `<ul>${children.join("")}</ul>` : ""}
@@ -583,12 +588,21 @@ function evolutionHtml(p, version) {
 function encountersHtml(p, version) {
   const list = p.enc[version.key] || [];
   if (!list.length && version.custom) return customHowTo(p, version);
+  // Fiche gardée hors ligne depuis une ancienne version, dont les lieux n'existent plus.
+  if (list.length && !list.some(([areaId]) => LOCS.areas[areaId])) {
+    return `<p class="warn">Cette fiche vient d'une ancienne version du site. Ouvrez-la une fois avec une connexion pour mettre ses lieux à jour.</p>`;
+  }
   if (!list.length) {
     const known = Object.keys(p.enc).filter((k) => !HIDDEN_VERSIONS.has(k));
     const names = DB.versions.filter((v) => known.includes(v.key)).map((v) => esc(v.name));
     return `<p class="muted">Aucun lieu de capture connu dans ${esc(version.name)} (évolution, échange, ou donnée absente de PokeAPI).</p>
       ${names.length ? `<p class="muted">Lieux connus dans : ${names.join(", ")}.</p>` : ""}`;
   }
+  return placesHtml(list, version);
+}
+
+// Carte et tableau des lieux d'une liste de rencontres.
+function placesHtml(list, version) {
   // Regroupe par lieu.
   const byLoc = new Map();
   for (const [areaId, method, min, max, chance, conds] of list) {
@@ -610,10 +624,30 @@ function encountersHtml(p, version) {
     <p class="muted small">Le pourcentage indique la probabilité de rencontre dans la zone pour la méthode indiquée.</p>`;
 }
 
-// ROM perso : tous les Pokémon sont obtenables. Sans lieu de capture, on explique comment
+// ROM perso, Pokémon sans lieu : les étapes (Œuf, évolutions), puis où trouver celui par qui on commence.
+function howToGet(p, get, version) {
+  const link = (id) => id === p.id ? `<strong>${esc(p.name)}</strong>` : `<a href="#/pokemon/${id}">${esc(species(id)?.[1])}</a>`;
+  const conds = new Map(); // espèce -> conditions pour l'obtenir depuis la précédente
+  const walk = (n) => { for (const c of n.to) { conds.set(c.s, [...new Set(detailsForGame(c.d, version).map(describeEvolution))].join(" ou ")); walk(c); } };
+  if (get.none) {
+    const [from, to, item] = get.none;
+    return `<p class="warn">${esc(p.name)} ne peut pas encore être obtenu dans ${esc(version.name)} : pour faire évoluer ${link(from)} en ${link(to)}, il faut
+      ${item ? `un objet que le jeu ne donne nulle part (${esc(item)})` : "être dans une région que le jeu n'a pas"}.</p>`;
+  }
+  walk(p.evo);
+  const steps = [`Trouve ${link(get.from)} (lieux ci-dessous).`];
+  if (get.egg) steps.push(`Laisse-le avec un <a href="#/pokemon/132">Métamorph</a> à la Pension : l'Œuf donne ${link(get.path[0])}.`);
+  for (const id of get.path.slice(1)) steps.push(`Fais-le évoluer en ${link(id)}${conds.get(id) ? ` <span class="muted">(${conds.get(id)})</span>` : ""}.`);
+  return `<p>${esc(p.name)} n'apparaît pas dans la nature. Pour l'obtenir :</p>
+    <ol class="how-to">${steps.map((s) => `<li>${s}</li>`).join("")}</ol>
+    <h3>Où trouver ${esc(species(get.from)?.[1])}</h3>${placesHtml(get.rows, version)}`;
+}
+
+// ROM perso, fiche d'une ancienne version (sans « get »). Sans lieu de capture, on explique comment
 // (comme le menu « Où trouver un Pokémon ? » du jeu).
 function customHowTo(p, version) {
-  const how = p.howto?.[version.key];
+  const how = p.howto?.[version.key], get = p.get?.[version.key];
+  if (get) return howToGet(p, get, version);
   if (how === "non trouvé") return `<p class="muted">${esc(p.name)} n'est nulle part dans ${esc(version.name)}.</p>`;
   if (how?.startsWith("Œuf")) {
     const what = how.replace(/^Œuf\s*:\s*/, "").replace(/^laisser/, "laisse").replace("PENSION", "Pension");
@@ -879,7 +913,7 @@ async function renderPlace(id) {
 }
 
 // ---------------------------------------------------------------- hors ligne
-const OFFLINE_KEY = "pkmndex.offline";
+const OFFLINE_KEY = "pkmndex.offline", OFFLINE_VERSION = "pkmndex.offlineVersion"; // date et version du dernier « Tout télécharger »
 let downloading = false;
 
 function setupOffline() {
@@ -918,16 +952,29 @@ function setupUpdates() {
 // Bouton « stockage local » de l'en-tête et détail en pied de page.
 function drawOffline(message) {
   const done = localStorage.getItem(OFFLINE_KEY), btn = document.getElementById("dl");
-  btn.innerHTML = done ? "✓ En local" : `⬇ En local<span class="size"> · 25 Mo</span>`;
+  const old = done && localStorage.getItem(OFFLINE_VERSION) !== self.APP_VERSION;
+  btn.innerHTML = old ? "⟳ En local" : done ? "✓ En local" : `⬇ En local<span class="size"> · 25 Mo</span>`;
   btn.title = done ? "Fiches stockées sur cet appareil. Toucher pour les mettre à jour." : "Stocker toutes les fiches sur cet appareil pour les lire sans internet";
-  btn.classList.toggle("done", !!done);
-  document.getElementById("dl-status").textContent = `Version ${self.APP_VERSION} du ${self.APP_DATE}. ` + (message || (done
+  btn.classList.toggle("done", !!done && !old);
+  document.getElementById("dl-status").textContent = `Version ${self.APP_VERSION} du ${self.APP_DATE}. ` + (message || (old
+    ? "Les fiches stockées sur cet appareil datent d'une version précédente : touchez « En local » pour les mettre à jour."
+    : done
     ? `Toutes les fiches sont stockées sur cet appareil (le ${new Date(+done).toLocaleDateString("fr-FR")}).`
     : "Les fiches déjà consultées restent disponibles hors ligne."));
 }
 
+// Enregistre un fichier de données, marqué avec la version du site comme le fait sw.js.
+async function keep(cache, url) {
+  if ((await cache.match(url))?.headers.get("x-pkmndex-version") === self.APP_VERSION) return;
+  const res = await fetch(url, { cache: "reload" });
+  if (!res.ok) throw new Error(`${url} : ${res.status}`);
+  const headers = new Headers(res.headers);
+  headers.set("x-pkmndex-version", self.APP_VERSION);
+  await cache.put(url, new Response(await res.blob(), { headers }));
+}
+
 async function downloadAll() {
-  const btn = document.getElementById("dl"), refresh = !!localStorage.getItem(OFFLINE_KEY);
+  const btn = document.getElementById("dl");
   btn.disabled = downloading = true;
   btn.textContent = "0 %";
   let failed = 0;
@@ -941,7 +988,7 @@ async function downloadAll() {
       while (queue.length) {
         const id = queue.shift(), url = `data/pokemon/${id}.json`, sprite = SPRITE(id);
         try {
-          if (refresh || !(await data.match(url))) await data.add(new Request(url, { cache: "reload" }));
+          await keep(data, url);
           if (!(await img.match(sprite))) await img.add(sprite);
         } catch { failed++; }
         n++;
@@ -953,13 +1000,13 @@ async function downloadAll() {
     for (const v of visibleVersions()) {
       const url = `data/places/${v.key}.json`;
       if (!LOCS.byVersion[v.key]?.length) continue;
-      try { if (refresh || !(await data.match(url))) await data.add(new Request(url, { cache: "reload" })); } catch { failed++; }
+      try { await keep(data, url); } catch { failed++; }
     }
     // Objets : fiches, prix par jeu et images.
     await ensureItems();
     const { vgs, items } = await getJSON("data/items/index.json");
     const files = [...new Set(items.map((x) => `data/items/p${x[5]}.json`)), ...vgs.map((vg) => `data/items/jeu-${vg}.json`)];
-    for (const url of files) try { if (refresh || !(await data.match(url))) await data.add(new Request(url, { cache: "reload" })); } catch { failed++; }
+    for (const url of files) try { await keep(data, url); } catch { failed++; }
     // Une image d'objet manquante ne rend pas le téléchargement incomplet : la fiche reste lisible.
     const sprites = [...new Set([...items.map((x) => x[4]).filter(Boolean), ...Object.keys(DB.types).filter((t) => !["unknown", "shadow", "stellar"].includes(t)).map((t) => `tm-${t}`)])];
     await Promise.all(Array.from({ length: 6 }, async () => {
@@ -970,7 +1017,7 @@ async function downloadAll() {
       try { if (!(await img.match(map.img.src))) await img.put(map.img.src, await fetch(map.img.src, { mode: "no-cors" })); } catch { failed++; }
     }
   } catch { failed++; }
-  if (!failed) localStorage.setItem(OFFLINE_KEY, Date.now());
+  if (!failed) { localStorage.setItem(OFFLINE_KEY, Date.now()); localStorage.setItem(OFFLINE_VERSION, self.APP_VERSION); }
   btn.disabled = downloading = false;
   drawOffline(failed ? "Le téléchargement n'est pas complet. Réessayez avec une meilleure connexion." : "");
   if (failed) btn.textContent = "⚠ Réessayer";

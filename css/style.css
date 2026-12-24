@@ -145,6 +145,8 @@ html:has(.filters) { scroll-padding-top: 135px; }
 .off-map { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .chip { font: inherit; font-size: .8rem; font-weight: 600; border: 2px solid var(--g900); border-radius: 999px; padding: 3px 10px;
   background: var(--spray); color: var(--spray-ink); cursor: pointer; }
+.how-to { margin: 8px 0 4px; padding-left: 1.4em; }
+.how-to li { margin: 6px 0; }
 .enc-table { width: 100%; border-collapse: collapse; }
 .enc-table th { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; width: 30%; }
 .enc-table td { padding: 8px 0; }
