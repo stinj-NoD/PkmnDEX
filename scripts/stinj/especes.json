@@ -219,8 +219,8 @@
   "num": 28,
   "pokemon": "Sablaireau",
   "espece_id": "SPECIES_SANDSLASH",
-  "nb_apparitions": 3,
-  "regions": "Svalbard, Hawaï",
+  "nb_apparitions": 4,
+  "regions": "Svalbard, Hawaï, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -571,16 +571,16 @@
   "num": 72,
   "pokemon": "Tentacool",
   "espece_id": "SPECIES_TENTACOOL",
-  "nb_apparitions": 98,
-  "regions": "Hoenn",
+  "nb_apparitions": 103,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
   "num": 73,
   "pokemon": "Tentacruel",
   "espece_id": "SPECIES_TENTACRUEL",
-  "nb_apparitions": 3,
-  "regions": "Hoenn, Svalbard",
+  "nb_apparitions": 13,
+  "regions": "Hoenn, Svalbard, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -611,16 +611,16 @@
   "num": 77,
   "pokemon": "Ponyta",
   "espece_id": "SPECIES_PONYTA",
-  "nb_apparitions": 1,
-  "regions": "Hoenn",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
   "num": 78,
   "pokemon": "Galopa",
   "espece_id": "SPECIES_RAPIDASH",
-  "nb_apparitions": 1,
-  "regions": "Groix",
+  "nb_apparitions": 3,
+  "regions": "Groix, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -819,8 +819,8 @@
   "num": 103,
   "pokemon": "Noadkoko",
   "espece_id": "SPECIES_EXEGGUTOR",
-  "nb_apparitions": 1,
-  "regions": "Hawaï",
+  "nb_apparitions": 2,
+  "regions": "Hawaï, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -899,9 +899,9 @@
   "num": 113,
   "pokemon": "Leveinard",
   "espece_id": "SPECIES_CHANSEY",
-  "nb_apparitions": 0,
-  "regions": "",
-  "obtention_sans_apparition": "évolution : Ptiravi → Leveinard"
+  "nb_apparitions": 1,
+  "regions": "Île de Pâques",
+  "obtention_sans_apparition": ""
  },
  {
   "num": 114,
@@ -1019,16 +1019,16 @@
   "num": 128,
   "pokemon": "Tauros",
   "espece_id": "SPECIES_TAUROS",
-  "nb_apparitions": 3,
-  "regions": "Hoenn, Hawaï",
+  "nb_apparitions": 4,
+  "regions": "Hoenn, Hawaï, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
   "num": 129,
   "pokemon": "Magicarpe",
   "espece_id": "SPECIES_MAGIKARP",
-  "nb_apparitions": 108,
-  "regions": "Hoenn, Svalbard, Hawaï",
+  "nb_apparitions": 113,
+  "regions": "Hoenn, Svalbard, Hawaï, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -1043,8 +1043,8 @@
   "num": 131,
   "pokemon": "Lokhlass",
   "espece_id": "SPECIES_LAPRAS",
-  "nb_apparitions": 11,
-  "regions": "Hoenn, Svalbard",
+  "nb_apparitions": 16,
+  "regions": "Hoenn, Svalbard, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -1059,8 +1059,8 @@
   "num": 133,
   "pokemon": "Évoli",
   "espece_id": "SPECIES_EEVEE",
-  "nb_apparitions": 2,
-  "regions": "Hoenn",
+  "nb_apparitions": 5,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -1139,8 +1139,8 @@
   "num": 143,
   "pokemon": "Ronflex",
   "espece_id": "SPECIES_SNORLAX",
-  "nb_apparitions": 1,
-  "regions": "Svalbard",
+  "nb_apparitions": 2,
+  "regions": "Svalbard, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -1363,8 +1363,8 @@
   "num": 171,
   "pokemon": "Lanturn",
   "espece_id": "SPECIES_LANTURN",
-  "nb_apparitions": 15,
-  "regions": "Svalbard, Hawaï",
+  "nb_apparitions": 20,
+  "regions": "Svalbard, Hawaï, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -1395,7 +1395,7 @@
   "num": 175,
   "pokemon": "Togepi",
   "espece_id": "SPECIES_TOGEPI",
-  "nb_apparitions": 1,
+  "nb_apparitions": 2,
   "regions": "Hoenn",
   "obtention_sans_apparition": ""
  },
@@ -1411,16 +1411,16 @@
   "num": 177,
   "pokemon": "Natu",
   "espece_id": "SPECIES_NATU",
-  "nb_apparitions": 3,
-  "regions": "Hoenn",
+  "nb_apparitions": 4,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
   "num": 178,
   "pokemon": "Xatu",
   "espece_id": "SPECIES_XATU",
-  "nb_apparitions": 1,
-  "regions": "Hoenn",
+  "nb_apparitions": 3,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -1803,8 +1803,8 @@
   "num": 226,
   "pokemon": "Démanta",
   "espece_id": "SPECIES_MANTINE",
-  "nb_apparitions": 6,
-  "regions": "Hawaï",
+  "nb_apparitions": 11,
+  "regions": "Hawaï, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -1923,8 +1923,8 @@
   "num": 241,
   "pokemon": "Écrémeuh",
   "espece_id": "SPECIES_MILTANK",
-  "nb_apparitions": 1,
-  "regions": "Hoenn",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -1947,8 +1947,8 @@
   "num": 244,
   "pokemon": "Entei",
   "espece_id": "SPECIES_ENTEI",
-  "nb_apparitions": 1,
-  "regions": "Hoenn",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -1979,8 +1979,8 @@
   "num": 248,
   "pokemon": "Tyranocif",
   "espece_id": "SPECIES_TYRANITAR",
-  "nb_apparitions": 1,
-  "regions": "Svalbard",
+  "nb_apparitions": 2,
+  "regions": "Svalbard, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -2171,9 +2171,9 @@
   "num": 272,
   "pokemon": "Ludicolo",
   "espece_id": "SPECIES_LUDICOLO",
-  "nb_apparitions": 0,
-  "regions": "",
-  "obtention_sans_apparition": "évolution : Lombre → Ludicolo"
+  "nb_apparitions": 1,
+  "regions": "Île de Pâques",
+  "obtention_sans_apparition": ""
  },
  {
   "num": 273,
@@ -2211,24 +2211,24 @@
   "num": 277,
   "pokemon": "Hélédelle",
   "espece_id": "SPECIES_SWELLOW",
-  "nb_apparitions": 1,
-  "regions": "Hoenn",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
   "num": 278,
   "pokemon": "Goélise",
   "espece_id": "SPECIES_WINGULL",
-  "nb_apparitions": 39,
-  "regions": "Hoenn",
+  "nb_apparitions": 40,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
   "num": 279,
   "pokemon": "Bekipan",
   "espece_id": "SPECIES_PELIPPER",
-  "nb_apparitions": 31,
-  "regions": "Hoenn",
+  "nb_apparitions": 39,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -2387,8 +2387,8 @@
   "num": 299,
   "pokemon": "Tarinor",
   "espece_id": "SPECIES_NOSEPASS",
-  "nb_apparitions": 1,
-  "regions": "Hoenn",
+  "nb_apparitions": 4,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -2547,8 +2547,8 @@
   "num": 319,
   "pokemon": "Sharpedo",
   "espece_id": "SPECIES_SHARPEDO",
-  "nb_apparitions": 15,
-  "regions": "Hoenn",
+  "nb_apparitions": 20,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -2563,8 +2563,8 @@
   "num": 321,
   "pokemon": "Wailord",
   "espece_id": "SPECIES_WAILORD",
-  "nb_apparitions": 7,
-  "regions": "Hoenn, Hawaï",
+  "nb_apparitions": 12,
+  "regions": "Hoenn, Hawaï, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -2579,8 +2579,8 @@
   "num": 323,
   "pokemon": "Camérupt",
   "espece_id": "SPECIES_CAMERUPT",
-  "nb_apparitions": 2,
-  "regions": "Svalbard, Hawaï",
+  "nb_apparitions": 3,
+  "regions": "Svalbard, Hawaï, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -2635,9 +2635,9 @@
   "num": 330,
   "pokemon": "Libégon",
   "espece_id": "SPECIES_FLYGON",
-  "nb_apparitions": 0,
-  "regions": "",
-  "obtention_sans_apparition": "évolution : Kraknoix → Vibraninf → Libégon"
+  "nb_apparitions": 1,
+  "regions": "Île de Pâques",
+  "obtention_sans_apparition": ""
  },
  {
   "num": 331,
@@ -2667,8 +2667,8 @@
   "num": 334,
   "pokemon": "Altaria",
   "espece_id": "SPECIES_ALTARIA",
-  "nb_apparitions": 1,
-  "regions": "Hoenn",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -2747,8 +2747,8 @@
   "num": 344,
   "pokemon": "Kaorine",
   "espece_id": "SPECIES_CLAYDOL",
-  "nb_apparitions": 3,
-  "regions": "Hoenn",
+  "nb_apparitions": 5,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -2795,9 +2795,9 @@
   "num": 350,
   "pokemon": "Milobellus",
   "espece_id": "SPECIES_MILOTIC",
-  "nb_apparitions": 0,
-  "regions": "",
-  "obtention_sans_apparition": "évolution : Barpau → Milobellus"
+  "nb_apparitions": 5,
+  "regions": "Île de Pâques",
+  "obtention_sans_apparition": ""
  },
  {
   "num": 351,
@@ -2851,8 +2851,8 @@
   "num": 357,
   "pokemon": "Tropius",
   "espece_id": "SPECIES_TROPIUS",
-  "nb_apparitions": 1,
-  "regions": "Hoenn",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -2955,8 +2955,8 @@
   "num": 370,
   "pokemon": "Lovdisc",
   "espece_id": "SPECIES_LUVDISC",
-  "nb_apparitions": 4,
-  "regions": "Hoenn",
+  "nb_apparitions": 9,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -3003,9 +3003,9 @@
   "num": 376,
   "pokemon": "Métalosse",
   "espece_id": "SPECIES_METAGROSS",
-  "nb_apparitions": 0,
-  "regions": "",
-  "obtention_sans_apparition": "évolution : Terhal → Métang → Métalosse"
+  "nb_apparitions": 1,
+  "regions": "Île de Pâques",
+  "obtention_sans_apparition": ""
  },
  {
   "num": 377,
@@ -3491,8 +3491,8 @@
   "num": 437,
   "pokemon": "Archéodong",
   "espece_id": "SPECIES_BRONZONG",
-  "nb_apparitions": 2,
-  "regions": "Svalbard",
+  "nb_apparitions": 3,
+  "regions": "Svalbard, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -3555,8 +3555,8 @@
   "num": 445,
   "pokemon": "Carchacrok",
   "espece_id": "SPECIES_GARCHOMP",
-  "nb_apparitions": 1,
-  "regions": "Svalbard",
+  "nb_apparitions": 2,
+  "regions": "Svalbard, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -3803,8 +3803,8 @@
   "num": 476,
   "pokemon": "Tarinorme",
   "espece_id": "SPECIES_PROBOPASS",
-  "nb_apparitions": 1,
-  "regions": "Svalbard",
+  "nb_apparitions": 2,
+  "regions": "Svalbard, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -3883,8 +3883,8 @@
   "num": 486,
   "pokemon": "Regigigas",
   "espece_id": "SPECIES_REGIGIGAS",
-  "nb_apparitions": 1,
-  "regions": "Hoenn",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -4195,9 +4195,9 @@
   "num": 525,
   "pokemon": "Géolithe",
   "espece_id": "SPECIES_BOLDORE",
-  "nb_apparitions": 0,
-  "regions": "",
-  "obtention_sans_apparition": "évolution : Nodulithe → Géolithe"
+  "nb_apparitions": 1,
+  "regions": "Île de Pâques",
+  "obtention_sans_apparition": ""
  },
  {
   "num": 526,
@@ -4483,8 +4483,8 @@
   "num": 561,
   "pokemon": "Cryptéro",
   "espece_id": "SPECIES_SIGILYPH",
-  "nb_apparitions": 1,
-  "regions": "Hoenn",
+  "nb_apparitions": 3,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -4499,8 +4499,8 @@
   "num": 563,
   "pokemon": "Tutankafer",
   "espece_id": "SPECIES_COFAGRIGUS",
-  "nb_apparitions": 1,
-  "regions": "Svalbard",
+  "nb_apparitions": 2,
+  "regions": "Svalbard, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -4971,17 +4971,17 @@
   "num": 622,
   "pokemon": "Gringolem",
   "espece_id": "SPECIES_GOLETT",
-  "nb_apparitions": 1,
-  "regions": "Hoenn",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
   "num": 623,
   "pokemon": "Golemastoc",
   "espece_id": "SPECIES_GOLURK",
-  "nb_apparitions": 0,
-  "regions": "",
-  "obtention_sans_apparition": "évolution : Gringolem → Golemastoc"
+  "nb_apparitions": 1,
+  "regions": "Île de Pâques",
+  "obtention_sans_apparition": ""
  },
  {
   "num": 624,
@@ -5019,9 +5019,9 @@
   "num": 628,
   "pokemon": "Gueriaigle",
   "espece_id": "SPECIES_BRAVIARY",
-  "nb_apparitions": 0,
-  "regions": "",
-  "obtention_sans_apparition": "évolution : Furaiglon → Gueriaigle"
+  "nb_apparitions": 1,
+  "regions": "Île de Pâques",
+  "obtention_sans_apparition": ""
  },
  {
   "num": 629,
@@ -5619,8 +5619,8 @@
   "num": 703,
   "pokemon": "Strassie",
   "espece_id": "SPECIES_CARBINK",
-  "nb_apparitions": 2,
-  "regions": "Hoenn",
+  "nb_apparitions": 3,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -5859,8 +5859,8 @@
   "num": 733,
   "pokemon": "Bazoucan",
   "espece_id": "SPECIES_TOUCANNON",
-  "nb_apparitions": 4,
-  "regions": "Groix, Hawaï",
+  "nb_apparitions": 5,
+  "regions": "Groix, Hawaï, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -5915,8 +5915,8 @@
   "num": 740,
   "pokemon": "Crabominable",
   "espece_id": "SPECIES_CRABOMINABLE",
-  "nb_apparitions": 6,
-  "regions": "Groix, Hawaï",
+  "nb_apparitions": 7,
+  "regions": "Groix, Hawaï, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -5955,16 +5955,16 @@
   "num": 745,
   "pokemon": "Lougaroc",
   "espece_id": "SPECIES_LYCANROC_MIDDAY",
-  "nb_apparitions": 4,
-  "regions": "Groix, Svalbard, Hawaï",
+  "nb_apparitions": 5,
+  "regions": "Groix, Svalbard, Hawaï, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
   "num": 746,
   "pokemon": "Froussardine",
   "espece_id": "SPECIES_WISHIWASHI_SOLO",
-  "nb_apparitions": 18,
-  "regions": "Hawaï",
+  "nb_apparitions": 23,
+  "regions": "Hawaï, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -5987,16 +5987,16 @@
   "num": 749,
   "pokemon": "Tiboudet",
   "espece_id": "SPECIES_MUDBRAY",
-  "nb_apparitions": 1,
-  "regions": "Hoenn",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
   "num": 750,
   "pokemon": "Bourrinos",
   "espece_id": "SPECIES_MUDSDALE",
-  "nb_apparitions": 3,
-  "regions": "Groix, Hawaï",
+  "nb_apparitions": 5,
+  "regions": "Groix, Hawaï, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -6107,8 +6107,8 @@
   "num": 764,
   "pokemon": "Guérilande",
   "espece_id": "SPECIES_COMFEY",
-  "nb_apparitions": 3,
-  "regions": "Groix, Hawaï",
+  "nb_apparitions": 4,
+  "regions": "Groix, Hawaï, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -6155,8 +6155,8 @@
   "num": 770,
   "pokemon": "Trépassable",
   "espece_id": "SPECIES_PALOSSAND",
-  "nb_apparitions": 2,
-  "regions": "Groix, Hawaï",
+  "nb_apparitions": 3,
+  "regions": "Groix, Hawaï, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -6235,8 +6235,8 @@
   "num": 780,
   "pokemon": "Draïeul",
   "espece_id": "SPECIES_DRAMPA",
-  "nb_apparitions": 3,
-  "regions": "Groix, Hawaï",
+  "nb_apparitions": 4,
+  "regions": "Groix, Hawaï, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -6931,8 +6931,8 @@
   "num": 867,
   "pokemon": "Tutétékri",
   "espece_id": "SPECIES_RUNERIGUS",
-  "nb_apparitions": 1,
-  "regions": "Svalbard",
+  "nb_apparitions": 2,
+  "regions": "Svalbard, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -6987,8 +6987,8 @@
   "num": 874,
   "pokemon": "Dolman",
   "espece_id": "SPECIES_STONJOURNER",
-  "nb_apparitions": 1,
-  "regions": "Groix",
+  "nb_apparitions": 3,
+  "regions": "Groix, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -7467,8 +7467,8 @@
   "num": 934,
   "pokemon": "Gigansel",
   "espece_id": "SPECIES_GARGANACL",
-  "nb_apparitions": 2,
-  "regions": "Groix, Svalbard",
+  "nb_apparitions": 3,
+  "regions": "Groix, Svalbard, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -7515,16 +7515,16 @@
   "num": 940,
   "pokemon": "Zapétrel",
   "espece_id": "SPECIES_WATTREL",
-  "nb_apparitions": 0,
-  "regions": "",
-  "obtention_sans_apparition": "Œuf : laisser un Fulgulairo et un Métamorph à la PENSION"
+  "nb_apparitions": 1,
+  "regions": "Île de Pâques",
+  "obtention_sans_apparition": ""
  },
  {
   "num": 941,
   "pokemon": "Fulgulairo",
   "espece_id": "SPECIES_KILOWATTREL",
-  "nb_apparitions": 2,
-  "regions": "Groix, Svalbard",
+  "nb_apparitions": 3,
+  "regions": "Groix, Svalbard, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -7691,8 +7691,8 @@
   "num": 962,
   "pokemon": "Lestombaile",
   "espece_id": "SPECIES_BOMBIRDIER",
-  "nb_apparitions": 1,
-  "regions": "Groix",
+  "nb_apparitions": 2,
+  "regions": "Groix, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -7779,8 +7779,8 @@
   "num": 973,
   "pokemon": "Flamenroule",
   "espece_id": "SPECIES_FLAMIGO",
-  "nb_apparitions": 1,
-  "regions": "Groix",
+  "nb_apparitions": 2,
+  "regions": "Groix, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -7803,16 +7803,16 @@
   "num": 976,
   "pokemon": "Délestin",
   "espece_id": "SPECIES_VELUZA",
-  "nb_apparitions": 9,
-  "regions": "Groix",
+  "nb_apparitions": 14,
+  "regions": "Groix, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
   "num": 977,
   "pokemon": "Oyacata",
   "espece_id": "SPECIES_DONDOZO",
-  "nb_apparitions": 23,
-  "regions": "Groix, Svalbard, Hawaï",
+  "nb_apparitions": 28,
+  "regions": "Groix, Svalbard, Hawaï, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {

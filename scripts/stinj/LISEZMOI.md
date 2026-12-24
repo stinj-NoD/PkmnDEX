@@ -2,14 +2,15 @@
 
 Base de données pour un Pokédex externe. Tout est lu dans le code du jeu (dépôt `stinj-NoD/PkmnEmeraude`,
 commit `97efddf4` du 21/12/2026) par `genere_donnees.py`. Les rencontres sauvages suivent le commit
-`297815f2` du 23/12/2026 (taux propres à chaque lieu), par `scripts/update_rencontres.py`. Rien n'est saisi à la main, sauf quelques
+`f8b9cdb6` du 24/12/2026 (Île de Pâques), par `scripts/update_rencontres.py`, qui ajoute aussi les cadeaux et
+rencontres uniques arrivés depuis (liste `SOURCES`). Rien n'est saisi à la main, sauf quelques
 sources décrites plus bas (Pokémon de départ, Barpau, Pokémon errant, Kecleon).
 
 ## Fichiers
 
 | Fichier | Contenu |
 |---|---|
-| `apparitions.csv` / `.json` | une ligne par Pokémon × lieu × méthode (1 782 lignes) |
+| `apparitions.csv` / `.json` | une ligne par Pokémon × lieu × méthode (1 920 lignes) |
 | `especes.csv` / `.json` | une ligne par n° du Pokédex national (1 025) : nombre d'apparitions, régions, et sinon comment l'obtenir (évolution ou Œuf) |
 | `genere_donnees.py` | le script qui refait tout depuis le dépôt du jeu |
 
@@ -53,9 +54,10 @@ sources décrites plus bas (Pokémon de départ, Barpau, Pokémon errant, Kecleo
 
 ## Bilan (`especes`)
 
-- 699 espèces ont au moins une apparition ;
-- 268 s'obtiennent seulement par évolution, 58 seulement par Œuf (Pension) ;
-- les 1 025 espèces sont donc obtenables (Ogerpon, longtemps introuvable, est dans l'Ultra-Brèche depuis le 21/12/2026).
+- 708 espèces ont au moins une apparition ;
+- 260 s'obtiennent seulement par évolution, 57 seulement par Œuf (Pension) ;
+- toutes les espèces ont une apparition, une évolution ou un Œuf, mais 11 évolutions ne peuvent pas se faire dans la
+  ROM du 24/12/2026 (voir `build_stinj.py`) (Ogerpon, longtemps introuvable, est dans l'Ultra-Brèche depuis le 21/12/2026).
 
 ## Refaire les données
 

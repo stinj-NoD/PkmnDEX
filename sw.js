@@ -1,8 +1,10 @@
 // Service worker : le site et ses données restent disponibles sans connexion.
 // - Fichiers du site : un cache par version (version.js), rempli d'un bloc à
 //   l'installation. Tous les fichiers servis viennent donc de la même version.
-// - Données des fiches : « stale-while-revalidate » (réponse immédiate depuis le
-//   cache, mise à jour en arrière-plan quand le réseau est là).
+// - Données des fiches : chaque copie gardée porte la version du site qui l'a enregistrée.
+//   Même version : réponse immédiate depuis le cache, mise à jour en arrière-plan. Version
+//   plus ancienne : le réseau d'abord, la copie ne sert que sans connexion. Une vieille fiche
+//   ne se mélange donc pas avec les lieux de la nouvelle version.
 // - Images (dépôt PokeAPI/sprites) : cache d'abord.
 importScripts("version.js");
 const SHELL_CACHE = `pkmndex-shell-${self.APP_VERSION}`;
@@ -13,7 +15,7 @@ const SHELL = [
   "assets/icon-192.png", "assets/icon-512.png", "manifest.webmanifest", "assets/stinj.png",
   "assets/fonts/permanent-marker.woff2", "assets/fonts/rubik-latin.woff2", "assets/fonts/rubik-latin-ext.woff2",
   "data/stinj/trainers.json", "data/stinj/items.json", "data/stinj/trades.json", "data/stinj/carte.json", "data/stinj/objets.json", "data/items/index.json",
-  "assets/maps/groix.png", "assets/maps/svalbard.png", "assets/maps/hawaii.png",
+  "assets/maps/groix.png", "assets/maps/svalbard.png", "assets/maps/hawaii.png", "assets/maps/rapanui.png",
   "data/index.json", "data/moves.json", "data/abilities.json", "data/machines.json", "data/move_desc.json", "data/ability_users.json", "data/locations.json", "data/maps/index.json",
 ];
 
@@ -54,14 +56,26 @@ async function shellFirst(request) {
   }
 }
 
-async function staleWhileRevalidate(request, cacheName) {
-  const cache = await caches.open(cacheName);
+// Copie d'une réponse, marquée avec la version du site (lue aussi par js/app.js).
+async function stamped(res) {
+  const headers = new Headers(res.headers);
+  headers.set("x-pkmndex-version", self.APP_VERSION);
+  return new Response(await res.blob(), { headers });
+}
+
+async function dataFirst(request) {
+  const cache = await caches.open(DATA_CACHE);
   const cached = await cache.match(request, { ignoreSearch: true });
-  const network = fetch(request).then((res) => {
-    if (res.ok) cache.put(request, res.clone());
+  // « no-cache » : le cache HTTP du navigateur peut encore rendre le fichier d'avant.
+  const network = fetch(request.url, { cache: "no-cache" }).then(async (res) => {
+    if (res.ok) await cache.put(request.url, await stamped(res.clone()));
     return res;
   }).catch(() => null);
-  return cached || (await network) || Response.error();
+  if (!cached) return (await network) || Response.error();
+  if (cached.headers.get("x-pkmndex-version") === self.APP_VERSION) return cached;
+  // Réseau très lent : ne pas bloquer la fiche, l'ancienne copie dépanne.
+  const res = await Promise.race([network, new Promise((done) => setTimeout(done, 6000, null))]);
+  return res?.ok ? res : cached;
 }
 
 async function cacheFirst(request, allowOpaque = false) {
@@ -82,7 +96,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin === location.origin) {
     const isData = /\/data\/(pokemon|learn|places|items(?!\/index))\//.test(url.pathname);
-    event.respondWith(isData ? staleWhileRevalidate(request, DATA_CACHE) : shellFirst(request));
+    event.respondWith(isData ? dataFirst(request) : shellFirst(request));
   } else if (url.hostname === "raw.githubusercontent.com") {
     event.respondWith(cacheFirst(request));
   } else if (url.hostname === "www.pokepedia.fr") {

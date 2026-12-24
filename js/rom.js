@@ -12,7 +12,7 @@ async function ensureRom() {
 
 // Lieu : [numéro, nom, région, précision].
 const place = ([id, name, , sub]) => `${id ? `<a href="#/lieu/${id}">${esc(name)}</a>` : esc(name)}${sub ? ` (${esc(sub)})` : ""}`;
-const REGION_ORDER = ["hoenn", "groix", "svalbard", "hawaii"];
+const REGION_ORDER = ["hoenn", "groix", "svalbard", "hawaii", "rapanui"];
 
 // ---------------------------------------------------------------- dresseurs
 const CATS = [["top", "Combats importants"], ["arene", "Champions d'Arène"], ["ligue", "Ligue Pokémon"], ["rival", "Rivaux"],
