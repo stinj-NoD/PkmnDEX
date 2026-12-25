@@ -1,0 +1,159 @@
+= rb=red-blue j=yellow rfvf=firered-leafgreen
+
+# Le départ
+@ Bourg Palette; Route 1; Jadielle; Route 22
+- Sortez de [[Bourg Palette]] par le nord : le Prof. Chen vous arrête et vous ramène à son labo.
+[rb rfvf] - Choisissez [[Bulbizarre]], [[Salamèche]] ou [[Carapuce]]. Votre rival prend celui qui bat le vôtre, puis vous défie.
+[j] - Votre rival prend l'Évoli qui vous était destiné, et vous recevez [[Pikachu]]. Il vous défie aussitôt.
+[rb rfvf] * [[Bulbizarre]] rend le début plus facile. [[Salamèche]] est le choix le plus difficile, à cause des deux premières Arènes.
+! Blue ~5
+- Par la [[Route 1]], gagnez [[Jadielle]]. La boutique vous confie le colis du Prof. Chen : rapportez-le pour recevoir le Pokédex.
+- La sœur de votre rival, à Bourg Palette, vous donne une carte.
+- Facultatif : votre rival vous attend sur la [[Route 22]], à l'ouest de Jadielle.
+! Blue ~9
+
+# Badge Roche
+@ Route 2; Forêt de Jade; Argenta
+- Traversez la [[Forêt de Jade]] avec des [[Antidote]] : les Aspicot empoisonnent.
+[j] * [[Pikachu]] ne peut rien contre l'Arène d'Argenta. Entraînez un [[Férosinge]], attrapé sur la [[Route 22]], ou un [[Nidoran♂]].
+- À [[Argenta]], Pierre utilise le type Roche. Les attaques Eau et Plante sont quatre fois plus fortes contre ses Pokémon.
+! Pierre (Kanto)
+- Le Badge Roche permet d'utiliser Flash hors des combats.
+[rfvf] - À la sortie est de la ville, un assistant du Prof. Chen vous donne les Chaussures de Sport.
+
+# Le Mont Sélénite
+@ Route 3; Mont Sélénite; Route 4
+- Par la [[Route 3]], entrez dans le [[Mont Sélénite]]. La Team Rocket y cherche des fossiles.
+- Près de la sortie, choisissez le Fossile Dôme ([[Kabuto]]) ou le Fossile Nautile ([[Amonita]]). Il sera ranimé à Cramois'Île.
+[j] - Jessie et James vous attaquent juste après.
+- Descendez la [[Route 4]] jusqu'à Azuria.
+
+# Badge Cascade
+@ Azuria; Route 24; Route 25
+- Au nord d'[[Azuria]], votre rival vous défie avant le pont.
+! Blue ~18
+- Battez les cinq dresseurs du pont de la [[Route 24]] pour gagner une [[Pépite]].
+- Au bout de la [[Route 25]], aidez Léo à reprendre forme humaine. Il vous donne le [[Passe Bateau]] de l'Océane.
+[j] - Une habitante d'Azuria vous confie [[Bulbizarre]] si Pikachu vous aime assez, et un dresseur de la [[Route 24]] vous donne [[Salamèche]].
+- Ondine utilise le type Eau. Prenez un Pokémon Plante ou Électrik, et méfiez-vous de [[Staross]].
+! Ondine
+- Le Badge Cascade permet d'utiliser Coupe.
+- Passez par la maison cambriolée, battez le sbire derrière, puis descendez vers Carmin sur Mer par le souterrain de la [[Route 5]].
+
+# Badge Foudre
+@ Route 6; Carmin sur Mer; Azuria
+- À [[Carmin sur Mer]], écoutez le président du Fan Club : il vous offre le [[Bon Commande]], à échanger contre la [[Bicyclette]] à Azuria.
+- Le Maître Pêcheur, à l'ouest du Centre Pokémon, donne la [[Canne]].
+- Montez à bord de l'Océane et battez votre rival. Le capitaine, malade, vous donne la [[CS01]] Coupe. Le bateau part ensuite pour de bon.
+! Blue ~20
+- Coupez l'arbre devant l'Arène. Deux interrupteurs sont cachés dans des poubelles voisines : une erreur et tout recommence.
+- Un Pokémon Sol, comme [[Taupiqueur]], attrapé tout près dans la [[Cave TAUPIQUEUR|Cave Taupiqueur]], ne craint pas l'électricité du Major Bob.
+! Major Bob
+- Le Badge Foudre permet d'utiliser Vol.
+[j] - Une fois ce Badge gagné, l'agent Jenny, à Carmin sur Mer, vous confie [[Carapuce]].
+
+# La Grotte et Lavanville
+@ Cave TAUPIQUEUR; Route 2; Route 9; Route 10; Grotte; Lavanville
+- Traversez la [[Cave TAUPIQUEUR|Cave Taupiqueur]] jusqu'à la [[Route 2]]. Avec 10 Pokémon attrapés, l'assistant du Prof. Chen vous donne la [[CS05]] Flash.
+- Depuis Azuria, coupez l'arbre de la [[Route 9]], puis passez par la [[Route 10]] et la [[Grotte]], toute noire sans Flash.
+- Vous arrivez à [[Lavanville]]. Les fantômes de la Tour Pokémon ne peuvent pas encore être identifiés : continuez vers l'ouest.
+
+# Badge Prisme et Repaire Rocket
+@ Route 8; Route 7; Céladopole; Route 16
+- Par la [[Route 8]] et le souterrain, rejoignez [[Céladopole]].
+- Entrez par l'arrière de la Résidence Céladon et montez sur le toit : un [[Évoli]] vous attend.
+- Erika utilise le type Plante. Le Feu, le Vol et le Psy font très bien l'affaire.
+! Erika
+- Le Badge Prisme permet d'utiliser Force.
+- Au Casino, touchez l'affiche gardée par un sbire : un escalier mène au Repaire Rocket. Prenez la clé de l'ascenseur, puis battez Giovanni pour obtenir le Scope Sylphe.
+! Giovanni ~29
+[rfvf] - Au rez-de-chaussée de la Résidence Céladon, une vieille dame vous donne le [[Thé]], que réclament les gardes de Safrania.
+[rb j] - Achetez une boisson aux distributeurs, sur le toit du Centre Commercial, pour les gardes assoiffés de Safrania.
+- Sur la [[Route 16]], coupez l'arbre au nord pour trouver la maison où l'on donne la [[CS02]] Vol.
+
+# La Tour Pokémon
+@ Lavanville; Tour Pokémon
+- Dans la [[Tour Pokémon]], votre rival vous défie au premier étage.
+! Blue ~25
+- Le Scope Sylphe révèle les Pokémon Spectre. Avant le dernier étage, un [[Ossatueur]] barre l'escalier : il faut le battre, pas le capturer.
+- Au sommet, délivrez M. Fuji. Il vous donne la Poké Flûte.
+
+# Badge Marais et Sylphe SARL
+@ Safrania
+- À [[Safrania]], le Dojo voisin de l'Arène offre [[Kicklee]] ou [[Tygnon]] à qui bat son maître.
+- La Sylphe SARL est occupée. Trouvez la Carte Magnétique au quatrième étage pour ouvrir les portes.
+- Votre rival garde le téléporteur qui mène au bureau du président. Juste à côté, un employé vous offre [[Lokhlass]].
+! Blue ~40
+! Giovanni ~41
+- Le président vous offre une [[Master Ball]] : gardez-la pour Mewtwo.
+- L'Arène de Morgane, type Psy, s'ouvre alors. Frappez fort avec des attaques physiques.
+! Morgane
+[rfvf] - Le Badge Marais permet d'utiliser Éclate-Roc.
+
+# Badge Âme et Parc Safari
+@ Route 12; Route 13; Route 14; Route 15; Parmanie; Parc Safari
+- Un [[Ronflex]] dort sur la [[Route 12]], un autre sur la [[Route 16]]. Sauvegardez, puis réveillez-les avec la Poké Flûte.
+- Descendez à [[Parmanie]] par les Routes 12 à 15, ou par la piste cyclable si vous avez la [[Bicyclette]].
+- Dans le [[Parc Safari]], filez au fond, au nord-ouest : la Dent d'Or est au sol et la [[CS03]] Surf dans la cabane. Vous avez un nombre de pas limité.
+- Rendez la Dent d'Or au gardien, à Parmanie : il vous donne la [[CS04]] Force.
+- L'Arène de Koga a des murs invisibles. Le type Psy domine ses Pokémon Poison.
+! Koga
+- Le Badge Âme permet d'utiliser Surf.
+
+# Badge Volcan
+@ Chenal 19; Chenal 20; Iles Ecume; Cramois'Ile; Manoir Pokémon
+- Surfez vers le sud, puis l'ouest. Les [[Iles Ecume|Îles Écume]] cachent [[Artikodin]], niveau 50 : il faut Force pour bloquer le courant avec des rochers.
+- À [[Cramois'Ile|Cramois'Île]], fouillez le [[Manoir Pokémon]] : la clé de l'Arène est au sous-sol.
+- Le labo ranime votre fossile.
+- Dans l'Arène, une bonne réponse au quiz évite un combat. Auguste utilise le type Feu : Eau, Roche et Sol.
+! Auguste
+- Autre détour : depuis la [[Route 10]], surfez jusqu'à la [[Centrale]] pour affronter [[Électhor]], niveau 50.
+
+[rfvf] # Les trois premières Îles Sevii
+[rfvf] @ Ile 1; Île 2; Île 3; Mont Braise; Bois Baies
+[rfvf] - Après l'Arène, Léo vous emmène sur l'[[Ile 1|Île 1]] rencontrer Ciléo. Livrez la météorite sur l'[[Île 2]].
+[rfvf] - Sur l'[[Île 3]], chassez les motards, puis retrouvez Lostelle au fond du [[Bois Baies]], menacée par un [[Hypnomade]].
+[rfvf] - Au nord de l'Île 1, la Source Braise vous donne la [[CS06]] Éclate-Roc. Au sommet du [[Mont Braise]] attend [[Sulfura]], niveau 50.
+[rfvf] - Revenez à Cramois'Île avec Léo.
+
+# Badge Terre
+@ Jadielle
+- L'Arène de [[Jadielle]] est enfin ouverte. Le Champion est Giovanni, type Sol : Eau, Plante et Glace.
+[rb rfvf] ! Giovanni ~50
+[j] ! Giovanni ~55
+
+# La Route Victoire
+@ Route 22; Route 23; Route Victoire; Plateau Indigo
+- Votre rival vous attend une dernière fois sur la [[Route 22]].
+! Blue ~53
+- Présentez vos huit Badges le long de la [[Route 23]], puis traversez la [[Route Victoire]] : poussez les rochers sur les interrupteurs avec Force.
+[rb j] - [[Sulfura]], niveau 50, se cache au fond de la Route Victoire.
+- Faites le plein de soins au [[Plateau Indigo]] : cinq combats vous attendent à la suite.
+
+# La Ligue Pokémon
+@ Plateau Indigo
+- Olga, types Eau et Glace : l'Électrik fait l'essentiel.
+! Olga
+- Aldo, type Combat : Psy et Vol, et Eau contre ses [[Onix]].
+! Aldo
+- Agatha, types Spectre et Poison : le Psy et le Sol touchent fort, mais gare à ses attaques qui endorment.
+! Agatha
+- Peter, type Dragon : la Glace bat presque tout, l'Électrik règle [[Léviator]].
+! Peter
+- Le Maître n'est autre que votre rival.
+[rb] ! Blue ~65
+[j] ! Blue ~65
+[rfvf] ! Blue ~63
+
+# Après la Ligue
+[rb j] @ Azuria; Caverne Azurée
+[rfvf] @ Mont Braise; Ile 4; Ile 5; Île 6; Ruines Tanoby; Caverne Azurée
+[rb j] - La [[Caverne Azurée]], au bout de la rivière à l'ouest d'Azuria, est ouverte. [[Mewtwo]], niveau 70, est au fond : c'est le moment de la [[Master Ball]].
+[rfvf] - Attrapez 60 espèces : le Prof. Chen vous donne le Pokédex National et l'accès aux autres Îles Sevii.
+[rfvf] - Au [[Mont Braise]], battez les deux sbires et descendez chercher le [[Rubis]]. Ciléo vous donne le [[Passe Prisme]], pour les Îles 4 à 7.
+[rfvf] - Sur l'[[Île 6]], coupez la porte de la grotte au bout de la [[Vallée Ruine]] pour trouver le [[Saphir]]. Un sbire le vole.
+[rfvf] - Reprenez-le dans l'Entrepôt Rocket, sur l'[[Ile 5|Île 5]], après deux derniers officiers.
+[rfvf] ! Ariane ~54
+[rfvf] ! Amos ~55
+[rfvf] - Rapportez les deux pierres à Ciléo : la [[Caverne Azurée]] s'ouvre. [[Mewtwo]], niveau 70, est au fond.
+[rfvf] - Un légendaire se promène dans Kanto : [[Suicune]] si vous avez pris Salamèche, [[Entei]] avec Bulbizarre, [[Raikou]] avec Carapuce.

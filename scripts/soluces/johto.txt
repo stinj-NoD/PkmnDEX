@@ -1,0 +1,193 @@
+= oa=gold-silver c=crystal hgss=heartgold-soulsilver
+
+# Le départ
+@ Bourg Geon; Route 29; Ville Griotte; Route 30
+- Au labo du Prof. Orme, à [[Bourg Geon]], choisissez [[Germignon]], [[Héricendre]] ou [[Kaiminus]].
+* [[Héricendre]] et [[Kaiminus]] rendent Johto plus facile : Germignon part mal contre les deux premières Arènes.
+- Par la [[Route 29]], passez [[Ville Griotte]] et montez la [[Route 30]] jusqu'à la maison de M. Pokémon. Il vous donne l'[[Œuf Mystère]], et le Prof. Chen le Pokédex.
+- Au retour, à [[Ville Griotte]], un inconnu vous défie : c'est votre rival.
+! Silver ~5
+- Rapportez l'Œuf au Prof. Orme. Son assistant vous offre des [[Poké Ball]].
+
+# Badge Zéphir
+@ Route 31; Mauville; Tour CHETIFLOR
+- Passez par la [[Route 31]] pour atteindre [[Mauville]].
+[oa c] - Montez la [[Tour CHETIFLOR|Tour Chétiflor]] : l'ancien du sommet donne la [[CS05]] Flash.
+[hgss] - Montez la [[Tour CHETIFLOR|Tour Chétiflor]] : l'ancien du sommet vous donne la CT Flash.
+- Albert utilise le type Vol. Roche et Électrik gagnent vite : [[Racaillou]] ou [[Wattouat]] se trouvent tout près.
+! Albert (Johto)
+[oa c] - Le Badge Zéphir permet d'utiliser Flash.
+[hgss] - Le Badge Zéphir permet d'utiliser Éclate-Roc.
+- Au Centre Pokémon, l'assistant du Prof. Orme vous confie l'Œuf : [[Togepi]] en sortira.
+
+# Badge Essaim
+@ Route 32; Caves Jumelles; Route 33; Ecorcia; Puits RAMOLOSS
+- Au sud de la [[Route 32]], le pêcheur du Centre Pokémon donne la [[Canne]]. Traversez ensuite les [[Caves Jumelles]].
+- À [[Ecorcia|Écorcia]], la Team Rocket coupe la queue des Ramoloss. Parlez à Fargas, puis chassez-la du [[Puits RAMOLOSS|Puits Ramoloss]].
+[hgss] ! Lance ~12
+- Hector utilise le type Insecte. Son [[Insécateur]] craint la Roche, le Feu et le Vol.
+! Hector (Johto)
+- Le Badge Essaim permet d'utiliser Coupe.
+- Votre rival vous attend à la sortie ouest de la ville.
+[oa c] ! Silver ~16
+[hgss] ! Silver ~18
+
+# Badge Plaine
+@ Bois aux Chênes; Route 34; Doublonville
+[oa c] - Dans le [[Bois aux Chênes]], ramenez le Canarticho perdu en l'approchant par-derrière : vous gagnez la [[CS01]] Coupe.
+[hgss] - Dans le [[Bois aux Chênes]], ramenez les deux Canarticho perdus à leur maître : vous gagnez la [[CS01]] Coupe.
+- Par la [[Route 34]] et la Pension, entrez dans [[Doublonville]]. Le magasin Cycles à Gogo vous prête une [[Bicyclette]].
+- À la Tour Radio, répondez juste au quiz pour recevoir la Carte Radio.
+- Blanche utilise le type Normal. Son [[Écrémeuh]] est redoutable avec Roulade : prenez un Pokémon Combat, comme le [[Machoc]] à échanger au Centre Commercial.
+! Blanche (Johto)
+- Parlez-lui de nouveau après ses larmes pour obtenir le Badge Plaine, qui permet d'utiliser Force.
+- La fleuriste vous donne alors le [[Carapuce à O]].
+
+# Vers Rosalia
+@ Route 35; Parc Naturel; Route 36; Route 37; Rosalia; Tour Cendrée
+- Sur la [[Route 36]], arrosez l'arbre bizarre avec le [[Carapuce à O]] : c'est un [[Simularbre]], à battre ou à capturer.
+[hgss] - Un personnage de la [[Route 36]] vous donne ensuite la [[CS06]] Éclate-Roc.
+- À [[Rosalia]], entrez dans la [[Tour Cendrée]] et battez votre rival.
+! Silver ~22
+- Descendez au sous-sol : [[Raikou]], [[Entei]] et [[Suicune]] s'enfuient.
+
+# Badge Brume
+@ Rosalia
+[oa c] - À la salle de danse, battez les cinq sœurs Kimono à la suite : vous recevez la [[CS03]] Surf.
+[hgss] - À la salle de danse, chassez le sbire Rocket : vous recevez la [[CS03]] Surf.
+- Mortimer utilise le type Spectre. Les attaques Normal et Combat ne lui font rien ; les Ténèbres sont idéales. Méfiez-vous d'Hypnose.
+! Mortimer
+- Le Badge Brume permet d'utiliser Surf.
+
+# Oliville et le Phare
+@ Route 38; Route 39; Oliville; Phare
+- Descendez les [[Route 38|Routes 38]] et [[Route 39|39]] jusqu'à [[Oliville]]. En chemin, soignez l'[[Écrémeuh]] malade de la ferme avec des Baies.
+- La Championne Jasmine n'est pas dans son Arène : elle veille un [[Pharamp]] malade au sommet du [[Phare]]. Il lui faut un remède d'Irisia.
+- Le grand frère du Maître Pêcheur, dans une maison du centre, donne la [[Super Canne]].
+[oa c] - Au bar, à gauche du Centre Pokémon, un marin vous donne la [[CS04]] Force.
+
+# Badge Choc
+@ Chenal 40; Chenal 41; Irisia
+- Surfez par les [[Chenal 40|Chenaux 40]] et [[Chenal 41|41]] jusqu'à [[Irisia]]. La pharmacie vous remet la potion.
+- Chuck utilise le type Combat. Psy et Vol sont les meilleurs choix.
+! Chuck
+- Sa femme, devant l'Arène, vous donne la [[CS02]] Vol, que le Badge Choc permet d'utiliser.
+
+# Badge Minéral
+@ Phare; Oliville
+- Apportez la potion au sommet du [[Phare]] : Jasmine retourne à son Arène.
+- Elle utilise l'Acier. Le Feu, le Sol et le Combat font mal à [[Magnéti]], et l'Eau convient contre [[Steelix]].
+! Jasmine
+
+# Le Léviator rouge
+@ Route 42; Mont Creuset; Acajou; Route 43; Lac Colère
+- À l'est de Rosalia, traversez la [[Route 42]] pour rejoindre [[Acajou]].
+[hgss] - Près du [[Mont Creuset]], un montagnard pressé vous bouscule et vous donne la [[CS04]] Force pour s'excuser.
+- Au nord, sur le [[Lac Colère]], un [[Léviator]] rouge, niveau 30, vous attend : il est toujours chromatique. Sauvegardez avant de l'attraper.
+- Parlez à Peter sur la rive, puis retrouvez-le à la boutique d'Acajou.
+
+# Le Repaire Rocket
+@ Repaire Rocket d'Acajou; Acajou
+- Sous la boutique, évitez les statues de surveillance et récupérez les mots de passe auprès des sbires.
+! Lambda ~24
+[oa c] ! Ariane ~25
+[oa c] - Mettez K.O. les trois [[Électrode]] qui alimentent la machine. Peter vous donne la [[CS06]] Siphon.
+[hgss] - Mettez K.O. les trois [[Électrode]] qui alimentent la machine. Peter vous donne la [[CS05]] Siphon.
+
+# Badge Glacier
+@ Acajou
+- L'Arène est enfin accessible. Glissez sur la glace jusqu'à Frédo : le Combat bat presque toute son équipe, l'Électrik ou la Plante règle [[Otaria]].
+! Frédo
+- Le Badge Glacier permet d'utiliser Siphon.
+
+# La Tour Radio
+@ Tour Radio; Doublonville
+- Avec sept Badges, le Prof. Orme vous appelle : la Team Rocket occupe la Tour Radio de [[Doublonville]]. Montez jusqu'au faux directeur.
+! Lambda ~32
+- La clé qu'il laisse ouvre le souterrain de Doublonville. Votre rival vous y attend.
+[oa c] ! Silver ~32
+[hgss] ! Silver ~34
+- Délivrez le vrai directeur : sa Carte Magnétique ouvre les derniers étages de la Tour Radio.
+[oa c] ! Lance ~36
+[hgss] ! Lance ~33
+! Ariane ~32
+[oa c] ! Amos ~35
+[hgss] ! Amos ~38
+[c] - Le directeur vous offre le [[Glas Transparent]].
+[oa] - Le directeur vous offre une plume : l'Aile Arcenciel dans Or, l'Argent'Aile dans Argent.
+
+# Badge Lever
+@ Route 44; Route de Glace; Ebènelle; Antre du Dragon
+- Par la [[Route 44]], entrez dans la [[Route de Glace]] et ramassez la [[CS07]] Cascade.
+- À [[Ebènelle|Ébènelle]], Sandra utilise le type Dragon. La Glace bat ses [[Draco]], mais pas [[Hyporoi]], qui ne craint que le Dragon.
+! Sandra (Johto)
+[oa] - Elle refuse de donner le Badge. Allez derrière l'Arène, dans l'[[Antre du Dragon]] : traversez les tourbillons avec Siphon et prenez le [[Croc Dragon]].
+[c hgss] - Elle refuse de donner le Badge. Allez derrière l'Arène, dans l'[[Antre du Dragon]] : passez les tourbillons avec Siphon et répondez aux questions du vieux maître, en montrant votre affection pour vos Pokémon.
+- Le Badge Lever permet d'utiliser Cascade.
+- De retour à Bourg Geon, le Prof. Orme vous offre la [[Master Ball]].
+
+[c] # Suicune
+[c] @ Rosalia; Tour Carillon
+[c] - Avec le [[Glas Transparent]], rendez-vous à la [[Tour Carillon]] de Rosalia. Battez les trois sages, puis affrontez [[Suicune]], niveau 40.
+
+[hgss] # Ho-Oh ou Lugia
+[hgss] @ Rosalia; Tour Carillon; Tourb'Iles
+[hgss] - À [[Rosalia]], battez les cinq sœurs Kimono à la suite.
+[hgss] - Dans HeartGold, montez au sommet de la [[Tour Carillon]] pour affronter [[Ho-Oh]], niveau 45.
+[hgss] - Dans SoulSilver, descendez au fond des [[Tourb'Iles|Tourb'Îles]] pour affronter [[Lugia]], niveau 45. Il faut Siphon.
+[hgss] * Sauvegardez juste avant : c'est une belle occasion d'utiliser la [[Master Ball]].
+
+# Vers la Ligue
+@ Route 27; Chutes Tohjo; Route 26; Route Victoire
+- À l'est de Bourg Geon, surfez sur la [[Route 27]] et passez les [[Chutes Tohjo]] avec Cascade.
+- Remontez la [[Route 26]] et traversez la Route Victoire, où votre rival vous attend.
+[oa c] ! Silver ~38
+[hgss] ! Silver ~40
+
+# La Ligue Pokémon
+@ Plateau Indigo
+- Clément, type Psy : Ténèbres et Spectre.
+! Clément
+- Koga, type Poison : Feu et Psy.
+! Koga ~44
+- Aldo, type Combat : Psy et Vol.
+! Aldo ~46
+- Marion, type Ténèbres : Combat, et Feu contre [[Rafflesia]].
+! Marion ~47
+- Peter, le Maître, type Dragon : Glace et Roche.
+! Peter ~50
+
+# Kanto : les premiers Badges
+@ Oliville; Carmin sur Mer; Safrania; Lavanville; Centrale; Azuria; Route 25
+- Le Prof. Orme vous donne le [[Passe Bateau]]. Embarquez à [[Oliville]] pour [[Carmin sur Mer]].
+- Major Bob, type Électrik.
+! Major Bob
+- Morgane, type Psy, à [[Safrania]].
+! Morgane
+- La [[Centrale]] est en panne : la pièce volée est cachée dans l'Arène d'[[Azuria]]. Rapportez-la pour faire repartir le train et la radio de Kanto.
+- Ondine se promène au bout de la [[Route 25]]. Parlez-lui et elle retourne à l'Arène.
+! Ondine
+- Erika, type Plante, à [[Céladopole]].
+! Erika
+- Jeannine, type Poison, à [[Parmanie]].
+! Jeannine
+
+# Kanto : les derniers Badges
+@ Lavanville; Cave TAUPIQUEUR; Argenta; Iles Ecume; Cramois'Ile; Jadielle
+- À la Tour Radio de [[Lavanville]], on améliore votre Carte Radio : la chaîne Poké Flûte réveille le [[Ronflex]] qui bloque la [[Cave TAUPIQUEUR|Cave Taupiqueur]], près de Carmin sur Mer.
+- Au bout, à [[Argenta]], Pierre utilise le type Roche.
+! Pierre (Kanto)
+- Auguste a déménagé son Arène dans les [[Iles Ecume|Îles Écume]].
+! Auguste
+- Parlez à Blue sur [[Cramois'Ile|Cramois'Île]] : il retourne à l'Arène de [[Jadielle]].
+! Blue
+- Facultatif : votre rival s'entraîne au [[Mont Sélénite]], entre Argenta et Azuria.
+[oa c] ! Silver ~45
+[hgss] ! Silver ~50
+
+# Red, au sommet du Mont Argenté
+@ Bourg Palette; Route 28; Mont Argenté
+- Avec les seize Badges, parlez au Prof. Chen à [[Bourg Palette]] : il ouvre l'accès au [[Mont Argenté]].
+[hgss] - Il vous donne aussi la [[CS08]] Escalade, indispensable dans la montagne.
+- Par la [[Route 28]], grimpez jusqu'au sommet. Red, le héros de Rouge et Bleu, est le combat le plus difficile du jeu.
+! Red

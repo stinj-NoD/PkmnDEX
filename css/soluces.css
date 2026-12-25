@@ -1,0 +1,53 @@
+/* Rubrique Soluces (#/soluces). Couleurs et blocs : style.css. */
+.filters.sol-bar { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; }
+.sol-bar #sol-game { flex: 0 1 300px; min-width: 0; text-overflow: ellipsis; }
+.sol-progress { flex: 1 1 0; min-width: 0; font-size: .85rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sol-progress .progress { height: 10px; margin: 3px 0 0; }
+#sol-next, .sol-all { font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; padding: 6px 16px; border-radius: 10px; border: 2px solid var(--g900);
+  background: var(--fluo); color: #08382a; white-space: nowrap; }
+#sol-next:disabled { opacity: .6; cursor: default; }
+.sol-title { margin: 6px 0; font-family: var(--marker); font-weight: 400; font-size: 2.1rem; line-height: 1.15; color: var(--g900); }
+@media (prefers-color-scheme: dark) { .sol-title { color: var(--fluo); } }
+
+.sol-chap { margin: 0 0 12px; background: var(--panel); border: 2px solid var(--g900); border-radius: var(--radius); scroll-margin-top: 130px; }
+.sol-chap[open] { box-shadow: 4px 4px 0 var(--shadow); }
+@media (prefers-color-scheme: dark) { .sol-chap { border-color: var(--g500); } }
+.sol-chap > summary { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 56px; padding: 8px 14px; cursor: pointer; list-style: none; }
+.sol-chap > summary::-webkit-details-marker { display: none; }
+.sol-chap > summary h2 { margin: 0; font-size: 1.1rem; line-height: 1.25; }
+.sol-num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--mint); color: #08382a; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sol-chap.done .sol-num { background: var(--g500); color: transparent; position: relative; }
+.sol-chap.done .sol-num::after { content: "✓"; position: absolute; color: #fff; font-size: 1.2rem; }
+.sol-count { color: var(--muted); font-size: .85rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sol-body { padding: 0 14px 14px; }
+.sol-places { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 12px; }
+.sol-places .chip { text-decoration: none; }
+.sol-cols { display: grid; gap: 18px; }
+.sol-cols > * { min-width: 0; }
+@media (min-width: 900px) {
+  .sol-cols:has(.sol-map) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: start; }
+  .sol-map { position: sticky; top: 150px; grid-template-columns: minmax(0, 1fr); }
+}
+.sol-step { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; padding: 9px 0; line-height: 1.5; }
+.sol-step input { width: 24px; height: 24px; margin: 0; accent-color: var(--g500); cursor: pointer; }
+@media (prefers-color-scheme: dark) { .sol-step input { color-scheme: dark; } }
+.sol-step label { cursor: pointer; max-width: 68ch; overflow-wrap: anywhere; }
+.sol-step input:checked + label { color: var(--muted); }
+.sol-body a:not(.chip) { color: inherit; text-decoration-color: var(--spray); text-underline-offset: 3px; }
+.sol-tip { margin: 6px 0 10px; padding: 10px 14px; border-radius: 10px; line-height: 1.5; background: color-mix(in srgb, var(--mint) 30%, transparent); }
+.sol-tip strong { display: block; font-size: .8rem; }
+.sol-boss { margin: 4px 0 12px; }
+.sol-boss .party { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }
+.sol-all { margin-top: 8px; background: transparent; color: var(--ink); border-color: var(--g300); }
+.sol-at { list-style: none; margin: 0; padding: 0; }
+.sol-at li { padding: 6px 0; line-height: 1.5; }
+.sol-at li + li { border-top: 1.5px dashed var(--line); }
+.sol-at strong { display: block; }
+.sol-at a { color: inherit; text-decoration-color: var(--spray); text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .filters.sol-bar { flex-wrap: wrap; gap: 8px; }
+  .sol-bar #sol-game { flex: 1 1 100%; }
+  .sol-chap { scroll-margin-top: 130px; }
+  .sol-chap > summary { padding: 8px 10px; gap: 10px; }
+  .sol-body { padding: 0 10px 12px; }
+}

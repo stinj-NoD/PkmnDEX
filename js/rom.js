@@ -28,7 +28,7 @@ function monHtml([s, form, lvl, item, abil, nature, moves]) {
       ${[item && `tient ${esc(item)}`, abil && `talent ${esc(ABILITIES[abil]?.[0])}`, nature && `nature ${esc(nature)}`].filter(Boolean).map((x) => `<span class="muted small">· ${x}</span>`).join(" ")}
       <br><span class="small">${moves.map((m) => `<a href="#/attaque/${m}">${esc(MOVES[m]?.[0] || "?")}</a>`).join(", ") || "Aucune attaque"}</span></div></li>`;
 }
-const partyHtml = (party) => `<ul class="party">${party.map(monHtml).join("")}</ul>`;
+export const partyHtml = (party) => `<ul class="party">${party.map(monHtml).join("")}</ul>`;
 
 function trainerHtml(t, i, withPlace = true) {
   return `<details class="trainer" data-i="${i}"><summary>

@@ -11,7 +11,7 @@ const SHELL_CACHE = `pkmndex-shell-${self.APP_VERSION}`;
 const DATA_CACHE = "pkmndex-data";
 const IMG_CACHE = "pkmndex-img";
 const SHELL = [
-  "./", "index.html", "css/style.css", "version.js", "js/app.js", "js/map.js", "js/tools.js", "js/rom.js", "js/carte.js", "js/objets.js", "css/objets.css", "assets/bombe-peinture.png", "assets/icon.svg",
+  "./", "index.html", "css/style.css", "version.js", "js/app.js", "js/map.js", "js/tools.js", "js/rom.js", "js/carte.js", "js/objets.js", "css/objets.css", "js/soluces.js", "css/soluces.css", "data/soluces/index.json", "data/soluces/emeraude-stinj.json", "assets/bombe-peinture.png", "assets/icon.svg",
   "assets/icon-192.png", "assets/icon-512.png", "manifest.webmanifest", "assets/stinj.png",
   "assets/fonts/permanent-marker.woff2", "assets/fonts/rubik-latin.woff2", "assets/fonts/rubik-latin-ext.woff2",
   "data/stinj/trainers.json", "data/stinj/items.json", "data/stinj/trades.json", "data/stinj/carte.json", "data/stinj/objets.json", "data/items/index.json",
@@ -95,7 +95,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || request.cache === "reload") return;
   const url = new URL(request.url);
   if (url.origin === location.origin) {
-    const isData = /\/data\/(pokemon|learn|places|items(?!\/index))\//.test(url.pathname);
+    const isData = /\/data\/(pokemon|learn|places|items(?!\/index)|soluces(?!\/(index|emeraude-stinj)\.))\//.test(url.pathname);
     event.respondWith(isData ? dataFirst(request) : shellFirst(request));
   } else if (url.hostname === "raw.githubusercontent.com") {
     event.respondWith(cacheFirst(request));
