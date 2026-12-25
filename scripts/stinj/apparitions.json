@@ -5732,6 +5732,21 @@
  {
   "num": 128,
   "pokemon": "Tauros",
+  "espece_id": "SPECIES_TAUROS_PALDEA_BLAZE",
+  "region": "Hawaï",
+  "lieu": "KILAUEA",
+  "zone": "",
+  "methode": "Herbes",
+  "taux": 4,
+  "niveau_min": 70,
+  "niveau_max": 76,
+  "condition": "après le Grand Manitou (Svalbard)",
+  "remarque": "",
+  "cartes": "MAP_HAWAII_B5|MAP_HAWAII_C3|MAP_HAWAII_C4|MAP_HAWAII_D3"
+ },
+ {
+  "num": 128,
+  "pokemon": "Tauros",
   "espece_id": "SPECIES_TAUROS",
   "region": "Hawaï",
   "lieu": "KOHALA",
@@ -5762,7 +5777,7 @@
  {
   "num": 128,
   "pokemon": "Tauros",
-  "espece_id": "SPECIES_TAUROS",
+  "espece_id": "SPECIES_TAUROS_PALDEA_COMBAT",
   "region": "Île de Pâques",
   "lieu": "ROUTE 157",
   "zone": "",
@@ -5773,6 +5788,21 @@
   "condition": "après le MAGNAT VITRINE (Hawaï)",
   "remarque": "",
   "cartes": "MAP_RAPA_B2"
+ },
+ {
+  "num": 128,
+  "pokemon": "Tauros",
+  "espece_id": "SPECIES_TAUROS_PALDEA_AQUA",
+  "region": "Île de Pâques",
+  "lieu": "ROUTE 158",
+  "zone": "",
+  "methode": "Herbes",
+  "taux": 5,
+  "niveau_min": 78,
+  "niveau_max": 84,
+  "condition": "après le MAGNAT VITRINE (Hawaï)",
+  "remarque": "",
+  "cartes": "MAP_RAPA_A1|MAP_RAPA_B1"
  },
  {
   "num": 129,
@@ -8130,6 +8160,21 @@
   "cartes": "MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM"
  },
  {
+  "num": 144,
+  "pokemon": "Artikodin",
+  "espece_id": "SPECIES_ARTICUNO_GALAR",
+  "region": "Île de Pâques",
+  "lieu": "ROUTE 156",
+  "zone": "",
+  "methode": "Herbes",
+  "taux": 5,
+  "niveau_min": 78,
+  "niveau_max": 84,
+  "condition": "après le MAGNAT VITRINE (Hawaï)",
+  "remarque": "",
+  "cartes": "MAP_RAPA_A3|MAP_RAPA_B3"
+ },
+ {
   "num": 145,
   "pokemon": "Électhor",
   "espece_id": "SPECIES_ZAPDOS",
@@ -8145,6 +8190,21 @@
   "cartes": "MAP_NEW_MAUVILLE_INSIDE"
  },
  {
+  "num": 145,
+  "pokemon": "Électhor",
+  "espece_id": "SPECIES_ZAPDOS_GALAR",
+  "region": "Île de Pâques",
+  "lieu": "ROUTE 157",
+  "zone": "",
+  "methode": "Herbes",
+  "taux": 5,
+  "niveau_min": 78,
+  "niveau_max": 84,
+  "condition": "après le MAGNAT VITRINE (Hawaï)",
+  "remarque": "",
+  "cartes": "MAP_RAPA_B2"
+ },
+ {
   "num": 146,
   "pokemon": "Sulfura",
   "espece_id": "SPECIES_MOLTRES",
@@ -8158,6 +8218,21 @@
   "condition": "après le 5e badge",
   "remarque": "prend la place de Selutin une fois sur deux",
   "cartes": "MAP_FIERY_PATH"
+ },
+ {
+  "num": 146,
+  "pokemon": "Sulfura",
+  "espece_id": "SPECIES_MOLTRES_GALAR",
+  "region": "Île de Pâques",
+  "lieu": "ROUTE 159",
+  "zone": "",
+  "methode": "Herbes",
+  "taux": 5,
+  "niveau_min": 78,
+  "niveau_max": 84,
+  "condition": "après le MAGNAT VITRINE (Hawaï)",
+  "remarque": "",
+  "cartes": "MAP_RAPA_C1|MAP_RAPA_C2"
  },
  {
   "num": 147,
@@ -11293,21 +11368,6 @@
   "condition": "",
   "remarque": "",
   "cartes": "MAP_ROUTE115"
- },
- {
-  "num": 277,
-  "pokemon": "Hélédelle",
-  "espece_id": "SPECIES_SWELLOW",
-  "region": "Île de Pâques",
-  "lieu": "ROUTE 156",
-  "zone": "",
-  "methode": "Herbes",
-  "taux": 5,
-  "niveau_min": 78,
-  "niveau_max": 84,
-  "condition": "après le MAGNAT VITRINE (Hawaï)",
-  "remarque": "",
-  "cartes": "MAP_RAPA_A3|MAP_RAPA_B3"
  },
  {
   "num": 278,
@@ -17216,7 +17276,7 @@
   "niveau_min": 40,
   "niveau_max": 40,
   "condition": "",
-  "remarque": "mis K.O., il ne revient jamais : sauvegarde avant",
+  "remarque": "mis K.O., il revient quand tu repasses",
   "cartes": "MAP_DESERT_RUINS"
  },
  {
@@ -17231,7 +17291,7 @@
   "niveau_min": 40,
   "niveau_max": 40,
   "condition": "",
-  "remarque": "mis K.O., il ne revient jamais : sauvegarde avant",
+  "remarque": "mis K.O., il revient quand tu repasses",
   "cartes": "MAP_ISLAND_CAVE"
  },
  {
@@ -17246,7 +17306,7 @@
   "niveau_min": 40,
   "niveau_max": 40,
   "condition": "",
-  "remarque": "mis K.O., il ne revient jamais : sauvegarde avant",
+  "remarque": "mis K.O., il revient quand tu repasses",
   "cartes": "MAP_ANCIENT_TOMB"
  },
  {
@@ -17261,7 +17321,7 @@
   "niveau_min": 40,
   "niveau_max": 40,
   "condition": "après la Ligue",
-  "remarque": "si on répond « rouge » à Maman ; l'autre est sur l'ÎLE DU SUD ; 1 chance sur 4 à chaque rencontre, quand il est sur la route ; mis K.O., il ne revient jamais : sauvegarde avant",
+  "remarque": "si on répond « rouge » à Maman ; l'autre est sur l'ÎLE DU SUD ; 1 chance sur 4 à chaque rencontre, quand il est sur la route ; mis K.O., il repart soigné sur une autre route",
   "cartes": "MAP_ROUTE110|MAP_ROUTE111|MAP_ROUTE117|MAP_ROUTE118|MAP_ROUTE119|MAP_ROUTE120|MAP_ROUTE121|MAP_ROUTE122|MAP_ROUTE123|MAP_ROUTE124|MAP_ROUTE125|MAP_ROUTE126|MAP_ROUTE127|MAP_ROUTE128|MAP_ROUTE129|MAP_ROUTE130|MAP_ROUTE131|MAP_ROUTE132|MAP_ROUTE133|MAP_ROUTE134"
  },
  {
@@ -17291,7 +17351,7 @@
   "niveau_min": 40,
   "niveau_max": 40,
   "condition": "après la Ligue",
-  "remarque": "si on répond « bleu » à Maman ; l'autre est sur l'ÎLE DU SUD ; 1 chance sur 4 à chaque rencontre, quand il est sur la route ; mis K.O., il ne revient jamais : sauvegarde avant",
+  "remarque": "si on répond « bleu » à Maman ; l'autre est sur l'ÎLE DU SUD ; 1 chance sur 4 à chaque rencontre, quand il est sur la route ; mis K.O., il repart soigné sur une autre route",
   "cartes": "MAP_ROUTE110|MAP_ROUTE111|MAP_ROUTE117|MAP_ROUTE118|MAP_ROUTE119|MAP_ROUTE120|MAP_ROUTE121|MAP_ROUTE122|MAP_ROUTE123|MAP_ROUTE124|MAP_ROUTE125|MAP_ROUTE126|MAP_ROUTE127|MAP_ROUTE128|MAP_ROUTE129|MAP_ROUTE130|MAP_ROUTE131|MAP_ROUTE132|MAP_ROUTE133|MAP_ROUTE134"
  },
  {
@@ -17321,7 +17381,7 @@
   "niveau_min": 70,
   "niveau_max": 70,
   "condition": "",
-  "remarque": "mis K.O., il ne revient jamais : sauvegarde avant",
+  "remarque": "mis K.O., il revient : reparle au scientifique du Centre Météo",
   "cartes": "MAP_MARINE_CAVE_END"
  },
  {
@@ -17336,7 +17396,7 @@
   "niveau_min": 70,
   "niveau_max": 70,
   "condition": "",
-  "remarque": "mis K.O., il ne revient jamais : sauvegarde avant",
+  "remarque": "mis K.O., il revient : reparle au scientifique du Centre Météo",
   "cartes": "MAP_TERRA_CAVE_END"
  },
  {
@@ -17351,7 +17411,7 @@
   "niveau_min": 70,
   "niveau_max": 70,
   "condition": "",
-  "remarque": "mis K.O., il ne revient jamais : sauvegarde avant",
+  "remarque": "mis K.O., il revient quand tu repasses",
   "cartes": "MAP_SKY_PILLAR_TOP"
  },
  {
@@ -21885,21 +21945,6 @@
   "cartes": "MAP_HAWAII_B2"
  },
  {
-  "num": 733,
-  "pokemon": "Bazoucan",
-  "espece_id": "SPECIES_TOUCANNON",
-  "region": "Île de Pâques",
-  "lieu": "ROUTE 158",
-  "zone": "",
-  "methode": "Herbes",
-  "taux": 5,
-  "niveau_min": 78,
-  "niveau_max": 84,
-  "condition": "après le MAGNAT VITRINE (Hawaï)",
-  "remarque": "",
-  "cartes": "MAP_RAPA_A1|MAP_RAPA_B1"
- },
- {
   "num": 735,
   "pokemon": "Argouste",
   "espece_id": "SPECIES_GUMSHOOS",
@@ -25770,21 +25815,6 @@
   "cartes": "MAP_RAPA_B2"
  },
  {
-  "num": 874,
-  "pokemon": "Dolman",
-  "espece_id": "SPECIES_STONJOURNER",
-  "region": "Île de Pâques",
-  "lieu": "ROUTE 159",
-  "zone": "",
-  "methode": "Herbes",
-  "taux": 5,
-  "niveau_min": 78,
-  "niveau_max": 84,
-  "condition": "après le MAGNAT VITRINE (Hawaï)",
-  "remarque": "",
-  "cartes": "MAP_RAPA_C1|MAP_RAPA_C2"
- },
- {
   "num": 875,
   "pokemon": "Bekaglaçon",
   "espece_id": "SPECIES_EISCUE_ICE",
@@ -26788,21 +26818,6 @@
   "condition": "après Monsieur MILLIARDOR (Groix)",
   "remarque": "",
   "cartes": "MAP_SVALBARD_B7|MAP_SVALBARD_C7|MAP_SVALBARD_C8"
- },
- {
-  "num": 934,
-  "pokemon": "Gigansel",
-  "espece_id": "SPECIES_GARGANACL",
-  "region": "Île de Pâques",
-  "lieu": "ROUTE 157",
-  "zone": "",
-  "methode": "Herbes",
-  "taux": 5,
-  "niveau_min": 78,
-  "niveau_max": 84,
-  "condition": "après le MAGNAT VITRINE (Hawaï)",
-  "remarque": "",
-  "cartes": "MAP_RAPA_B2"
  },
  {
   "num": 935,
@@ -28657,7 +28672,7 @@
   "lieu": "KILAUEA",
   "zone": "",
   "methode": "Herbes",
-  "taux": 14,
+  "taux": 10,
   "niveau_min": 70,
   "niveau_max": 76,
   "condition": "après le Grand Manitou (Svalbard)",

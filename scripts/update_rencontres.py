@@ -39,10 +39,14 @@ SOURCES = [
      "après les quêtes de Nanou (Groix), Doudou (Svalbard) et Yuyu (Hawaï)", "chromatique, offert devant la maison du joueur"),
 ]
 
-# Rencontres uniques que le jeu ne rend jamais après un K.O. (hall_of_fame.inc ne remet que Mew, Lugia, Ho-Oh, Deoxys
-# et le Latias ou Latios de l'Île du Sud).
-LOST = {"SPECIES_REGIROCK", "SPECIES_REGICE", "SPECIES_REGISTEEL", "SPECIES_KYOGRE", "SPECIES_GROUDON", "SPECIES_RAYQUAZA"}
-LOST_NOTE = "mis K.O., il ne revient jamais : sauvegarde avant"
+# Légendaires de Hoenn : mis K.O., ils reviennent tant qu'on ne les a pas capturés (Common_EventScript_LegendaireReviendra
+# et RetablirRoamer, ROM du 25/12/2026). Avant, ils étaient perdus : OLD_NOTES sert à retirer l'ancienne remarque.
+OLD_NOTES = {"mis K.O., il ne revient jamais : sauvegarde avant"}
+BACK_NOTE = "mis K.O., il revient quand tu repasses"
+WEATHER_NOTE = "mis K.O., il revient : reparle au scientifique du Centre Météo"
+BACK = {"SPECIES_REGIROCK": BACK_NOTE, "SPECIES_REGICE": BACK_NOTE, "SPECIES_REGISTEEL": BACK_NOTE,
+        "SPECIES_RAYQUAZA": BACK_NOTE, "SPECIES_KYOGRE": WEATHER_NOTE, "SPECIES_GROUDON": WEATHER_NOTE}
+ROAMER_NOTE = "mis K.O., il repart soigné sur une autre route"
 
 
 def save(path, obj):
@@ -118,17 +122,17 @@ def source_rows(name_of, info):
 
 
 def complete_notes(rows):
-    """Légendaires perdus après un K.O., Île Mirage, et routes où se promène Latias ou Latios (src/roamer.c)."""
+    """Légendaires qui reviennent après un K.O., Île Mirage, et routes où se promène Latias ou Latios (src/roamer.c)."""
     src = (S.ROM / "src/roamer.c").read_text(encoding="utf-8")
     table = re.search(r"sRoamerLocations\[\]\[6\]\s*=\s*\{(.*?)\n\};", src, re.S).group(1)
     routes = "|".join(sorted(set(re.findall(r"MAP_NUM\((MAP_\w+)\)", table))))
     for r in rows:
-        notes = [n for n in r["remarque"].split(" ; ") if n]
+        notes = [n for n in r["remarque"].split(" ; ") if n and n not in OLD_NOTES]
         if r["methode"] == "Pokémon errant":
             r["cartes"] = routes
-            extra = ["1 chance sur 4 à chaque rencontre, quand il est sur la route", LOST_NOTE]
-        elif r["methode"] == "Rencontre unique" and r["espece_id"] in LOST:
-            extra = [LOST_NOTE]
+            extra = ["1 chance sur 4 à chaque rencontre, quand il est sur la route", ROAMER_NOTE]
+        elif r["methode"] == "Rencontre unique" and r["espece_id"] in BACK:
+            extra = [BACK[r["espece_id"]]]
         elif r["espece_id"] == "SPECIES_WYNAUT" and r["methode"] in WALK:
             extra = ["les très rares jours où l'Île Mirage apparaît"]
         else:

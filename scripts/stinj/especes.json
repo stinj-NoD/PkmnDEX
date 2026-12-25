@@ -1019,7 +1019,7 @@
   "num": 128,
   "pokemon": "Tauros",
   "espece_id": "SPECIES_TAUROS",
-  "nb_apparitions": 4,
+  "nb_apparitions": 6,
   "regions": "Hoenn, Hawaï, Île de Pâques",
   "obtention_sans_apparition": ""
  },
@@ -1147,24 +1147,24 @@
   "num": 144,
   "pokemon": "Artikodin",
   "espece_id": "SPECIES_ARTICUNO",
-  "nb_apparitions": 1,
-  "regions": "Hoenn",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
   "num": 145,
   "pokemon": "Électhor",
   "espece_id": "SPECIES_ZAPDOS",
-  "nb_apparitions": 1,
-  "regions": "Hoenn",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
   "num": 146,
   "pokemon": "Sulfura",
   "espece_id": "SPECIES_MOLTRES",
-  "nb_apparitions": 1,
-  "regions": "Hoenn",
+  "nb_apparitions": 2,
+  "regions": "Hoenn, Île de Pâques",
   "obtention_sans_apparition": ""
  },
  {
@@ -2211,8 +2211,8 @@
   "num": 277,
   "pokemon": "Hélédelle",
   "espece_id": "SPECIES_SWELLOW",
-  "nb_apparitions": 2,
-  "regions": "Hoenn, Île de Pâques",
+  "nb_apparitions": 1,
+  "regions": "Hoenn",
   "obtention_sans_apparition": ""
  },
  {
@@ -5859,8 +5859,8 @@
   "num": 733,
   "pokemon": "Bazoucan",
   "espece_id": "SPECIES_TOUCANNON",
-  "nb_apparitions": 5,
-  "regions": "Groix, Hawaï, Île de Pâques",
+  "nb_apparitions": 4,
+  "regions": "Groix, Hawaï",
   "obtention_sans_apparition": ""
  },
  {
@@ -6987,7 +6987,7 @@
   "num": 874,
   "pokemon": "Dolman",
   "espece_id": "SPECIES_STONJOURNER",
-  "nb_apparitions": 3,
+  "nb_apparitions": 2,
   "regions": "Groix, Île de Pâques",
   "obtention_sans_apparition": ""
  },
@@ -7467,8 +7467,8 @@
   "num": 934,
   "pokemon": "Gigansel",
   "espece_id": "SPECIES_GARGANACL",
-  "nb_apparitions": 3,
-  "regions": "Groix, Svalbard, Île de Pâques",
+  "nb_apparitions": 2,
+  "regions": "Groix, Svalbard",
   "obtention_sans_apparition": ""
  },
  {
