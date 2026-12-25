@@ -38,11 +38,13 @@ ROM = "emeraude-stinj"
 CACHE = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/pokepedia_dresseurs")
 
 # Pages au titre ambigu sur Poképédia, et noms des mêmes dresseurs dans la ROM.
-PAGES = {"Olga": "Olga (Conseil 4)", "Agatha": "Agatha (Conseil 4)", "Silver": "Silver (Johto)", "Bastien": "Bastien (Champion)",
+PAGES = {"Bianca": "Bianca (Unys)", "Carolina": "Carolina (Unys)", "Iris": "Iris (Unys)", "Violette": "Violette (Kalos)", "Flora": "Flora (Hoenn)",
+         "Olga": "Olga (Conseil 4)", "Agatha": "Agatha (Conseil 4)", "Silver": "Silver (Johto)", "Bastien": "Bastien (Champion)",
          "Marc": "Marc (Hoenn)", "Damien": "Damien (Conseil 4)", "Brice": "Brice (Hoenn)", "Max": "Max (Team Magma)",
          "Arthur": "Arthur (Team Aqua)", "Charles": "Charles (Champion)", "Aaron": "Aaron (Conseil 4)", "Terry": "Terry (Conseil 4)"}
 ROM_NAMES = {"Brice": "Flora ou Brice", "Pierre Rochard": "Pierre"}
-LABELS = {"Brice": "Votre rival, Brice ou Flora", "Silver": "Votre rival", "Blue": "Votre rival", "René": "Votre rival, Barry",
+LABELS = {"Matis": "Votre rival, Matis",
+          "Brice": "Votre rival, Brice ou Flora", "Silver": "Votre rival", "Blue": "Votre rival", "René": "Votre rival, Barry",
           "Lévy et Tatia": "Lévy et Tatia", "Galonne": "Général Galonné", "Brouillard": "Amiral Brouillard", "Béton": "Baron Béton",
           "Censure": "Comtesse Censure", "Propagande": "Madame Propagande", "Pétrole": "Duc Pétrole", "Manitou": "Grand Manitou",
           "Milliardor": "Monsieur Milliardor", "Vitrine": "Magnat Vitrine", "Toutàmoi": "Madame Toutàmoi"}
@@ -96,7 +98,8 @@ def lookup(table, name, what, where):
         return None
     # « Dracogriffe » est devenu « Draco-Griffe » : comparer sans espace ni tiret.
     # Le nom tel quel d'abord : « Intimidation » est aussi un talent.
-    found = table.get(key(name).replace(" ", "")) or table.get(key(OLD_NAMES.get(name, name)).replace(" ", ""))
+    found = table.get(key(name).replace(" ", "")) or table.get(key(OLD_NAMES.get(name, name)).replace(" ", "")) \
+        or table.get(key(name.replace("oe", "œ")).replace(" ", ""))  # « Noeud Herbe » pour « Nœud Herbe »
     if found is None:
         where.append(f"{what} inconnu : {name}")
     return found
@@ -166,7 +169,7 @@ def boss(vg, text, where):
         known = [r for r in trainer_tables(name) if (m[3] or vg) in r[0]]
         first = next((r for r in known if level in (None, r[2])), None)
         # Même combat selon le starter choisi : même section, à deux niveaux près (les revanches sont plus loin).
-        rows = [r for r in known if first and r[1] == first[1] and abs(r[2] - first[2]) <= 2]
+        rows = [r for r in known if first and r[1] == first[1] and abs(r[2] - first[2]) <= 2 and len(r[3]) == len(first[3])]
         parties, items = [r[3] for r in rows], rows[0][4] if rows else ""
         warnings.update(f"{w} ({name}, {vg})" for r in rows for w in r[5])
     if not parties:
@@ -179,6 +182,8 @@ def boss(vg, text, where):
     # Blue est le rival de Kanto, mais un Champion dans Or et Argent.
     label = name if name == "Blue" and "johto" in REGIONS.get(vg, []) else LABELS.get(name) or re.sub(r" \(.*", "", name)
     out = {"k": "!", "n": label, "p": parties}
+    if name == "N" and len(parties) > 1:
+        out["w"] = "selon la version"
     if note:
         out["v"] = note
     if items:
@@ -226,7 +231,7 @@ def build(path):
     for code, vg in games.items():
         places, chapters, ids = places_of(vg), [], set()
         for n, line in enumerate(lines[1:], 2):
-            m = re.match(r"(?:\[([a-z ]+)\] )?([#@*!-]) (.+)$", line)
+            m = re.match(r"(?:\[([a-z0-9 ]+)\] )?([#@*!-]) (.+)$", line)
             if not m:
                 if line.strip():
                     errors.append(f"{path.name}:{n} : ligne illisible")

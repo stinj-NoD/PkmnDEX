@@ -1,0 +1,233 @@
+= nb=black-white n2b2=black-2-white-2
+
+[nb] # Le départ
+[nb] @ Renouet; Route 1; Arabelle
+[nb] - Dans votre chambre, à [[Renouet]], ouvrez le paquet du Prof. Keteleeria et choisissez [[Vipélierre]], [[Gruikui]] ou [[Moustillon]]. Bianca puis Tcheren vous défient aussitôt.
+[nb] ! Bianca ~5
+[nb] ! Tcheren ~5
+[nb] - Passez au labo du Prof. Keteleeria pour recevoir le Pokédex, puis suivez la [[Route 1]] avec vos amis.
+[nb] - À [[Arabelle]], écoutez le discours de la Team Plasma sur la place. N, un inconnu aux cheveux verts, vous défie ensuite.
+[nb] ! N ~7
+
+[nb] # Badge Triple
+[nb] @ Route 2; Ogoesse; Vestiges du Rêve
+[nb] - Bianca vous attend sur la [[Route 2]].
+[nb] ! Bianca ~7
+[nb] - À [[Ogoesse]], retrouvez Tcheren à l'École des Dresseurs.
+[nb] ! Tcheren ~8
+[nb] - Dans les [[Vestiges du Rêve]], une jeune fille vous donne un singe : [[Feuillajou]], [[Flamajou]] ou [[Flotajou]]. Il est toujours fort contre le Champion que vous allez affronter.
+[nb] - À l'Arène, votre adversaire dépend de votre starter : Rachid (Plante) contre Moustillon, Armando (Feu) contre Vipélierre, Noa (Eau) contre Gruikui.
+[nb] ! Rachid ~14 | contre Moustillon
+[nb] ! Armando ~14 | contre Vipélierre
+[nb] ! Noa ~14 | contre Gruikui
+[nb] - Oryse vous donne la [[CS01]] Coupe. Coupez l'arbre des [[Vestiges du Rêve]] et chassez les sbires Plasma qui maltraitent un [[Munna]].
+
+[nb] # Badge Basique
+[nb] @ Route 3; Grotte Parsemille; Maillard; Forêt d'Empoigne
+[nb] - Tcheren vous défie sur la [[Route 3]].
+[nb] ! Tcheren ~14
+[nb] - Des sbires ont volé le Pokémon d'une fillette : reprenez-le avec Tcheren à l'entrée de la grotte voisine.
+[nb] - À [[Maillard]], N vous attend devant le musée.
+[nb] ! N ~13
+[nb] - Aloé utilise le type Normal. Un Pokémon Combat fait presque tout le travail : [[Judokrak]] et [[Karaclée]] se trouvent dans la [[Forêt d'Empoigne]].
+[nb] ! Aloé ~20
+[nb] - La Team Plasma vole le crâne de dragon du musée. Rattrapez les sbires dans la [[Forêt d'Empoigne]]. Aloé vous remercie avec une [[Pierre Lune]].
+
+[nb] # Badge Élytre
+[nb] @ Pont Sagiciel; Volucité
+[nb] - Traversez le [[Pont Sagiciel]] jusqu'à [[Volucité]].
+[nb] - La Team Plasma a pris le [[Munna]] de Bianca : allez au quai avec Artie et Iris, puis à l'immeuble en face de l'Arène.
+[nb] - Artie utilise le type Insecte. Feu, Vol et Roche sont excellents.
+[nb] ! Artie ~23
+[nb] - Bianca vous défie à la sortie nord de la ville.
+[nb] ! Bianca ~20
+
+[nb] # Badge Volt
+[nb] @ Route 4; Désert Délassant; Château Enfoui; Méanville
+[nb] - Tcheren vous barre la [[Route 4]].
+[nb] ! Tcheren ~22
+[nb] - Faites un détour par le [[Désert Délassant]] : l'entrée du [[Château Enfoui]] permet de choisir un fossile.
+[nb] - À [[Méanville]], aidez l'éleveur pris à partie par des sbires : il vous donne la [[Bicyclette]]. L'homme de l'immeuble au nord-ouest du Centre Pokémon donne la [[CS04]] Force.
+[nb] - Au parc d'attractions, montez dans la grande roue avec N. Il révèle qui il est, puis vous défie.
+[nb] ! N ~22
+[nb] - Inezia utilise le type Électrik. Un Pokémon Sol, comme [[Mascaïman]], résiste à tout sauf aux [[Emolga]], qui volent : gardez une attaque Roche.
+[nb] ! Inezia ~27
+
+[nb] # Badge Sismique
+[nb] @ Route 5; Pont Ferroviaire; Port Yoneuve; Hangar Frigorifique
+[nb] - Tcheren vous défie sur la [[Route 5]]. Le Maître Goyah vous parle, puis Inezia fait abaisser le pont.
+[nb] ! Tcheren ~26
+[nb] - Traversez le [[Pont Ferroviaire]] jusqu'à [[Port Yoneuve]]. Bardane ne vous laisse entrer dans l'Arène que si vous retrouvez la Team Plasma.
+[nb] - Les sbires se cachent au fond du [[Hangar Frigorifique]], dans un conteneur.
+[nb] - Bardane utilise le type Sol. Eau, Plante et Glace.
+[nb] ! Bardane ~31
+[nb] - Bianca vous défie en ville. Après sa défaite, vous recevez la [[CS02]] Vol.
+[nb] ! Bianca ~28
+
+[nb] # Badge Jet
+[nb] @ Route 6; Grotte Électrolithe; Parsemille; Route 7; Tour des Cieux
+[nb] - Au bout de la [[Route 6]], Bardane ouvre la [[Grotte Électrolithe]]. N vous attend à la sortie.
+[nb] ! N ~28
+[nb] - À [[Parsemille]], la Championne est partie. Rejoignez-la en haut de la [[Tour des Cieux]], par la [[Route 7]], et sonnez la cloche.
+[nb] - Carolina utilise le type Vol. Électrik, Glace et Roche.
+[nb] ! Carolina ~35
+
+[nb] # Badge Stalactite
+[nb] @ Mont Foré; Flocombe; Tour Dragospire
+[nb] - Tcheren vous défie dans le [[Mont Foré]], devant Goyah, qui vous donne la [[CS03]] Surf.
+[nb] ! Tcheren ~35
+[nb] - À [[Flocombe]], Zhu utilise la Glace. Feu, Combat, Roche et Acier.
+[nb] ! Zhu ~39
+[nb] - Montez au sommet de la [[Tour Dragospire]] : N y réveille un Pokémon légendaire et vous demande de trouver l'autre.
+
+[nb] # La pierre du dragon
+[nb] @ Désert Délassant; Château Enfoui; Maillard
+[nb] - Rejoignez Goyah au fond du [[Château Enfoui]], où vous attend la Team Plasma.
+[nb] - Au musée de [[Maillard]], Aloé vous remet le [[Galet Blanc]] (Noir) ou le Galet Noir (Blanc).
+
+[nb] # Badge Mythe
+[nb] @ Route 8; Tourbière Flocombe; Route 9; Janusia
+[nb] - Bianca vous défie une dernière fois sur la [[Route 8]].
+[nb] ! Bianca ~40
+[nb] - Traversez le pont et la [[Route 9]] jusqu'à [[Janusia]].
+[nb] - Le Champion est Watson dans Noir, Iris dans Blanc. Type Dragon : la Glace est idéale, le Dragon aussi mais il se prend les coups.
+[nb] ! Watson ~43 | Noir
+[nb] ! Iris ~43 | Blanc
+[nb] - Le Prof. Keteleeria vous attend devant l'Arène avec la [[Master Ball]].
+
+[nb] # La Ligue Pokémon
+[nb] @ Route 10; Route Victoire; Ligue Pokémon
+[nb] - Tcheren vous défie sur la [[Route 10]], avant la porte des Badges.
+[nb] ! Tcheren ~45
+[nb] - Traversez la [[Route Victoire]] avec Surf et Force. À la [[Ligue Pokémon]], l'ordre des quatre combats est libre.
+[nb] - Anis, type Spectre : Ténèbres et Spectre.
+[nb] ! Anis ~50
+[nb] - Pieris, type Ténèbres : Combat et Insecte.
+[nb] ! Pieris ~50
+[nb] - Percila, type Psy : Ténèbres, Spectre et Insecte.
+[nb] ! Percila ~50
+[nb] - Kunz, type Combat : Psy et Vol.
+[nb] ! Kunz ~50
+
+[nb] # Le Palais de N
+[nb] @ Palais de N
+[nb] * N et Ghetis se suivent. Vos Pokémon sont soignés entre les deux, mais prévoyez vos objets avant d'entrer.
+[nb] - N a battu Goyah et son palais surgit autour de la Ligue. Montez jusqu'à la salle du trône.
+[nb] - [[Reshiram]] (Noir) ou [[Zekrom]] (Blanc) se réveille, niveau 50 : capturez-le, il est très facile à attraper. Gardez-lui une place dans l'équipe.
+[nb] ! N ~52
+[nb] - Ghetis enchaîne. Son [[Trioxhydre]] craint surtout le Combat.
+[nb] ! Ghetis ~54
+
+[nb] # Après l'histoire
+[nb] @ Route 18; Vaguelone; Grotte Cyclopéenne; Château Enfoui; Ligue Pokémon
+[nb] - Beladonis vous donne la [[Méga Canne]] et vous demande de retrouver les Sages de la Team Plasma, cachés dans tout Unys.
+[nb] - L'est d'Unys est ouvert. La [[CS05]] Cascade est dans l'herbe de la [[Route 18]] ; à [[Vaguelone]], une fillette donne la [[CS06]] Plongée.
+[nb] - [[Kyurem]], niveau 75, dort au fond de la [[Grotte Cyclopéenne]]. [[Pyrax]], niveau 70, attend tout en bas du [[Château Enfoui]].
+[nb] - Refaites la Ligue pour affronter le Maître Goyah.
+[nb] ! Goyah ~77
+
+[n2b2] # Le départ
+[n2b2] @ Pavonnay; Route 19; Amaillide; Ranch d'Amaillide
+[n2b2] - À [[Pavonnay]], retrouvez Bianca au belvédère et choisissez [[Vipélierre]], [[Gruikui]] ou [[Moustillon]]. Votre rival, Matis, vous défie.
+[n2b2] ! Matis ~5
+[n2b2] - Par la [[Route 19]], allez à [[Amaillide]], où Goyah vous fait visiter.
+[n2b2] - Au [[Ranch d'Amaillide]], affrontez Matis, puis retrouvez le [[Ponchiot]] perdu du ranch.
+[n2b2] ! Matis ~8
+[n2b2] * Attrapez un [[Riolu]] au [[Ranch d'Amaillide]] : le type Combat est parfait contre le premier Champion.
+
+[n2b2] # Badge Basique
+[n2b2] @ Pavonnay; Route 20
+[n2b2] - Revenez à [[Pavonnay]]. Tcheren, le nouveau Champion, utilise le type Normal : Combat.
+[n2b2] ! Tcheren ~13
+[n2b2] - Traversez la [[Route 20]] vers l'ouest.
+
+[n2b2] # Badge Toxique
+[n2b2] @ Ondes-sur-Mer; Z.I. d'Ondes-sur-Mer; Pokéwood
+[n2b2] - À [[Ondes-sur-Mer]], Strykna, la chanteuse, utilise le Poison. Le Sol et le Psy sont les plus sûrs ; [[Magnéti]], de la [[Z.I. d'Ondes-sur-Mer]], ne craint pas le Poison.
+[n2b2] ! Strykna ~18
+[n2b2] - Passez à [[Pokéwood]], puis chassez la Team Plasma du port avec Matis et Strykna. Vous recevez la [[CS01]] Coupe.
+[n2b2] - Prenez le bateau pour [[Volucité]].
+
+[n2b2] # Badge Élytre
+[n2b2] @ Volucité; Égouts de Volucité
+[n2b2] - Matis cherche la Team Plasma dans les [[Égouts de Volucité]] : accompagnez-le. Il vous donne la [[CS04]] Force.
+[n2b2] - Artie utilise le type Insecte. Feu, Vol et Roche.
+[n2b2] ! Artie ~24
+[n2b2] - En ville, un clown vous donne la [[Bicyclette]].
+
+[n2b2] # Badge Volt
+[n2b2] @ Route 4; Désert Délassant; Méanville
+[n2b2] - Sur la [[Route 4]], Nikolaï réveille les [[Crabicoque]] qui bloquent le passage, puis vous défie.
+[n2b2] ! Nikolaï ~23
+[n2b2] - À [[Méanville]], Inezia utilise le type Électrik. Un Pokémon Sol, comme [[Mascaïman]] du [[Désert Délassant]], est idéal, sauf contre [[Emolga]].
+[n2b2] ! Inezia ~30
+
+[n2b2] # Badge Sismique
+[n2b2] @ Route 5; Pont Ferroviaire; Port Yoneuve
+[n2b2] - Sur la [[Route 5]], Bianca vous donne la [[CS02]] Vol. Traversez le [[Pont Ferroviaire]].
+[n2b2] - À [[Port Yoneuve]], Bardane utilise le Sol. Eau, Plante et Glace.
+[n2b2] ! Bardane ~33
+[n2b2] - Participez au tournoi du Pokémon World Tournament. Matis y est votre premier adversaire.
+[n2b2] ! Matis ~25
+[n2b2] - Suivez les sbires dans la [[Frégate Plasma]] avec Matis et Tcheren.
+
+[n2b2] # Badge Jet
+[n2b2] @ Route 6; Grotte Électrolithe; Parsemille; Route 7; Tour des Cieux
+[n2b2] - Sur la [[Route 6]], Tcheren vous donne la [[CS03]] Surf.
+[n2b2] - Traversez la [[Grotte Électrolithe]] jusqu'à [[Parsemille]]. Carolina utilise le type Vol : Électrik, Glace et Roche.
+[n2b2] ! Carolina ~39
+[n2b2] * La [[Route 7]] et la [[Tour des Cieux]], où l'on trouve [[Funécire]], sont ouvertes au nord.
+[n2b2] - Le Prof. Keteleeria vous attend près de la piste. Carolina vous emmène en avion à [[Papeloa]].
+
+[n2b2] # De Papeloa à Janusia
+[n2b2] @ Papeloa; Manoir de l'Étrange; Mont Renenvers; Vaguelone; Route 13; Entrelasque; Route 12; Pont du Hameau; Route 11
+[n2b2] - De [[Papeloa]], traversez le [[Mont Renenvers]] avec Bianca. [[Heatran]] y dort : il faut revenir après la Ligue avec la [[Pierre Magma]].
+[n2b2] - À [[Vaguelone]], Matis vous défie, puis vous donne la [[CS06]] Plongée.
+[n2b2] ! Matis ~41
+[n2b2] - Par la [[Route 13]], gagnez [[Entrelasque]]. Avec Matis, chassez le Sage Lilien et ses sbires.
+[n2b2] - Suivez la [[Route 12]], le [[Pont du Hameau]] et la [[Route 11]] jusqu'à [[Janusia]].
+
+[n2b2] # Badge Mythe
+[n2b2] @ Janusia
+[n2b2] - Watson utilise le type Dragon : la Glace, ou le Dragon si vous êtes plus rapide.
+[n2b2] ! Watson ~48
+[n2b2] - La [[Frégate Plasma]] attaque et gèle [[Janusia]]. Aidez Watson, puis battez Lilien.
+[n2b2] ! Lilien ~48
+
+[n2b2] # Badge Vague
+[n2b2] @ Aquatube; Arpentières
+[n2b2] - Revenez à [[Vaguelone]] et prenez l'[[Aquatube]] jusqu'à [[Arpentières]].
+[n2b2] - Amana utilise le type Eau. Plante et Électrik.
+[n2b2] ! Amana ~51
+
+[n2b2] # La fin de la Team Plasma
+[n2b2] @ Chenal 21; Route 22; Frégate Plasma; Grotte Cyclopéenne
+[n2b2] - La [[Frégate Plasma]] est cachée au bout du [[Chenal 21]]. Trouvez le mot de passe à bord et ouvrez les barrières.
+[n2b2] ! Lilien ~51
+[n2b2] - Au fond du navire, Nikolaï veut voir la force de vos Pokémon.
+[n2b2] ! Nikolaï ~52
+[n2b2] - Dans la [[Grotte Cyclopéenne]], battez le [[Kyurem]] fusionné, qui ne peut pas être capturé, puis Ghetis.
+[n2b2] ! Ghetis ~52
+
+[n2b2] # La Ligue Pokémon
+[n2b2] @ Route 23; Route Victoire; Ligue Pokémon
+[n2b2] - La [[Route 23]] mène à la [[Route Victoire]], où N vous donne la [[CS05]] Cascade.
+[n2b2] - Matis vous défie avant la sortie.
+[n2b2] ! Matis ~57
+[n2b2] - Les quatre premiers combats se font dans l'ordre de votre choix. Anis, type Spectre : Ténèbres et Spectre.
+[n2b2] ! Anis ~58
+[n2b2] - Pieris, type Ténèbres : Combat et Insecte.
+[n2b2] ! Pieris ~58
+[n2b2] - Percila, type Psy : Ténèbres, Spectre et Insecte.
+[n2b2] ! Percila ~58
+[n2b2] - Kunz, type Combat : Psy et Vol.
+[n2b2] ! Kunz ~58
+[n2b2] - Iris est le Maître. Beaucoup de Dragons : la Glace en priorité.
+[n2b2] ! Iris ~59
+
+[n2b2] # Après la Ligue
+[n2b2] @ Renouet; Palais de N; Grotte Cyclopéenne; Mont Renenvers; Port Yoneuve
+[n2b2] - Au labo de [[Renouet]], vous recevez la [[Méga Canne]].
+[n2b2] - Cherchez N dans les ruines du [[Palais de N]] : il vous laisse affronter [[Zekrom]] (Noir 2) ou [[Reshiram]] (Blanc 2), niveau 70.
+[n2b2] - [[Kyurem]], niveau 70, est de retour dans la [[Grotte Cyclopéenne]]. Après la capture, le [[Pointeau ADN]] permet de le fusionner.
+[n2b2] - Le Pokémon World Tournament de [[Port Yoneuve]] accueille les Champions des autres régions.

@@ -24,12 +24,13 @@ function bossHtml(b, c, i) {
   return `<details class="trainer sol-boss" data-c="${c}" data-i="${i}"><summary>
       <span class="tr-name"><strong>${esc(b.n)}</strong>${b.v ? ` <span class="badge soft">${esc(b.v)}</span>` : ""}</span>
       <span class="tr-mons">${b.p[0].map((q) => `<img class="pix" crossorigin="anonymous" src="${SPRITE(q[1] || q[0])}" alt="${esc(species(q[0])[1])}" width="40" height="40" loading="lazy">`).join("")}</span>
-      <span class="small muted">${levels(b.p[0])}${b.p.length > 1 ? " · selon votre starter" : ""}</span>
+      <span class="small muted">${levels(b.p[0])}${b.p.length > 1 ? ` · ${b.w || "selon votre starter"}` : ""}</span>
     </summary><div class="tr-body"></div></details>`;
 }
-// Le Pokémon propre à chaque variante est le dernier de l'équipe.
+// Le Pokémon qui nomme une variante : le dernier que les autres équipes n'ont pas toutes.
+const own = (b, party) => party.findLast((q) => !b.p.every((p) => p.some((x) => x[0] === q[0]))) || party.at(-1);
 const bossBody = (b) => `${b.i ? `<p class="small">Objets : ${esc(b.i)}</p>` : ""}${b.p.map((party) =>
-  `${b.p.length > 1 ? `<h4>Équipe avec ${esc(species(party.at(-1)[0])[1])}</h4>` : ""}${partyHtml(party)}`).join("")}`;
+  `${b.p.length > 1 ? `<h4>Équipe avec ${esc(species(own(b, party)[0])[1])}</h4>` : ""}${partyHtml(party)}`).join("")}`;
 
 function chapterHtml(c, i, done) {
   const list = steps(c), n = list.filter((s) => done.has(s.id)).length;
