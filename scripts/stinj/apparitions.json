@@ -17216,7 +17216,7 @@
   "niveau_min": 40,
   "niveau_max": 40,
   "condition": "",
-  "remarque": "",
+  "remarque": "mis K.O., il ne revient jamais : sauvegarde avant",
   "cartes": "MAP_DESERT_RUINS"
  },
  {
@@ -17231,7 +17231,7 @@
   "niveau_min": 40,
   "niveau_max": 40,
   "condition": "",
-  "remarque": "",
+  "remarque": "mis K.O., il ne revient jamais : sauvegarde avant",
   "cartes": "MAP_ISLAND_CAVE"
  },
  {
@@ -17246,7 +17246,7 @@
   "niveau_min": 40,
   "niveau_max": 40,
   "condition": "",
-  "remarque": "",
+  "remarque": "mis K.O., il ne revient jamais : sauvegarde avant",
   "cartes": "MAP_ANCIENT_TOMB"
  },
  {
@@ -17261,8 +17261,8 @@
   "niveau_min": 40,
   "niveau_max": 40,
   "condition": "après la Ligue",
-  "remarque": "si on répond « rouge » à Maman ; l'autre est sur l'ÎLE DU SUD",
-  "cartes": ""
+  "remarque": "si on répond « rouge » à Maman ; l'autre est sur l'ÎLE DU SUD ; 1 chance sur 4 à chaque rencontre, quand il est sur la route ; mis K.O., il ne revient jamais : sauvegarde avant",
+  "cartes": "MAP_ROUTE110|MAP_ROUTE111|MAP_ROUTE117|MAP_ROUTE118|MAP_ROUTE119|MAP_ROUTE120|MAP_ROUTE121|MAP_ROUTE122|MAP_ROUTE123|MAP_ROUTE124|MAP_ROUTE125|MAP_ROUTE126|MAP_ROUTE127|MAP_ROUTE128|MAP_ROUTE129|MAP_ROUTE130|MAP_ROUTE131|MAP_ROUTE132|MAP_ROUTE133|MAP_ROUTE134"
  },
  {
   "num": 380,
@@ -17291,8 +17291,8 @@
   "niveau_min": 40,
   "niveau_max": 40,
   "condition": "après la Ligue",
-  "remarque": "si on répond « bleu » à Maman ; l'autre est sur l'ÎLE DU SUD",
-  "cartes": ""
+  "remarque": "si on répond « bleu » à Maman ; l'autre est sur l'ÎLE DU SUD ; 1 chance sur 4 à chaque rencontre, quand il est sur la route ; mis K.O., il ne revient jamais : sauvegarde avant",
+  "cartes": "MAP_ROUTE110|MAP_ROUTE111|MAP_ROUTE117|MAP_ROUTE118|MAP_ROUTE119|MAP_ROUTE120|MAP_ROUTE121|MAP_ROUTE122|MAP_ROUTE123|MAP_ROUTE124|MAP_ROUTE125|MAP_ROUTE126|MAP_ROUTE127|MAP_ROUTE128|MAP_ROUTE129|MAP_ROUTE130|MAP_ROUTE131|MAP_ROUTE132|MAP_ROUTE133|MAP_ROUTE134"
  },
  {
   "num": 381,
@@ -17321,7 +17321,7 @@
   "niveau_min": 70,
   "niveau_max": 70,
   "condition": "",
-  "remarque": "",
+  "remarque": "mis K.O., il ne revient jamais : sauvegarde avant",
   "cartes": "MAP_MARINE_CAVE_END"
  },
  {
@@ -17336,7 +17336,7 @@
   "niveau_min": 70,
   "niveau_max": 70,
   "condition": "",
-  "remarque": "",
+  "remarque": "mis K.O., il ne revient jamais : sauvegarde avant",
   "cartes": "MAP_TERRA_CAVE_END"
  },
  {
@@ -17351,7 +17351,7 @@
   "niveau_min": 70,
   "niveau_max": 70,
   "condition": "",
-  "remarque": "",
+  "remarque": "mis K.O., il ne revient jamais : sauvegarde avant",
   "cartes": "MAP_SKY_PILLAR_TOP"
  },
  {

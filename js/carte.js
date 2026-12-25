@@ -15,7 +15,7 @@ const METHOD_SHORT = { walk: "Herbes hautes ou grotte", surf: "Surf", "old-rod":
   "rock-smash": "Éclate-Roc" };
 // Obtenus une seule fois : rangés à part, sans taux.
 const ONCE = new Set(["gift", "gift-egg", "static", "npc-trade", "pokeflute", "squirt-bottle", "wailmer-pail", "devon-scope", "snag", "snag-rematch",
-  "stinj-egg", "stinj-gift", "stinj-static", "stinj-trade"]);
+  "stinj-egg", "stinj-gift", "stinj-static", "stinj-trade", "stinj-roaming"]);
 const FOLDED = new Set(["max-raid", "dynamax-adventure"]); // très longues listes : repliées
 
 const state = { region: "", loc: 0, zone: -1, zoom: 0, near: [] };
@@ -309,6 +309,7 @@ function drawPanel() {
   const near = state.near.filter((x) => x !== id);
   const mons = [...allMons(p)], got = mons.filter((m) => isCaught(v.key, m)).length;
   box.innerHTML = `<h2>${esc(placeName(id))}</h2>
+    ${v.custom && LOCS.romNames?.[id] ? `<p class="muted small">« ${esc(LOCS.romNames[id])} » en jeu</p>` : ""}
     ${near.length ? `<p class="near"><span class="muted small">Tout près :</span> ${near.map((x) => `<button type="button" class="chip soft" data-near="${x}">${esc(placeName(x).split(" · ")[0])}</button>`).join(" ")}</p>` : ""}
     ${mons.length ? `<p class="muted small" id="carte-count">${countText(mons.length, got)}</p>` : `<p class="muted">Pas de Pokémon sauvage connu ici dans ${esc(v.name)}.</p>`}
     ${p.z.length > 1 ? `<div class="zones" role="group" aria-label="Zone">${[["Tout le lieu", -1], ...p.z.map((z, i) => [z.n, i])].map(([n, i]) =>

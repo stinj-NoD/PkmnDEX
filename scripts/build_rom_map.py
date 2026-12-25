@@ -22,7 +22,7 @@ from pathlib import Path
 import build_stinj as S
 
 FIELDS = {"walk": "land_mons", "surf": "water_mons", "stinj-dive": "water_mons", "rock-smash": "rock_smash_mons"}
-ONCE = {"stinj-egg", "stinj-gift", "stinj-static", "stinj-trade"}
+ONCE = {"stinj-egg", "stinj-gift", "stinj-static", "stinj-trade", "stinj-roaming"}
 # Précisions qui désignent un endroit d'une carte, pas la carte entière.
 SPOTS = {"Case B3", "Près de la PENSION", "6 cases secrètes", "Devant la maison du joueur",
          "Au nord du sommet du MAUNA KEA"}
