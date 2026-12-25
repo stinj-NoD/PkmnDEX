@@ -39,6 +39,11 @@ SOURCES = [
      "après les quêtes de Nanou (Groix), Doudou (Svalbard) et Yuyu (Hawaï)", "chromatique, offert devant la maison du joueur"),
 ]
 
+# Rencontres uniques que le jeu ne rend jamais après un K.O. (hall_of_fame.inc ne remet que Mew, Lugia, Ho-Oh, Deoxys
+# et le Latias ou Latios de l'Île du Sud).
+LOST = {"SPECIES_REGIROCK", "SPECIES_REGICE", "SPECIES_REGISTEEL", "SPECIES_KYOGRE", "SPECIES_GROUDON", "SPECIES_RAYQUAZA"}
+LOST_NOTE = "mis K.O., il ne revient jamais : sauvegarde avant"
+
 
 def save(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -112,6 +117,23 @@ def source_rows(name_of, info):
     return out
 
 
+def complete_notes(rows):
+    """Légendaires perdus après un K.O., et routes où se promène Latias ou Latios (src/roamer.c)."""
+    src = (S.ROM / "src/roamer.c").read_text(encoding="utf-8")
+    table = re.search(r"sRoamerLocations\[\]\[6\]\s*=\s*\{(.*?)\n\};", src, re.S).group(1)
+    routes = "|".join(sorted(set(re.findall(r"MAP_NUM\((MAP_\w+)\)", table))))
+    for r in rows:
+        notes = [n for n in r["remarque"].split(" ; ") if n]
+        if r["methode"] == "Pokémon errant":
+            r["cartes"] = routes
+            extra = ["1 chance sur 4 à chaque rencontre, quand il est sur la route", LOST_NOTE]
+        elif r["methode"] == "Rencontre unique" and r["espece_id"] in LOST:
+            extra = [LOST_NOTE]
+        else:
+            continue
+        r["remarque"] = " ; ".join(notes + [n for n in extra if n not in notes])
+
+
 def zone_of(m, zone):
     if m in zone:
         return zone[m]
@@ -171,6 +193,7 @@ def main():
     mine = {(m, const, method) for m, _, const, method, _, _ in SOURCES}
     rows = [r for r in old if r["methode"] not in WILD and (r["cartes"], r["espece_id"], r["methode"]) not in mine]
     rows += source_rows(name_of, info)
+    complete_notes(rows)
     for (lieu, method), maps in tables.items():
         same = defaultdict(list)  # cartes d'un même lieu qui ont la même table
         for m, table in maps:

@@ -103,8 +103,15 @@ def move_of(const):
     return MOVES.get(n) or MOVES.get(n.replace("_", ""))
 
 
+# Objets que le jeu nomme autrement que PokeAPI (ou que PokeAPI ne traduit pas).
+ROM_ITEMS = {"UPGRADE": "Améliorator", "AUSPICIOUS_ARMOR": "Armure Fortune", "MALICIOUS_ARMOR": "Armure Rancune",
+             "LEADERS_CREST": "Emblème du Général"}
+
+
 def item_of(const):
     n = const.replace("ITEM_", "")
+    if n in ROM_ITEMS:
+        return ROM_ITEMS[n]
     return ITEMS.get(n) or n.replace("_", " ").title()
 
 
@@ -550,7 +557,8 @@ def parse_evolution(s):
             elif k == "IF_RECOIL_DAMAGE_GE":
                 notes.append(f"après {v} PV de dégâts de recul")
             elif k == "IF_DEFEAT_X_WITH_ITEMS":
-                notes.append("après avoir vaincu 3 Scalpereur tenant un Cœur de Roi")
+                foe = load(API / "pokemon-species" / str(species_of(v)[0]) / "index.json")
+                notes.append(f"après avoir vaincu {c[3]} {fr_name(foe)} sauvages qui tiennent l'objet {item_of(c[2])}")
             else:
                 notes.append(k.replace("IF_", "").replace("_", " ").lower())
         if d is None:
@@ -594,7 +602,8 @@ def parse_teachables():
 
 def rom_forms():
     """Formes obtenables dans la ROM : Méga, Primo et formes régionales, celles des rencontres et des scripts, puis
-    leurs évolutions (hors conditions « dans une autre région »). Clés PokeAPI : « golem-alola »."""
+    leurs évolutions (hors conditions « dans une autre région » et objets que rien ne donne) et les Œufs de tout
+    ce qui s'obtient (Ixon pond un Zigzaton de Galar). Clés PokeAPI : « golem-alola »."""
     pat = re.compile(r"SPECIES_([A-Z0-9_]+?_(?:ALOLA|GALAR|HISUI|PALDEA)[A-Z_]*)")
     files = [ROM / "src/data/wild_encounters.json", ROM / "src/data/ou_trouver.h"]
     files += list((ROM / "data/scripts").glob("*.inc")) + list((ROM / "data/maps").glob("*/scripts.inc"))
@@ -602,8 +611,8 @@ def rom_forms():
     for f in files:
         found.update(pat.findall(f.read_text(encoding="utf-8", errors="replace")))
     # Évolutions : [SPECIES_X] = { ... .evolutions = EVOLUTION({EVO_.., .., SPECIES_Y, CONDITIONS(..)}, ...) }
-    evo = defaultdict(set)
-    for f in (ROM / "src/data/pokemon/species_info").glob("gen_*_families.h"):
+    evo, parent = defaultdict(set), {}
+    for f in sorted((ROM / "src/data/pokemon/species_info").glob("gen_*_families.h")):
         src = preprocess(f.read_text(encoding="utf-8"))
         for m in re.finditer(r"\n    \[SPECIES_(\w+)\]\s*=\s*\{(.*?)\n    \},", src, re.S):
             ev = re.search(r"\.evolutions\s*=\s*EVOLUTION\((.*?)\),\s*(?:\n|$)", m.group(2), re.S)
@@ -612,10 +621,19 @@ def rom_forms():
             for e in split_top(ev.group(1)):
                 tgt = re.search(r"SPECIES_(\w+)", e)
                 region = re.search(r"IF_REGION,\s*(REGION_\w+)", e)
-                if tgt and not (region and "HOENN" not in region.group(1)):
+                if tgt and tgt.group(1) not in parent:  # comme GetEggSpecies : la première espèce trouvée
+                    parent[tgt.group(1)] = m.group(1)
+                items = set(re.findall(r"\bITEM_(?!COUNT\b)\w+", e))
+                if tgt and not (region and "HOENN" not in region.group(1)) and items <= FOUND_ITEMS:
                     evo[m.group(1)].add(tgt.group(1))
                     if pat.fullmatch("SPECIES_" + tgt.group(1)) and not pat.fullmatch("SPECIES_" + m.group(1)):
                         found.add(tgt.group(1))  # évolution d'une forme de base (Mime Jr. -> M. Mime de Galar)
+    # Œufs : ancêtre régional d'une forme obtenable, ou d'une espèce sans forme (toutes sont obtenables).
+    for t in [*found, *(t for t in parent if not pat.fullmatch("SPECIES_" + t) and "GMAX" not in t)]:
+        while t in parent:
+            t = parent[t]
+        if pat.fullmatch("SPECIES_" + t):
+            found.add(t)
     todo = list(found)
     while todo:
         for t in evo.get(todo.pop(), ()):
@@ -863,6 +881,17 @@ def main():
             p.pop("custom", None)
         dump(path, p)
     locs["byVersion"][KEY] = sorted(used)
+    # Noms affichés par le jeu, quand ils diffèrent du nom officiel : « Site Météore » s'y appelle « Chutes Météore ».
+    alias = defaultdict(list)
+    for mapname in MAPJ:
+        region, key, name, _ = place_of(mapname)
+        sec = SECTIONS.get(MAPJ[mapname]["region_map_section"], {}).get("name")
+        if region != "hoenn" or name is not None or not sec or key not in key_to_loc or key_to_loc[key] not in used:
+            continue
+        said = nice(sec)
+        if said.lower() != locs["locations"][str(key_to_loc[key])][0].lower() and said not in alias[key_to_loc[key]]:
+            alias[key_to_loc[key]].append(said)
+    locs["romNames"] = {str(k): " / ".join(v) for k, v in sorted(alias.items()) if v}
     dump(DATA / "index.json", index)
     dump(DATA / "locations.json", locs)
     mach = load(DATA / "machines.json")
@@ -944,6 +973,14 @@ def main():
 IMPOSSIBLE_EVOS = {866: {}, 901: {}, 869: {"no": "Fraise en Sucre ou autre sucrerie"}}
 
 
+# Évolutions que parse_evolution ne lit pas : écrites dans une macro, ou réservées à une forme non régionale.
+FIXED_EVOS = {
+    670: {"t": "level-up", "min_level": 19},
+    671: {"t": "use-item", "item": "Pierre Éclat"},
+    902: {"t": "other", "note": "Bargantua Motif Blanc seulement (Œuf de Paragruel), après 294 PV de dégâts de recul"},
+}
+
+
 def add_evos(node, evos):
     """Ajoute à l'arbre PokeAPI les conditions d'évolution de la ROM."""
     rom = dict()
@@ -956,6 +993,8 @@ def add_evos(node, evos):
             found = [{"vg": KEY, "t": "none", **IMPOSSIBLE_EVOS[child["s"]]}]
         if not found and child["s"] == 869:  # 63 conditions (sucrerie, heure, sens) dans une macro : résumées
             found = [{"vg": KEY, "t": "spin", "note": "en tenant une sucrerie (Fraise en Sucre, Baie en Sucre…)"}]
+        if not found and child["s"] in FIXED_EVOS:
+            found = [{"vg": KEY, **FIXED_EVOS[child["s"]]}]
         child["d"] = [d for d in child["d"] if d.get("vg") != KEY] + found
         add_evos(child, evos)
 

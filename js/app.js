@@ -602,6 +602,10 @@ function encountersHtml(p, version) {
 }
 
 // Carte et tableau des lieux d'une liste de rencontres.
+// Nom que la ROM affiche pour ce lieu, s'il diffère du nom officiel (« Chutes Météore » pour Site Météore).
+const romName = (id, version) => version?.custom ? LOCS.romNames?.[id] : "";
+const romNameHtml = (id, version) => romName(id, version) ? `<span class="rom-name">« ${esc(romName(id, version))} » en jeu</span>` : "";
+
 function placesHtml(list, version) {
   // Regroupe par lieu.
   const byLoc = new Map();
@@ -612,9 +616,15 @@ function placesHtml(list, version) {
     if (!byLoc.has(locId)) byLoc.set(locId, []);
     byLoc.get(locId).push({ sub, method, min, max, chance, conds });
   }
-  const rows = [...byLoc].map(([locId, entries]) => {
+  // Latias et Latios se promènent sur 20 routes : une seule ligne, qui les nomme toutes.
+  const roads = version.custom ? [...byLoc].filter(([, es]) => es.every((e) => e.method === "stinj-roaming")) : [];
+  const roamer = roads[0]?.[1][0];
+  const roadName = (id) => romName(id, version) || LOCS.locations[id]?.[0] || "?";
+  const roaming = roamer ? `<tr><th>Se promène sur les routes</th><td><ul class="enc"><li>${esc(DB.methods[roamer.method])} · niv. ${roamer.min}
+    <span class="muted">(${roamer.conds.map(esc).join(", ")})</span></li><li>${roads.map(([id]) => `<a href="#/lieu/${id}">${esc(roadName(id).split(" / ")[0])}</a>`).join(", ")}</li></ul></td></tr>` : "";
+  const rows = roaming + [...byLoc].filter(([id]) => !roads.some(([r]) => r === id)).map(([locId, entries]) => {
     const loc = LOCS.locations[locId];
-    return `<tr data-loc="${locId}"><th><a href="#/lieu/${locId}">${esc(loc?.[0] || "?")}</a></th><td><ul class="enc">${entries.map((e) => `
+    return `<tr data-loc="${locId}"><th><a href="#/lieu/${locId}">${esc(loc?.[0] || "?")}</a>${romNameHtml(locId, version)}</th><td><ul class="enc">${entries.map((e) => `
       <li>${e.sub ? `<span class="sub">${esc(e.sub.toUpperCase())}</span> ` : ""}${esc(DB.methods[e.method] || e.method)}
         ${e.min ? `· niv. ${e.min === e.max ? e.min : `${e.min}–${e.max}`}` : ""}${e.chance && e.chance < 100 ? ` · ${String(e.chance).replace(".", ",")} %` : ""}
         ${e.conds.length ? `<span class="muted">(${e.conds.map(esc).join(", ")})</span>` : ""}</li>`).join("")}</ul></td></tr>`;
@@ -883,6 +893,7 @@ async function renderPlace(id) {
       <header class="page-head sticker">
         <p class="num">Lieu${loc[1] ? ` · ${esc(DB.regions[loc[1]] || loc[1])}` : ""}</p>
         <h1>${esc(loc[0])}</h1>
+        ${LOCS.romNames?.[id] ? `<p>« ${esc(LOCS.romNames[id])} » dans ${esc(DB.versions.find((v) => v.custom)?.name)}</p>` : ""}
       </header>
       ${versions.length ? `<section><h2>Pokémon sauvages</h2>${gameSelectHtml(versions)}<p><a href="#/carte/${currentKey}/${id}">Voir sur la carte des rencontres</a></p><div id="place"></div></section>`
         : `<p class="muted">Aucun Pokémon sauvage connu dans ce lieu.</p>`}
