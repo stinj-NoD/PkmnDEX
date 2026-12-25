@@ -2,7 +2,7 @@
 
 Base de données pour un Pokédex externe. Tout est lu dans le code du jeu (dépôt `stinj-NoD/PkmnEmeraude`,
 commit `97efddf4` du 21/12/2026) par `genere_donnees.py`. Les rencontres sauvages suivent le commit
-`f8b9cdb6` du 24/12/2026 (Île de Pâques), par `scripts/update_rencontres.py`, qui ajoute aussi les cadeaux et
+`978dd950` du 24/12/2026 (Île de Pâques, Kranidos dans le Tunnel Désert), par `scripts/update_rencontres.py`, qui ajoute aussi les cadeaux et
 rencontres uniques arrivés depuis (liste `SOURCES`). Rien n'est saisi à la main, sauf quelques
 sources décrites plus bas (Pokémon de départ, Barpau, Pokémon errant, Kecleon).
 
@@ -56,8 +56,8 @@ sources décrites plus bas (Pokémon de départ, Barpau, Pokémon errant, Kecleo
 
 - 708 espèces ont au moins une apparition ;
 - 260 s'obtiennent seulement par évolution, 57 seulement par Œuf (Pension) ;
-- toutes les espèces ont une apparition, une évolution ou un Œuf, mais 11 évolutions ne peuvent pas se faire dans la
-  ROM du 24/12/2026 (voir `build_stinj.py`) (Ogerpon, longtemps introuvable, est dans l'Ultra-Brèche depuis le 21/12/2026).
+- toutes les espèces ont une apparition, une évolution ou un Œuf, et toutes les évolutions nécessaires peuvent se faire
+  depuis le commit `978dd950` ; `build_stinj.py` liste celles qui ne le pourraient plus (Ogerpon, longtemps introuvable, est dans l'Ultra-Brèche depuis le 21/12/2026).
 
 ## Refaire les données
 
