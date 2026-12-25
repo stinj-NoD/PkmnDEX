@@ -80,6 +80,7 @@ ITEMS = {k: fr_name(v[1]) for k, v in api_names("item").items()}
 MOVE_FIX = {"VISE_GRIP": "VICE_GRIP", "HI_JUMP_KICK": "HIGH_JUMP_KICK", "FAINT_ATTACK": "FEINT_ATTACK",
             "SMELLING_SALT": "SMELLING_SALTS", "SOLAR_BEAM": "SOLAR_BEAM", "DOUBLE_SLAP": "DOUBLE_SLAP"}
 FORMS = {"ALOLA": "d'Alola", "GALAR": "de Galar", "HISUI": "de Hisui", "PALDEA": "de Paldea"}
+BREEDS = {"COMBAT": "Race Combative", "BLAZE": "Race Flamboyante", "AQUA": "Race Aquatique"}  # Tauros de Paldea
 
 
 def species_of(const):
@@ -93,6 +94,8 @@ def species_of(const):
             note = ""
             if rest and rest[0] in FORMS:
                 note = f"forme {FORMS[rest[0]]}"
+                if rest[-1] in BREEDS:
+                    note += f", {BREEDS[rest[-1]]}"
             return SPECIES[base], note
     return None
 
@@ -408,6 +411,12 @@ def parse_families():
                 why += f", qui vient d'un Œuf {'d’' if name[0] in 'AEIOUÉ' else 'de '}{name} tenant une Pierre Stase"
             d["note"] = ", ".join(filter(None, [d.get("note"), why]))
             evos.setdefault(sid, []).append((tgt, d))
+        elif (sid, tgt) in direct and "form_note" in d and "no" not in d:
+            # La forme régionale évolue autrement que la forme normale (Ramoloss de Galar : Bracelet Galanoa).
+            def how(x):
+                return {k: v for k, v in x.items() if k not in ("form_note", "note")}
+            if all(how(x) != how(d) for t, x in evos[sid] if t == tgt):
+                evos[sid].append((tgt, {**how(d), "note": ", ".join(filter(None, [d.get("note"), f"depuis la {form}"]))}))
     return learnset_of, evos, infos
 
 
@@ -450,6 +459,25 @@ def item_sources():
 
 FOUND_ITEMS = item_sources()
 TIME = {"TIME_DAY": "day", "TIME_NIGHT": "night", "TIME_EVENING": "dusk", "TIME_MORNING": "day"}
+
+
+def evo_regions():
+    """Régions que le jeu simule pour les évolutions (GetRegionEvolution, src/regions.c) :
+    {REGION_GALAR: ("sur l'Île de Groix", "ailleurs que sur l'Île de Groix")}."""
+    places = {"MAPSEC_ILE_GROIX": ("sur l'Île de Groix", "ailleurs que sur l'Île de Groix"),
+              "MAPSEC_LONGYEARBYEN": ("au Svalbard", "ailleurs qu'au Svalbard")}
+    src = (ROM / "src/regions.c").read_text(encoding="utf-8")
+    body = re.search(r"GetRegionEvolution\(void\)\s*\{(.*?)\n\}", src, re.S)
+    out = {}
+    for cases, region in re.findall(r"((?:case MAPSEC_\w+:\s*)+)return (REGION_\w+);", body.group(1) if body else ""):
+        known = [places[c] for c in re.findall(r"MAPSEC_\w+", cases) if c in places]
+        if len(known) != 1:
+            raise SystemExit(f"GetRegionEvolution : lieu à nommer pour {region}")
+        out[region] = known[0]
+    return out
+
+
+EVO_REGIONS = evo_regions()
 
 
 def parse_evolution(s):
@@ -534,8 +562,9 @@ def parse_evolution(s):
             elif k == "IF_IN_MAPSEC":
                 notes.append("à " + nice(SECTIONS.get(v, {}).get("name", v[7:])))
             elif k == "IF_NOT_REGION" or k == "IF_REGION":
-                return_none = k == "IF_REGION" and "HOENN" not in v
-                if return_none:
+                if v in EVO_REGIONS:
+                    notes.append(EVO_REGIONS[v][k == "IF_NOT_REGION"])
+                elif k == "IF_REGION" and "HOENN" not in v:
                     d = None
                     break
             elif k == "IF_ATK_GT_DEF":
@@ -632,7 +661,7 @@ def rom_forms():
                 if tgt and tgt.group(1) not in parent:  # comme GetEggSpecies : la première espèce trouvée
                     parent[tgt.group(1)] = m.group(1)
                 items = set(re.findall(r"\bITEM_(?!COUNT\b)\w+", e))
-                if tgt and not (region and "HOENN" not in region.group(1)) and items <= FOUND_ITEMS:
+                if tgt and not (region and "HOENN" not in region.group(1) and region.group(1) not in EVO_REGIONS) and items <= FOUND_ITEMS:
                     evo[m.group(1)].add(tgt.group(1))
                     if pat.fullmatch("SPECIES_" + tgt.group(1)) and not pat.fullmatch("SPECIES_" + m.group(1)):
                         found.add(tgt.group(1))  # évolution d'une forme de base (Mime Jr. -> M. Mime de Galar)
@@ -652,7 +681,8 @@ def rom_forms():
     for form, item in re.findall(r"\{FORM_CHANGE_(?:BATTLE_MEGA_EVOLUTION_ITEM|BATTLE_PRIMAL_REVERSION)\s*,\s*SPECIES_(\w+)\s*,\s*(ITEM_\w+)", table):
         if item in FOUND_ITEMS:
             found.add(re.sub(r"^MEOWSTIC_([MF])_", lambda m: f"MEOWSTIC_{'MALE' if m[1] == 'M' else 'FEMALE'}_", form))
-    return {c.lower().replace("_", "-") for c in found}
+    # PokeAPI : « tauros-paldea-combat-breed ».
+    return {re.sub(r"^(tauros-paldea-\w+)$", r"\1-breed", c.lower().replace("_", "-")) for c in found}
 
 
 def parse_learnsets():

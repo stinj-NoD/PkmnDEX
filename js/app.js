@@ -558,7 +558,7 @@ function describeEvolution(d) {
   if (d.min_damage_taken) parts.push(`après avoir subi ${d.min_damage_taken} PV de dégâts`);
   if (d.needs_multiplayer) parts.push("en mode multijoueur");
   if (d.note) parts.push(esc(d.note));
-  if (d.form_note) parts.push(`(${esc(d.form_note)})`);
+  if (d.form_note) parts.push(`donne la ${esc(d.form_note)}`);
   if (d.no) parts.push(`<strong>objet introuvable dans ce jeu${d.t === "none" ? ` : ${esc(d.no)}` : ""}</strong>`);
   return parts.join(", ");
 }
