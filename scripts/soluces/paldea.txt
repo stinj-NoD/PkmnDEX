@@ -1,0 +1,139 @@
+= ev=scarlet-violet
+
+# Le départ
+@ Cuchalaga; Route de Cuchalaga; Caverne de la Crique
+- Le directeur Clavel vous laisse choisir [[Poussacha]], [[Chochodile]] ou [[Coiffeton]]. Votre voisine Menzi vous défie sur la plage de [[Cuchalaga]].
+! Menzi ~5
+- Au pied de la falaise, un Pokémon légendaire épuisé vous attend : [[Koraidon]] (Écarlate) ou [[Miraidon]] (Violet). Il devient votre monture.
+- Au phare de la [[Route de Cuchalaga]], Pepper vous défie.
+! Pepper ~5
+
+# Mesaledo et l'Académie
+@ Zone Sud n° 1; Zone Sud n° 2; Plato Real; Mesaledo
+- Menzi vous défie à la [[Zone Sud n° 1]].
+! Menzi ~9
+- À l'entrée de [[Mesaledo]], chassez les sbires de la Team Star. Vous recevez l'Orbe Téracristal.
+- À l'Académie, trois routes s'ouvrent : les huit Badges, les cinq Pokémon Dominants et les cinq repaires de la Team Star.
+* L'ordre est libre, mais les adversaires ne s'adaptent pas à votre niveau. Les chapitres suivants suivent l'ordre du plus facile au plus dur.
+
+# Les premiers objectifs
+@ Sevaro; Zone Sud n° 3; Cuencia; Zone Ouest n° 1
+- Badge Insecte à [[Sevaro]] : poussez la boule d'olive jusqu'au but, puis battez Éra. Feu, Vol et Roche.
+! Éra ~15
+- Dominant Roche, [[Craparoi]], dans la [[Zone Sud n° 3]] : Eau, Plante et Combat. Votre monture apprend à courir.
+- Badge Plante à [[Cuencia]] : ramenez les dix [[Héliatronc]], puis battez Colza. Feu, Vol et Glace. Son dernier Pokémon devient Plante.
+! Colza ~17
+- Dominant Vol, [[Lestombaile]], dans la [[Zone Ouest n° 1]] : Électrik, Glace et Roche. Votre monture apprend à nager.
+
+# Ténèbres, Électrik et Feu
+@ Repaire du Groupe Segin; Levalendura; Repaire du Groupe Schedar
+- Team Star, type Ténèbres : lâchez trois Pokémon dans le [[Repaire du Groupe Segin]] et battez trente adversaires en dix minutes, puis Brome. Combat, Fée et Insecte.
+! Brome ~21
+- Menzi vous défie avant votre troisième Badge.
+! Menzi ~22
+- Badge Électrik à [[Levalendura]] : retrouvez le directeur Clavel caché dans la ville pour la vidéo de Mashynn. Son [[Magirêve]] devient Électrik et flotte : le Sol ne le touche pas.
+! Mashynn ~24
+- Team Star, type Feu, au [[Repaire du Groupe Schedar]]. Eau, Sol et Roche.
+! Meloco ~27
+
+# Acier, Eau, Poison et Normal
+@ Zone Est n° 3; Jarramanca; Porto Marinada; Repaire du Groupe Tsih; Mezclamora
+- Dominant Acier, [[Ferdeter]], dans la [[Zone Est n° 3]] : Feu et Combat, mais pas le Sol, qui le soigne. Votre monture saute plus haut.
+- Badge Eau à [[Jarramanca]] : rapportez le portefeuille de Kombu à [[Porto Marinada]] et gagnez l'enchère. Plante et Électrik.
+! Kombu ~30
+- Team Star, type Poison, au [[Repaire du Groupe Tsih]]. Sol et Psy.
+! Erio ~33
+- Badge Normal à [[Mezclamora]] : trouvez le plat secret du restaurant grâce aux indices des passants. Type Combat.
+! Okuba ~36
+- Menzi vous défie après votre cinquième Badge.
+! Menzi ~37
+
+# Spectre, Sol, Psy et Glace
+@ Frigao; Désert Rôtissable; Alforneira; Mont Nappé
+- Badge Spectre à [[Frigao]] : gagnez les combats en public, puis battez Laïm, à deux contre deux. Ténèbres et Spectre.
+! Laïm ~42
+- Dominant Sol, dans le [[Désert Rôtissable]] : [[Fort-Ivoire]] (Écarlate) craint l'Eau, la Plante, la Glace et la Fée ; [[Roue-de-Fer]] (Violet) craint l'Eau, le Feu, le Combat et le Sol. Votre monture apprend à planer.
+- Menzi vous défie avant votre septième Badge.
+! Menzi ~43
+- Badge Psy à [[Alforneira]] : suivez les exercices d'émotions de Tully. Ténèbres, Spectre et Insecte.
+! Tully ~45
+- Badge Glace au [[Mont Nappé]] : descendez la piste dans le temps imparti. Feu, Combat, Roche et Acier.
+! Grusha ~48
+
+# Les derniers objectifs
+@ Repaire du Groupe Ruchbah; Lac Asrol; Repaire du Groupe Caph
+- Team Star, type Fée, au [[Repaire du Groupe Ruchbah]]. Acier et Poison.
+! Ortiga ~51
+- Dominant Dragon, au [[Lac Asrol]] : un gros [[Oyacata]] et, dans sa bouche, [[Nigirigon]]. Fée et Dragon. Votre monture apprend à grimper aux murs.
+- Team Star, type Combat, au [[Repaire du Groupe Caph]]. Vol, Psy et Fée.
+! Nèflie ~56
+
+# La Ligue Pokémon
+@ Ligue Pokémon; Mesaledo
+- À la [[Ligue Pokémon]], passez l'entretien de Cayenn. Répondez franchement à ses questions sur vos Badges et votre premier Pokémon ; en cas d'échec, vous pouvez recommencer.
+- Cayenn, type Sol : Eau, Plante et Glace.
+! Cayenn ~58
+- Popi, type Acier : Feu, Sol et Combat.
+! Popi ~59
+- Okuba, type Vol : Électrik, Glace et Roche.
+! Okuba ~60
+- Hassa, type Dragon : Glace, Fée et Dragon.
+! Hassa ~61
+- Alisma, Maître Suprême, a une équipe variée. Son [[Floréclat]] devient Roche : gardez une attaque Eau, Plante, Sol ou Combat.
+! Alisma ~62
+- Menzi vous attend sur la place de [[Mesaledo]] pour le combat dont elle rêvait.
+! Menzi ~66
+
+# Pepper et la Team Star
+@ Route de Cuchalaga; Mesaledo
+- Après les cinq Dominants, Pepper vous attend au phare.
+! Pepper ~63
+- Après les cinq repaires, le directeur Clavel, puis le mystérieux Cassiopée, vous donnent rendez-vous dans la cour de l'Académie, de nuit.
+! Clavel ~61
+! Pania ~63
+
+# La Zone Zéro
+@ Zone Zéro; Laboratoire Zéro
+- Les trois routes finies, descendez dans la [[Zone Zéro]] avec Menzi, Pepper et Pania. Déverrouillez les quatre postes d'observation.
+* Les étranges Pokémon Paradoxe se cachent dans les grottes : on peut en attraper dès maintenant.
+- Au [[Laboratoire Zéro]], affrontez l'IA du professeur.
+! Olim ~67 | Écarlate
+! Turum ~67 | Violet
+- Dernier combat : seul votre [[Koraidon]] ou [[Miraidon]] peut se battre. Téracristallisez-le et attaquez.
+
+# Après l'histoire
+@ Mesaledo; Zone Zéro; Sanctuaire du Bois Mourant; Sanctuaire du Froid Cruel; Sanctuaire du Sol Corrompu; Sanctuaire du Feu Ravageur
+- Clavel vous donne la [[Master Ball]]. Refaites les huit Arènes en revanche, puis participez au Grand Tournoi de l'Académie : les raids 5 et 6 étoiles s'ouvrent.
+- Retournez au fond de la [[Zone Zéro]] pour capturer un second [[Koraidon]] ou [[Miraidon]], niveau 72.
+- Arrachez les piquets colorés de Paldea pour ouvrir les quatre sanctuaires : [[Chongjian]], [[Baojian]], [[Dinglu]] et [[Yuyu]], niveau 60.
+
+# Le Masque Turquoise
+@ Jaderaude; Septemplion; Lande de la Quiétude; Antre Interdit; Parc Adorami
+* Il faut l'extension. On peut partir dès le début du jeu ; les niveaux sont bien plus hauts si vous avez fini l'histoire.
+- À [[Jaderaude]], Roseille et Kassis vous défient. Vous formez un duo avec Kassis pour trouver les panneaux de la légende.
+! Roseille ~13 | avant la fin de l'histoire
+! Roseille ~60 | après la fin de l'histoire
+! Kassis ~12 | avant la fin de l'histoire
+! Kassis ~60 | après la fin de l'histoire
+- À la fête du [[Septemplion]], vous croisez [[Ogerpon]], puis découvrez la vérité à l'[[Antre Interdit]].
+- Trois faux héros ont pris ses masques : battez [[Félicanis]], [[Fortusimia]] et [[Favianos]] dans la région.
+- À l'[[Antre Interdit]], battez Kassis, puis affrontez [[Ogerpon]], qui change de masque quatre fois. Vous pouvez ensuite le capturer.
+! Kassis ~38 | avant la fin de l'histoire
+! Kassis ~76 | après la fin de l'histoire
+
+# Le Disque Indigo
+@ Zone Savane; Zone Polaire; Zone Côtière; Zone Canyon; Zone Zéro
+* Il faut l'extension, la fin de l'histoire et Le Masque Turquoise terminé. Presque tous les combats se font à deux contre deux.
+- À l'Institut Myrtille, Taro vous accueille par un combat. Chaque membre du Conseil 4 demande ensuite des points et une épreuve.
+! Taro ~72
+- [[Zone Savane]] : Rubépin, type Feu. Cuisinez le sandwich demandé. Eau, Sol et Roche.
+! Rubépin ~79
+- [[Zone Canyon]] : Nérine, type Acier. Une course de vol. Feu, Sol et Combat.
+! Nérine ~80
+- [[Zone Côtière]] : Taro, type Fée. Un quiz. Acier et Poison.
+! Taro ~80
+- [[Zone Polaire]] : Irido, type Dragon. Fée, Glace et Dragon.
+! Irido ~80
+- Kassis est le Maître de la Ligue Myrtille.
+! Kassis ~82
+- Descendez dans l'Abîme Zéro, sous la [[Zone Zéro]], avec Kassis et Roseille. [[Terapagos]], niveau 85, se capture à la fin du second combat.

@@ -1,0 +1,130 @@
+= colo=colosseum xd=xd
+
+[colo] # Le départ
+[colo] @ Station Service; Phénacit
+[colo] - Vous quittez la Team Snatch avec [[Mentali]] et [[Noctali]], et avec le Snatcheur, qui vole les Pokémon des autres dresseurs. Passez à la [[Station Service]].
+[colo] * Tous les combats se font à deux contre deux. Seuls les Pokémon Obscurs peuvent être capturés : gardez toujours assez de Poké Balls.
+[colo] - À [[Phénacit]], libérez Émilie des deux hommes qui la transportent dans un sac. Elle voit l'aura des Pokémon Obscurs et vous suit désormais.
+[colo] - Allez voir Nestor, le maire. En ressortant, volez votre premier Pokémon Obscur, [[Makuhita]].
+[colo] - Trois hommes en couleurs ont chacun un starter de Johto évolué : [[Macronium]], [[Feurisson]] ou [[Crocrodil]]. Vous n'en volez qu'un pour l'instant, les deux autres reviendront.
+[colo] ! Bluno ~30 | Crocrodil
+
+[colo] # Pyrite
+[colo] @ Pyrite; Immeuble de Pyrite; Cavernes de Pyrite
+[colo] - À [[Pyrite]], Doking dirige le Colosseum. Le Groupe Ombre retient son [[Posipi]] en otage.
+[colo] - Gagnez le tournoi du Colosseum : on vous conduit dans l'[[Immeuble de Pyrite]], où sont distribués les Pokémon Obscurs.
+[colo] - Descendez dans les [[Cavernes de Pyrite]] et battez Bouledisco, le danseur. Volez son [[Simularbre]] Obscur.
+[colo] ! Bouledisco ~35
+[colo] - Rendez [[Posipi]] à Doking.
+
+[colo] # Samaragd et la purification
+[colo] @ Samaragd
+[colo] - À [[Samaragd]], le grand-père d'Émilie protège la Relique Sacrée. Chassez les Guerriers Ombre du sanctuaire.
+[colo] ! Skrub ~38
+[colo] * Pour purifier un Pokémon Obscur, combattez, marchez avec lui et confiez-le à la Pension jusqu'à vider sa jauge, puis menez-le à la Relique.
+
+[colo] # Le Mont Bataille
+[colo] @ Mont Bataille
+[colo] - Au [[Mont Bataille]], battez les dix premiers dresseurs, puis Dakim. Volez-lui [[Entei]].
+[colo] ! Dakim ~40
+[colo] - On vous confie la Flûte du Temps. Elle purifie aussitôt un Pokémon devant la Relique : gardez-la pour un légendaire.
+
+[colo] # Suerebe
+[colo] @ Suerebe
+[colo] - Dans [[Suerebe]], la ville souterraine, les enfants du Réseau Kid vous aident à déjouer les émissions de Venus.
+[colo] - Battez Venus dans son studio et volez [[Suicune]].
+[colo] ! Venus ~45
+
+[colo] # Le Labo Ombre
+[colo] @ Suerebe; Labo Ombre
+[colo] - Prenez le métro de [[Suerebe]] jusqu'au [[Labo Ombre]]. Trouvez les clés des portes.
+[colo] ! Skrub ~44
+[colo] - Teck, l'inventeur des Pokémon Obscurs, vous attend au fond. Volez [[Raikou]].
+[colo] ! Teck ~48
+
+[colo] # La Tour Titanite
+[colo] @ Tour Titanite
+[colo] - À la [[Tour Titanite]], vos quatre ennemis vous attendent dans les coupoles. Battez-les pour ouvrir l'ascenseur.
+[colo] ! Dakim ~47
+[colo] ! Venus ~48
+[colo] ! Bouledisco ~46
+[colo] ! Teck ~50
+[colo] - Helgonza, le chef de la Team Snatch, veut sa revanche. Volez son [[Airmure]].
+[colo] ! Helgonza ~53
+[colo] - Au sommet, Jakylla vous affronte et vous pouvez voler [[Métalosse]].
+[colo] ! Jakylla ~56
+[colo] - Le vrai chef se révèle : Nosfrat. Volez [[Tyranocif]].
+[colo] ! Nosfrat ~61
+[colo] * Si vous manquez un Pokémon Obscur, son dresseur revient plus tard : aucun n'est perdu pour de bon.
+
+[colo] # Après l'histoire
+[colo] @ Repaire Team Snatch; Phénacit; Mont Bataille; Suerebe
+[colo] - Le Groupe Ombre se cache encore : passez au [[Repaire Team Snatch]] et retrouvez Helgonza.
+[colo] ! Helgonza ~64
+[colo] - Purifiez tous les Pokémon Obscurs et battez les cent dresseurs du [[Mont Bataille]] pour recevoir [[Ho-Oh]].
+
+[xd] # Le départ
+[xd] @ Laboratoire du Prof. Syrus
+[xd] - Dans le simulateur du [[Laboratoire du Prof. Syrus|laboratoire]], apprenez à combattre, puis cherchez votre petite sœur au Manoir Barjok, avec votre [[Évoli]].
+[xd] ! Darius ~5
+[xd] - Au retour, le Groupe Ombre enlève le Prof. Syrus. Battez Bodri et volez votre premier Pokémon Obscur, [[Teddiursa]].
+[xd] ! Bodri ~11
+[xd] * Les combats se font surtout à deux contre deux. Les Pokémon Obscurs ont une aura noire : c'est eux qu'il faut capturer.
+
+[xd] # Port Amarrée et Samaragd
+[xd] @ Port Amarrée; Samaragd; Mont Bataille
+[xd] - Au [[Port Amarrée]], apportez la pièce de la machine à réparer. On vous offre un objet pour faire évoluer [[Évoli]] : choisissez parmi cinq évolutions.
+[xd] - Passez au phare pour voler [[Medhyèna]], puis à [[Samaragd]] et au [[Mont Bataille]], où l'on apprend à purifier les Pokémon.
+
+[xd] # Le Laboratoire de Pokémon Obscurs
+[xd] @ Laboratoire de Pokémon Obscurs
+[xd] - Au milieu du désert, six Guerriers Ombre de toutes les couleurs gardent l'entrée du [[Laboratoire de Pokémon Obscurs]], chacun avec un Pokémon Obscur.
+[xd] - Descendez délivrer le Prof. Syrus. Bodri, puis Angéline, vous barrent la route. Volez [[Delcatty]].
+[xd] ! Bodri ~18
+[xd] ! Angéline ~20
+[xd] - Le professeur construit la chambre de purification : elle soigne plusieurs Pokémon à la fois, pendant que vous marchez.
+
+[xd] # Pyrite et l'ONBS
+[xd] @ Poké Places; Pyrite; ONBS
+[xd] - Les [[Poké Places]] permettent d'attraper des Pokémon sauvages : posez un Poké Snack et revenez plus tard. Bouledisco vous y défie.
+[xd] ! Bouledisco ~19
+[xd] - À [[Pyrite]], la chaîne [[ONBS]] est occupée. Libérez les étages un par un et volez [[Mysdibule]].
+[xd] ! Tiziano ~23
+
+[xd] # Phénacit occupée
+[xd] @ Phénacit; Station Service
+[xd] - À [[Phénacit]], les habitants sont des ennemis déguisés. Fouillez les maisons, puis entrez dans le Colisée et volez [[Séléroc]].
+[xd] ! Vamper ~28
+[xd] - Bouledisco revient à la [[Station Service]] : volez [[Tarinor]].
+[xd] ! Bouledisco ~26
+
+[xd] # Le Snatcheur volé
+[xd] @ Repaire Team Snatch
+[xd] - La Team Snatch vous vole le Snatcheur. Reprenez-le dans leur repaire, où Helgonza vous attend.
+[xd] ! Helgonza ~32 =colosseum
+
+[xd] # Le Repaire Ombre
+[xd] @ Port Amarrée; Repaire Ombre
+[xd] - Barry garde l'entrée du [[Repaire Ombre]]. Volez [[Mangriff]].
+[xd] ! Barry (Pokémon XD) ~28
+[xd] - Montez les étages : une dizaine de Pokémon Obscurs vous attendent. Au grand bureau, Donozor a [[Colossinge]] et [[Hypnomade]].
+
+[xd] # L'Île Ténébra
+[xd] @ Île Ténébra
+[xd] - Le Dr Barjok répare votre moyen de transport. Débarquez sur l'[[Île Ténébra]].
+[xd] - Remontez le volcan. Les lieutenants reviennent un par un.
+[xd] ! Angéline ~37
+[xd] ! Vamper ~42
+[xd] ! Donozor ~44.2
+[xd] ! Artus ~44.2
+[xd] - Eudes garde la dernière porte, avec beaucoup de Pokémon puissants.
+[xd] ! Eudes ~50
+[xd] - Malafid envoie d'abord XD001, un [[Lugia]] Obscur, niveau 50. Utilisez la [[Master Ball]] ou affaiblissez-le.
+[xd] - Dans le combat final, six Pokémon Obscurs sont à voler, dont [[Artikodin]], [[Électhor]] et [[Sulfura]]. Prévoyez au moins trente Hyper Balls.
+[xd] ! Malafid ~50.2
+
+[xd] # Après l'histoire
+[xd] @ Port Amarrée; Mont Bataille
+[xd] - Au sommet du phare du [[Port Amarrée]], Bouledisco a le dernier Pokémon Obscur : [[Dracolosse]], niveau 55.
+[xd] ! Bouledisco ~57
+[xd] - Remplissez toute la chambre de purification pour purifier [[Lugia]], puis tentez les cent combats du [[Mont Bataille]].

@@ -70,8 +70,7 @@ export async function renderSoluces(arg) {
     <p class="muted">Cochez les étapes au fur et à mesure : elles restent enregistrées sur cet appareil. Attention, la soluce dévoile l'histoire.</p>
     <div id="sol-list">${guide.map((c, i) => chapterHtml(c, i, done)).join("")}</div>
     <p class="muted small">Textes écrits pour PkmnDEX. ${vg === "emeraude-stinj" ? "Équipes des dresseurs lues dans le code du jeu." : `Équipes des dresseurs : <a href="https://www.pokepedia.fr/" target="_blank" rel="noopener">Poképédia</a>, licence
-      <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a>.`}
-      Les jeux à partir de Noir et Blanc n'ont pas encore de soluce.</p>`;
+      <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a>.`}</p>`;
 
   const list = $("sol-list"), box = (i) => $(`chap-${i}`);
   const next = () => guide.findIndex((c) => steps(c).some((s) => !done.has(s.id)));

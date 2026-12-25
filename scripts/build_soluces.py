@@ -15,7 +15,8 @@ Format d'un fichier :
                             Pokémon ou attaque)
     * Texte                 conseil
     ! Page ~50 | Précision  dresseur : page de Poképédia (ou nom dans la ROM), niveau maximum de l'équipe
-                            si la page a plusieurs combats, et mot affiché à côté du nom ; « =groupe » prend
+                            si la page a plusieurs combats, et mot affiché à côté du nom ; « ~44.2 »
+                            prend le deuxième tableau de ce niveau ; « =groupe » prend
                             l'équipe d'un autre jeu, quand elle est identique et absente de la page
 
 Sorties : data/soluces/<groupe>.json et data/soluces/index.json (jeux, et chapitres de chaque lieu).
@@ -27,6 +28,7 @@ import sys
 import urllib.parse
 import urllib.request
 import zlib
+from itertools import islice
 from pathlib import Path
 
 from build_items import CODES, REGIONS, plain
@@ -38,12 +40,12 @@ ROM = "emeraude-stinj"
 CACHE = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/pokepedia_dresseurs")
 
 # Pages au titre ambigu sur Poképédia, et noms des mêmes dresseurs dans la ROM.
-PAGES = {"Chaz": "Chaz (Galar)", "Bianca": "Bianca (Unys)", "Carolina": "Carolina (Unys)", "Iris": "Iris (Unys)", "Violette": "Violette (Kalos)", "Flora": "Flora (Hoenn)",
+PAGES = {"Teck": "Teck (Rhode)", "Millie": "Millie (Illumis)", "Chaz": "Chaz (Galar)", "Bianca": "Bianca (Unys)", "Carolina": "Carolina (Unys)", "Iris": "Iris (Unys)", "Violette": "Violette (Kalos)", "Flora": "Flora (Hoenn)",
          "Olga": "Olga (Conseil 4)", "Agatha": "Agatha (Conseil 4)", "Silver": "Silver (Johto)", "Bastien": "Bastien (Champion)",
          "Marc": "Marc (Hoenn)", "Damien": "Damien (Conseil 4)", "Brice": "Brice (Hoenn)", "Max": "Max (Team Magma)",
          "Arthur": "Arthur (Team Aqua)", "Charles": "Charles (Champion)", "Aaron": "Aaron (Conseil 4)", "Terry": "Terry (Conseil 4)"}
 ROM_NAMES = {"Brice": "Flora ou Brice", "Pierre Rochard": "Pierre"}
-LABELS = {"Tili": "Votre rival, Tili", "Trace": "Votre rival, Trace", "Nabil": "Votre rival, Nabil", "Kalem": "Votre rival, Kalem ou Serena", "Matis": "Votre rival, Matis",
+LABELS = {"Boro": "Boro ou Cety", "Menzi": "Votre rivale, Menzi", "Tili": "Votre rival, Tili", "Trace": "Votre rival, Trace", "Nabil": "Votre rival, Nabil", "Kalem": "Votre rival, Kalem ou Serena", "Matis": "Votre rival, Matis",
           "Brice": "Votre rival, Brice ou Flora", "Silver": "Votre rival", "Blue": "Votre rival", "René": "Votre rival, Barry",
           "Lévy et Tatia": "Lévy et Tatia", "Galonne": "Général Galonné", "Brouillard": "Amiral Brouillard", "Béton": "Baron Béton",
           "Censure": "Comtesse Censure", "Propagande": "Madame Propagande", "Pétrole": "Duc Pétrole", "Manitou": "Grand Manitou",
@@ -52,7 +54,7 @@ LABELS = {"Tili": "Votre rival, Tili", "Trace": "Votre rival, Trace", "Nabil": "
 GAMES = {k: set(v[0]) for k, v in CODES.items()} | {"o": {"gold-silver", "crystal"}, "sl": {"sun-moon"}}
 
 # Noms d'attaques et de talents d'avant la 6e génération, encore employés dans les tableaux.
-OLD_NAMES = {"Force Cosmik": "Force Cosmique", "Bomb-Beurk": "Bombe Beurk", "Bomb Beurk": "Bombe Beurk", "Aile d'Acier": "Ailes d'Acier", "Appel Attak": "Appel Attaque",
+OLD_NAMES = {"Vol-Force": "Vole-Force", "Change-Vitesse": "Chgt Vitesse", "Danse Flamme": "Danse Flammes", "Force Cosmik": "Force Cosmique", "Bomb-Beurk": "Bombe Beurk", "Bomb Beurk": "Bombe Beurk", "Aile d'Acier": "Ailes d'Acier", "Appel Attak": "Appel Attaque",
              "Appel Défens": "Appel Défense", "Bomb'Œuf": "Bombe Œuf", "Bombaimant": "Bombe Aimant", "Glue": "Glu", "Minus": "Moins",
              "Pied Confus": "Pieds Confus", "Écaille Spé.": "Écaille Spéciale", "Feuil. Garde": "Feuille Garde",
              "Cru-Aile": "Cru-Ailes", "Danse-Fleur": "Danse Fleurs", "Danse-Plume": "Danse Plumes", "Danseflamme": "Danse Flammes",
@@ -163,18 +165,19 @@ def rom_trainer(name, level):
 
 
 def boss(vg, text, where):
-    m = re.match(r"(.+?)(?: ~(\d+))?(?: =([a-z-]+))?(?: \| (.+))?$", text)
-    name, level, note = m[1], m[2] and int(m[2]), m[4]
+    m = re.match(r"(.+?)(?: ~(\d+)(?:\.(\d))?)?(?: =([a-z-]+))?(?: \| (.+))?$", text)
+    name, level, note = m[1], m[2] and int(m[2]), m[5]
     if vg == ROM:
         found = rom_trainer(name, level)
         parties, items = found[0] if found else ([], "")
     else:
-        known = [r for r in trainer_tables(name) if (m[3] or vg) in r[0]]
-        first = next((r for r in known if level in (None, r[2])), None)
+        known = [r for r in trainer_tables(name) if (m[4] or vg) in r[0]]
+        first = next(islice((r for r in known if level in (None, r[2])), int(m[3] or 1) - 1, None), None)
         # Même combat selon le starter choisi : même section, même niveau (à deux près pour Silver).
-        rows = [r for r in known if first and r[1] == first[1] and abs(r[2] - first[2]) <= (2 if name == "Silver" else 0) and len(r[3]) == len(first[3])]
+        rows = [r for r in known if first and r[1] == first[1] and (r is first or not m[3]) and abs(r[2] - first[2]) <= (2 if name == "Silver" else 0) and len(r[3]) == len(first[3])]
         parties, items = [r[3] for r in rows], rows[0][4] if rows else ""
-        warnings.update(f"{w} ({name}, {vg})" for r in rows for w in r[5])
+        warnings.update(f"{w} ({name}, {vg})" for r in rows for w in r[5]
+                        if not re.search(r"Noire? *$", w))  # attaques obscures de Colosseum et XD, absentes du site
     if not parties:
         seen = sorted({r[2] for r in trainer_tables(name) if vg in r[0]}) if vg != ROM else [max(q[2] for q in p[0][0]) for p in rom_trainer(name, None)]
         errors.append(f"{where} : dresseur introuvable « {text} » (niveaux connus : {seen})")

@@ -152,7 +152,8 @@ Un prix absent de Poképédia est affiché « Non renseigné ».
 
 `#/soluces/<jeu>/<chapitre>` (`js/soluces.js`, `css/soluces.css`) : le chemin de chaque jeu, avec étapes à cocher (gardées sur
 l'appareil), carte des lieux du chapitre et équipes des Champions, des rivaux et de la Ligue. Les pages Lieu renvoient aux
-chapitres qui y passent. Jeux couverts : Émeraude Stinj et les générations 1 à 4. Restent les générations 5 à 9, Colosseum et XD.
+chapitres qui y passent. Jeux couverts : Émeraude Stinj, les jeux
+principaux des générations 1 à 9, Colosseum et XD.
 
 - Textes écrits à la main dans `scripts/soluces/*.txt`, un fichier par région. Le format est décrit en tête de
   `scripts/build_soluces.py`, qui écrit `data/soluces/` et s'arrête si un lieu, un Pokémon, un objet ou un dresseur est introuvable.
