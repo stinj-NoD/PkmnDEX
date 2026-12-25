@@ -12622,9 +12622,9 @@
   "lieu": "TUNNEL DÉSERT",
   "zone": "",
   "methode": "Grotte",
-  "taux": 29,
+  "taux": 24,
   "niveau_min": 35,
-  "niveau_max": 38,
+  "niveau_max": 36,
   "condition": "",
   "remarque": "",
   "cartes": "MAP_DESERT_UNDERPASS"
@@ -17593,6 +17593,21 @@
   "condition": "",
   "remarque": "",
   "cartes": "MAP_MIRAGE_TOWER_1F"
+ },
+ {
+  "num": 408,
+  "pokemon": "Kranidos",
+  "espece_id": "SPECIES_CRANIDOS",
+  "region": "Hoenn",
+  "lieu": "TUNNEL DÉSERT",
+  "zone": "",
+  "methode": "Grotte",
+  "taux": 5,
+  "niveau_min": 38,
+  "niveau_max": 38,
+  "condition": "",
+  "remarque": "",
+  "cartes": "MAP_DESERT_UNDERPASS"
  },
  {
   "num": 410,

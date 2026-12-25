@@ -359,11 +359,16 @@ def parse_info(body):
 
 def parse_families():
     learnset_of, evos, infos = {}, {}, {}
+    form_evos = []  # évolutions propres à une forme régionale (M. Mime de Galar -> M. Glaquette)
+    obtainable = rom_forms()
     for f in sorted((ROM / "src/data/pokemon/species_info").glob("gen_*_families.h")):
         src = preprocess(f.read_text(encoding="utf-8"))
         for m in re.finditer(r"\n    \[(SPECIES_\w+)\]\s*=\s*\{(.*?)\n    \},", src, re.S):
             const, body = m.groups()
             sp = species_of(const)
+            if sp and sp[1] and const.replace("SPECIES_", "").lower().replace("_", "-") in obtainable:
+                ev = re.search(r"\.evolutions\s*=\s*EVOLUTION\((.*?)\),\s*(?:\n|$)", body, re.S)
+                form_evos += [(sp[0], sp[1], tgt, d) for tgt, d in (parse_evolution(ev.group(1)) if ev else [])]
             if not sp or sp[1]:
                 continue  # formes : on garde la forme de base
             base = const.replace("SPECIES_", "")
@@ -383,6 +388,11 @@ def parse_families():
             ev = re.search(r"\.evolutions\s*=\s*EVOLUTION\((.*?)\),\s*(?:\n|$)", body, re.S)
             if ev and sp[0] not in evos:
                 evos[sp[0]] = parse_evolution(ev.group(1))
+    direct = {(sid, tgt) for sid, lst in evos.items() for tgt, _ in lst}
+    for sid, form, tgt, d in form_evos:
+        if (sid, tgt) not in direct and "form_note" not in d:
+            d["note"] = ", ".join(filter(None, [d.get("note"), f"seulement depuis la {form}"]))
+            evos.setdefault(sid, []).append((tgt, d))
     return learnset_of, evos, infos
 
 
@@ -604,6 +614,8 @@ def rom_forms():
                 region = re.search(r"IF_REGION,\s*(REGION_\w+)", e)
                 if tgt and not (region and "HOENN" not in region.group(1)):
                     evo[m.group(1)].add(tgt.group(1))
+                    if pat.fullmatch("SPECIES_" + tgt.group(1)) and not pat.fullmatch("SPECIES_" + m.group(1)):
+                        found.add(tgt.group(1))  # évolution d'une forme de base (Mime Jr. -> M. Mime de Galar)
     todo = list(found)
     while todo:
         for t in evo.get(todo.pop(), ()):
@@ -927,7 +939,7 @@ def main():
     print("Introuvables dans la ROM :", ", ".join(nowhere) or "aucun")
 
 
-# Évolutions sans condition lue dans la ROM et qui ne peuvent pas s'y faire : une région que le jeu n'a pas
+# Si aucune condition n'est lue dans la ROM pour ces espèces, leur évolution ne peut pas s'y faire : une région que le jeu n'a pas
 # (IF_REGION Galar pour M. Glaquette, Hisui pour Ursaking), ou une sucrerie que rien ne donne (Charmilly).
 IMPOSSIBLE_EVOS = {866: {}, 901: {}, 869: {"no": "Fraise en Sucre ou autre sucrerie"}}
 
@@ -942,6 +954,8 @@ def add_evos(node, evos):
         found = rom.get(child["s"], [])
         if not found and child["s"] in IMPOSSIBLE_EVOS and (node["s"], child["s"]) not in MACRO_EVOS:
             found = [{"vg": KEY, "t": "none", **IMPOSSIBLE_EVOS[child["s"]]}]
+        if not found and child["s"] == 869:  # 63 conditions (sucrerie, heure, sens) dans une macro : résumées
+            found = [{"vg": KEY, "t": "spin", "note": "en tenant une sucrerie (Fraise en Sucre, Baie en Sucre…)"}]
         child["d"] = [d for d in child["d"] if d.get("vg") != KEY] + found
         add_evos(child, evos)
 
