@@ -1,0 +1,142 @@
+= xy=x-y
+
+# Le départ
+@ Bourg Croquis; Sentier Croquis; Quarellis; Route 2; Forêt de Neuvartault
+- Depuis [[Bourg Croquis]], suivez votre rival jusqu'à [[Quarellis]]. À la terrasse du café, choisissez [[Marisson]], [[Feunnec]] ou [[Grenousse]].
+- Sannah vous défie en sortant du village.
+! Sannah ~5
+- Retournez dire au revoir à votre mère, puis prenez la [[Route 2]] et traversez la [[Forêt de Neuvartault]] avec vos amis.
+* [[Pikachu]] se cache dans la [[Forêt de Neuvartault]], et [[Flabébé]] un peu plus loin sur la [[Route 4]] : attrapez les deux.
+
+# Badge Coléoptère
+@ Route 3; Neuvartault
+- À [[Neuvartault]], battez Grace devant l'Arène pour gagner les [[Rollers]].
+- Violette utilise le type Insecte. [[Feunnec]] est idéal, ainsi que [[Passerouge]].
+! Violette
+- À l'entrée de la [[Route 4]], sa sœur Alexia vous donne le [[Multi Exp]] : toute l'équipe gagne de l'expérience.
+
+# Illumis
+@ Route 4; Illumis
+- À [[Illumis]], le Prof. Platane vous affronte, puis vous offre un second Pokémon : [[Bulbizarre]], [[Salamèche]] ou [[Carapuce]], avec sa Méga-Gemme.
+- Rejoignez votre rival au Café Soleil. Une panne ferme le nord de la ville : partez par la [[Route 5]].
+
+# Le Ronflex endormi
+@ Route 5; Fort-Vanitas; Route 6; Palais Chaydeuvre; Route 7; Château de Combat
+- Tierno vous défie sur la [[Route 5]].
+! Tierno ~12
+- Un [[Ronflex]] bloque la [[Route 7]]. Allez chercher la [[Poké Flûte]] au [[Palais Chaydeuvre]], par la [[Route 6]]. La [[CS01]] Coupe s'y trouve aussi.
+- Dans les jardins du palais, attrapez le [[Couafarel]] du propriétaire en lui coupant la route avec vos amis.
+- Réveillez [[Ronflex]], niveau 15 : c'est un excellent Pokémon à capturer.
+- Sur la [[Route 7]], près du [[Château de Combat]], votre rival vous défie.
+! Kalem ~16
+
+# Roche-sur-Gliffe et les fossiles
+@ Chemin des Berges; Route 8; Roche-sur-Gliffe; Route 9; Grotte Étincelante
+- Par le [[Chemin des Berges]] et la [[Route 8]], descendez à [[Roche-sur-Gliffe]]. Un homme de l'aquarium vous donne la [[Canne]].
+- Traversez la [[Route 9]] à dos de [[Rhinocorne]] jusqu'à la [[Grotte Étincelante]] : la Team Flare y vole des fossiles.
+- Au laboratoire, choisissez le [[Fossile Mâchoire]] ([[Ptyranidur]]) ou le [[Fossile Nageoire]] ([[Amagara]]).
+
+# Badge Mur
+@ Route 8; Relifac-le-Haut
+- À [[Relifac-le-Haut]], un marchand vous offre la [[Bicyclette]].
+- Lino vous donne la [[CS04]] Force sur la piste cyclable. Il utilise le type Roche : Eau, Plante et Combat.
+! Lino
+
+# Cromlac'h
+@ Route 10; Cromlac’h; Route 11; Chemin Miroir
+- Suivez les menhirs de la [[Route 10]] et la Team Flare jusqu'à [[Cromlac’h]]. Cornélia vous y défie avec ses deux [[Lucario]].
+! Cornélia ~25
+- Traversez la [[Route 11]] et le [[Chemin Miroir]].
+
+# Badge Lutte
+@ Yantreizh; Tour Maîtrise
+- À [[Yantreizh]], montez à la [[Tour Maîtrise]] : votre rival vous défie pour le Méga-Anneau.
+! Kalem ~30
+- À l'Arène, Cornélia utilise le type Combat. Vol, Psy et Fée.
+! Cornélia ~32
+- Remontez au sommet de la [[Tour Maîtrise]] pour recevoir le [[Méga-Anneau]] et le [[Lucario]] de Cornélia, avec sa [[Lucarite]].
+- En sortant de la ville, votre rival vous donne la [[CS03]] Surf.
+
+# Badge Végétal
+@ Route 12; Port Tempères
+- Sur la [[Route 12]], un homme vous offre un [[Lokhlass]]. Continuez en Surf jusqu'à [[Port Tempères]].
+- Votre rival vous défie en ville. Un pêcheur y donne la [[Super Canne]].
+! Kalem ~33
+- Amaro utilise le type Plante. Feu, Vol et Glace.
+! Amaro
+- Le Prof. Platane vous donne la [[CS02]] Vol devant la gare.
+
+# Badge Tension
+@ Route 13; Centrale de Kalos; Illumis
+- Sur la [[Route 13]], un sbire a perdu le [[Passe Centrale]] : ramassez-le et entrez dans la [[Centrale de Kalos]].
+- Chassez la Team Flare : le courant revient et le nord d'[[Illumis]] s'ouvre.
+- Lem utilise le type Électrik. Un Pokémon Sol, sauf contre [[Emolga]]. Le quiz des étages demande de reconnaître des silhouettes.
+! Lem
+- Allez écouter Lysandre et le Prof. Platane au Café Lysandre.
+
+# Badge Nymphe
+@ Route 14; Romant-sous-Bois
+- Votre rival vous défie sur la [[Route 14]].
+! Kalem ~37
+- Valériane utilise le type Fée. Acier et Poison ; le Dragon est inutile.
+! Valériane
+- L'[[Usine de Poké Balls]], au bord de la ville, est occupée par la Team Flare. Libérez-la avec votre rival.
+
+# La Frescale et le grand froid
+@ Usine de Poké Balls; Route 15; La Frescale; Route 16; Caverne Gelée; Route 17
+- Votre rival vous défie à la sortie de l'usine.
+! Kalem ~39
+- Par la [[Route 15]], gagnez [[La Frescale]]. Un pêcheur de la [[Route 16]] donne la [[Méga Canne]].
+- Dans la [[Caverne Gelée]], libérez [[Blizzaroi]] de la Team Flare.
+- [[Mammochon]] vous fait alors traverser la neige de la [[Route 17]].
+
+# Badge Psychisme
+@ Flusselles
+- À [[Flusselles]], votre rival vous défie.
+! Kalem ~46
+- Astera utilise le type Psy. Ténèbres, Spectre et Insecte.
+! Astera
+- En sortant de l'Arène, Lysandre annonce son plan à tout Kalos.
+
+# La Team Flare
+@ Labos Lysandre; Cromlac’h; Repaire Team Flare
+- Au Café Lysandre d'[[Illumis]], une étagère cache l'entrée des [[Labos Lysandre]].
+! Lysandre ~49
+- Descendez jusqu'au dernier sous-sol, puis partez pour [[Cromlac’h]] : le [[Repaire Team Flare]] est sous les menhirs.
+! Lysandre ~51
+- Au fond, [[Xerneas]] (X) ou [[Yveltal]] (Y), niveau 50, se réveille. Il faut le capturer pour continuer, et il rejoint l'équipe.
+! Lysandre ~53
+- Passez à l'[[Usine de Poké Balls]] : le directeur vous donne une [[Master Ball]].
+
+# Badge Iceberg
+@ Route 18; Mozheim; Route 19; Auffrac-les-Congères; Route 20; Village Pokémon
+- Traversez [[Mozheim]]. Sur le pont de la [[Route 19]], vos trois amis vous défient à la suite.
+! Tierno ~52
+! Trovato ~51
+! Sannah ~51
+- Sannah vous donne la [[CS05]] Cascade.
+- À [[Auffrac-les-Congères]], le Champion est absent. Traversez la forêt de la [[Route 20]] et retrouvez Urup au [[Village Pokémon]].
+- De retour à l'Arène, Urup utilise le type Glace. Feu, Combat, Roche et Acier.
+! Urup
+
+# La Ligue Pokémon
+@ Route 21; Route Victoire; Ligue Pokémon
+- La [[Route 21]] mène à la [[Route Victoire]]. Prévoyez Coupe, Force, Surf et Cascade. Votre rival vous attend avant la sortie.
+! Kalem ~61
+- Les quatre premiers combats se font dans l'ordre de votre choix. Malva, type Feu : Eau, Roche et Sol.
+! Malva ~65
+- Narcisse, type Eau : Plante et Électrik.
+! Narcisse ~65
+- Thyméo, type Acier : Feu, Sol et Combat.
+! Thyméo ~65
+- Dracéna, type Dragon : Glace, Fée et Dragon.
+! Dracéna ~65
+- Dianthéa, le Maître, termine avec un Méga-[[Gardevoir]] : gardez une attaque Acier ou Poison.
+! Dianthéa ~68
+
+# Après la Ligue
+@ Gare d’Illumis; Batisques; Grotte Inconnue; Grotte Coda; Antre Néréen
+- Le Prof. Platane vous remet le Passe TMV à la gare d'[[Illumis]]. Le train mène à [[Batisques]] et à sa [[Maison de Combat]].
+- [[Mewtwo]], niveau 70, est au fond de la [[Grotte Inconnue]], sur l'eau au nord du [[Village Pokémon]].
+- [[Zygarde]], niveau 70, est au fond de la [[Grotte Coda]], à l'est de Mozheim.
+- Un oiseau légendaire se promène dans Kalos : [[Artikodin]] si vous aviez pris Marisson, [[Électhor]] avec Feunnec, [[Sulfura]] avec Grenousse. Après plusieurs rencontres, il s'installe dans l'[[Antre Néréen]].

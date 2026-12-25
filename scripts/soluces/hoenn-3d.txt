@@ -1,0 +1,168 @@
+= rosa=omega-ruby-alpha-sapphire
+
+# Le départ
+@ Bourg-en-Vol; Route 101; Rosyères; Route 103
+- Réglez l'horloge de votre chambre, puis allez voir vos voisins : leur enfant est votre rival.
+- Sur la [[Route 101]], secourez le Prof. Seko : choisissez [[Arcko]], [[Poussifeu]] ou [[Gobou]] dans son sac.
+- Traversez [[Rosyères]] et montez à la [[Route 103]] pour le premier combat contre votre rival.
+! Brice ~5
+- Au labo de [[Bourg-en-Vol]], vous recevez le Pokédex.
+* Avec le Navi-Dex, avancez sans bruit vers les Pokémon dont la queue dépasse des herbes : ils ont souvent une attaque ou un talent rares.
+
+# Badge Roche
+@ Route 102; Clémenti-Ville; Route 104; Bois Clémenti; Mérouville
+- Passez voir votre père à [[Clémenti-Ville]] et aidez Timmy à attraper son premier Pokémon.
+- Dans le [[Bois Clémenti]], protégez le chercheur de Devon : il vous donne le [[Multi Exp]].
+- À [[Mérouville]], la maison près du Centre Pokémon donne la [[CS01]] Coupe.
+- Roxanne utilise le type Roche. Eau et Plante.
+! Roxanne
+
+# Le vol du Pack Devon
+@ Route 116; Tunnel Mérazon; Mérouville; Route 104
+- Poursuivez le voleur sur la [[Route 116]] jusqu'au [[Tunnel Mérazon]].
+- Au siège de Devon, à [[Mérouville]], le président vous confie une lettre et un colis.
+- M. Marco, dans sa maison au sud de la [[Route 104]], vous emmène à Myokara.
+
+# Badge Poing
+@ Myokara; Grotte Granite
+- À [[Myokara]], un pêcheur près de l'Arène donne la [[Canne]].
+- Bastien utilise le type Combat. Vol, Psy et Fée.
+! Bastien
+- Au fond de la [[Grotte Granite]], remettez la lettre à Pierre Rochard. Puis M. Marco vous emmène à Poivressel.
+
+# Poivressel et la Route 110
+@ Chenal 109; Poivressel; Route 110
+- Au musée de [[Poivressel]], battez les sbires et remettez le colis au Capitaine Poupe.
+- Un concours a lieu en ville : après une rencontre avec Atalante, vous pourrez recevoir un Pikachu Cosplayeur.
+- Votre rival vous barre la [[Route 110]].
+! Brice ~20
+
+# Badge Dynamo
+@ Lavandia; Route 117; Vergazon
+- À [[Lavandia]], Timmy vous défie avant l'Arène. Son oncle vous donne ensuite la [[CS06]] Éclate-Roc.
+! Timmy ~17
+- Le magasin de Rodolphe offre un vélo : [[Vélo de Course]] ou [[Vélo Cross]].
+- Voltère utilise le type Électrik. Un Pokémon Sol, comme [[Racaillou]], annule ses attaques.
+! Voltère
+
+# La météorite
+@ Route 111; Route 112; Chemin Ardent; Route 113; Autéquia; Route 114; Site Météore; Mont Chimnée
+- Par la [[Route 111]] et la [[Route 112]], où votre rival vous donne la [[CS04]] Force, traversez le [[Chemin Ardent]].
+- Continuez par [[Autéquia]] jusqu'au [[Site Météore]], où l'équipe adverse vole une météorite.
+- Prenez le téléphérique du [[Mont Chimnée]]. Dans Rubis Oméga, vous affrontez la Team Magma ; dans Saphir Alpha, la Team Aqua.
+! Kelvin ~24 | Rubis Oméga
+! Sarah ~24 | Saphir Alpha
+- Puis leur chef.
+! Max ~27 | Rubis Oméga
+! Arthur ~27 | Saphir Alpha
+
+# Badge Chaleur
+@ Sentier Sinuroc; Vermilava
+- Descendez le [[Sentier Sinuroc]] jusqu'à [[Vermilava]].
+- Adriane utilise le type Feu. Eau, Sol et Roche.
+! Adriane
+- Votre rival vous donne les [[Lunettes Sable]] : le désert de la [[Route 111]] cache un fossile, [[Fossile Racine]] ou [[Fossile Griffe]].
+
+# Badge Balancier
+@ Clémenti-Ville
+- Votre père accepte enfin le combat. Type Normal : le Combat est idéal.
+* Utilisez Abri ou changez de Pokémon le tour où [[Monaflèmit]] attaque.
+! Norman
+- Le père de Timmy vous donne la [[CS03]] Surf.
+
+# L'Île du Sud
+@ Île du Sud
+- Sur la route de Cimetronelle, Pierre Rochard vous entraîne sur l'[[Île du Sud]]. À deux contre deux, battez Courtney (Rubis Oméga) ou Matthieu (Saphir Alpha).
+- [[Latios]] (Rubis Oméga) ou [[Latias]] (Saphir Alpha), niveau 30, rejoint votre équipe avec sa Méga-Gemme. Pierre vous donne le [[Méga-Bracelet]].
+
+# Badge Plume
+@ Route 118; Route 119; Cimetronelle; Route 120
+- Un pêcheur de la [[Route 118]] donne la [[Super Canne]].
+- Sur la [[Route 119]], libérez le Centre Météo : on vous offre [[Morphéo]].
+! Kelvin ~32 | Rubis Oméga
+! Sarah ~32 | Saphir Alpha
+- Votre rival vous défie, puis vous donne la [[CS02]] Vol.
+! Brice ~33
+- Un [[Kecleon]] invisible bloque l'Arène de [[Cimetronelle]]. Pierre Rochard vous donne le [[Devon Scope]] sur le pont de la [[Route 120]].
+- Alizée utilise le type Vol. Électrik, Glace et Roche.
+! Alizée
+
+# Le Mont Mémoria
+@ Route 121; Nénucrique; Chenal 122; Mont Mémoria
+- À [[Nénucrique]], votre rival vous attend au Centre Commercial.
+! Brice ~39
+- Montez au sommet du [[Mont Mémoria]] : l'équipe adverse y vole une gemme, et la gardienne vous confie l'autre.
+! Courtney ~38 | Rubis Oméga
+! Matthieu ~38 | Saphir Alpha
+
+# La planque de Nénucrique
+@ Poivressel; Nénucrique
+- À [[Poivressel]], le sous-marin est volé. Suivez l'équipe dans sa planque, au nord-est de [[Nénucrique]].
+- Prenez la [[Master Ball]] au passage, dans une salle atteinte par les téléporteurs.
+! Courtney ~39 | Rubis Oméga
+! Matthieu ~39 | Saphir Alpha
+
+# Badge Esprit
+@ Chenal 124; Algatia
+- Surfez vers l'est jusqu'à [[Algatia]]. Près de l'Arène, un pêcheur donne la [[Méga Canne]].
+- Lévy et Tatia combattent à deux, avec des Pokémon Psy. Ténèbres, Spectre et Eau.
+! Lévy et Tatia
+- Pierre Rochard vous donne la [[CS07]] Plongée chez lui.
+
+# La Caverne Fondmer
+@ Chenal 128; Caverne Fondmer
+- Plongez dans l'eau sombre du [[Chenal 128]] et remontez dans la [[Caverne Fondmer]].
+! Max ~43 | Rubis Oméga
+! Arthur ~43 | Saphir Alpha
+- [[Groudon]] ou [[Kyogre]] s'échappe : la région est en danger.
+
+# La Primo-Résurgence
+@ Chenal 126; Atalanopolis; Grotte Origine
+- Plongez au milieu du [[Chenal 126]] pour entrer dans [[Atalanopolis]]. Marc vous ouvre la [[Grotte Origine]].
+- Affrontez Primo-[[Groudon]] (Rubis Oméga) ou Primo-[[Kyogre]] (Saphir Alpha), niveau 45. Vous pouvez le capturer.
+* Primo-[[Groudon]] est Feu et Sol, et son soleil supprime les attaques Eau : utilisez le Sol. Primo-[[Kyogre]] craint la Plante et l'Électrik.
+- Pierre Rochard vous donne la [[Flûte Éon]] : [[Latios]] ou [[Latias]] vous emporte alors dans le ciel, vers toutes les îles cachées.
+
+# Badge Pluie
+@ Atalanopolis
+- Marc utilise le type Eau. Électrik et Plante. Il vous donne ensuite la [[CS05]] Cascade.
+! Marc ~46
+
+# La Route Victoire
+@ Éternara; Route Victoire
+- Remontez la cascade d'[[Éternara]] et traversez la [[Route Victoire]]. Timmy vous attend à la sortie.
+! Timmy ~48
+
+# La Ligue Pokémon
+@ Ligue Pokémon
+- Damien, type Ténèbres : Combat, Fée et Insecte.
+! Damien ~52
+- Spectra, type Spectre : Ténèbres.
+! Spectra ~53
+- Glacia, type Glace : Combat, Roche et Feu.
+! Glacia ~54
+- Aragon, type Dragon : Glace et Fée.
+! Aragon ~55
+- Pierre Rochard, le Maître, type Acier : Feu et Sol. Il méga-évolue [[Métalosse]].
+! Pierre Rochard ~59
+
+# L'Épisode Delta
+@ Bourg-en-Vol; Clémenti-Ville; Mérouville; Grotte Granite; Algatia; Site Météore; Pilier Céleste
+- Votre père vous donne un ticket. Amaryllis, une inconnue, a volé la gemme de votre rival : passez chez lui, puis à [[Clémenti-Ville]].
+! Courtney ~53 | Rubis Oméga
+! Matthieu ~53 | Saphir Alpha
+- Pierre Rochard vous attend chez Devon, à [[Mérouville]], puis vous envoie à la [[Grotte Granite]], où Amaryllis vous défie.
+! Amaryllis ~57
+- Suivez les appels de Pierre : le Centre Spatial d'[[Algatia]], le [[Site Météore]], puis de nouveau [[Algatia]].
+- Marc ouvre le [[Pilier Céleste]], mais il vous met d'abord à l'épreuve.
+! Marc ~57
+- Au sommet, [[Rayquaza]], niveau 70, se laisse capturer. Amaryllis vous teste ensuite.
+! Amaryllis ~62
+- Montez dans l'espace avec [[Rayquaza]], détruisez l'astéroïde et capturez [[Deoxys]], niveau 80.
+
+# Après l'Épisode Delta
+@ Algatia; Nénucrique; Ligue Pokémon
+- Chez Pierre Rochard, à [[Algatia]], une Poké Ball contient [[Terhal]].
+- La Maison de Combat vous attend, et la Ligue est bien plus forte : Pierre passe au niveau 79.
+! Pierre Rochard ~79
+- Avec la [[Flûte Éon]], volez vers les anneaux et les îles : la plupart des Pokémon légendaires des anciens jeux s'y trouvent.
