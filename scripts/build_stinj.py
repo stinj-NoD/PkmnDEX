@@ -396,9 +396,17 @@ def parse_families():
             if ev and sp[0] not in evos:
                 evos[sp[0]] = parse_evolution(ev.group(1))
     direct = {(sid, tgt) for sid, lst in evos.items() for tgt, _ in lst}
+    # Formes régionales qu'on attrape, ou qu'une autre espèce donne en évoluant. Les autres sortent d'un Œuf, et seulement
+    # si le parent tient une Pierre Stase (DetermineEggSpeciesAndParentSlots) : sinon le bébé a la forme normale.
+    caught = {species_of(a["espece_id"]) for a in load(Path(__file__).parent / "stinj" / "apparitions.json")}
+    caught |= {(tgt, d["form_note"]) for lst in evos.values() for tgt, d in lst if "form_note" in d}
     for sid, form, tgt, d in form_evos:
         if (sid, tgt) not in direct and "form_note" not in d:
-            d["note"] = ", ".join(filter(None, [d.get("note"), f"seulement depuis la {form}"]))
+            why = f"seulement depuis la {form}"
+            if (sid, form) not in caught:
+                name = fr_name(load(API / "pokemon-species" / str(tgt) / "index.json"))
+                why += f", qui vient d'un Œuf {'d’' if name[0] in 'AEIOUÉ' else 'de '}{name} tenant une Pierre Stase"
+            d["note"] = ", ".join(filter(None, [d.get("note"), why]))
             evos.setdefault(sid, []).append((tgt, d))
     return learnset_of, evos, infos
 

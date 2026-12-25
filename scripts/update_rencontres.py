@@ -118,7 +118,7 @@ def source_rows(name_of, info):
 
 
 def complete_notes(rows):
-    """Légendaires perdus après un K.O., et routes où se promène Latias ou Latios (src/roamer.c)."""
+    """Légendaires perdus après un K.O., Île Mirage, et routes où se promène Latias ou Latios (src/roamer.c)."""
     src = (S.ROM / "src/roamer.c").read_text(encoding="utf-8")
     table = re.search(r"sRoamerLocations\[\]\[6\]\s*=\s*\{(.*?)\n\};", src, re.S).group(1)
     routes = "|".join(sorted(set(re.findall(r"MAP_NUM\((MAP_\w+)\)", table))))
@@ -129,6 +129,8 @@ def complete_notes(rows):
             extra = ["1 chance sur 4 à chaque rencontre, quand il est sur la route", LOST_NOTE]
         elif r["methode"] == "Rencontre unique" and r["espece_id"] in LOST:
             extra = [LOST_NOTE]
+        elif r["espece_id"] == "SPECIES_WYNAUT" and r["methode"] in WALK:
+            extra = ["les très rares jours où l'Île Mirage apparaît"]
         else:
             continue
         r["remarque"] = " ; ".join(notes + [n for n in extra if n not in notes])
@@ -193,7 +195,6 @@ def main():
     mine = {(m, const, method) for m, _, const, method, _, _ in SOURCES}
     rows = [r for r in old if r["methode"] not in WILD and (r["cartes"], r["espece_id"], r["methode"]) not in mine]
     rows += source_rows(name_of, info)
-    complete_notes(rows)
     for (lieu, method), maps in tables.items():
         same = defaultdict(list)  # cartes d'un même lieu qui ont la même table
         for m, table in maps:
@@ -219,6 +220,7 @@ def main():
                     add(legend, rate / 2, level, level, cond or "après le 5e badge",
                         f"prend la place de {name} une fois sur deux")
                 add(const, rate, lo, hi, cond, note)
+    complete_notes(rows)
     regions = ["Hoenn", "Groix", "Svalbard", "Hawaï", "Île de Pâques"]
     rows.sort(key=lambda r: (r["num"], regions.index(r["region"]), r["lieu"], r["zone"], r["methode"]))
     save(HERE / "apparitions.json", rows)
