@@ -70,6 +70,7 @@ python3 scripts/build_rom_guide.py /chemin/vers/PkmnEmeraude /tmp/api-data
 python3 scripts/build_items.py /tmp/api-data
 python3 scripts/build_rom_items.py /chemin/vers/PkmnEmeraude /tmp/api-data
 python3 scripts/build_index.py
+python3 scripts/build_soluces.py
 ```
 
 Après une mise à jour du site, augmenter `APP_VERSION` (et la date) dans `version.js` : le numéro s'affiche en haut de page et les appareils déjà passés sur le site téléchargent alors les nouveaux fichiers.
@@ -147,6 +148,19 @@ qui le tiennent. Les pages Lieu montrent aussi les boutiques de la ROM.
 
 Un prix absent de Poképédia est affiché « Non renseigné ».
 
+## Soluces
+
+`#/soluces/<jeu>/<chapitre>` (`js/soluces.js`, `css/soluces.css`) : le chemin de chaque jeu, avec étapes à cocher (gardées sur
+l'appareil), carte des lieux du chapitre et équipes des Champions, des rivaux et de la Ligue. Les pages Lieu renvoient aux
+chapitres qui y passent. Jeux couverts : Émeraude Stinj et les générations 1 à 4. Restent les générations 5 à 9, Colosseum et XD.
+
+- Textes écrits à la main dans `scripts/soluces/*.txt`, un fichier par région. Le format est décrit en tête de
+  `scripts/build_soluces.py`, qui écrit `data/soluces/` et s'arrête si un lieu, un Pokémon, un objet ou un dresseur est introuvable.
+- Équipes : pages de [Poképédia](https://www.pokepedia.fr/) (licence
+  [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.fr)) pour les jeux officiels, code de la ROM
+  (`data/stinj/trainers.json`) pour Émeraude Stinj.
+- Une étape dont le texte change est à recocher : son numéro est calculé à partir du titre du chapitre et du texte.
+
 ## Design
 
 Design « Stinj », d'après le graffeur de la ROM perso : verts et crème de sa tenue, rose
@@ -163,4 +177,4 @@ Permanent Marker (licence Apache 2.0) et Rubik (licence SIL OFL).
   pages Lieu. Les données `data/stinj/*.json` sont lues dans le code de la ROM.
 
 Après une mise à jour de la ROM, lancer dans cet ordre `update_rencontres.py`, `build_stinj.py`, `build_rom_map.py`, `build_rom_guide.py`,
-`build_rom_items.py` (mêmes arguments) puis `build_index.py`, et augmenter `APP_VERSION` dans `version.js`.
+`build_rom_items.py` (mêmes arguments), `build_index.py` puis `build_soluces.py`, et augmenter `APP_VERSION` dans `version.js`.

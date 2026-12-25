@@ -1,0 +1,300 @@
+= rs=ruby-sapphire e=emerald stinj=emeraude-stinj
+
+# Le départ
+@ Bourg-en-Vol; Route 101; Rosyères; Route 103
+- Réglez l'horloge de votre chambre, puis montez voir l'enfant de vos voisins, dans la maison d'à côté : c'est votre rival.
+- Au nord du village, sur la [[Route 101]], le Prof. Seko est poursuivi par un Pokémon sauvage. Fouillez son sac et choisissez [[Arcko]], [[Poussifeu]] ou [[Gobou]].
+* [[Gobou]] facilite le début : il est à l'aise contre les Arènes de Mérouville, de Lavandia et de Vermilava.
+[stinj] - Choisissez la difficulté avec Maman : Facile rend les dresseurs un peu moins forts.
+- Traversez [[Rosyères]], puis montez sur la [[Route 103]] pour le premier combat contre votre rival.
+! Brice ~5 =ruby-sapphire
+- Retournez au labo de [[Bourg-en-Vol]] : vous recevez le Pokédex et des [[Poké Ball]]. Maman vous donne les Chaussures de Sport à la sortie du village.
+[stinj] * Le menu d'aide s'ouvre avec L + START : « Où aller ? » rappelle toujours la prochaine étape.
+
+# Badge Roche
+@ Route 102; Clémenti-Ville; Route 104; Bois Clémenti; Mérouville
+- Par la [[Route 102]], rejoignez [[Clémenti-Ville]]. Votre père, Norman, est le Champion de l'Arène, mais il vous affrontera plus tard. Aidez d'abord Timmy à attraper son premier Pokémon.
+- Suivez la [[Route 104]] et entrez dans le [[Bois Clémenti]]. Un sbire y menace un chercheur de Devon : battez-le.
+- Sortez au nord et continuez jusqu'à [[Mérouville]]. Dans la maison à l'ouest du Centre Pokémon, on vous donne la [[CS01]] Coupe.
+- Affrontez Roxanne, spécialiste du type Roche. Les attaques Eau et Plante font très mal à toute son équipe.
+! Roxanne
+- Le Badge Roche permet d'utiliser Coupe hors des combats.
+
+# Le vol du Pack Devon
+@ Mérouville; Route 116; Tunnel Mérazon; Route 104
+- En sortant de l'Arène, vous voyez un voleur s'enfuir avec le Pack Devon. Poursuivez-le sur la [[Route 116]] jusqu'au [[Tunnel Mérazon]] et battez-le : vous sauvez au passage le Goélise de M. Marco.
+- Rapportez le pack au siège de Devon, à [[Mérouville]]. Le président vous confie une lettre pour Pierre, le Pack Devon à livrer à Poivressel, et le PokéNav.
+[e stinj] - Votre rival vous attend dans la ville : le combat est facultatif.
+[e stinj] ! Brice ~15
+- Dans la maison au bord de l'eau, au sud de la [[Route 104]], M. Marco accepte de vous emmener en bateau à Myokara.
+
+# Badge Poing
+@ Myokara; Chenal 106; Grotte Granite
+- À [[Myokara]], un pêcheur près de l'Arène donne la [[Canne]].
+- Au nord, par le [[Chenal 106]], entrez dans la [[Grotte Granite]]. Le montagnard de l'entrée vous donne la [[CS05]] Flash.
+- Trouvez Pierre tout au fond et remettez-lui la lettre. Il vous offre une CT Aile d'Acier.
+* La grotte est sombre sans Flash, qui demande le Badge de Myokara. Vous pouvez donc battre l'Arène avant d'y entrer.
+- Défiez Bastien, spécialiste du type Combat. Les attaques Vol et Psy sont les plus efficaces.
+! Bastien
+- Le Badge Poing permet d'utiliser Flash. Reparlez à M. Marco pour partir vers Poivressel.
+* Après la livraison de la lettre, le président de Devon vous donne le [[Multi Exp]] à votre prochain passage à Mérouville.
+
+# Poivressel et la Route 110
+@ Chenal 109; Poivressel; Route 110
+- Débarquez sur la plage de la [[Chenal 109|Route 109]] et montez à [[Poivressel]]. Passez au chantier naval, puis cherchez le Capitaine Poupe au musée océanographique (50 ₽ l'entrée).
+- À l'étage du musée, battez les deux sbires, puis remettez le Pack Devon au Capitaine Poupe.
+- Sortez au nord. Au milieu de la [[Route 110]], votre rival vous barre la route. Il vous donne ensuite le [[Cherch'Objet]].
+[e] ! Brice ~20
+[stinj] ! Brice ~20
+[rs] ! Brice ~20
+- Continuez sous la piste cyclable jusqu'à Lavandia.
+
+# Badge Dynamo
+@ Lavandia; Route 117; Vergazon
+- À [[Lavandia]], Timmy vous défie devant l'Arène. Battez-le pour pouvoir entrer.
+! Timmy ~16 =ruby-sapphire
+- Prenez un vélo gratuit au magasin : le [[Vélo de Course]] est rapide, le [[Vélo Cross]] saute. Vous pouvez changer quand vous voulez.
+- Dans une maison du sud-est, on vous donne la [[CS06]] Éclate-Roc.
+- L'Arène de Voltère est de type Électrik. Un Pokémon Sol, comme [[Racaillou]], ne craint pas ses attaques.
+! Voltère
+- Le Badge Dynamo permet d'utiliser Éclate-Roc.
+[stinj] - Passez sur la [[Route 117]], près de la Pension : Stinj vous offre un Œuf d'[[Embrylex]].
+
+# Le Tunnel Mérazon et la Route 111
+@ Route 117; Vergazon; Tunnel Mérazon; Route 111; Route 112
+- Par la [[Route 117]], gagnez [[Vergazon]] et entrez dans le [[Tunnel Mérazon]]. Cassez les rochers avec Éclate-Roc : l'homme coincé vous donne la [[CS04]] Force.
+- Revenez à Lavandia et partez au nord par la [[Route 111]]. Battez les quatre membres de la famille Stratège, à la suite, pour gagner le [[Bracelet Macho]].
+- Le désert est infranchissable sans lunettes. Prenez la [[Route 112]] : le téléphérique est bloqué, passez par le Chemin Ardent.
+
+# La météorite
+@ Chemin Ardent; Route 113; Autéquia; Route 114; Site Météore; Mont Chimnée
+- Traversez le [[Chemin Ardent]], puis la [[Route 113]] couverte de cendres, jusqu'à [[Autéquia]].
+- Sur la [[Route 114]], entrez dans le [[Site Météore]] : vous y surprenez la Team Magma et la Team Aqua se disputant une météorite.
+- Le téléphérique de la [[Route 112]] est libre. Montez au [[Mont Chimnée]] et arrêtez le chef qui veut réveiller le volcan.
+[e] ! Max ~25
+[stinj] ! Max ~25
+[rs] - Dans Rubis, c'est Max, de la Team Magma. Dans Saphir, c'est Arthur, de la Team Aqua.
+[rs] ! Max ~25 | Rubis
+[rs] ! Arthur ~25 | Saphir
+- Ramassez la Météorite dans la machine.
+
+# Badge Chaleur
+@ Mont Chimnée; Sentier Sinuroc; Vermilava
+- Descendez le [[Sentier Sinuroc]] jusqu'à [[Vermilava]].
+- Adriane utilise le type Feu. Les Pokémon Eau, Sol et Roche sont parfaits.
+! Adriane
+- Le Badge Chaleur permet d'utiliser Force. En sortant de l'Arène, votre rival vous donne les [[Lunettes Sable]] pour traverser le désert.
+
+# Badge Balancier
+@ Route 111; Clémenti-Ville
+- Avec les lunettes, le désert de la [[Route 111]] s'ouvre.
+[rs] - Deux fossiles s'y trouvent, le [[Fossile Racine]] et le [[Fossile Griffe]]. Un seul peut être pris, à faire ranimer chez Devon, à Mérouville.
+[e stinj] - Si la [[Tour Mirage]] est visible, montez-la avec le [[Vélo de Course]] : au sommet, choisissez le [[Fossile Racine]] ou le [[Fossile Griffe]], à faire ranimer chez Devon, à Mérouville.
+- Retournez à [[Clémenti-Ville]] : votre père accepte enfin le combat. Ses Pokémon Normal frappent très fort, surtout [[Monaflèmit]], qui ne joue qu'un tour sur deux. Le type Combat est idéal.
+* Utilisez Abri ou changez de Pokémon le tour où [[Monaflèmit]] attaque.
+! Norman
+- Le Badge Balancier permet d'utiliser Surf. Le père de Timmy, à gauche de l'Arène, vous donne la [[CS03]] Surf.
+[stinj] * À partir de ce 5e Badge, les légendaires cachés dans les premières routes peuvent apparaître, et l'infirmière donne le Cherch'Combat pour les revanches.
+
+# Vers Cimetronelle
+@ Route 118; Route 119; Cimetronelle
+- Depuis Lavandia, traversez la [[Route 118]] en Surf. Sur la rive est, un pêcheur vous donne la [[Super Canne]].
+- Remontez la longue [[Route 119]] dans les hautes herbes. Le Centre Météo est occupé : nettoyez les deux étages.
+[e] ! Sarah ~28
+[stinj] ! Shelly ~28
+[rs] ! Courtney ~28 | Rubis
+[rs] ! Sarah ~28 | Saphir
+- Pour vous remercier, on vous offre [[Morphéo]].
+- Un peu plus au nord, votre rival vous attend, puis vous donne la [[CS02]] Vol.
+! Brice ~31
+- Continuez jusqu'à [[Cimetronelle]].
+
+# Badge Plume
+@ Cimetronelle; Route 120
+- Quelque chose d'invisible bloque l'Arène. Sur le pont de la [[Route 120]], Pierre vous donne le [[Devon Scope]], qui révèle le [[Kecleon]] caché.
+- Revenez utiliser le Devon Scope devant l'Arène de [[Cimetronelle]].
+- Alizée utilise le type Vol. Un Pokémon Électrik, ou Glace contre [[Altaria]], fait la différence.
+! Alizée
+- Le Badge Plume permet d'utiliser Vol.
+
+# Le Mont Mémoria
+@ Route 120; Route 121; Nénucrique; Chenal 122; Mont Mémoria
+- Suivez les [[Route 120|Routes 120]] et [[Route 121|121]] jusqu'à [[Nénucrique]]. Votre rival se trouve devant le Centre Commercial.
+! Brice ~34
+- Surfez sur le [[Chenal 122]] jusqu'au [[Mont Mémoria]] et montez au sommet, par l'extérieur : l'orbe sacré est volé sous vos yeux.
+[rs] - La gardienne vous confie l'autre orbe : il servira face au Pokémon légendaire.
+[e stinj] - La gardienne vous donne le [[Sceau Magma]], qui ouvre la cachette de la Team Magma.
+
+[e stinj] # La Planque Magma
+[e stinj] @ Sentier Sinuroc; Planque Magma; Poivressel
+[e stinj] - Retournez au [[Sentier Sinuroc]] : le [[Sceau Magma]] fait apparaître l'entrée de la [[Planque Magma]]. Il faut Force pour avancer.
+[stinj] - L'administrateur Tabitha garde le dernier étage.
+[stinj] ! Tabitha ~33
+[e stinj] - Au fond, Max réveille [[Groudon]], qui s'enfuit. Battez Max.
+[e stinj] ! Max ~39
+[e stinj] - À [[Poivressel]], la Team Aqua s'empare du sous-marin du Capitaine Poupe. Direction la planque de Nénucrique.
+
+# La planque de Nénucrique
+[rs] @ Poivressel; Nénucrique
+[e stinj] @ Nénucrique; Planque Aqua
+[rs] - À [[Poivressel]], l'équipe adverse vole le sous-marin du Capitaine Poupe. Suivez-la dans sa planque, au nord-est de [[Nénucrique]] : la Magma dans Rubis, l'Aqua dans Saphir.
+[e stinj] - Surfez au nord-est de [[Nénucrique]] pour entrer dans la [[Planque Aqua]] et suivez les téléporteurs.
+- Ne repartez pas sans la [[Master Ball]] : elle est dans une salle atteinte par les téléporteurs, et la planque ferme plus tard dans l'histoire.
+[e] ! Matthieu ~34
+[stinj] ! Matt
+[rs] ! Kelvin ~32 | Rubis
+[rs] ! Matthieu ~32 | Saphir
+- Le sous-marin s'échappe, mais la mer à l'est de Nénucrique est désormais libre.
+
+# Badge Esprit
+@ Chenal 124; Algatia
+- Surfez vers l'est par le [[Chenal 124]] jusqu'à [[Algatia]].
+- Une maison sur les hauteurs cache un pêcheur qui donne la [[Méga Canne]].
+- Lévy et Tatia se battent à deux contre deux, avec des Pokémon Psy. Les attaques Eau et Ténèbres sont très utiles.
+! Lévy et Tatia
+- Le Badge Esprit permet d'utiliser Plongée.
+[e stinj] - La Team Magma attaque le Centre Spatial. Montez à l'étage : Pierre combat à vos côtés contre Max et Tabitha.
+[stinj] ! Max ~44
+[e stinj] - Rendez visite à Pierre, chez lui à [[Algatia]] : il vous donne la [[CS08]] Plongée.
+[rs] - Chez lui à [[Algatia]], Pierre vous donne la [[CS08]] Plongée.
+
+# La Caverne Fondmer
+@ Chenal 127; Chenal 128; Caverne Fondmer
+- Au sud d'Algatia, plongez dans l'eau sombre du [[Chenal 128]] et remontez dans la [[Caverne Fondmer]]. Prévoyez Surf, Force et Éclate-Roc.
+[e] ! Sarah ~37
+[stinj] ! Shelly ~37
+[rs] ! Courtney ~38 | Rubis
+[rs] ! Sarah ~38 | Saphir
+- Au fond, le chef de l'équipe réveille le Pokémon légendaire.
+[e stinj] ! Arthur ~43
+[rs] ! Max ~43 | Rubis
+[rs] ! Arthur ~43 | Saphir
+- Le temps se dérègle dans toute la région. Partez pour Atalanopolis.
+
+# Le réveil des légendaires
+[rs] @ Chenal 126; Atalanopolis; Grotte Origine
+[e stinj] @ Chenal 126; Atalanopolis; Grotte Origine; Chenal 131; Pilier Céleste
+- La ville est au milieu du [[Chenal 126]], dans un cratère. On y entre seulement en plongeant.
+[rs] - Pierre et Marc vous ouvrent la [[Grotte Origine]]. Ramassez la [[CS07]] Cascade juste avant la dernière salle.
+[rs] - Affrontez [[Groudon]] (Rubis) ou [[Kyogre]] (Saphir), niveau 45. Sauvegardez avant : vous pouvez le capturer.
+[e stinj] - Dans la [[Grotte Origine]], répondez à Marc que Rayquaza se trouve au [[Pilier Céleste]].
+[e stinj] - Rejoignez le pilier depuis Pacifiville, par le [[Chenal 131]], et montez au sommet : [[Rayquaza]] s'envole.
+[e stinj] - De retour à [[Atalanopolis]], [[Rayquaza]] calme [[Groudon]] et [[Kyogre]]. Marc vous donne la [[CS07]] Cascade.
+
+# Badge Pluie
+@ Atalanopolis
+- Dans l'Arène, marchez une seule fois sur chaque dalle de glace fine, puis prenez l'escalier.
+[rs] - Marc utilise le type Eau. Les attaques Électrik et Plante conviennent, sauf contre [[Barbicha]], qui ne craint que la Plante.
+[rs] ! Marc
+[e stinj] - Juan utilise le type Eau. Gardez un bon Pokémon Plante ou Électrik, et de quoi battre [[Hyporoi]], que ces types ne gênent pas.
+[e stinj] ! Juan
+- Le Badge Pluie permet d'utiliser Cascade.
+
+# La Route Victoire
+@ Chenal 128; Éternara; Route Victoire
+- Depuis le [[Chenal 128]], remontez la cascade jusqu'à [[Éternara]].
+- Traversez la [[Route Victoire]] avec Flash, Force, Éclate-Roc, Surf et Cascade. Timmy vous y attend pour un dernier combat.
+[stinj] ! Timmy ~45
+[rs] ! Timmy ~45
+[e] ! Timmy ~45 =ruby-sapphire
+- Soignez-vous et achetez des [[Guérison]] et des [[Rappel]] : la Ligue enchaîne cinq combats sans Centre Pokémon.
+
+# La Ligue Pokémon
+@ Ligue Pokémon
+- Damien, type Ténèbres : le type Combat gagne presque partout.
+! Damien
+- Spectra, type Spectre : misez sur Ténèbres.
+! Spectra
+- Glacia, type Glace : Combat, Roche, Électrik.
+! Glacia
+- Aragon, type Dragon : la Glace bat presque toute son équipe.
+! Aragon
+[rs] - Pierre, le Maître, type Acier : préparez Feu, Sol et Eau.
+[rs] ! Pierre Rochard ~58
+[e stinj] - Marc, le Maître, type Eau : préparez Électrik et Plante.
+[e stinj] ! Marc ~58
+
+# Après la Ligue
+[rs] @ Poivressel; Nénucrique; Pilier Céleste; Tombeau Antique; Grotte de l'Îlot; Ruines Désert
+[e] @ Poivressel; Nénucrique; Zone de Combat; Site Météore; Tombeau Antique; Grotte de l'Îlot; Ruines Désert
+[stinj] @ Bourg-en-Vol; Zone de Combat; Site Météore; Tombeau Antique; Grotte de l'Îlot; Ruines Désert
+- Votre père vous remet le [[Passe Bateau]] à Bourg-en-Vol : le ferry part de Poivressel et de Nénucrique.
+[rs] - Il mène à la Tour de Combat. [[Latios]] (Rubis) ou [[Latias]] (Saphir) se promène dans toute la région.
+[rs] - Au sommet du [[Pilier Céleste]], capturez [[Rayquaza]], niveau 70.
+[e] - Il mène à la [[Zone de Combat]]. À la télé de votre maison, votre réponse choisit [[Latias]] (rouge) ou [[Latios]] (bleu), qui se promène ensuite dans toute la région.
+[stinj] - Il mène à la [[Zone de Combat]].
+[e stinj] - Pierre vous attend au fond du [[Site Météore]], derrière une cascade : c'est l'un des combats les plus durs de Hoenn.
+[e stinj] ! Pierre Rochard ~78
+- Pour [[Regirock]], [[Regice]] et [[Registeel]], plongez jusqu'à la grotte cachée du [[Chenal 134]] et lisez les inscriptions en braille. Il faut [[Wailord]] et [[Relicanth]] dans l'équipe.
+[stinj] - Stinj vous défie devant votre maison, à [[Bourg-en-Vol]], si vous avez reçu son Œuf. Il donne ensuite le Méga-Anneau.
+[stinj] ! Stinj
+
+[stinj] # Île de Groix
+[stinj] @ Chenal 109; Port-Tudy; Trou de l'Enfer
+[stinj] - Depuis la [[Chenal 109|Route 109]], surfez vers le sud jusqu'à [[Port-Tudy]]. Seul le Maître de la Ligue peut passer.
+[stinj] - Dans une maison de [[Port-Tudy]], on vous offre des [[Restes]].
+[stinj] - Nanou propose un cache-cache : trois cachettes, Routes 136, 137 puis 138. Vous gagnez un Œuf Chance.
+[stinj] - Au sud-ouest, le [[Trou de l'Enfer]] abrite [[Zacian]] et [[Zamazenta]], niveau 70.
+[stinj] - À la pointe est, sur la Route 139, battez Monsieur Milliardor. Le bateau de Port-Tudy accepte alors d'aller au Svalbard.
+[stinj] ! Milliardor ~70
+
+[stinj] # Svalbard : la Ligue des Tyrans
+[stinj] @ Longyearbyen; Route 141 · Barentsburg; Route 140 · Isfjorden; Route 145 · Sorkapp; Route 142 · Pyramiden; Route 143 · Ny-Alesund; Route 144 · Bockfjorden; Route 146 · Edgeoya (nord)
+[stinj] - Le vieil homme du musée de [[Longyearbyen]] conseille l'ordre des combats. Commencez par le Général Galonné, au sud-ouest.
+[stinj] ! Galonne
+[stinj] - L'Amiral Brouillard, à l'ouest.
+[stinj] ! Brouillard
+[stinj] - Le Baron Béton, au sud.
+[stinj] ! Béton
+[stinj] - La Comtesse Censure, au nord-est.
+[stinj] ! Censure
+[stinj] - Madame Propagande, au nord-ouest.
+[stinj] ! Propagande
+[stinj] - Le Duc Pétrole, tout au nord.
+[stinj] ! Pétrole
+[stinj] - Puis Selfie, sur la Route 146.
+[stinj] ! Selfie ~88
+[stinj] * Doudou, à Longyearbyen, a perdu sa peluche : suivez la piste sur les Routes 141, 142 et 143 pour gagner un Patch Talent.
+
+[stinj] # Le Grand Manitou et Kyurem
+[stinj] @ Route 148 · Nordaustlandet (sud); Route 149 · Nordaustlandet · Kvitoya
+[stinj] - Le Grand Manitou n'accepte le combat qu'une fois les sept autres Tyrans battus. Il utilise surtout des Dragons : prévoyez Glace et Fée.
+[stinj] ! Manitou ~95
+[stinj] - À l'est, sur l'île de Kvitøya, [[Kyurem]] s'est réveillé dans sa grotte.
+[stinj] - Retournez à [[Port-Tudy]] : le marin peut maintenant vous emmener à Hawaï.
+
+[stinj] # Hawaï : les quatre Tokos
+[stinj] @ Hilo; Route 150 · Vallée de Waipio; Route 151 · Kohala; Route 152 · Côte de Kona; Route 154 · Volcan Kilauea
+[stinj] - À [[Hilo]], parlez à l'astronome Leilani, au centre 'Imiloa, à côté de la boutique.
+[stinj] - Battez les quatre Tokos : même s'ils s'enfuient, ils vous respectent, et vous pourrez revenir les attraper. D'abord [[Tokotoro]], dans la vallée de Waipio.
+[stinj] - Ensuite [[Tokorico]], à Kohala, tout au nord.
+[stinj] - Puis [[Tokopisco]], dans la baie de Kealakekua, sur la côte ouest.
+[stinj] - Enfin [[Tokopiyon]], dans le cratère du Kilauea, au sud-est.
+[stinj] * Yuyu, à Hilo, veut voir un [[Mimiqui]], un Raichu d'Alola et un [[Nymphali]] dans votre équipe. Sa récompense : une [[Master Ball]].
+
+[stinj] # Le Magnat Vitrine
+[stinj] @ Route 155 · Mauna Kea; Ultra-Brèche
+[stinj] - Prenez le téléphérique de Hale Pohaku, au milieu de l'île, puis montez à l'étage de l'observatoire du Mauna Kea.
+[stinj] ! Vitrine
+[stinj] - Il vous confie [[Cosmog]] et [[Type:0]]. Gardez de la place dans l'équipe ou le PC.
+[stinj] - Au nord de l'observatoire, [[Necrozma]] sort de l'[[Ultra-Brèche]]. Ensuite, un Pokémon pas encore attrapé en sort à chaque visite.
+
+[stinj] # Île de Pâques : la fin de l'histoire
+[stinj] @ Hanga Roa; Route 159 · Rano Raraku · Poike; Route 158 · Anakena · Côte Nord; Route 156 · Orongo · Rano Kau; Route 157 · Villa Toutàmoi; Sanctuaire Géant
+[stinj] - Une lettre en or vous attend chez le marin de [[Port-Tudy]]. Il vous emmène à [[Hanga Roa]] : parlez à Maeva, au musée, à droite de la boutique.
+[stinj] - Il faut trois Clés de Pierre. Selfie garde la première à Rano Raraku, à l'est.
+[stinj] ! Selfie ~105
+[stinj] - Milliardor garde la deuxième sur la plage d'Anakena, au nord.
+[stinj] ! Milliardor ~106
+[stinj] - Le Grand Manitou garde la dernière à Orongo, au sud.
+[stinj] ! Manitou ~107
+[stinj] - Entrez dans la villa, au milieu de l'île, et descendez au [[Sanctuaire Géant]] pour affronter Madame Toutàmoi.
+[stinj] ! Toutàmoi
+[stinj] - [[Regigigas]] se réveille, niveau 100. Si vous le manquez, vous pourrez revenir l'attraper.
+[stinj] - Retournez à [[Hanga Roa]] et parlez à Stinj pour la fin de l'histoire et un dernier cadeau.
+
+[stinj] # Les derniers défis
+[stinj] @ Ligue Pokémon; Bourg-en-Vol
+[stinj] - Damien propose la revanche de la Ligue : cinq équipes du niveau 108 au niveau 120, avec une Méga-Évolution chacune.
+[stinj] - Si les quêtes de Nanou, Doudou et Yuyu sont finies, ils vous attendent devant votre maison, avec un [[Togepi]] chromatique.
+[stinj] - Montrez votre Pokédex au Prof. Seko : ses cadeaux vont jusqu'au titre de Maître du Pokédex, à 1 025 Pokémon.

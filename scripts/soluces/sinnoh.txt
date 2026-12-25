@@ -1,0 +1,170 @@
+= dp=diamond-pearl pt=platinum
+
+# Le départ
+@ Bonaugure; Lac Vérité; Littorella; Route 202
+[dp] - Suivez votre rival, Barry, jusqu'au [[Lac Vérité]]. Attaqué par des Étourmi, vous choisissez un Pokémon dans la mallette du Prof. Sorbier : [[Tortipouss]], [[Ouisticram]] ou [[Tiplouf]].
+[pt] - Sur la [[Route 201]], le Prof. Sorbier vous laisse choisir [[Tortipouss]], [[Ouisticram]] ou [[Tiplouf]]. Votre rival, Barry, vous défie aussitôt.
+[pt] ! René ~5
+* Il y a très peu de Pokémon Feu à Sinnoh : [[Ouisticram]] est un choix confortable.
+- Au labo de [[Littorella]], vous recevez le Pokédex. Votre mère vous confie un colis pour Barry.
+- Sur la [[Route 202]], on vous montre comment attraper un Pokémon.
+
+# Badge Charbon
+@ Féli-Cité; Route 203; Entrée Charbourg; Charbourg; Mine Charbourg
+- À [[Féli-Cité]], remettez le colis à Barry dans l'École des Dresseurs. Trouvez les trois clowns pour gagner la Pokémontre.
+- Barry vous défie sur la [[Route 203]].
+! René ~9
+- À l'[[Entrée Charbourg]], un montagnard vous donne la [[CS06]] Éclate-Roc.
+- Pierrick, le Champion, est au fond de la [[Mine Charbourg]] : parlez-lui, puis suivez-le à l'Arène. Type Roche : Eau, Plante et Combat.
+! Pierrick
+- Le Badge Charbon permet d'utiliser Éclate-Roc.
+
+# Les Éoliennes
+@ Féli-Cité; Route 204; Chemin Rocheux; Floraville; Pré Floraville; Les Eoliennes
+- À [[Féli-Cité]], aidez le Prof. Sorbier à chasser deux sbires Galaxie.
+- Par la [[Route 204]] et le [[Chemin Rocheux]], rejoignez [[Floraville]].
+- Dans le [[Pré Floraville]], battez les sbires pour recevoir la clé des [[Les Eoliennes|Éoliennes]]. Le commandant Mars vous y attend.
+[dp] ! Mars ~16
+[pt] ! Mars ~17
+* Le vendredi, un [[Baudrive]] flotte devant les Éoliennes.
+
+# Badge Forêt
+@ Route 205; Forêt Vestigion; Vestigion
+- Traversez la [[Forêt Vestigion]] : une dresseuse vous accompagne et soigne votre équipe après chaque combat.
+- À [[Vestigion]], la maison à droite du Centre Pokémon donne l'[[Explorakit]], pour creuser dans le Souterrain.
+- Flo utilise le type Plante. Le Feu et le Vol sont excellents.
+! Flo
+- Le Badge Forêt permet d'utiliser Coupe. Cynthia vous donne la [[CS01]] Coupe.
+- Coupez les arbres devant le bâtiment Galaxie et battez Jupiter à l'étage. Le marchand délivré vous offre la [[Bicyclette]].
+[dp] ! Jupiter ~20
+[pt] ! Jupiter ~23
+
+# Vers Unionpolis
+@ Route 206; Route 207; Mont Couronné; Route 208; Unionpolis
+- Descendez la piste cyclable de la [[Route 206]], puis traversez le [[Mont Couronné]] par la [[Route 207]].
+- Vous arrivez à [[Unionpolis]] par la [[Route 208]].
+[dp] - La Championne est absente : vous reviendrez plus tard.
+[pt] - Kiméra utilise le type Spectre. Les attaques Ténèbres sont idéales ; Normal et Combat ne font rien.
+[pt] ! Kiméra
+[pt] - Le Badge Fantôme permet d'utiliser Anti-Brume.
+- Barry vous défie à la sortie est de la ville.
+[dp] ! René ~21
+[pt] ! René ~27
+
+# Badge Pavé
+@ Route 209; Tour Perdue; Bonville; Ruines Bonville; Route 210; Route 215; Voilaroc
+- Sur la [[Route 209]], un pêcheur donne la [[Super Canne]].
+[dp] - Au sommet de la [[Tour Perdue]], une vieille femme vous donne la [[CS04]] Force.
+[pt] - Au fond des [[Ruines Bonville]] se trouve la [[CS05]] Anti-Brume.
+- Passez [[Bonville]], la [[Route 210]] et la [[Route 215]] pour atteindre [[Voilaroc]].
+- Mélina utilise le type Combat. Psy et Vol dominent, mais [[Lucario]] craint surtout le Feu et le Sol.
+! Mélina
+- Le Badge Pavé permet d'utiliser Vol. Aidez votre ami du labo contre les sbires du hangar Galaxie : la [[CS02]] Vol est à l'intérieur.
+
+# Badge Palustre
+@ Route 214; Rive Lac Courage; Route 213; Verchamps; Grand Marais
+- Par la [[Route 214]] et la [[Route 213]], rejoignez [[Verchamps]].
+- Lovis utilise le type Eau. L'Électrik et la Plante font merveille, sauf l'Électrik contre [[Maraiste]].
+! Lovis
+- Près du [[Grand Marais]], Barry vous défie de nouveau.
+[dp] ! René ~28
+[pt] ! René ~36
+[dp] - Le Badge Palustre permet d'utiliser Anti-Brume. La CS05 se reçoit à l'entrée du [[Grand Marais]].
+[pt] - Le Badge Palustre permet d'utiliser Surf.
+- Poursuivez le sbire Galaxie jusqu'à la [[Rive Lac Courage]]. Cynthia vous confie un remède pour les Psykokwak de la [[Route 210]].
+
+# Célestia et Surf
+@ Route 210; Célestia
+- Soignez les [[Psykokwak]] de la [[Route 210]], puis traversez le brouillard jusqu'à [[Célestia]].
+[dp] - Battez le sbire devant les ruines, puis examinez les gravures au fond.
+[pt] - Battez le sbire, examinez les gravures au fond des ruines, puis affrontez Hélio, le chef de la Team Galaxie.
+[pt] ! Hélio ~36
+- La grand-mère de Cynthia vous donne la [[CS03]] Surf.
+
+[dp] # Badge Fantôme
+[dp] @ Unionpolis
+[dp] - Kiméra est de retour à [[Unionpolis]]. Contre le type Spectre, utilisez les Ténèbres ; Normal et Combat ne font rien.
+[dp] ! Kiméra
+[dp] - Le Badge Fantôme permet d'utiliser Surf.
+
+# Badge Mine
+@ Route 218; Joliberges; Ile de Fer
+- À l'ouest de Féli-Cité, surfez sur la [[Route 218]] jusqu'à [[Joliberges]]. Barry vous attend sur le pont.
+[dp] ! René ~35
+[pt] ! René ~38
+- Charles utilise l'Acier. Feu, Combat et Sol : le Sol est quatre fois plus fort contre [[Bastiodon]].
+! Charles
+- Le Badge Mine permet d'utiliser Force.
+[pt] - Prenez le bateau pour l'[[Ile de Fer|Île de Fer]] : on vous donne la [[CS04]] Force devant l'entrée.
+[dp] - Prenez le bateau pour l'[[Ile de Fer|Île de Fer]].
+- Au fond de l'île, aidez Armand contre la Team Galaxie : il vous confie un Œuf de [[Riolu]].
+
+# Les trois lacs
+@ Lac Courage; Lac Vérité; Route 216; Route 217; Frimapic
+- À la bibliothèque de Joliberges, une explosion secoue Sinnoh. Allez d'abord au [[Lac Courage]].
+[dp] ! Saturne ~37
+[pt] ! Saturne ~40
+- Puis au [[Lac Vérité]], pour secourir le Prof. Sorbier.
+[dp] ! Mars ~39
+[pt] ! Mars ~40
+- Le troisième lac est au nord. Passez le [[Mont Couronné]], puis les [[Route 216|Routes 216]] et [[Route 217|217]] enneigées. La [[CS08]] Escalade est sur la Route 217.
+
+# Badge Glaçon
+@ Frimapic; Lac Savoir
+- À [[Frimapic]], Gladys utilise la Glace. Feu et Combat sont les plus efficaces.
+! Gladys
+- Le Badge Glaçon permet d'utiliser Escalade. Allez au [[Lac Savoir]] : Jupiter s'en va avec le dernier Pokémon.
+
+# Le QG Galaxie
+@ Voilaroc; QG Galaxie
+- À [[Voilaroc]], le sbire près des antennes laisse tomber la clé du hangar. Trouvez ensuite la [[Clé Galaxie]] pour monter dans le [[QG Galaxie]].
+- Hélio vous affronte, puis vous donne la [[Master Ball]].
+[dp] ! Hélio ~43
+[pt] ! Hélio ~46
+- Battez Saturne et appuyez sur le bouton pour libérer [[Créhelf]], [[Créfollet]] et [[Créfadet]].
+[dp] ! Saturne ~40
+[pt] ! Saturne ~44
+
+# Les Colonnes Lances
+[dp] @ Mont Couronné; Colonnes Lances
+[pt] @ Mont Couronné; Colonnes Lances; Monde Distorsion
+- Depuis la [[Route 207]], grimpez dans le [[Mont Couronné]] avec Surf, Force, Éclate-Roc et Escalade, jusqu'aux [[Colonnes Lances]].
+- Barry combat avec vous contre Mars et Jupiter, à deux contre deux.
+[dp] - Battez Hélio, puis affrontez [[Dialga]] (Diamant) ou [[Palkia]] (Perle), niveau 47, que vous pouvez capturer.
+[dp] ! Hélio ~48
+[pt] - [[Giratina]] entraîne Hélio dans le [[Monde Distorsion]]. Suivez Cynthia, poussez les rochers dans leurs trous, puis battez Hélio.
+[pt] ! Hélio ~48
+[pt] - Au fond, affrontez [[Giratina]], niveau 47. Sauvegardez avant pour tenter de le capturer.
+
+# Badge Phare
+@ Route 222; Rivamar; Phare Panorama
+- La [[Route 222]] mène à [[Rivamar]].
+- Tanguy s'ennuie au [[Phare Panorama]] : allez lui parler et il retournera à l'Arène.
+- Il utilise le type Électrik. Un bon Pokémon Sol fait presque tout le travail.
+! Tanguy
+- Le Badge Phare permet d'utiliser Cascade. Sur la plage, Jasmine vous donne la [[CS07]] Cascade.
+
+# La Ligue Pokémon
+@ Chenal 223; Route Victoire; Ligue Pokémon
+- Surfez sur le [[Chenal 223]], remontez la cascade et traversez la [[Route Victoire]] avec toutes vos CS.
+- Barry vous défie une dernière fois avant l'entrée.
+[dp] ! René ~53
+[pt] ! René ~51
+- Aaron, type Insecte : Feu, Vol et Roche.
+! Aaron
+- Terry, type Sol : Eau et Plante, Glace.
+! Terry
+- Adrien, type Feu : Eau et Sol.
+! Adrien
+- Lucio, type Psy : Ténèbres et Spectre.
+! Lucio
+- Cynthia, le Maître, n'a pas de type préféré. Gardez une attaque Glace pour [[Carchacrok]], son plus fort Pokémon.
+! Cynthia
+
+# Après la Ligue
+@ Littorella; Frimapic; Aire de Combat; Mont Abrupt; Grotte Retour
+- Voyez les 210 Pokémon de Sinnoh, puis passez au labo de [[Littorella]] : le Prof. Chen vous donne le Pokédex National.
+- Le bateau de [[Frimapic]] mène à l'[[Aire de Combat]]. Au fond du [[Mont Abrupt]], [[Heatran]] vous attend.
+[dp] - La [[Grotte Retour]], par le [[Chemin Source]], cache [[Giratina]], niveau 70.
+[pt] - La [[Grotte Retour]], par le [[Chemin Source]], mène au [[Monde Distorsion]] : [[Giratina]] s'y trouve si vous ne l'avez pas attrapé, et l'[[Orbe Platiné]] aussi.
+- [[Créfadet]] et [[Créhelf]] attendent dans les grottes de leur lac. [[Créfollet]] se promène dans tout Sinnoh.
