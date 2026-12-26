@@ -36,6 +36,9 @@ Position des lieux sur chaque image (`data/maps/<région>.json`, en pixels de l'
   (`scripts/map_positions/`) ;
 - Îles Sevii : grille de Rouge Feu / Vert Feuille ; Isolarmure et Couronneige : curseur repéré sur
   les captures « Localisation » de Poképédia (`scripts/map_positions/locate_dlc_*.py`) ;
+- Hisui, Paldea, Septentria et Rhode : positions relevées sur les cartes de chaque lieu publiées par
+  [Bulbagarden Archives](https://archives.bulbagarden.net/), puis recalées sur l'image de Poképédia par des points de
+  repère (`scripts/map_positions/`). Elles sont approximatives pour Hisui et Paldea, dont l'image est une illustration ;
 - quelques lieux sont placés à la main (`EXTRA` dans `scripts/build_maps.py`).
 
 `python3 scripts/build_maps.py` régénère `data/maps/`.
@@ -89,8 +92,7 @@ Dans les réglages du dépôt, **Settings → Pages**, choisir « Deploy from a 
 
 ## Limites connues
 
-- Hisui et Paldea n'ont pas de carte, faute
-  de données de capture dans PokeAPI.
+- Pas de carte pour l'Institut Myrtille (Écarlate et Violet), ni pour l'Île Ténébra, absente de la carte de Rhode.
 - Les lieux de capture s'arrêtent à Épée/Bouclier ; Écarlate/Violet, Légendes Arceus et
   Légendes Z-A n'ont pas encore ces données dans PokeAPI.
 - Seule la forme par défaut de chaque espèce est affichée (pas les formes régionales ni Méga).

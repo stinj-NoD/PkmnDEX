@@ -281,6 +281,11 @@ IMAGES = {
     "unova": {"src": PP + "8/8f/Carte_Unys_N2B2.png", "w": 256, "h": 168, "pixel": True, "credit": "Unys (Noir 2 / Blanc 2)"},
     "kalos": {"src": PP + "2/2d/Carte_Kalos_XY.png", "w": 320, "h": 210, "pixel": True, "credit": "Kalos (X / Y)"},
     "alola": {"src": PP + "9/92/Carte_Alola_SL.png", "w": 400, "h": 240, "pixel": True, "credit": "Alola (Soleil / Lune)"},
+    "hisui": {"src": PP + "4/47/Localisation_Rusti-Cit%C3%A9_LPA.png", "w": 1280, "h": 720, "credit": "Hisui (Légendes Pokémon : Arceus)"},
+    "paldea": {"src": PP + "thumb/8/88/Paldea_-_EV.png/1200px-Paldea_-_EV.png", "w": 1200, "h": 848, "credit": "Paldea (Écarlate / Violet)"},
+    "kitakami": {"src": PP + "thumb/a/a4/Carte_Septentria_EV.png/1200px-Carte_Septentria_EV.png", "w": 1200, "h": 1200,
+                 "credit": "Septentria (Écarlate / Violet)", "title": "Septentria"},
+    "orre": {"src": PP + "3/38/Rhode.png", "w": 352, "h": 200, "vb": [11, 12, 330, 177], "credit": "Rhode (Colosseum / XD)", "title": "Rhode"},
     "galar": {"src": PP + "b/bc/Galar_-_EB.png", "w": 1061, "h": 1500, "credit": "Galar (Épée / Bouclier)"},
     "sevii": {"src": PP + "b/bc/Iles_sevii.png", "w": 192, "h": 432, "pixel": True,
               "credit": "Îles Sevii (Rouge Feu / Vert Feuille)", "title": "Îles Sevii"},
@@ -417,15 +422,16 @@ def build_all():
         sevii += to_image("sevii", panel, lambda x, y, i=i: ((x + 1) * 8, (y + 2) * 8 + 144 * i))
     write("sevii", sevii)
     # Régions repérées sur les images de localisation de Poképédia (voir map_positions/).
-    for region in ("unova", "kalos", "alola", "isle-of-armor", "crown-tundra"):
+    for region in ("unova", "kalos", "alola", "isle-of-armor", "crown-tundra", "hisui", "paldea", "kitakami", "orre"):
         pos = json.load(open(Path(__file__).parent / "map_positions" / f"{region}.json", encoding="utf-8"))
         nodes = []
         for k, v in pos.items():
             if k not in KEYS:
                 continue
             o = {"k": k, "t": kind_for(k), "p": v["p"]}
-            if "b" in v:
-                o["b"] = v["b"]
+            for form in ("b", "c"):
+                if form in v:
+                    o[form] = v[form]
             nodes.append(o)
         write(region, add_extra(region, nodes))
     regions = sorted(p.stem for p in OUT.glob("*.json") if p.stem != "index")
