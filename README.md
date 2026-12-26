@@ -54,6 +54,8 @@ lues dans le code de la ROM par `scripts/build_stinj.py` :
   du jeu (rencontres, cadeaux, Œufs, échanges, Ultra-Brèche, légendaires « après le 5e badge ») ;
   sans lieu, la fiche dit quel Pokémon faire évoluer ou laisser à la Pension ;
 - attaques par niveau (`level_up_learnsets/gen_9.h`) et évolutions de la ROM ;
+- CT/CS et tuteurs calculés comme le jeu (`make_teachables.py`, attaques quasi universelles comprises), attaques des formes
+  régionales (`forms[].mv`) et attaques données par le code du jeu, comme Vitesse Extrême sur l'Œuf de Stinj (`special`) ;
 - sans lieu, la fiche donne les étapes (Œuf, évolutions) et les lieux du Pokémon de départ (champ `get`) ;
 - `scripts/stinj/numeros.json` garde le numéro de chaque lieu : il ne change jamais, car les appareils gardent des fiches ;
 - cartes de l'Île de Groix, du Svalbard, d'Hawaï et de l'Île de Pâques : rendues à partir des vraies cartes du jeu,

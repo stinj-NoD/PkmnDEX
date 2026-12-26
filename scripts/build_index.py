@@ -4,7 +4,7 @@
     python3 scripts/build_index.py
 
 - data/learn/<groupe de versions>.json : {attaque: [[pokémon, méthode, niveau], ...]}
-  méthode : 0 niveau, 1 CT/CS, 2 reproduction, 3 tuteur ;
+  méthode : 0 niveau, 1 CT/CS, 2 reproduction, 3 tuteur, 4 autre ;
 - data/places/<version>.json : {lieu: [[pokémon, zone, méthode, min, max, chance, [conditions]], ...]} ;
 - data/index.json : ajoute à chaque espèce ses statistiques de base ;
 - data/ability_users.json : {talent: [[pokémon, caché], ...]} (talents actuels).
@@ -44,6 +44,9 @@ def main():
             for vg, lst in p.get(field, {}).items():
                 for mid in lst:
                     learn[vg][mid].append([pid, code, 0])
+        for vg, lst in p.get("special", {}).items():
+            for mid, _ in lst:
+                learn[vg][mid].append([pid, 4, 0])
         for version, rows in p["enc"].items():
             for area, method, mn, mx, chance, conds in rows:
                 loc = locs["areas"][str(area)][0]

@@ -637,6 +637,59 @@ def parse_teachables():
     return machines, tutors, learnables, eggs
 
 
+def teachable(const, teaching, learnables, machines, tutors):
+    """CT/CS et tuteurs d'une espèce, comme tools/learnset_helpers/make_teachables.py du jeu : (ct, tuteur)."""
+    rules = load(ROM / "src/data/pokemon/special_movesets.json")
+    ids = lambda consts: {m for m in (move_of(c) for c in consts) if m}
+    if teaching == "ALL_TEACHABLES":
+        can = (set(machines) | tutors) - ids(rules["signatureTeachables"])
+    else:
+        # Copie, Retour, Puissance Cachée… : tout le monde les apprend, sauf les espèces fermées aux CT (Métamorph).
+        can = ids(learnables.get(const, [])) | (set() if teaching == "TM_ILLITERATE" else ids(rules["universalMoves"]))
+    return sorted(can & set(machines), key=lambda m: machines[m]), sorted(can & tutors - set(machines))
+
+
+def macro_teaching():
+    """Règle CT des espèces écrites avec une macro (Zarbi, Lépidonille), que parse_families ne voit pas."""
+    out = {}
+    for f in (ROM / "src/data/pokemon/species_info").glob("gen_*_families.h"):
+        for rule, name in re.findall(r"\.teachingType\s*=\s*(\w+),[ \t]*\\\n(?:[^\n]*\\\n){0,3}?\s*\.teachableLearnset\s*=\s*s(\w+)TeachableLearnset",
+                                     f.read_text(encoding="utf-8")):
+            out[name.upper()] = rule
+    return out
+
+
+def special_moves():
+    """Attaques qu'aucune liste du jeu ne donne : {numéro: [[attaque, explication], ...]}."""
+    out = defaultdict(list)
+    code = (ROM / "src/script_pokemon_util.c").read_text(encoding="utf-8")
+    egg = re.search(r"void DonneOeufStinj\(void\)\s*\{(.*?)\n\}", code, re.S).group(1)
+    sid = species_of(re.search(r"CreateEgg\(&mon, (SPECIES_\w+)", egg).group(1))[0]
+    for const in dict.fromkeys(re.findall(r"GiveMoveToMon\(&mon, (MOVE_\w+)\)", egg)):
+        out[sid].append([move_of(const), "Œuf offert par Stinj (Route 117)"])
+    care = (ROM / "src/daycare.c").read_text(encoding="utf-8")
+    table = re.search(r"sBreedingSpecialMoveItemTable\[\] =\s*\{(.*?)\};", care, re.S).group(1)
+    for const, item, move in re.findall(r"\{\s*(SPECIES_\w+),\s*(ITEM_\w+),\s*(MOVE_\w+)\s*\}", table):
+        if item in FOUND_ITEMS:
+            out[species_of(const)[0]].append([move_of(move), f"Œuf dont un parent tient l'objet {item_of(item)}"])
+    return out
+
+
+def form_moves(learnsets, machines, tutors, learnables, eggsets):
+    """Attaques des formes régionales : {« vulpix-alola »: [ids]} (niveau, CT/CS, tuteur, reproduction)."""
+    out = {}
+    for f in sorted((ROM / "src/data/pokemon/species_info").glob("gen_*_families.h")):
+        src = preprocess(f.read_text(encoding="utf-8"))
+        for m in re.finditer(r"\n    \[SPECIES_(\w+_(?:ALOLA|GALAR|HISUI|PALDEA)\w*)\]\s*=\s*\{(.*?)\n    \},", src, re.S):
+            const, body = m.groups()
+            field = lambda name: (re.search(rf"\.{name}\s*=\s*(\w+)", body) or [None, ""])[1]
+            tm, tut = teachable(re.sub(r"_(STANDARD|ZEN)$", "", const), field("teachingType"), learnables, machines, tutors)
+            ids = {mid for _, mid in learnsets.get(field("levelUpLearnset"), [])} | set(tm) | set(tut)
+            key = const.lower().replace("_", "-")
+            out[key] = (ids, eggsets.get(field("eggMoveLearnset"), []))
+    return out
+
+
 def rom_forms():
     """Formes obtenables dans la ROM : Méga, Primo et formes régionales, celles des rencontres et des scripts, puis
     leurs évolutions (hors conditions « dans une autre région » et objets que rien ne donne) et les Œufs de tout
@@ -845,10 +898,9 @@ def main():
     learnsets = parse_learnsets()
     machines, tutors, learnables, eggsets = parse_teachables()
     forms_in_rom = rom_forms()
-    tm_ids = set(machines)
-    all_learnable = {}
-    for k, lst in learnables.items():
-        all_learnable[k] = {m for m in (move_of(c) for c in lst) if m}
+    special = special_moves()
+    macro_rule = macro_teaching()
+    forms_mv = form_moves(learnsets, machines, tutors, learnables, eggsets)
 
     # Fiches.
     used = set()
@@ -882,14 +934,19 @@ def main():
                 nowhere.append(f"{s[1]} ({get['none'][2] or 'évolution impossible'})")
         for f in p.get("forms", []):
             f["vgs"] = [v for v in f["vgs"] if v != KEY] + ([KEY] if f["k"] in forms_in_rom else [])
+            f.get("mv", {}).pop(KEY, None)
+            if f["k"] in forms_in_rom and f["kind"] in ("alola", "galar", "hisui", "paldea"):
+                ids, egg = forms_mv[re.sub(r"-breed$", "", f["k"])]
+                f.setdefault("mv", {})[KEY] = sorted(ids | set(egg))
+                used_moves.update(f["mv"][KEY])
         # CT/CS, tuteurs, attaques Œuf de la ROM.
         info = infos.get(sid, {})
-        can = all_learnable.get(IDENT[sid], set())
-        teaching = info.get("teaching", "DEFAULT_LEARNING")
-        if teaching == "ALL_TEACHABLES":
-            can = tm_ids | tutors
-        tm = sorted((m for m in can & tm_ids if teaching != "TM_ILLITERATE"), key=lambda m: machines[m])
-        tut = sorted(can & tutors - set(tm))
+        rule = macro_rule.get(IDENT[sid]) or info.get("teaching", "DEFAULT_LEARNING")
+        tm, tut = teachable(IDENT[sid], rule, learnables, machines, tutors)
+        if special.get(sid):
+            p.setdefault("special", {})[KEY] = special[sid]
+        else:
+            p.get("special", {}).pop(KEY, None)
         eggset = info.get("eggset")
         if not eggset and p.get("evo"):
             eggset = infos.get(p["evo"]["s"], {}).get("eggset")  # attaques Œuf de la base de la famille
@@ -899,7 +956,7 @@ def main():
                 p[field][KEY] = val
             else:
                 p[field].pop(KEY, None)
-        used_moves.update(tm + tut + egg)
+        used_moves.update(tm + tut + egg + [mid for _, mid in ls or []] + [mid for mid, _ in special.get(sid, [])])
         # Ce qui diffère de PokeAPI dans la ROM (types, talents, élevage).
         rom = {}
         info = infos.get(sid, {})

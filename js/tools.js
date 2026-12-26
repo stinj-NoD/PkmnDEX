@@ -1,7 +1,7 @@
 // Outils : comparateur, constructeur d'équipe, calculateur de statistiques et de dégâts.
 import {
   app, DB, MOVES, ABILITIES, STAT_LABELS, DAMAGE_CLASS, SPRITE, esc, norm, pad, species, typeBadge,
-  loadPokemon, ensureMoves, ensureAbilities, visibleVersions, currentVersion, inGame, movesVg,
+  loadPokemon, ensureMoves, ensureAbilities, ensureLocations, detailsForGame, describeEvolution, visibleVersions, currentVersion, inGame, movesVg,
   typesIn, abilitiesIn, weaknesses, backNav, gameSelectHtml, bindPageGame, setGame,
 } from "./app.js";
 
@@ -118,11 +118,84 @@ function formSelect(p, mon, version, attrs) {
 }
 const sprite = (r, size = 96) => `<img class="pix" crossorigin="anonymous" src="${r.sprite}" alt="" width="${size}" height="${size}">`;
 
-// Attaques que l'espèce peut apprendre dans un jeu (niveau, CT/CS, reproduction, tuteur).
-function learnable(p, version) {
+// ---------------------------------------------------------------- familles et attaques
+const REGIONAL = new Set(["alola", "galar", "hisui", "paldea"]);
+// Espèces qui n'évoluent que d'une forme précise du Pokémon d'avant.
+const FROM_FORM = { 862: "galar", 863: "galar", 864: "galar", 865: "galar", 866: "galar", 867: "galar",
+  902: "white-striped", 903: "hisui", 904: "hisui", 980: "paldea" };
+const isForm = (f, kind) => f.kind === kind || f.k.endsWith(`-${kind}`);
+const findForm = (p, kind) => (p.forms || []).find((f) => isForm(f, kind));
+const suffix = (f) => f.k.split("-").slice(1).join("-"); // « pumpkaboo-small » -> « small »
+
+// Chemin de la base de la famille jusqu'à l'espèce : [nœuds de l'arbre d'évolution].
+function evoPath(node, id) {
+  if (!node) return null;
+  if (node.s === id) return [node];
+  for (const c of node.to) { const r = evoPath(c, id); if (r) return [node, ...r]; }
+  return null;
+}
+
+// Attaques qu'une espèce (ou sa forme) apprend elle-même dans un jeu : niveau, CT/CS, reproduction, tuteur, cadeau…
+function ownMoves(p, form, version) {
   const pick = (field) => (field || {})[version.vg] || (field || {})[movesVg(version)] || [];
-  const ids = new Set([...pick(p.moves).map(([, id]) => id), ...pick(p.tm), ...pick(p.egg), ...pick(p.tutor)]);
-  return [...ids].filter((id) => MOVES[id]);
+  const ids = form?.mv ? pick(form.mv)
+    : [...pick(p.moves).map(([, id]) => id), ...pick(p.tm), ...pick(p.egg), ...pick(p.tutor), ...pick(p.special).map(([id]) => id)];
+  return [...new Set(ids)].filter((id) => MOVES[id]);
+}
+
+// Attaques possibles d'un Pokémon : les siennes, et celles qu'il garde en évoluant (attaques Œuf comprises).
+async function movePool({ p, form }, version) {
+  const own = ownMoves(p, form, version).sort(byMoveName), before = new Set();
+  const path = (evoPath(p.evo, p.id) || []).slice(0, -1).reverse();
+  let child = p, childForm = form;
+  for (const { s } of path) {
+    const parent = await loadPokemon(s).catch(() => null); // fiche absente hors ligne : on fait sans
+    if (!parent) break;
+    const kind = FROM_FORM[child.id] || (childForm && (REGIONAL.has(childForm.kind) ? childForm.kind : suffix(childForm)));
+    const parentForm = kind ? findForm(parent, kind) : null;
+    for (const id of ownMoves(parent, parentForm, version)) before.add(id);
+    [child, childForm] = [parent, parentForm];
+  }
+  return { own, before: [...before].filter((id) => !own.includes(id)).sort(byMoveName), from: path.map(({ s }) => species(s)[1]) };
+}
+
+// Évolutions possibles dans ce jeu : [{ s, f, name, how }].
+async function evolutions({ p, form }, version) {
+  if (form && ["mega", "primal", "gmax"].includes(form.kind)) form = null;
+  const node = evoPath(p.evo, p.id)?.at(-1);
+  const home = [...version.regions.map((r) => DB.regions[r]), ...(movesVg(version) === "sword-shield" ? ["Galar"] : [])];
+  // La forme de départ et celle d'arrivée se voient déjà sur la carte : inutile de les répéter dans la condition.
+  const short = (x) => ({ ...x, form_note: "", region: "", note: (x.note || "").replace(/(^|, )(seulement )?depuis la forme.*$/, "") });
+  const out = [];
+  for (const { s, d } of node?.to || []) {
+    if (s === 490) continue; // Manaphy pond Phione, mais Phione n'évolue pas
+    const t = await loadPokemon(s).catch(() => null);
+    if (!t) continue;
+    const here = formsHere(t, version), base = inGame(species(s), version), need = FROM_FORM[s];
+    const marked = (x) => !!(x.form || x.form_note || /(^|, )(seulement )?depuis la forme/.test(x.note || ""));
+    const add = (f, regional) => {
+      const fits = d.filter((x) => marked(x) === regional), exact = d.filter((x) => x.vg === movesVg(version));
+      const inExact = exact.filter((x) => fits.includes(x));
+      let how = inExact.length ? inExact : version.custom && exact.length ? exact : detailsForGame(fits, version);
+      if (!how.length) how = fits.length ? fits : detailsForGame(d, version);
+      if (how.length && how.every((x) => x.t === "none")) return; // impossible dans ce jeu
+      out.push({ s, f: f?.id || 0, name: f ? f.name : t.name, sprite: SPRITE(f?.id || s), how: [...new Set(how.map((x) => describeEvolution(short(x))))].join(" ou ") || "Condition inconnue" });
+    };
+    if (need) {
+      if (form && isForm(form, need) && base) add(null, REGIONAL.has(need) && !!version.custom);
+    } else if (form && REGIONAL.has(form.kind)) {
+      const f = here.find((x) => x.kind === form.kind);
+      if (f) add(f, true);
+    } else {
+      // Pikachu devient Raichu d'Alola en Alola ; dans la ROM, la forme dépend de l'île.
+      const local = here.find((f) => REGIONAL.has(f.kind) && !findForm(p, f.kind) && d.some((x) => version.custom
+        ? x.vg === version.vg && x.form_note : x.form === f.k && home.includes(x.region)));
+      const same = form && here.find((f) => f.kind === "other" && suffix(f) === suffix(form));
+      if (base && (!local || version.custom)) add(same || null, false);
+      if (local) add(local, true);
+    }
+  }
+  return out;
 }
 const byMoveName = (a, b) => MOVES[a][0].localeCompare(MOVES[b][0], "fr");
 
@@ -185,35 +258,50 @@ export function addToTeam(versionKey, s) {
 
 export async function renderTeam() {
   document.title = "Mon équipe · PkmnDEX";
-  await Promise.all([ensureMoves(), ensureAbilities()]);
+  await Promise.all([ensureMoves(), ensureAbilities(), ensureLocations()]);
   const versions = visibleVersions();
+  let undo = null; // dernière évolution, annulable tant que l'équipe n'a pas changé : { i, mon, name }
   app.innerHTML = `${backNav}<article class="sheet">
     <header class="page-head sticker"><p class="num">Outil</p><h1>Mon équipe</h1>
       <p>Composez une équipe de ${TEAM_MAX} Pokémon par jeu, puis regardez ce qui lui manque. Elle est gardée sur cet appareil.</p></header>
     <section>${gameSelectHtml(versions, "Équipe dans")}<div id="team"></div></section>
     <div id="team-info"></div></article>`;
-  const draw = async (focus) => {
+  const draw = async () => {
     const v = currentVersion(), teams = store(TEAM_KEY, {});
     const team = (teams[v.key] || []).filter((m) => species(m.s));
-    const save = () => { teams[v.key] = team; keep(TEAM_KEY, teams); draw(); };
+    const save = (evolved = null) => { undo = evolved; teams[v.key] = team; keep(TEAM_KEY, teams); return draw(); };
     const ok = (s) => inGame(s, v);
     const r = await Promise.all(team.map((m) => resolve(m, v)));
+    const [pools, evos] = await Promise.all([Promise.all(r.map((x) => movePool(x, v))), Promise.all(r.map((x) => evolutions(x, v)))]);
+    if (currentVersion() !== v) return; // jeu changé pendant le chargement
+    const evoBtn = (e, i, k) => `<button type="button" class="evo-btn" data-evo="${i}" data-k="${k}">
+      <img class="pix" crossorigin="anonymous" src="${e.sprite}" alt="" width="44" height="44"><span><strong>${esc(e.name)}</strong><small>${e.how}</small></span></button>`;
     const card = (m, i) => {
-      const x = r[i];
-      // Les attaques propres aux formes ne sont pas dans les données : on propose alors toutes les attaques.
-      const ids = (x.form ? Object.keys(MOVES).map(Number) : learnable(x.p, v)).sort(byMoveName);
-      const opts = (cur) => `<option value="">— attaque —</option>${ids.map((id) =>
-        `<option value="${id}" ${id === cur ? "selected" : ""}>${esc(MOVES[id][0])} (${esc(DB.types[MOVES[id][1]] || "?")})</option>`).join("")}`;
+      const x = r[i], { own, before, from } = pools[i];
+      const opts = (cur) => {
+        const list = (ids) => ids.map((id) => `<option value="${id}" ${id === cur ? "selected" : ""}>${esc(MOVES[id][0])} (${esc(DB.types[MOVES[id][1]] || "?")})</option>`).join("");
+        const lost = cur && MOVES[cur] && !own.includes(cur) && !before.includes(cur);
+        return `<option value="">— attaque —</option>${lost ? `<optgroup label="Pas dans ce jeu pour ce Pokémon">${list([cur])}</optgroup>` : ""}${
+          before.length ? `<optgroup label="Attaques de ${esc(x.name)}">${list(own)}</optgroup><optgroup label="Apprises avant d'évoluer (${esc(from.join(", "))})">${list(before)}</optgroup>` : list(own)}`;
+      };
       return `<article class="slot"><button type="button" class="slot-x" data-rm="${i}" aria-label="Retirer ${esc(x.name)}">×</button>
         <a href="#/pokemon/${m.s}">${sprite(x, 80)}</a><h3>${esc(x.name)}</h3>
         <p class="types">${x.types.map(typeBadge).join("")}</p>
+        ${undo?.i === i ? `<p class="evo-done" role="status">${esc(undo.name)} a évolué. <button type="button" id="evo-undo">Annuler</button></p>` : ""}
         ${formSelect(x.p, m, v, `data-form="${i}"`)}
+        ${evos[i].length ? `<details class="evolve"><summary>Faire évoluer</summary>${evos[i].map((e, k) => evoBtn(e, i, k)).join("")}</details>` : ""}
         ${[0, 1, 2, 3].map((k) => `<select data-mv="${i}" data-k="${k}" aria-label="Attaque ${k + 1} de ${esc(x.name)}">${opts(m.m[k])}</select>`).join("")}</article>`;
     };
     $("team").innerHTML = `<div class="slots">${team.map(card).join("")}
       ${team.length < TEAM_MAX ? `<div class="slot add"><label for="team-q">Ajouter un Pokémon</label>
         ${pickInput("team-q", "Ajouter un Pokémon")}
         <p class="small muted">${team.length} / ${TEAM_MAX}</p></div>` : ""}</div>`;
+    $("evo-undo")?.addEventListener("click", () => { team[undo.i] = undo.mon; save(); });
+    for (const b of app.querySelectorAll("[data-evo]")) b.addEventListener("click", () => {
+      const i = +b.dataset.evo, e = evos[i][+b.dataset.k], mon = team[i];
+      team[i] = { ...mon, s: e.s, f: e.f }; // les attaques choisies restent
+      save({ i, mon, name: r[i].name }).then(() => $("evo-undo")?.focus({ preventScroll: true }));
+    });
     $("team-info").innerHTML = team.length ? teamAnalysis(team, r, v) : "";
     if (team.length < TEAM_MAX) bindPick("team-q", { ok, pick: (s) => { team.push({ s: s[0], f: 0, m: [] }); save(); } });
     for (const b of app.querySelectorAll("[data-rm]")) b.addEventListener("click", () => { team.splice(+b.dataset.rm, 1); save(); });
@@ -224,7 +312,7 @@ export async function renderTeam() {
       save();
     });
   };
-  bindPageGame(draw);
+  bindPageGame(() => { undo = null; draw(); });
   await draw();
   window.scrollTo(0, 0);
 }
@@ -325,6 +413,7 @@ export async function renderCalc() {
     if (m.f && !formsHere(p, v).some((f) => f.id === m.f)) m.f = 0;
     m.l = Math.min(m.l, maxLevel(v));
     r[k] = await resolve(m, v);
+    if (k === "a") { const pool = await movePool(r.a, v); r.a.moves = [...pool.own, ...pool.before]; }
     const items = k === "a" ? [["", "Aucun"], ["band", "Bandeau Choix"], ["specs", "Lunettes Choix"], ["orb", "Orbe Vie"], ["belt", "Ceinture Pro"]]
       : [["", "Aucun"], ["vest", "Veste de Combat"], ["evio", "Évoluroc"]];
     box.innerHTML = `<h2>${k === "a" ? "Attaquant" : "Défenseur"}</h2>
@@ -358,7 +447,7 @@ export async function renderCalc() {
 
   const moveBox = (fresh = false) => { // fresh : nouvel attaquant, on lui choisit sa meilleure attaque
     const v = currentVersion(), hits = (id) => MOVES[id] && MOVES[id][5] && MOVES[id][5] !== "status";
-    const own = (r.a.form ? [] : learnable(r.a.p, v)).filter(hits).sort(byMoveName);
+    const own = r.a.moves.filter(hits).sort(byMoveName);
     const others = Object.keys(MOVES).map(Number).filter((id) => hits(id) && !own.includes(id)).sort(byMoveName);
     if (!hits(st.mv) || (fresh && !own.includes(st.mv))) {
       st.mv = [...(own.length ? own : others)].sort((x, y) => (MOVES[y][2] || 0) * (r.a.types.includes(MOVES[y][1]) ? 1.5 : 1) - (MOVES[x][2] || 0) * (r.a.types.includes(MOVES[x][1]) ? 1.5 : 1))[0];

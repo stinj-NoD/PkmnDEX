@@ -26,6 +26,11 @@ GENS = {"generation-i": 1, "generation-ii": 2, "generation-iii": 3, "generation-
 EXTRA_MAPS = {"firered-leafgreen": ["sevii"]}
 OWN_MAPS = {"the-isle-of-armor": ["isle-of-armor"], "the-crown-tundra": ["crown-tundra"]}
 
+# Façons d'apprendre une attaque autres que niveau, CT/CS, reproduction et tuteur.
+SPECIAL = {"reminder": "Rappel de capacités", "xd-purification": "Purification du Pokémon Obscur",
+           "form-change": "Changement de forme", "zygarde-cube": "Cube Zygarde",
+           "light-ball-egg": "Œuf dont un parent tient une Balle Lumière", "stadium-surfing-pikachu": "Pokémon Stadium"}
+
 
 def load(kind, ident):
     with open(SRC / kind / str(ident) / "index.json", encoding="utf-8") as f:
@@ -215,10 +220,20 @@ def main():
                 vgs = sorted(set(vgs) | set(gmax_vgs))
             elif first and not vgs:
                 vgs = [first]
+            # Attaques propres à la forme (Goupix d'Alola, Motisma Lavage) : {vg: [ids]}. Rien si ce sont celles de la
+            # forme de base, ni pour les formes prises en combat, qui gardent les attaques du Pokémon.
+            own = {}
+            if kind not in ("mega", "primal", "gmax") and fp["moves"] != load("pokemon", s["id"])["moves"]:
+                for m in fp["moves"]:
+                    for d in m["version_group_details"]:
+                        if d["move_learn_method"]["name"] in ("level-up", "machine", "egg", "tutor", *SPECIAL):
+                            own.setdefault(d["version_group"]["name"], set()).add(url_id(m["move"]["url"]))
+                used_moves.update(*own.values())
             out.append({"id": fp["id"], "k": key, "name": name, "kind": kind,
                         "types": [t["type"]["name"] for t in sorted(fp["types"], key=lambda t: t["slot"])],
                         "stats": [st["base_stat"] for st in fp["stats"]],
-                        "abil": ability_list(fp["abilities"]), "vgs": vgs})
+                        "abil": ability_list(fp["abilities"]), "vgs": vgs,
+                        **({"mv": {vg: sorted(own[vg]) for vg in sorted(own)}} if own else {})})
         return out
 
     def species_ref(ref):
@@ -278,6 +293,7 @@ def main():
         # et par CT/CS, reproduction et tuteur : {vg: [id, ...]}
         moves = {}
         other = {"machine": {}, "egg": {}, "tutor": {}}
+        special = {}  # autres façons d'apprendre : {vg: [[id, explication], ...]}
         for m in p["moves"]:
             mid = url_id(m["move"]["url"])
             for d in m["version_group_details"]:
@@ -290,6 +306,9 @@ def main():
                     lst = other[method].setdefault(vg, [])
                     if mid not in lst:
                         lst.append(mid)
+                    used_moves.add(mid)
+                elif method in SPECIAL:
+                    special.setdefault(vg, []).append([mid, SPECIAL[method]])
                     used_moves.add(mid)
         for vg in moves:
             moves[vg].sort()
@@ -348,6 +367,7 @@ def main():
             "flavor": flavor[-1]["flavor_text"].replace("\n", " ").replace("\f", " ") if flavor else "",
             "evo": chains.get(chain_id), "moves": moves, "enc": enc,
             "tm": other["machine"], "egg": other["egg"], "tutor": other["tutor"],
+            **({"special": special} if special else {}),
             "abil": cur_abil, "pastAbil": past_abil, "pastTypes": past_types,
             # Élevage : taux de capture, femelles en 1/8 (-1 = asexué), cycles d'éclosion,
             # groupes d'Œufs, bonheur de départ, courbe d'expérience.
