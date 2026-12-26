@@ -263,12 +263,13 @@ async function renderPokemon(id) {
         <div class="art">
           <img id="artwork" crossorigin="anonymous" src="${ARTWORK(id)}" alt="${esc(p.name)}" width="220" height="220">
           <p class="art-tools">
-            <button type="button" id="coll-btn" aria-expanded="false" title="Cocher les jeux où je l'ai attrapé">◓ Collection <span id="coll-n"></span></button>
+            <button type="button" id="coll-btn" aria-pressed="false"></button>
             <button type="button" id="shiny" aria-pressed="false" title="Voir la version chromatique">✨ Chromatique</button>
             ${p.cry?.[0] || p.cry?.[1] ? `<button type="button" id="cry" title="Écouter le cri">🔊 Cri</button>` : ""}
             <a class="button" href="#/comparer/${id}">⚖ Comparer</a>
             <button type="button" id="team-btn" title="Ajouter à mon équipe dans le jeu affiché">＋ Équipe</button>
           </p>
+          <div id="coll-panel" class="coll-panel"></div>
         </div>
         <div>
           <p class="num">#${pad(id)} · Génération ${GEN_LABEL[p.gen]}</p>
@@ -279,15 +280,16 @@ async function renderPokemon(id) {
           <p class="flavor">${esc(p.flavor)}</p>
         </div>
         <div class="stats">${statsHtml(p.stats)}</div>
-        <div id="coll-panel" class="coll-panel" hidden></div>
       </header>
       <section class="games"><h2>Jeux</h2>${gamesHtml(p, sp)}</section>
       <div id="per-game"></div>
     </article>`;
+  const drawColl = bindCollPanel(p, sp);
   const pick = (key) => {
     setGame(key);
+    drawColl();
     for (const b of app.querySelectorAll(".game-chip")) b.setAttribute("aria-pressed", b.dataset.game === key);
-    drawPerGame(p);
+    drawPerGame(p, drawColl);
   };
   for (const b of app.querySelectorAll(".game-chip")) b.addEventListener("click", () => {
     pick(b.dataset.game);
@@ -297,40 +299,51 @@ async function renderPokemon(id) {
   });
   pick(currentKey);
   bindArt(p);
-  bindCollPanel(p, sp);
   const teamBtn = document.getElementById("team-btn");
   teamBtn.addEventListener("click", () => { teamBtn.textContent = addToTeam(currentKey, id); });
   window.scrollTo(0, 0);
 }
 
-// Panneau « Collection » de la fiche : un bouton par jeu où le Pokémon existe.
+// Collection sur la fiche : le bouton ajoute ou retire le Pokémon dans le jeu affiché ;
+// juste dessous, l'état dans ce jeu et la liste des autres jeux à cocher.
+// Renvoie la fonction qui remet le tout à jour (changement de jeu, case « attrapé »).
 function bindCollPanel(p, sp) {
   const btn = document.getElementById("coll-btn"), panel = document.getElementById("coll-panel");
-  const groups = groupedVersions((v) => inGame(sp, v));
-  const count = () => {
-    const n = groups.flatMap(([, vs]) => vs).filter((v) => isCaught(v.key, p.id)).length;
-    document.getElementById("coll-n").textContent = n ? `✓ ${n}` : "";
-    btn.classList.toggle("on", n > 0);
-  };
-  panel.innerHTML = `<p class="small"><strong>Je l'ai attrapé dans :</strong></p>
-    <div class="coll-games">${groups.map(([g, vs]) => vs.map((v) =>
-      `<button type="button" data-game="${v.key}" aria-pressed="${isCaught(v.key, p.id)}">${esc(v.name.replace(" (ROM perso)", ""))}</button>`).join("")).join("")}</div>`;
-  panel.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-game]");
-    if (!b) return;
-    const on = b.getAttribute("aria-pressed") !== "true";
-    setCaught(b.dataset.game, p.id, on);
-    b.setAttribute("aria-pressed", on);
-    document.querySelector(`.game-chip[data-game="${b.dataset.game}"]`)?.classList.toggle("caught", on);
+  const games = groupedVersions((v) => inGame(sp, v)).flatMap(([, vs]) => vs);
+  panel.innerHTML = `<p class="small" aria-live="polite"><span id="coll-state"></span> <a id="coll-link" href="#/">Voir ma collection</a></p>
+    ${games.length > 1 ? `<details><summary id="coll-more"></summary><div class="coll-games">${games.map((v) =>
+      `<button type="button" data-game="${v.key}">${esc(v.name.replace(" (ROM perso)", ""))}</button>`).join("")}</div></details>` : ""}`;
+  const draw = () => {
+    const on = isCaught(currentKey, p.id), name = esc(currentVersion().name.replace(" (ROM perso)", ""));
+    btn.textContent = on ? "✓ Dans ma collection" : "＋ Collection";
+    btn.setAttribute("aria-pressed", on);
+    btn.title = on ? "Retirer de ma collection dans le jeu affiché" : "Ajouter à ma collection dans le jeu affiché";
+    document.getElementById("coll-state").innerHTML = on ? `Attrapé dans <strong>${name}</strong>.` : `Pas encore attrapé dans <strong>${name}</strong>.`;
+    document.getElementById("coll-link").hidden = !on;
+    const n = games.filter((v) => isCaught(v.key, p.id)).length;
+    const more = document.getElementById("coll-more");
+    if (more) more.textContent = `Choisir les jeux${n ? ` (${n} coché${n > 1 ? "s" : ""})` : ""}`;
+    for (const b of panel.querySelectorAll("[data-game]")) {
+      const caught = isCaught(b.dataset.game, p.id);
+      b.setAttribute("aria-pressed", caught);
+      document.querySelector(`.game-chip[data-game="${b.dataset.game}"]`)?.classList.toggle("caught", caught);
+    }
+    document.querySelector(`.game-chip[data-game="${currentKey}"]`)?.classList.toggle("caught", on);
     const own = document.getElementById("own-mon");
-    if (own && b.dataset.game === currentKey) own.checked = on;
-    count();
+    if (own) own.checked = on;
+  };
+  const toggle = (key) => { setCaught(key, p.id, !isCaught(key, p.id)); draw(); };
+  btn.addEventListener("click", () => toggle(currentKey));
+  panel.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-game]");
+    if (b) toggle(b.dataset.game);
+    // La liste s'ouvre sur les Pokémon attrapés dans le jeu affiché, sans autre filtre.
+    if (e.target.id === "coll-link") {
+      setCollKey(currentKey);
+      Object.assign(listState, { q: "", gen: "", type: "", game: "", own: "caught" });
+    }
   });
-  btn.addEventListener("click", () => {
-    panel.hidden = !panel.hidden;
-    btn.setAttribute("aria-expanded", !panel.hidden);
-  });
-  count();
+  return draw;
 }
 
 // Illustration normale / chromatique, et cri.
@@ -380,7 +393,7 @@ function gamesHtml(p, sp) {
       </div>`).join("")}</div>`;
 }
 
-function drawPerGame(p) {
+function drawPerGame(p, drawColl) {
   const version = currentVersion();
   document.getElementById("per-game").innerHTML = `
     <p class="game-banner">Informations pour <strong>Pokémon ${esc(version.name)}</strong>
@@ -395,12 +408,7 @@ function drawPerGame(p) {
   bindMoveTabs();
   document.getElementById("own-mon").addEventListener("change", (e) => {
     setCaught(version.key, p.id, e.target.checked);
-    document.querySelector(`.game-chip[data-game="${version.key}"]`)?.classList.toggle("caught", e.target.checked);
-    const pb = document.querySelector(`#coll-panel button[data-game="${version.key}"]`);
-    if (pb) { pb.setAttribute("aria-pressed", e.target.checked); }
-    const n = document.querySelectorAll('#coll-panel button[aria-pressed="true"]').length;
-    document.getElementById("coll-n").textContent = n ? `✓ ${n}` : "";
-    document.getElementById("coll-btn").classList.toggle("on", n > 0);
+    drawColl();
   });
   bindMap();
 }
