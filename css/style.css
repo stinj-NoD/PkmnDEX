@@ -91,7 +91,7 @@ html:has(.filters) { scroll-padding-top: 135px; }
 .sheet section, .hero { padding: 18px; margin-bottom: 18px; }
 .hero { display: grid; grid-template-columns: 220px 1fr 280px; gap: 20px; align-items: center; position: relative; overflow: hidden; }
 /* une tache de peinture derrière l'illustration */
-.hero::before { content: ""; position: absolute; left: 20px; top: 50%; width: 200px; height: 200px; transform: translateY(-50%) rotate(-8deg);
+.hero::before { content: ""; position: absolute; left: 20px; top: 128px; width: 200px; height: 200px; transform: translateY(-50%) rotate(-8deg);
   border-radius: 46% 54% 42% 58% / 55% 43% 57% 45%; background: color-mix(in srgb, var(--mint) 55%, transparent); z-index: 0; }
 .hero > * { position: relative; z-index: 1; }
 .hero img { width: 100%; height: auto; filter: drop-shadow(3px 4px 0 #0f2a1e33); }
@@ -228,11 +228,12 @@ html:has(.filters) { scroll-padding-top: 135px; }
 @media (max-width: 600px) { .game-gen { min-width: 0; } .game-chip { font-size: .85rem; padding: 4px 9px; } }
 
 /* Illustration : chromatique et cri */
-.art { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.art { align-self: start; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .art-tools { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 0; }
 .art-tools button { font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 10px; border-radius: 999px;
   border: 2px solid var(--g300); background: var(--panel); color: var(--ink); }
-.art-tools button:hover { border-color: var(--spray); }
+/* Survol à la souris seulement : au doigt, il resterait collé et passerait pour une sélection. */
+@media (hover: hover) { .art-tools button:hover { border-color: var(--spray); } }
 .art-tools button[aria-pressed="true"] { background: var(--g900); border-color: var(--g900); color: var(--fluo); }
 
 /* Faiblesses, talents, élevage */
@@ -308,14 +309,18 @@ html:has(.filters) { scroll-padding-top: 135px; }
 @media (max-width: 600px) { .forms { grid-template-columns: 1fr; } .form-card img { width: 72px; height: 72px; } }
 
 /* Collection depuis la fiche */
-.coll-panel { grid-column: 1 / -1; border-top: 2px dashed var(--g300); padding-top: 10px; }
-.coll-panel p { margin: 0 0 6px; }
-.coll-games { display: flex; flex-wrap: wrap; gap: 6px; }
+.coll-panel { text-align: center; }
+.coll-panel p { margin: 0; }
+.coll-panel a { color: inherit; text-decoration-color: var(--spray); text-underline-offset: 3px; }
+.coll-panel summary { cursor: pointer; font-size: .85rem; font-weight: 600; padding: 6px 0; }
+.coll-games { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+/* Ordinateur : colonne étroite, la liste défile au lieu d'étirer la fiche. */
+@media (min-width: 821px) { .coll-games { max-height: 150px; overflow-y: auto; } }
 .coll-games button { font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 10px; border-radius: 999px;
   border: 2px solid var(--g300); background: var(--panel); color: var(--ink); }
 .coll-games button[aria-pressed="true"] { background: var(--spray); border-color: var(--spray); color: #fff; }
 .coll-games button[aria-pressed="true"]::before { content: "✓ "; }
-.art-tools #coll-btn.on { border-color: var(--spray); color: var(--spray); }
+.art-tools #coll-btn[aria-pressed="true"] { background: var(--spray); border-color: var(--spray); color: var(--spray-ink); }
 .coll-head label { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .coll-head select { font: inherit; padding: 4px 8px; border-radius: 8px; border: 2px solid var(--g900); background: var(--panel); color: var(--ink); max-width: 100%; }
 .coll-head > label { min-width: 0; max-width: 100%; }
@@ -402,7 +407,7 @@ html:has(.filters) { scroll-padding-top: 135px; }
 .stat-pill { font-size: .8rem; padding: 1px 9px; border-radius: 999px; background: var(--mint); color: var(--g900); }
 .art-tools .button { font-size: .85rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 2px solid var(--g300);
   background: var(--panel); color: var(--ink); text-decoration: none; }
-.art-tools .button:hover { border-color: var(--spray); }
+@media (hover: hover) { .art-tools .button:hover { border-color: var(--spray); } }
 
 /* Outils : commun */
 .pix { image-rendering: pixelated; }
