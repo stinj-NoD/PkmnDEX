@@ -1,0 +1,530 @@
+{
+"jubilife-village": {
+"p": [
+404.0,
+414.0
+]
+},
+"aipom-hill": {
+"p": [
+1024.1,
+369.8
+]
+},
+"bathers-lagoon": {
+"p": [
+1100.1,
+396.1
+]
+},
+"castaway-shore": {
+"p": [
+1066.1,
+277.7
+]
+},
+"crossing-slope": {
+"p": [
+968.3,
+325.8
+]
+},
+"deadwood-haunt": {
+"p": [
+1142.4,
+384.6
+]
+},
+"firespit-island": {
+"p": [
+1063.5,
+202.6
+]
+},
+"ginkgo-landing": {
+"p": [
+1040.3,
+360.0
+]
+},
+"hideaway-bay": {
+"p": [
+1100.3,
+421.4
+]
+},
+"islespy-shore": {
+"p": [
+1026.3,
+233.5
+]
+},
+"lunkers-lair": {
+"p": [
+1158.8,
+280.8
+]
+},
+"molten-arena": {
+"p": [
+1058.5,
+193.6
+]
+},
+"sands-reach": {
+"p": [
+1188.0,
+322.7
+]
+},
+"seagrass-haven": {
+"p": [
+1087.2,
+235.4
+]
+},
+"seaside-hollow": {
+"p": [
+1053.1,
+246.6
+]
+},
+"hisui-spring-path": {
+"p": [
+966.1,
+256.2
+]
+},
+"tombolo-walk": {
+"p": [
+1165.9,
+388.6
+]
+},
+"tranquility-cove": {
+"p": [
+1106.1,
+317.7
+]
+},
+"veilstone-cape": {
+"p": [
+1085.8,
+254.1
+]
+},
+"windbreak-stand": {
+"p": [
+994.4,
+284.9
+]
+},
+"ancient-quarry": {
+"p": [
+711.8,
+339.0
+]
+},
+"bolderoll-ravine": {
+"p": [
+553.8,
+394.8
+]
+},
+"celestica-ruins": {
+"p": [
+710.8,
+284.0
+]
+},
+"celestica-trail": {
+"p": [
+694.2,
+360.0
+]
+},
+"clamberclaw-cliffs": {
+"p": [
+746.7,
+259.9
+]
+},
+"cloudcap-pass": {
+"p": [
+642.2,
+265.8
+]
+},
+"fabled-spring": {
+"p": [
+635.2,
+421.3
+]
+},
+"heavenward-lookout": {
+"p": [
+803.1,
+337.1
+]
+},
+"lonely-spring": {
+"p": [
+767.9,
+292.4
+]
+},
+"primeval-grotto": {
+"p": [
+665.3,
+404.0
+]
+},
+"sacred-plaza": {
+"p": [
+630.8,
+349.5
+]
+},
+"sonorous-path": {
+"p": [
+734.8,
+311.7
+]
+},
+"stonetooth-rows": {
+"p": [
+556.8,
+372.5
+]
+},
+"temple-of-sinnoh": {
+"p": [
+630.1,
+246.2
+]
+},
+"hisui-wayward-cave": {
+"p": [
+759.7,
+327.4
+]
+},
+"wayward-wood": {
+"p": [
+729.6,
+344.6
+]
+},
+"arenas-approach": {
+"p": [
+484.1,
+153.4
+]
+},
+"avalanche-slopes": {
+"p": [
+465.2,
+175.8
+]
+},
+"avaluggs-legacy": {
+"p": [
+526.4,
+141.7
+]
+},
+"bonechill-wastes": {
+"p": [
+554.1,
+163.1
+]
+},
+"glacier-terrace": {
+"p": [
+445.9,
+86.5
+]
+},
+"hearts-crag": {
+"p": [
+604.3,
+126.3
+]
+},
+"ice-column-chamber": {
+"p": [
+480.2,
+178.1
+]
+},
+"icebound-falls": {
+"p": [
+512.2,
+193.5
+]
+},
+"icepeak-arena": {
+"p": [
+455.8,
+137.5
+]
+},
+"icepeak-cavern": {
+"p": [
+487.3,
+131.0
+]
+},
+"hisui-lake-acuity": {
+"p": [
+472.0,
+59.5
+]
+},
+"pearl-settlement": {
+"p": [
+551.2,
+96.2
+]
+},
+"snowfall-hot-spring": {
+"p": [
+451.7,
+114.9
+]
+},
+"hisui-snowpoint-temple": {
+"p": [
+537.5,
+56.7
+]
+},
+"whiteout-valley": {
+"p": [
+591.2,
+199.7
+]
+},
+"aspiration-hill": {
+"p": [
+478.2,
+450.6
+]
+},
+"deertrack-heights": {
+"p": [
+534.8,
+469.9
+]
+},
+"deertrack-path": {
+"p": [
+501.2,
+461.8
+]
+},
+"floaro-gardens": {
+"p": [
+433.3,
+457.3
+]
+},
+"grandtree-arena": {
+"p": [
+605.2,
+558.7
+]
+},
+"grueling-grove": {
+"p": [
+600.9,
+446.7
+]
+},
+"horseshoe-plains": {
+"p": [
+546.1,
+415.8
+]
+},
+"hisui-lake-verity": {
+"p": [
+354.2,
+508.3
+]
+},
+"natures-pantry": {
+"p": [
+535.7,
+508.8
+]
+},
+"obsidian-falls": {
+"p": [
+605.2,
+477.2
+]
+},
+"oreburrow-tunnel": {
+"p": [
+621.6,
+495.7
+]
+},
+"ramanas-island": {
+"p": [
+453.9,
+546.8
+]
+},
+"sandgem-flats": {
+"p": [
+397.0,
+542.5
+]
+},
+"the-heartwood": {
+"p": [
+577.6,
+544.0
+]
+},
+"tidewater-dam": {
+"p": [
+539.1,
+530.1
+]
+},
+"windswept-run": {
+"p": [
+481.9,
+504.9
+]
+},
+"worn-bridge": {
+"p": [
+585.6,
+454.6
+]
+},
+"bolderoll-slope": {
+"p": [
+914.9,
+437.3
+]
+},
+"brava-arena": {
+"p": [
+819.8,
+377.7
+]
+},
+"cloudpool-ridge": {
+"p": [
+818.3,
+395.9
+]
+},
+"cottonsedge-prairie": {
+"p": [
+981.1,
+444.5
+]
+},
+"diamond-heath": {
+"p": [
+859.4,
+397.8
+]
+},
+"diamond-settlement": {
+"p": [
+866.6,
+409.9
+]
+},
+"droning-meadow": {
+"p": [
+983.6,
+457.8
+]
+},
+"gapejaw-bog": {
+"p": [
+848.6,
+473.2
+]
+},
+"golden-lowlands": {
+"p": [
+794.5,
+448.8
+]
+},
+"holm-of-trials": {
+"p": [
+858.9,
+504.1
+]
+},
+"hisui-lake-valor": {
+"p": [
+911.4,
+390.4
+]
+},
+"scarlet-bog": {
+"p": [
+888.7,
+461.7
+]
+},
+"shrouded-ruins": {
+"p": [
+867.2,
+378.7
+]
+},
+"sludge-mound": {
+"p": [
+906.9,
+478.9
+]
+},
+"hisui-solaceon-ruins": {
+"p": [
+846.8,
+426.8
+]
+},
+"ursas-ring": {
+"p": [
+942.5,
+481.7
+]
+},
+"coastlands-camp": {
+"p": [
+947.5,
+319.6
+]
+},
+"heights-camp": {
+"p": [
+518.1,
+483.6
+]
+},
+"moonview-arena": {
+"p": [
+614.0,
+315.0
+]
+},
+"hisui-turnback-cave": {
+"p": [
+965.0,
+252.0
+]
+}
+}

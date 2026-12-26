@@ -71,7 +71,7 @@ def main():
     regions = {}
     for i in ids("region"):
         r = load("region", i)
-        regions[r["name"]] = name_in(r["names"], fallback=r["name"].capitalize())
+        regions[r["name"]] = "Rhode" if r["name"] == "orre" else name_in(r["names"], fallback=r["name"].capitalize())
 
     version_groups = {}
     for i in ids("version-group"):
