@@ -25,6 +25,14 @@ STAGES = {"FLAG_ADVENTURE_STARTED": "après avoir reçu le Pokédex", "FLAG_PETA
           "FLAG_MET_DEVON_EMPLOYEE": "après avoir rencontré l'employé de Devon", "FLAG_SYS_GAME_CLEAR": "après la Ligue"}
 
 
+# Qui donne chaque CS (scripts des cartes, data/maps/*/scripts.inc).
+HM_NOTES = {"CUT": "offerte dans la maison à l'ouest du Centre Pokémon", "FLASH": "offerte par le montagnard de l'entrée",
+            "ROCK_SMASH": "offerte dans une maison du sud-est", "STRENGTH": "offerte par l'homme coincé, après avoir cassé les rochers avec Éclate-Roc",
+            "SURF": "offerte par le père de Timmy, à gauche de l'Arène, après la victoire contre Norman",
+            "FLY": "offerte par votre rival, après l'avoir battu", "DIVE": "offerte par Pierre, chez lui",
+            "WATERFALL": "offerte par Marc, après le réveil de Rayquaza"}
+BADGES = ["Roche", "Poing", "Dynamo", "Chaleur", "Balancier", "Plume", "Esprit", "Pluie"]
+
 # Description restée en anglais dans la ROM.
 DESC_FR = {"ITEM_ICE_HEAL": "Réchauffe un Pokémon gelé."}
 
@@ -188,6 +196,14 @@ def nature(w):
               f"jusqu'à {best} % (niv. {rates.index(best) * 10 + 1}{' et plus' if rates.index(best) == 9 else f' à {rates.index(best) * 10 + 10}'})")
 
 
+def hm_note(c):
+    """Qui donne la CS, et le badge qui permet de s'en servir hors combat (src/field_move.c)."""
+    move = c.removeprefix("ITEM_HM_")
+    block = re.search(rf"\[FIELD_MOVE_{move}\]\s*=\s*\{{(.*?)\n    \}},", G.read("src/field_move.c"), re.S)[1]
+    badge = int(re.findall(r"FLAG_BADGE0(\d)_GET", block)[-1])  # le dernier est celui de Hoenn
+    return f"{HM_NOTES[move]} (hors combat : Badge {BADGES[badge - 1]})"
+
+
 def wild_held():
     wild = set()
     for s in S.load(S.DATA / "index.json")["species"]:
@@ -249,7 +265,7 @@ def main():
         rows = [r for r in w.rows.get(c, [])]
         for spot in guide.pop((n, move), []):
             detail = ", ".join(filter(None, [f"×{spot[5]}" if spot[5] > 1 else "", f"{spot[6]} endroits" if spot[6] > 1 else ""]))
-            rows.append([spot[4], spot[:4], detail, ""])
+            rows.append([spot[4], spot[:4], hm_note(c) if c.startswith("ITEM_HM_") else detail, ""])
         if not rows and c not in held:
             continue
         key = key_of(c)
