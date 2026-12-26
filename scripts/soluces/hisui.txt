@@ -1,0 +1,90 @@
+= lpa=legends-arceus
+
+# Le départ
+@ Rusti-Cité
+- Tombé d'une faille dans le ciel, vous êtes recueilli par le Prof. Lavande. Suivez-le à [[Rusti-Cité]] et dormez au Logis.
+- Pour l'épreuve du Corps des Chercheurs, choisissez [[Brindibou]], [[Héricendre]] ou [[Moustillon]].
+- Dans les Plaines Obsidiennes, attrapez un [[Keunotor]], un [[Étourmi]] et un [[Lixy]], puis faites votre rapport à Selena.
+* Accroupissez-vous dans les hautes herbes et visez le dos : la capture est bien plus facile.
+- Percupio, un marchand ambulant, vous défie au village.
+! Percupio ~5
+
+# Les Plaines Obsidiennes
+@ Rusti-Cité; Colline Ambition; Plateau Cer-Mont
+- Apprenez à fabriquer des [[Poké Ball]] à l'atelier, puis remplissez les premières pages du Pokédex : votre rang monte et ouvre la suite.
+- Au dojo de [[Rusti-Cité]], Lucia vous défie.
+! Lucia ~9
+- Ryza, du Clan Diamant, vous attend sur la [[Colline Ambition]].
+! Ryza ~10
+- Battez le Baron du [[Plateau Cer-Mont]]. Vous recevez la Flûte Céleste et votre première monture, [[Cerbyllin]].
+
+# Hachécateur, Roi de la Forêt
+@ Bocage Agité; Arène du Grand Arbre
+- Parlez à Élian à l'[[Arène du Grand Arbre]], puis préparez les boules pacifiantes avec le Prof. Lavande.
+- Nacchara, du Clan Perle, veut voir votre force.
+! Nacchara ~15
+- Face à [[Hachécateur]], lancez les boules sans arrêt et roulez pour esquiver. Placez-vous devant un arbre : il s'y cogne, et vous pouvez alors envoyer un Pokémon.
+* Un Pokémon Eau ou Roche fait de gros dégâts. Chaque combat gagné rend le monarque très sensible aux boules.
+
+# Fragilady, Reine du Col
+@ Plateau Tourbeux; Arène du Théâtre
+- Dans le Marais Carmin, retrouvez Lagéna aux Ruines Bonvivre. Percupio vous y défie.
+! Percupio ~22
+- Reprenez le Fragment de Mur aux trois sœurs voleuses, puis calmez [[Ursaking]] sur le [[Plateau Tourbeux]] : il devient votre monture et trouve les objets enterrés.
+- Avec son flair, retrouvez Marcia, puis affrontez [[Fragilady]] à l'[[Arène du Théâtre]]. Elle est Plante et Combat : le Vol fait quatre fois plus de dégâts.
+
+# Arcanin, Roi de l'Île
+@ Cap du Voile; Plage Long-des-Îles; Mont des Capumain; Rive des Revenants; Île Crache-Feu; Arène de la Lave
+- Sur la Côte Lazuli, Nacchara vous met à l'épreuve.
+! Nacchara ~30
+- Voyez Garana au [[Cap du Voile]], puis Graham au [[Mont des Capumain]]. Attrapez de nuit un [[Téraclope]] près de la [[Rive des Revenants]] pour le lui montrer.
+- [[Paragruel]] vous permet alors de traverser la mer. Rejoignez l'[[Île Crache-Feu]] et délivrez le [[Caninos]] enlevé.
+- [[Arcanin]] de Hisui est Feu et Roche : l'Eau et le Sol font quatre fois plus de dégâts.
+
+# Électrode, Roi des Grottes
+@ Grotte des Égarés; Arène de la Lune
+- Adamantin, du Clan Diamant, vous défie à [[Rusti-Cité]].
+! Adamantin ~36
+- Au Contrefort Couronné, traversez la [[Grotte des Égarés]], puis escaladez la falaise avec votre nouvelle monture, [[Farfurex]].
+- [[Électrode]] de Hisui est Électrik et Plante. Feu, Glace, Poison et Insecte. Éloignez-vous des boules qui explosent.
+
+# Séracrawl, Roi des Plaines Enneigées
+@ Temple de Frimapic; Glacier Séracrawl; Arène de l’Iceberg
+- Lucia vous défie à la porte du village.
+! Lucia ~47
+- Dans les Terres Immaculées, parlez à Garrett, puis rattrapez Sabi jusqu'au [[Temple de Frimapic]]. Les portes s'ouvrent selon les Pokémon représentés sur les statues.
+- Au sommet, battez [[Gueriaigle]] : il vous porte dans les airs. Planez jusqu'au [[Glacier Séracrawl]] pour prendre le Glaçon Éternel.
+- [[Séracrawl]] de Hisui est Glace et Roche : l'Acier et le Combat font quatre fois plus de dégâts. Son rayon balaie toute l'arène, abritez-vous ou roulez.
+
+# Les trois lacs
+@ Lac Vérité; Lac Courage; Lac Savoir
+- Le ciel devient rouge et le village vous chasse. Choisissez un allié : Nacchara ou Adamantin. Votre choix décide du premier légendaire que vous affronterez.
+- Au [[Lac Vérité]], battez le Baron de la grotte et passez l'épreuve de [[Créfollet]].
+- Au [[Lac Courage]], touchez [[Créfadet]] avec des boules, malgré ses esquives.
+- Au [[Lac Savoir]], [[Créhelf]] vous demande le nombre d'yeux de cinq Pokémon : 6, 0, 1, 3 et 1, pour [[Apitrini]], [[Nosferapti]], [[Zarbi]], [[Magnéton]] et [[Téraclope]].
+- Les trois Pokémon créent la Chaîne Rouge.
+
+# Le sommet du Mont Couronné
+@ Temple de Sinnoh
+- Montez au [[Temple de Sinnoh]] et faites entendre raison au dirigeant Cormier.
+! Cormier ~62
+- La faille laisse sortir [[Dialga]] ou [[Palkia]], que vous capturez, puis l'autre, furieux. Prenez le Minerai Origine chez Élian et fabriquez la Ball Origine.
+- Apaisez le second comme un monarque : c'est la fin de l'histoire principale.
+
+# Les plaques
+@ Bocage Agité; Île Crache-Feu; Arène de la Lune; Temple de Frimapic; Rusti-Cité
+- Percupio vous attend dans les Plaines Obsidiennes. Une première plaque est cachée au [[Bocage Agité]].
+- Capturez [[Créfollet]], [[Créfadet]] et [[Créhelf]] dans leurs grottes.
+- Capturez [[Heatran]], sur l'[[Île Crache-Feu]].
+- Capturez [[Cresselia]], à l'[[Arène de la Lune]].
+- Capturez [[Regigigas]], sous le [[Temple de Frimapic]].
+- Battez Cormier à la Plage Premiépas : il vous remet une plaque.
+! Cormier ~66
+
+# Percupio et Arceus
+@ Parvis des Prières; Temple de Sinnoh
+- Au [[Temple de Sinnoh]], Percupio se révèle. Ses six Pokémon sont suivis de [[Giratina]], deux fois de suite, sans soin entre les deux.
+* C'est le combat le plus dur du jeu. Remplissez votre sac de [[Rappel]] et de [[Potion]], et prévoyez un type Fée contre [[Carchacrok]] et [[Giratina]].
+! Percupio ~68
+- Capturez [[Giratina]], puis tous les Pokémon du Pokédex de Hisui, sauf les fabuleux.
+- Jouez de la Flûte d'Azur au [[Temple de Sinnoh]] : [[Arceus]] vous attend.

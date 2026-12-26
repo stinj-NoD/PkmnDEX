@@ -1,0 +1,177 @@
+= sl=sun-moon usul=ultra-sun-ultra-moon
+
+# Le départ
+@ Route 1; Lili’i; Sentier de Mahalo
+- Rendez-vous à [[Lili’i]]. Sur le [[Sentier de Mahalo]], protégez Doudou, le Pokémon de Lilie : [[Tokorico]] vous sauve et laisse une pierre étincelante.
+[sl] - Choisissez votre Pokémon sur la place du village : [[Brindibou]], [[Flamiaou]] ou [[Otaquin]].
+[usul] - Choisissez votre Pokémon sur la [[Route 1]] : [[Brindibou]], [[Flamiaou]] ou [[Otaquin]].
+- Tili, votre ami et rival, vous défie, une première fois puis pendant le festival. Le doyen Pectorius vous remet le bracelet qui permet d'utiliser les capacités Z.
+! Tili ~5
+! Tili ~7
+
+# L'épreuve d'Althéo
+@ Route 1; Ekaeka; Route 2; Grotte Verdoyante
+- À l'École des Dresseurs, le Prof. Euphorbe vous donne le [[Multi Exp]].
+- À [[Ekaeka]], le capitaine Althéo vous teste après une première rencontre avec la Team Skull.
+[sl] ! Althéo ~10
+[usul] ! Althéo ~11
+- Dans la [[Grotte Verdoyante]], chassez les petits Pokémon de leurs terriers, puis battez le Dominant, niveau 12 : [[Argouste]] ou [[Rattatac]] d'Alola, selon la version.
+* Le type Combat est idéal contre les deux. [[Makuhita]] se trouve sur la [[Route 2]].
+
+# Le doyen de Mele-Mele
+@ Route 3; Jardin de Mele-Mele; Lili’i
+- Tili vous défie sur la [[Route 3]].
+[sl] ! Tili ~14
+[usul] ! Tili ~13
+- Retrouvez Doudou dans le [[Jardin de Mele-Mele]].
+- À [[Lili’i]], affrontez Pectorius. Type Combat : Vol, Psy et Fée.
+[sl] ! Pectorius ~15
+[usul] ! Pectorius ~16
+- Votre première Poké Monture, [[Tauros]], casse les rochers. Prenez le bateau pour l'île d'Akala.
+
+# L'épreuve de Néphie
+@ Ho’ohale; Route 4; Ohana; Route 5; Colline Clapotis
+- De [[Ho’ohale]], suivez la [[Route 4]] jusqu'à [[Ohana]], où Tili vous défie.
+[sl] ! Tili ~17
+[usul] ! Tili ~16
+- Gladio, de la Team Skull, vous attend sur la [[Route 5]].
+! Gladio ~18
+[sl] - À la [[Colline Clapotis]], le Dominant est [[Froussardine]] en banc, niveau 20. Plante et Électrik. Il appelle un [[Mamanbo]] qui le soigne : battez vite.
+[usul] - À la [[Colline Clapotis]], le Dominant est [[Tarenbulle]], niveau 20, Eau et Insecte. Vol, Électrik et Roche.
+
+# L'épreuve de Kiawe
+@ Route 6; Dôme Royal; Route 7; Parc Volcanique
+- Passez au [[Dôme Royal]] pour votre premier Battle Royal, puis montez au [[Parc Volcanique]].
+[sl] - Trouvez la différence entre les deux danses, puis battez [[Malamandre]] Dominant, niveau 22. Poison et Feu : le Sol fait quatre fois plus de dégâts.
+[usul] - Battez [[Ossatueur]] d'Alola Dominant, niveau 22. Feu et Spectre : Eau, Sol et Ténèbres.
+
+# L'épreuve de Barbara
+@ Route 8; Jungle Sombrefeuille
+- Dans la [[Jungle Sombrefeuille]], ramassez les ingrédients demandés.
+- Le Dominant est [[Floramantis]], niveau 24, type Plante. Feu, Vol et Glace. Gardez de quoi battre le [[Morphéo]] ou le Pokémon qu'il appelle.
+
+# La doyenne d'Akala
+@ Tunnel Taupiqueur; Konikoni; Côte Reculée d’Akala; Ruines de l’Éveil
+- Traversez le [[Tunnel Taupiqueur]] jusqu'à [[Konikoni]].
+- La Team Skull vous barre la route. Apocyne utilise le Poison : Sol et Psy.
+[sl] ! Apocyne ~26
+[usul] ! Apocyne ~27
+- Devant les [[Ruines de l’Éveil]], affrontez Alyxia. Type Roche : Eau, Plante et Combat.
+[sl] ! Alyxia ~27
+[usul] ! Alyxia ~28
+
+# Le Paradis Æther
+@ Club Hano-Hano; Paradis Æther
+- Au [[Club Hano-Hano]], M. Saubohne vous invite au [[Paradis Æther]], où vous rencontrez Elsa-Mina.
+- Une Ultra-Chimère sort d'une brèche : [[Zéroïd]]. Battez-la, elle ne se capture pas encore.
+- Le bateau vous dépose à [[Malié]], sur l'île d'Ula-Ula.
+
+# L'épreuve de Chrys
+@ Malié; Parc de Malié; Route 10; Mont Hokulani; Observatoire
+- Tili vous défie à [[Malié]].
+[sl] ! Tili ~29
+[usul] ! Tili ~30
+- Dans le [[Parc de Malié]], Guzma, le chef de la Team Skull, vous défie. Type Insecte : Feu, Vol et Roche.
+[sl] ! Guzma ~31
+[usul] ! Guzma ~34
+- Prenez le bus de la [[Route 10]] jusqu'au [[Mont Hokulani]].
+[sl] - À l'observatoire, reconnaissez les bruits, puis battez [[Lucanon]] Dominant, niveau 29. Insecte et Électrik : Feu et Roche.
+[sl] - Molène, le cousin de Chrys, vous défie ensuite. Type Acier : Feu et Sol.
+[sl] ! Molène ~30
+[usul] - À l'observatoire, battez [[Togedemaru]] Dominant, niveau 33. Électrik et Acier : le Sol fait quatre fois plus de dégâts.
+
+# L'épreuve de Margie
+@ Route 11; Route 12; Route 13; Route 14; Bradley Prix
+- Traversez l'île par les [[Route 11|Routes 11]] à [[Route 14|14]] jusqu'au supermarché abandonné, [[Bradley Prix]].
+[sl] - Photographiez les Pokémon Spectre, puis battez [[Mimiqui]] Dominant, niveau 33. Son costume annule le premier coup. Acier et Spectre.
+[usul] - Photographiez les Pokémon Spectre, puis battez [[Mimiqui]] Dominant, niveau 35. Son costume annule le premier coup. Acier et Spectre.
+
+# Le Manoir Chelou
+@ Route 15; Kokohio; Route 16; Route 17; Village Toko; Manoir Chelou
+- La Team Skull a volé un Pokémon au foyer Æther de la [[Route 15]].
+[sl] ! Apocyne ~35
+[usul] ! Apocyne ~38
+- Entrez dans le [[Village Toko]] et trouvez les mots de passe du [[Manoir Chelou]]. Guzma vous attend à l'étage.
+[sl] ! Guzma ~37
+[usul] ! Guzma ~41
+- Gladio vous défie de retour au foyer : Lilie a été enlevée.
+[sl] ! Gladio ~38
+[usul] ! Gladio ~43
+- À [[Malié]], Danh, le doyen, utilise le type Ténèbres : Combat, Fée et Insecte.
+[sl] ! Danh ~39
+[usul] ! Danh ~44
+
+# L'assaut du Paradis Æther
+@ Paradis Æther
+- Avec Gladio et Tili, descendez dans les laboratoires du [[Paradis Æther]].
+[sl] ! Saubohne ~39
+[usul] ! Saubohne ~43
+[sl] ! Guzma ~41
+[usul] ! Guzma ~45
+- Elsa-Mina utilise des Pokémon variés, dont [[Mélodelfe]] : gardez une attaque Acier ou Poison.
+[sl] ! Elsa-Mina ~41
+[usul] ! Elsa-Mina ~47
+- Gladio vous donne la [[Master Ball]]. Le bateau part pour Poni.
+
+# L'île de Poni
+[sl] @ Village Flottant; Ruines de l’Au-Delà; Île Noadkoko; Grand Canyon de Poni
+[usul] @ Village Flottant; Ruines de l’Au-Delà; Grand Canyon de Poni
+- Depuis le [[Village Flottant]], rejoignez Paulie, la gardienne des ruines de Poni.
+[sl] - Allez chercher la seconde flûte sur l'[[Île Noadkoko]] avec Lilie.
+[sl] - À l'entrée du [[Grand Canyon de Poni]], Paulie vous affronte comme doyenne. Type Sol : Eau, Plante et Glace.
+[sl] ! Paulie ~48
+[sl] - Au bout du canyon, battez [[Ékaïser]] Dominant, niveau 45. Dragon et Combat : la Fée est quatre fois plus forte.
+[usul] - Au bout du [[Grand Canyon de Poni]], battez [[Ékaïser]] Dominant, niveau 49. Dragon et Combat : la Fée est quatre fois plus forte.
+
+[sl] # L'Ultra-Dimension
+[sl] @ Autel du Soleil; Autel de la Lune; Ultra-Dimension
+[sl] - À l'autel, les deux flûtes font évoluer Doudou en [[Solgaleo]] (Soleil) ou [[Lunala]] (Lune), qui vous emmène dans l'[[Ultra-Dimension]].
+[sl] - Elsa-Mina a fusionné avec [[Zéroïd]] : ses Pokémon commencent plus forts.
+[sl] ! Elsa-Mina ~50
+[sl] - De retour, capturez [[Solgaleo]] ou [[Lunala]], niveau 55.
+
+[usul] # L'Ultra-Mégalopole
+[usul] @ Autel du Soleil; Autel de la Lune; Ultra-Mégalopole
+[usul] - À l'autel, [[Necrozma]] absorbe [[Solgaleo]] ou [[Lunala]]. Battez-le une première fois.
+[usul] - Poursuivez-le jusqu'à l'[[Ultra-Mégalopole]] : Ultra-[[Necrozma]], niveau 60, est le combat le plus dur du jeu. Il est Psy et Dragon.
+[usul] * Un [[Zoroark]] déguisé, une Ceinture Force ou une attaque Toxik suivie d'Abri permettent de tenir contre lui.
+[usul] - Rendez-lui sa lumière : le ciel d'Alola redevient normal.
+
+[usul] # Les dernières épreuves
+[usul] @ Village Flottant; Île Noadkoko
+[usul] - Au [[Village Flottant]], Oléa vous envoie battre les capitaines des autres îles, puis [[Rubombelle]] Dominant, niveau 55. Insecte et Fée : Feu, Vol, Acier, Poison et Roche.
+[usul] - Sur l'[[Île Noadkoko]], Paulie vous affronte comme doyenne. Type Sol : Eau, Plante et Glace.
+[usul] ! Paulie ~54
+
+# La Ligue Pokémon
+@ Mont Lanakila; Ligue Pokémon
+- Montez le [[Mont Lanakila]] enneigé. Gladio vous défie en chemin.
+[sl] ! Gladio ~53
+[usul] ! Gladio ~55
+[sl] - Tili vous attend juste avant l'entrée.
+[sl] ! Tili ~54
+- Les quatre premiers combats se font dans l'ordre de votre choix. Alyxia, type Roche : Eau, Plante et Combat.
+[usul] ! Alyxia ~57
+[sl] - Pectorius, type Combat : Vol, Psy et Fée.
+[sl] ! Pectorius ~55
+[usul] - Molène, type Acier : Feu, Sol et Combat.
+[usul] ! Molène ~57
+- Margie, type Spectre : Ténèbres et Spectre.
+[sl] ! Margie ~55
+[usul] ! Margie ~57
+- Kahili, type Vol : Électrik, Glace et Roche.
+[sl] ! Kahili ~55
+[usul] ! Kahili ~57
+[sl] - Le Prof. Euphorbe vous dispute le titre de premier Maître d'Alola.
+[sl] ! Euphorbe ~58
+[usul] - Tili vous dispute le titre de premier Maître d'Alola.
+
+# Après la Ligue
+[sl] @ Ruines du Conflit; Ruines de l’Éveil; Ruines de l’Essor; Ruines de l’Au-Delà; Arbre de Combat
+[usul] @ Ruines du Conflit; Ruines de l’Éveil; Ruines de l’Essor; Ruines de l’Au-Delà; Arbre de Combat; Château Rocket
+- Les quatre Tokos, niveau 60, vous attendent dans leurs ruines : [[Tokorico]], [[Tokopiyon]], [[Tokotoro]] et [[Tokopisco]].
+[sl] - Beladonis vous engage pour capturer les Ultra-Chimères d'Alola. [[Necrozma]], niveau 75, apparaît ensuite sur la [[Colline Dicarat]].
+[usul] - Dans l'[[Ultra-Dimension]], chaque brèche peut cacher un Pokémon légendaire des anciens jeux ou une Ultra-Chimère.
+[usul] - La Team Rainbow Rocket s'empare du Paradis Æther : traversez le [[Château Rocket]] et battez les chefs de toutes les anciennes équipes, jusqu'à Giovanni.
+[usul] ! Giovanni ~70
+- L'[[Arbre de Combat]] accueille les dresseurs les plus forts, avec Red et Blue.

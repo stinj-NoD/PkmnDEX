@@ -1,0 +1,105 @@
+= lpza=legends-za
+
+# Le départ
+@ Illumis
+- À la gare d'[[Illumis]], un [[Pandespiègle]] vole votre sac. Choisissez [[Germignon]], [[Gruikui]] ou [[Kaiminus]] pour le reprendre.
+- Suivez Boro ou Cety jusqu'à l'Hôtel Z, votre nouvelle maison, et parlez à A.Z.
+- Dans la cour de l'hôtel, votre premier combat.
+! Boro ~5
+- Attrapez cinq espèces dans une zone sauvage, puis passez voir Myosotis au Laboratoire Pokémon.
+* Les combats sont en temps réel : restez loin des attaques et choisissez vos capacités selon leur portée et leur temps de recharge.
+
+# Le Royale Z-A
+@ Illumis
+- La nuit, entrez dans la zone de combat et battez des dresseurs pour gagner des points, puis un ticket défi. Votre premier match qualificatif est contre Zachary.
+* Approchez-vous accroupi : attaquer sans être vu donne un gros avantage, parfois un K.O. immédiat.
+- Suivez votre ami sur les toits, puis faites trois missions secondaires pour la détective Millie.
+- Rang X : battez Yvonne.
+- Rang W : battez Inno dans la cour de l'hôtel, puis Xavi au match qualificatif.
+! Inno ~17
+- Rang V : rapportez sa sacoche à Rudi et battez-la, puis Willem au match qualificatif.
+! Rudi ~23
+
+# La Méga-Évolution
+@ Illumis
+- Suivez le [[Zygarde]] qui vous observe. Il vous mène à un [[Absol]] et à son [[Absolite]].
+- À la société Quazar, apprenez la Méga-Évolution face à votre ami.
+! Boro ~26
+- Battez Musquat : vous passez directement au rang F.
+! Musquat ~32
+
+# Premiers Méga-Ferox
+@ Illumis
+* Contre un Pokémon Méga-Ferox, bougez sans arrêt et ramassez l'énergie Méga au sol. Utilisez votre propre Méga-Évolution dès que la jauge est pleine. La Méga-Gemme gagnée est à vous.
+- [[Flagadoss]] Méga-Ferox, Eau et Psy : Électrik, Plante, Ténèbres et Spectre.
+- [[Camérupt]] Méga-Ferox, Feu et Sol : l'Eau fait quatre fois plus de dégâts.
+- [[Empiflor]] Méga-Ferox, Plante et Poison : Feu, Psy, Vol et Glace.
+
+# Rang E : Narica
+@ Illumis
+- Battez Inno pour en savoir plus sur Narica, l'idole d'internet.
+! Inno ~33
+- Participez au Nari-Quiz, achetez la galette demandée au Café des Compères, puis gagnez le match qualificatif. Narica utilise le type Électrik : Sol.
+! Narica ~39
+- [[Dardargnan]] Méga-Ferox, Insecte et Poison : Feu, Vol, Psy et Roche.
+- [[Brutalibré]] Méga-Ferox, Combat et Vol : Fée, Vol, Psy, Électrik et Glace.
+- [[Branette]] Méga-Ferox, Spectre : Ténèbres et Spectre.
+
+# Rang D : Nivis
+@ Illumis
+- Aidez Nivis à retrouver sa petite sœur Albia : mairie, Néo Café, Fontaine Gamblast, puis les égouts. Il faut un Pokémon qui connaît [[Laser Glace]].
+- Rattrapez [[Trousselin]], qui a pris la clé, puis jouez le match qualificatif.
+! Nivis ~47
+
+# Rang C : le Clan Dérouillard
+@ Illumis
+- À l'Agence Dérouillard, battez Gypso.
+! Gypso ~47
+- Rendez les services demandés par le clan, dans l'immeuble et dans les égouts.
+- [[Mysdibule]] Méga-Ferox, Acier et Fée : Feu et Sol.
+- [[Golgopathe]] Méga-Ferox, Roche et Combat : Eau, Plante, Psy et Fée.
+- [[Pharamp]] Méga-Ferox, Électrik et Dragon : Sol, Glace, Fée et Dragon.
+- Corvault, le chef du clan, est votre match qualificatif.
+! Corvault ~52
+
+# Rang B : Violine
+@ Illumis
+- Vos amis Rudi et Inno vous défient sur le terrain de Beau-Vert.
+! Rudi ~48
+! Inno ~50
+- Achetez une tenue Au Chic-à-Porter pour le gala de l'hôtel Le Crésus.
+- [[Momartik]] Méga-Ferox, Glace et Spectre : Feu, Roche, Acier, Ténèbres et Spectre.
+- [[Altaria]] Méga-Ferox, Dragon et Fée : Acier, Poison, Glace et Fée.
+- [[Florizarre]] Méga-Ferox, Plante et Poison : Vol et Psy.
+- Les Grands Jeux de Violine s'enchaînent : Narica, Nivis, Corvault, puis Violine elle-même, interrompue par [[Zygarde]].
+! Narica ~55
+! Nivis ~55
+! Corvault ~56
+! Violine ~59
+
+# Rang A : Cendro
+@ Illumis; Labos Lysandre
+- [[Dracolosse]] Méga-Ferox, Dragon et Vol : la Glace fait quatre fois plus de dégâts.
+- [[Tyranocif]] Méga-Ferox, Roche et Ténèbres : le Combat fait quatre fois plus de dégâts.
+- [[Staross]] Méga-Ferox : Électrik, Plante, Ténèbres et Spectre.
+- Millie sait qui est Cendro, mais demande un combat.
+! Millie ~58
+- Battez Cendrie, puis entrez dans les [[Labos Lysandre]] par le café abandonné. Trouvez la Clé Ascenseur et descendez au troisième sous-sol.
+! Cendrie ~61
+- Écoutez le récit d'A.Z., puis jouez votre dernier match qualificatif.
+! Cendro ~62
+
+# Sauver Illumis
+@ Tour Prismatique; Illumis
+- La [[Tour Prismatique]] devient incontrôlable. Votre ami vous défie une dernière fois.
+! Boro ~64
+- Traversez la ville avec Nivis, Narica, Violine et Corvault, puis atteignez la tour avec [[Zygarde]] à vos côtés. Il reçoit la Zygardite.
+* Préparez une équipe complète et des soins avant d'y aller : les combats s'enchaînent.
+
+# Après l'histoire
+@ Illumis; Tour Prismatique
+- Le Royale Z-A ∞ ouvre trois zones de combat par nuit.
+- [[Xerneas]] : aidez Myosotis avec les Pokémon Barons, puis cherchez-le dans la zone sauvage n° 11.
+- [[Yveltal]] : battez les Pokémon du simulateur de Quazar, puis cherchez-le sur le toit de la Galerie Clair de Lune, à Maurouge.
+- Affrontez L, puis [[Zygarde]] au pied de la [[Tour Prismatique]].
+! Lysandre ~80 | L

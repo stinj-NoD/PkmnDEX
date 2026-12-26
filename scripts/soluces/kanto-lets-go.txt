@@ -1,0 +1,106 @@
+= lgpe=lets-go-pikachu-lets-go-eevee
+
+# Le départ
+@ Bourg Palette; Route 1; Jadielle; Route 22
+- Sur la [[Route 1]], vous attrapez votre partenaire : [[Pikachu]] ou [[Évoli]] selon la version. Trace, votre ami, vous défie au labo.
+! Trace ~6
+- Livrez le colis du Prof. Chen depuis la boutique de [[Jadielle]] et recevez le Pokédex.
+- Trace vous attend sur la [[Route 22]] : ce combat est facultatif.
+! Trace ~7
+* Attraper des Pokémon fait monter toute l'équipe. Enchaînez la même espèce : les spécimens deviennent meilleurs et les chromatiques plus fréquents.
+
+# Badge Roche
+@ Route 2; Forêt de Jade; Argenta
+- Traversez la [[Forêt de Jade]] jusqu'à [[Argenta]]. Il faut un Pokémon Eau ou Plante pour entrer dans l'Arène : [[Mystherbe]] ou [[Chétiflor]] se trouvent sur les premières routes.
+- Pierre utilise le type Roche. [[Évoli]] et [[Pikachu]] apprennent Double Pied, très utile ici.
+! Pierre (Kanto) ~12
+
+# Badge Cascade
+@ Route 3; Mont Sélénite; Azuria; Route 24; Route 25
+- Au [[Mont Sélénite]], Jessie et James vous barrent la route. Choisissez ensuite le [[Nautile]] ou le [[Fossile Dôme]].
+- À [[Azuria]], une dresseuse vous confie un [[Bulbizarre]] si vous avez attrapé assez de Pokémon.
+- Trace vous défie avant le pont de la [[Route 24]].
+! Trace ~13
+- Au bout de la [[Route 25]], aidez Léo : il vous donne le [[Passe Bateau]].
+- Ondine utilise le type Eau. Plante et Électrik.
+! Ondine ~19
+
+# Badge Foudre
+@ Route 5; Route 6; Carmin sur Mer; L'Océane
+- À [[Carmin sur Mer]], montez à bord de [[L'Océane]], où Trace vous défie.
+! Trace ~21
+- Soignez le mal de mer du capitaine : votre partenaire apprend Tranchage, qui coupe les arbustes.
+- Major Bob utilise le type Électrik. Un Pokémon Sol, comme [[Taupiqueur]], règle le combat. Dans l'Arène, les deux interrupteurs sont dans des poubelles voisines.
+! Major Bob ~26
+
+# Vers Lavanville
+@ Route 9; Route 10; Grotte; Lavanville
+- Un assistant du Prof. Chen, sur la [[Route 2]], apprend Lumière à votre partenaire.
+- Par les [[Route 9|Routes 9]] et [[Route 10|10]], traversez la [[Grotte]] sombre jusqu'à [[Lavanville]].
+
+# Badge Prisme et Repaire Rocket
+@ Route 8; Route 7; Céladopole
+- À [[Céladopole]], Pierre vous donne le [[Thé]], que réclament les gardes de Safrania. Votre partenaire apprend aussi Envol, pour rejoindre les villes déjà visitées.
+- Sous le Casino, le Repaire Rocket : prenez la clé de l'ascenseur, puis battez Giovanni pour obtenir le Scope Sylphe.
+! Giovanni ~35
+- Erika utilise le type Plante. Feu, Vol, Glace et Psy.
+! Erika ~34
+
+# La Tour Pokémon
+@ Lavanville; Tour Pokémon
+- Trace vous défie dans la [[Tour Pokémon]].
+! Trace ~28
+- Le Scope Sylphe révèle les Pokémon Spectre. Au sommet, délivrez M. Fuji, qui vous donne la [[Poké Flûte]].
+
+# Safrania
+@ Safrania
+- À [[Safrania]], la Sylphe SARL est occupée. Prenez la Carte Magnétique au quatrième étage.
+! Trace ~37
+! Giovanni ~39
+- Le président vous offre la [[Master Ball]] : gardez-la pour Mewtwo.
+- Morgane utilise le type Psy. Ténèbres, Spectre et Insecte.
+! Morgane ~44
+
+# Badge Âme
+@ Route 12; Route 16; Parmanie; Chenal 19
+- Réveillez les [[Ronflex]] de la [[Route 12]] et de la [[Route 16]] avec la [[Poké Flûte]].
+- À [[Parmanie]], votre partenaire apprend Navigation, pour voyager sur l'eau. Le [[Dentier en Or]] récupéré auprès de Jessie, au [[Chenal 19]], permet d'obtenir Main-Forte.
+- Koga utilise le type Poison. Psy et Sol.
+! Koga ~44
+
+# Badge Volcan
+@ Chenal 20; Iles Ecume; Cramois'Ile; Manoir Pokémon
+- Naviguez jusqu'à [[Cramois'Ile]]. En chemin, les [[Iles Ecume|Îles Écume]] cachent [[Artikodin]], niveau 50.
+- La [[Clé Secrète (Kanto)|Clé Secrète]] de l'Arène est au sous-sol du [[Manoir Pokémon]].
+- Auguste utilise le type Feu. Eau, Sol et Roche.
+! Auguste ~48
+
+# Badge Terre
+@ Jadielle; Centrale
+- Avant de finir, passez à la [[Centrale]] : [[Électhor]], niveau 50, s'y trouve.
+- L'Arène de [[Jadielle]] est ouverte : son Champion est Giovanni. Type Sol : Eau, Plante et Glace.
+! Giovanni ~50
+
+# La Ligue Pokémon
+@ Route 22; Route 23; Route Victoire; Plateau Indigo
+- Trace vous défie sur la [[Route 22]].
+! Trace ~51
+- Traversez la [[Route Victoire]], où niche [[Sulfura]], niveau 50, jusqu'au [[Plateau Indigo]].
+- Olga, type Glace : Électrik, Combat et Roche.
+! Olga ~52
+- Aldo, type Combat : Psy, Vol et Fée.
+! Aldo ~53
+- Agatha, type Spectre et Poison : Psy et Sol.
+! Agatha ~54
+- Peter, type Dragon : Glace, Roche et Électrik.
+! Peter ~55
+- Trace est le Maître en titre.
+! Trace ~57
+
+# Après la Ligue
+@ Azuria; Caverne Azurée; Plateau Indigo
+- La [[Caverne Azurée]] s'ouvre, à l'ouest d'Azuria. [[Mewtwo]], niveau 70, est tout au fond.
+- Green vous défie ensuite devant la caverne.
+! Green
+- Les Maîtres Dresseurs, un par espèce de Pokémon, attendent dans tout Kanto. Avec six de leurs titres, Red apparaît au [[Plateau Indigo]].
+! Red

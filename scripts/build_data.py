@@ -45,6 +45,16 @@ def name_in(names, lang="fr", fallback=None):
     return by.get(lang) or by.get("en") or fallback
 
 
+# Lieux de Rhode (Colosseum, XD) : PokeAPI ne les nomme qu'en anglais.
+ORRE = {
+    "outskirt-stand": "Station Service", "phenac-city": "Phénacit", "snagem-hideout": "Repaire Team Snatch", "shadow-pokemon-lab":
+    "Labo Ombre", "pyrite-town": "Pyrite", "pyrite-bldg": "Immeuble de Pyrite", "pyrite-cave": "Cavernes de Pyrite",
+    "realgam-tower": "Tour Titanite", "agate-village": "Samaragd", "the-under": "Suerebe", "mt-battle": "Mont Bataille",
+    "pokemon-hq-lab": "Laboratoire du Prof. Syrus", "gateon-port": "Port Amarrée", "cipher-lab": "Laboratoire de Pokémon Obscurs",
+    "pokespot": "Poké Places", "onbs": "ONBS", "cipher-key-lair": "Repaire Ombre", "citadark-isle": "Île Ténébra",
+}
+
+
 def dump(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -147,7 +157,7 @@ def main():
     for i in ids("location"):
         loc = load("location", i)
         locations[loc["id"]] = {
-            "name": name_in(loc["names"], fallback=loc["name"]),
+            "name": ORRE.get(loc["name"]) or name_in(loc["names"], fallback=loc["name"]),
             "region": loc["region"]["name"] if loc["region"] else None,
             "key": loc["name"],
         }

@@ -24,12 +24,13 @@ function bossHtml(b, c, i) {
   return `<details class="trainer sol-boss" data-c="${c}" data-i="${i}"><summary>
       <span class="tr-name"><strong>${esc(b.n)}</strong>${b.v ? ` <span class="badge soft">${esc(b.v)}</span>` : ""}</span>
       <span class="tr-mons">${b.p[0].map((q) => `<img class="pix" crossorigin="anonymous" src="${SPRITE(q[1] || q[0])}" alt="${esc(species(q[0])[1])}" width="40" height="40" loading="lazy">`).join("")}</span>
-      <span class="small muted">${levels(b.p[0])}${b.p.length > 1 ? " · selon votre starter" : ""}</span>
+      <span class="small muted">${levels(b.p[0])}${b.p.length > 1 ? ` · ${b.w || "selon votre starter"}` : ""}</span>
     </summary><div class="tr-body"></div></details>`;
 }
-// Le Pokémon propre à chaque variante est le dernier de l'équipe.
+// Le Pokémon qui nomme une variante : le dernier que les autres équipes n'ont pas toutes.
+const own = (b, party) => party.findLast((q) => !b.p.every((p) => p.some((x) => x[0] === q[0]))) || party.at(-1);
 const bossBody = (b) => `${b.i ? `<p class="small">Objets : ${esc(b.i)}</p>` : ""}${b.p.map((party) =>
-  `${b.p.length > 1 ? `<h4>Équipe avec ${esc(species(party.at(-1)[0])[1])}</h4>` : ""}${partyHtml(party)}`).join("")}`;
+  `${b.p.length > 1 ? `<h4>Équipe avec ${esc(species(own(b, party)[0])[1])}</h4>` : ""}${partyHtml(party)}`).join("")}`;
 
 function chapterHtml(c, i, done) {
   const list = steps(c), n = list.filter((s) => done.has(s.id)).length;
@@ -69,8 +70,7 @@ export async function renderSoluces(arg) {
     <p class="muted">Cochez les étapes au fur et à mesure : elles restent enregistrées sur cet appareil. Attention, la soluce dévoile l'histoire.</p>
     <div id="sol-list">${guide.map((c, i) => chapterHtml(c, i, done)).join("")}</div>
     <p class="muted small">Textes écrits pour PkmnDEX. ${vg === "emeraude-stinj" ? "Équipes des dresseurs lues dans le code du jeu." : `Équipes des dresseurs : <a href="https://www.pokepedia.fr/" target="_blank" rel="noopener">Poképédia</a>, licence
-      <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a>.`}
-      Les jeux à partir de Noir et Blanc n'ont pas encore de soluce.</p>`;
+      <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a>.`}</p>`;
 
   const list = $("sol-list"), box = (i) => $(`chap-${i}`);
   const next = () => guide.findIndex((c) => steps(c).some((s) => !done.has(s.id)));

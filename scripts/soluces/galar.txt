@@ -1,0 +1,135 @@
+= eb=sword-shield
+
+# Le départ
+@ Paddoxton; Route 1; Brasswick; Route 2
+- À [[Paddoxton]], Tarak, le Maître de Galar, vous laisse choisir [[Ouistempo]], [[Flambino]] ou [[Larméléon]]. Nabil, votre rival, vous défie.
+! Nabil ~5
+- Dans la [[Forêt de Sleepwood]], un Pokémon mystérieux sort du brouillard. Aucune attaque ne le touche.
+- Suivez la [[Route 2]] jusqu'à la maison de la Prof. Magnolia. Battez Nabil pour obtenir la lettre de recommandation de Tarak, puis le [[Poignet Dynamax]].
+! Nabil ~8
+
+# Les Terres Sauvages
+@ Plaine Verdoyante; Motorby
+- Le train vous dépose aux Terres Sauvages. Attrapez-y une équipe variée : les Pokémon changent avec la météo.
+* Les Pokémon trop forts pour vos Badges ne peuvent pas être capturés. Les antres dont sort une lumière sont des raids Dynamax.
+- À [[Motorby]], inscrivez-vous au Défi des Arènes, puis battez la Team Yell à l'hôtel.
+- Nabil vous défie à la sortie ouest de la ville.
+! Nabil ~14
+
+# Badge Plante
+@ Route 3; Mine de Galar; Route 4; Greenbury
+- Travis, le protégé du président Shehroz, vous défie au fond de la [[Mine de Galar]]. Type Psy : Ténèbres et Spectre.
+! Travis ~16
+- À [[Greenbury]], poussez les [[Moumouton]] dans l'enclos, puis affrontez Percy. Type Plante : Feu, Vol et Glace.
+* Gardez votre Dynamax pour le dernier Pokémon du Champion : il en fera autant.
+! Percy ~20
+
+# Badge Eau
+@ Route 5; Skifford
+- Sur la [[Route 5]], la Team Yell bloque le pont. Vous gagnez un vélo, puis Nabil vous défie.
+! Nabil ~21
+- À [[Skifford]], trouvez Donna au phare. Dans l'Arène, coupez l'eau avec les boutons de couleur. Type Eau : Plante et Électrik.
+! Donna ~24
+
+# Badge Feu
+@ Mine de Galar n° 2; Motorby
+- Dans la [[Mine de Galar n° 2]], Travis vous défie de nouveau.
+! Travis ~23
+- À [[Motorby]], Rosemary, soutenue par la Team Yell, vous défie à l'hôtel.
+! Rosemary ~26
+- Kabu utilise le type Feu. Eau, Sol et Roche.
+! Kabu ~27
+
+# Badge Combat ou Spectre
+@ Kickenham; Route 6; Old Chister
+- Traversez les Terres Sauvages jusqu'à [[Kickenham]], puis la [[Route 6]] jusqu'à [[Old Chister]].
+- Dans Épée, Faïza utilise le type Combat : Vol, Psy et Fée.
+! Faïza ~36 | Épée
+- Dans Bouclier, Alistair utilise le type Spectre : Ténèbres et Spectre.
+! Alistair ~36 | Bouclier
+- Nabil vous défie devant l'Arène. Puis Travis détruit la fresque de la ville, et la légende d'Épée et Bouclier apparaît.
+! Nabil ~33
+! Travis ~35
+
+# Badge Fée
+@ Forêt de Lumirinth; Corrifey
+- Traversez la [[Forêt de Lumirinth]] jusqu'à [[Corrifey]].
+- Sally pose des questions pendant le combat : une bonne réponse renforce votre Pokémon. Type Fée : Acier et Poison.
+* Sa couleur préférée est le violet, et elle répond toujours qu'elle a 16 ans.
+! Sally ~38
+
+# Badge Roche ou Glace
+@ Route 7; Route 8; Ludester
+- Nabil vous défie sur la [[Route 7]].
+! Nabil ~37
+- Par la [[Route 8]], grimpez jusqu'à [[Ludester]].
+- Dans Épée, Chaz utilise le type Roche : Eau, Plante et Combat.
+! Chaz ~42 | Épée
+- Dans Bouclier, Lona utilise le type Glace : Feu, Combat, Roche et Acier.
+- Nabil vous défie dans les thermes de [[Ludester]].
+! Nabil ~41
+
+# Badge Ténèbres
+@ Route 9; Smashings
+- Votre vélo flotte désormais. Traversez la [[Route 9]] jusqu'à [[Smashings]]. L'entrée est fermée : passez par le tunnel, où Rosemary vous défie.
+! Rosemary ~44
+- Peterson n'utilise pas de Dynamax, vous non plus. Type Ténèbres : Combat, Fée et Insecte.
+! Peterson ~46
+
+# Badge Dragon
+@ Kickenham
+- De retour à [[Kickenham]], Roy combat à deux contre deux, avec une tempête de sable. Glace, Fée et Dragon.
+! Roy ~48
+
+# La Coupe des Maîtres
+@ Route 10; Winscor
+- Par la [[Route 10]] enneigée, rejoignez [[Winscor]] et inscrivez-vous au stade.
+- Demi-finales : Rosemary, puis Nabil.
+! Rosemary ~49
+! Nabil ~49
+- Tarak est en retard. Allez le chercher à la Tour Rose, où Liv garde l'ascenseur. Type Acier : Feu, Combat et Sol.
+! Liv ~52
+- En finale, Travis s'invite. Affrontez ensuite Donna, puis Faïza (Épée) ou Alistair (Bouclier), puis Roy.
+! Travis ~53
+! Donna ~53
+! Faïza ~54 | Épée
+! Alistair ~54 | Bouclier
+! Roy ~55
+
+# La Nuit Noire
+@ Forêt de Sleepwood; Energy Plant
+- Le président Shehroz réveille [[Éthernatos]]. Cherchez avec Nabil l'épée et le bouclier, au fond de la [[Forêt de Sleepwood]].
+- Sous le stade de Winscor, battez Shehroz. Type Acier : Feu, Combat et Sol.
+! Shehroz ~57
+- Au sommet, battez [[Éthernatos]], niveau 60. Il se laisse capturer après la seconde phase, avec n'importe quelle Ball. Sol, Psy, Glace et Dragon.
+
+# Le Match Ultime
+@ Winscor
+- Tarak vous attend trois jours plus tard. Son [[Dracaufeu]] Gigamax craint surtout la Roche.
+! Tarak ~65
+
+# Après la Ligue
+@ Forêt de Sleepwood; Tour de Combat
+- La Prof. Magnolia vous donne une [[Master Ball]].
+- Retournez dans la [[Forêt de Sleepwood]] avec Nabil.
+! Nabil ~60
+- Suivez Sonya et arrêtez les deux frères aux grands cheveux dans les stades. À la fin, capturez [[Zacian]] (Épée) ou [[Zamazenta]] (Bouclier), niveau 70.
+- La [[Tour de Combat]] de Winscor s'ouvre, avec Tarak.
+
+# L'Île Solitaire de l'Armure
+@ Lagune Circulaire; Dojo de la Maîtrise; Tour de l'Eau; Tour des Ténèbres
+* Il faut le Pass d'extension. On peut y aller très tôt depuis la gare de Brasswick : les niveaux s'adaptent à votre avancée.
+- Au [[Dojo de la Maîtrise]], Mustar vous met à l'épreuve : rattrapez les [[Ramoloss]] rapides, ramassez des champignons, puis battez votre rival du dojo.
+- Vous recevez [[Wushours]]. Devenez amis, puis choisissez la [[Tour de l'Eau]] ou la [[Tour des Ténèbres]] : la tour décide de la forme de [[Shifours]], et ce choix est définitif.
+- Donnez-lui de la soupe Dynamax au miel, puis battez Mustar.
+! Mustar ~75
+
+# Les Terres Enneigées de la Couronne
+@ Hameau Gelé; Temple Couronne; Grand Antre Dynamax; Ruines du Choix
+* Il faut le Pass d'extension. Les Pokémon y sont au niveau 60 ou plus : venez après la Ligue.
+- Au [[Hameau Gelé]], aidez Dhilan. Il vous donne une [[Master Ball]].
+- Premier dossier : [[Sylveroy]] a perdu ses pouvoirs et son cheval. Plantez les graines de carotte : le champ enneigé attire [[Blizzeval]], le cimetière [[Spectreval]]. Un seul rejoindra Sylveroy, niveau 80, au [[Temple Couronne]].
+- Deuxième dossier : suivez les traces de [[Cobaltium]], [[Terrakium]] et [[Viridium]] dans la région.
+- Troisième dossier : trois oiseaux de Galar, [[Artikodin]], [[Électhor]] et [[Sulfura]], s'enfuient du grand arbre rouge.
+- Dans les [[Ruines du Choix]], choisissez entre [[Regieleki]] et [[Regidrago]] : un seul par partie.
+- Le [[Grand Antre Dynamax]] permet de capturer les légendaires des anciens jeux, un par expédition.
