@@ -1,7 +1,7 @@
 // Objets : liste par jeu (#/objets) et fiche d'un objet (#/objet/<clé>) avec prix et lieux.
 // Jeux officiels : data/items/ (scripts/build_items.py, Poképédia et PokeAPI).
 // Émeraude Stinj : data/stinj/objets.json (scripts/build_rom_items.py, code de la ROM).
-import { app, DB, MOVES, esc, norm, getJSON, ensureMoves, currentVersion, setGame, movesVg, visibleVersions, groupedVersions, monLink, typeBadge } from "./app.js";
+import { app, DB, MOVES, esc, norm, getJSON, ensureMoves, currentVersion, setGame, movesVg, visibleVersions, groupedVersions, monLink, typeBadge, species } from "./app.js";
 
 const ROM = "emeraude-stinj";
 const $ = (id) => document.getElementById(id);
@@ -31,9 +31,19 @@ export function ensureItems() {
     INDEX = { ...index, items, byKey };
   })().catch((e) => { loading = null; throw e; });
 }
-const prices = new Map(); // groupe -> { clé: [achat, vente] }
+// Premier lieu d'un objet de la ROM, en une phrase, avec le nombre d'autres lieux.
+function romBrief(r) {
+  const [w] = r.w;
+  if (!w) return r.held?.length ? `Tenu par ${species(r.held[0][0])[1]} (${r.held[0][1]} %)${r.held.length > 1 ? ` (+ ${r.held.length - 1})` : ""}` : "";
+  const label = { boutique: "en boutique", echange: "à échanger", don: "offert", sol: "au sol", cache: "caché", baie: "arbre à Baies", ramassage: "talent Ramassage", triche: "menu de triche" }[w[0]];
+  const note = w[2].replace(/ \(hors combat : [^)]*\)/, ""), place = w[1] ? w[1][1] + (w[1][3] ? ` (${w[1][3]})` : "") : "";
+  // « offerte par… » dit déjà la façon.
+  const text = [place, /^offert/i.test(note) ? "" : label, note].filter(Boolean).join(", ");
+  return text[0].toUpperCase() + text.slice(1) + (r.w.length > 1 ? ` (+ ${r.w.length - 1})` : "");
+}
+const prices = new Map(); // groupe -> { clé: [achat, vente, lieu en bref] }
 async function gamePrices(vg) {
-  if (vg === ROM) return Object.fromEntries(Object.entries(ROMITEMS).map(([k, r]) => [k, r.p]));
+  if (vg === ROM) return Object.fromEntries(Object.entries(ROMITEMS).map(([k, r]) => [k, [...r.p, romBrief(r)]]));
   if (!prices.has(vg)) prices.set(vg, await getJSON(`data/items/jeu-${vg}.json`));
   return prices.get(vg);
 }
@@ -61,21 +71,26 @@ const state = { q: "", cat: "", sort: "" };
 // « 1 200 ₽, 40 Watts » : le premier montant en ₽ sert au tri, le reste passe après.
 const amount = (s) => { if (s === "Gratuit") return 0; const m = /([\d ]+) ₽/.exec(s || ""); return m ? +m[1].replace(/ /g, "") : null; };
 
+const PIN = `<svg viewBox="0 0 24 24" width="14" height="14" role="img" aria-label="Où le trouver"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>`;
 function rowHtml(x, vg, p) {
-  const [buy, sell] = p || [];
+  const [buy, sell, spot] = p || [];
   const [first, ...more] = (buy || "").split(", ");
   const sum = moveIn(x, vg) ? DB.types[MOVES[moveIn(x, vg)]?.[1]] && `Type ${DB.types[MOVES[moveIn(x, vg)][1]]}` : (vg === ROM && ROMITEMS[x.key]?.d) || x.sum;
   return `<li><a class="it-row" href="#/objet/${x.key}">${icon(x, 40, vg)}
-    <span class="it-text"><strong>${title(x, vg)}</strong><span class="it-sum">${esc(sum || "")}</span></span>
+    <span class="it-text"><strong>${title(x, vg)}</strong><span class="it-sum">${esc(sum || "")}</span>
+      <span class="it-spot${spot ? "" : " none"}">${PIN}<span>${esc(spot || "Lieu non renseigné")}</span></span></span>
     <span class="it-price">${buy ? `<b>${esc(first)}</b>${more.length ? `<small>ou ${esc(more[0])}</small>` : ""}` : sell ? `<small>non vendu</small>` : ""}${sell ? `<small>revente ${esc(sell.split(", ")[0])}</small>` : ""}</span></a></li>`;
 }
 
-export async function renderItems() {
+// #/objets/cs : la liste ouverte sur une catégorie.
+export async function renderItems(arg) {
   await ensureItems();
+  const asked = INDEX.cats.findIndex(([c]) => c === arg);
+  if (asked >= 0) state.cat = String(asked);
   document.title = "Objets · PkmnDEX";
   app.innerHTML = `
     <section class="filters it-filters" aria-label="Recherche et filtres">
-      <input id="it-q" type="search" placeholder="Objet ou attaque…" aria-label="Rechercher un objet" autocomplete="off" value="${esc(state.q)}">
+      <input id="it-q" type="search" placeholder="Objet, attaque ou lieu…" aria-label="Rechercher un objet" autocomplete="off" value="${esc(state.q)}">
       <select id="it-game" aria-label="Jeu">${groupedVersions().map(([g, vs]) => `<optgroup label="${g}">${vs.filter((v) => v.vg === movesVg(v)).map((v) => `<option value="${v.key}">${esc(v.name)}</option>`).join("")}</optgroup>`).join("")}</select>
       <select id="it-cat" aria-label="Catégorie"><option value="">Catégorie</option>${INDEX.cats.map(([, n], i) => `<option value="${i}">${esc(n)}</option>`).join("")}</select>
       <select id="it-sort" aria-label="Tri"><option value="">Par catégorie</option><option value="name">Nom (A à Z)</option><option value="low">Prix croissant</option><option value="high">Prix décroissant</option></select>
@@ -89,7 +104,7 @@ export async function renderItems() {
     if (mine !== turn || !$("it-list")) return; // un autre jeu a été choisi, ou la page a changé
     const q = norm(state.q.trim());
     const list = INDEX.items.filter((x) => table[x.key] && (state.cat === "" || x.cat === +state.cat) &&
-      (!q || norm(`${x.name} ${x.en} ${MOVES[moveIn(x, vg)]?.[0] || ""}`).includes(q)));
+      (!q || norm(`${x.name} ${x.en} ${MOVES[moveIn(x, vg)]?.[0] || ""} ${table[x.key][2] || ""}`).includes(q)));
     if (state.sort === "low" || state.sort === "high") {
       const dir = state.sort === "low" ? 1 : -1, val = (x) => amount(table[x.key][0]);
       list.sort((a, b) => { const x = val(a), y = val(b); return x === y ? 0 : x === null ? 1 : y === null ? -1 : (x - y) * dir; });
@@ -171,7 +186,7 @@ export async function renderItem(key) {
     $("it-game-info").innerHTML = `
       <section><h2>Prix <small>${esc(vgName(vg))}</small></h2><div class="it-tiles">
         ${priceHtml("Achat", buy, known ? "Pas en vente" : "Non renseigné")}${priceHtml("Revente", sell, known ? "Ne se revend pas" : "Non renseigné")}</div></section>
-      <section class="wiki"><h2>Où l'obtenir <small>${esc(vgName(vg))}</small></h2>${where || (held.length ? "" : `<p class="muted">Aucun lieu connu dans ce jeu.</p>`)}
+      <section class="wiki"><h2>Où l'obtenir <small>${esc(vgName(vg))}</small></h2>${where || (held.length ? "" : `<p class="muted">Lieu non renseigné pour ce jeu.</p>`)}
         ${held.length ? `<h4>Tenu par des Pokémon sauvages</h4>${heldHtml(held)}` : ""}</section>`;
   };
   const pick = (k) => { vg = k; setGame(visibleVersions().find((v) => v.vg === vg).key); draw(); };

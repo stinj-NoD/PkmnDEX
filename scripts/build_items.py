@@ -8,12 +8,13 @@ build_rom_items.py. Sources :
 - Poképédia (https://www.pokepedia.fr, CC BY-NC-SA 3.0) : tableau « Prix et rangement », lieux et effet
   de chaque page d'objet, plus les pages CT, CS et DT. Chaque fiche renvoie à la page d'origine ;
 - PokeAPI : descriptions du jeu, catégories, images, objets tenus par les Pokémon sauvages.
+Les lieux qui manquent à Poképédia sont écrits à la main dans scripts/objets_lieux.txt.
 Les pages sont lues par l'API de Poképédia et gardées dans le dossier de cache
 (/tmp/pokepedia par défaut) ; le supprimer pour les relire.
 
 Sorties :
 - data/items/index.json : {cats, vgs, items: [[clé, nom, nom anglais, catégorie, image, paquet, résumé, attaques?]]} ;
-- data/items/jeu-<groupe>.json : {clé: [achat, vente]} pour la liste d'un jeu ;
+- data/items/jeu-<groupe>.json : {clé: [achat, vente, lieu en bref]} pour la liste d'un jeu ;
 - data/items/p<n>.json : fiches détaillées, réparties en paquets.
 """
 import html
@@ -33,6 +34,7 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 OUT = DATA / "items"
 WIKI = "https://www.pokepedia.fr"
 PACKS = 40
+EXTRA = Path(__file__).resolve().parent / "objets_lieux.txt"
 
 # ---------------------------------------------------------------- jeux
 # Groupes de versions, dans l'ordre de sortie.
@@ -485,7 +487,7 @@ def price_table(w):
 
 
 # ---------------------------------------------------------------- PokeAPI
-CATS = [["soin", "Soins"], ["ball", "Poké Balls"], ["ct", "CT, CS et DT"], ["evo", "Évolution"], ["tenu", "Objets tenus"], ["combat", "Combat"],
+CATS = [["cs", "CS"], ["soin", "Soins"], ["ball", "Poké Balls"], ["ct", "CT et DT"], ["evo", "Évolution"], ["tenu", "Objets tenus"], ["combat", "Combat"],
         ["stats", "Entraînement"], ["baie", "Baies et Noigrumes"], ["mega", "Méga-Gemmes et Cristaux Z"], ["tresor", "À vendre"], ["fossile", "Fossiles"],
         ["cuisine", "Cuisine et ingrédients"], ["craft", "Fabrication"], ["cle", "Objets rares"], ["divers", "Divers"]]
 CAT_OF = {
@@ -656,11 +658,22 @@ def group_text(by_vg):
 TM_KEYS = {**{k: v[0] for k, v in CODES.items()}}
 
 
+def tables(w):
+    """Contenu des tableaux Capsule et Disque : la fermeture « }} » suit parfois le dernier champ sur la même ligne."""
+    for m in re.finditer(r"\{\{#invoke:(?:Capsule|Disque)\|tableau\s*\n", w):
+        depth = 1
+        for t in re.finditer(r"\{\{|\}\}", w[m.end():]):
+            depth += 1 if t[0] == "{{" else -1
+            if not depth:
+                yield w[m.end():m.end() + t.start()].rstrip()
+                break
+
+
 def build_machine(title, w, moves, machines):
     """Page CT026, CS03 ou DT10 : l'attaque, l'emplacement et le prix changent selon le jeu."""
     prefix, num = title[:2], title[2:]
     prices, where, mv = {}, defaultdict(list), {}
-    for body in re.findall(r"\{\{#invoke:(?:Capsule|Disque)\|tableau\s*\n(.*?)\n\}\}", w, re.S):
+    for body in tables(w):
         f = {k.strip(): v.strip() for k, v in re.findall(r"^\|\s*([^=|]+?)\s*=\s*(.*(?:\n(?![|}]).*)*)", body, re.M)}
         mid = moves.get(strip_blocks(f.get("capacité", "")).strip())
         for k, vgs in TM_KEYS.items():
@@ -691,9 +704,53 @@ def build_machine(title, w, moves, machines):
     known = [vg for vg in VGS if vg in mv]
     if not known:
         return None
-    return {"title": title, "name": f"{prefix}{int(num):02d}", "en": "", "cat": "ct", "img": "", "api": "", "sum": "", "vgs": known,
+    return {"title": title, "name": f"{prefix}{int(num):02d}", "en": "", "cat": "cs" if prefix == "CS" else "ct", "img": "", "api": "", "sum": "", "vgs": known,
             "price": {vg: p for vg, p in prices.items() if any(p) and vg in known}, "where": {vg: "".join(v) for vg, v in where.items() if vg in known},
             "effect": [], "desc": [], "held": {}, "moves": {vg: mv[vg] for vg in known}}
+
+
+# ---------------------------------------------------------------- lieux ajoutés à la main, résumé pour la liste
+def add_places(items):
+    """Complète les fiches sans lieu avec scripts/objets_lieux.txt (format en tête du fichier)."""
+    for n, line in enumerate(EXTRA.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        keys, vgs, text = (x.strip() for x in line.split("|", 2))
+        used = False
+        for k in keys.split():
+            x = items[k]
+            for vg in vgs.split():
+                if vg not in x["vgs"]:
+                    continue
+                if text == "x":
+                    used = True
+                    x["vgs"] = [v for v in x["vgs"] if v != vg]
+                    for field in ("price", "where", "held", "moves"):
+                        x.get(field, {}).pop(vg, None)
+                elif text.startswith("! ") or vg not in x["where"]:
+                    used = True
+                    text = text.removeprefix("! ")
+                    x["where"][vg] = "<ul>" + "".join(f"<li>{inline(t, [vg])}</li>" for t in text.split(" // ")) + "</ul>"
+        if not used:
+            print(f"  objets_lieux.txt, ligne {n} : plus utile, Poképédia donne ce lieu")
+    for k in [k for k, x in items.items() if not x["vgs"]]:
+        del items[k]
+
+
+def brief(x, vg, names):
+    """Le premier lieu d'une fiche, en texte court, avec le nombre d'autres lieux."""
+    h = re.sub(r"<h4>.*?</h4>", "", x["where"].get(vg) or x.get("every", ""))
+    rows = [html.unescape(re.sub(r"<[^>]+>", "", t)).strip() for t in re.findall(r"<(?:li|p)>(.*?)</(?:li|p)>", h)]
+    if len(rows) > 1 and rows[0].endswith(":"):
+        rows[:2] = [f"{rows[0]} {rows[1]}"]
+    if not rows:
+        held = x["held"].get(vg)
+        return f"Tenu par {names[held[0][0]]} ({held[0][1]} %)" + (f" (+ {len(held) - 1})" if len(held) > 1 else "") if held else ""
+    # Le badge est donné sur la fiche : la liste ne garde que le lieu.
+    text = re.sub(r"\s*\(n[ée]cc?es?s?ite [^)]*\)?", "", rows[0]).strip(" ,;.")
+    if len(text) > 130:
+        text = text[:130].rsplit(" ", 1)[0].rstrip(" ,;:.") + "…"
+    return text + (f" (+ {len(rows) - 1})" if len(rows) > 1 else "")
 
 
 def main():
@@ -712,6 +769,9 @@ def main():
     moves, machines = LINKS.moves, load(DATA / "machines.json")
     items |= {keys[t]: x for t in sorted(tms) if (x := build_machine(t, tms[t], moves, machines))}
 
+    add_places(items)
+    names = {i: n for n, i in LINKS.species.items()}
+
     # Liens vers des pages sans fiche (objet hors jeu, page vide) : garder le texte seul.
     dead = {f"#/objet/{k}" for k in LINKS.items.values()} - {f"#/objet/{k}" for k in items}
     def fix(h):
@@ -727,7 +787,7 @@ def main():
         packs[pack][k] = {"wiki": x["title"], "api": x["api"], "vgs": x["vgs"], "price": x["price"], "where": {vg: fix(h) for vg, h in x["where"].items()},
                           "every": fix(x.get("every", "")), "effect": [[a, b, fix(h)] for a, b, h in x["effect"]], "desc": x["desc"], "held": x["held"]}
         for vg in x["vgs"]:
-            games[vg][k] = x["price"].get(vg, ["", ""])
+            games[vg][k] = [*x["price"].get(vg, ["", ""]), brief(x, vg, names)]
     dump(OUT / "index.json", {"cats": CATS, "vgs": [vg for vg in VGS if vg in games], "items": rows})
     for n, p in packs.items():
         dump(OUT / f"p{n}.json", p)

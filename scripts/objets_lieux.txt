@@ -1,0 +1,100 @@
+# Lieux d'objets que Poképédia ne range pas dans une partie « Localisation », ou ne donne pas.
+# Lu par build_items.py : une ligne ne sert que si Poképédia n'a aucun lieu pour ce jeu.
+#   clés | groupes de versions | texte ([[Page]] fait un lien ; « // » sépare deux puces)
+# Texte précédé de « ! » : il remplace celui de Poképédia, trop court.
+# Texte « x » : l'objet n'existe pas dans ce jeu, il est retiré de sa liste.
+# Faits vérifiés sur Poképédia et Bulbapedia (décembre 2026) ; textes écrits pour PkmnDEX.
+
+# --- CS et CT
+cs01 cs02 cs03 cs04 cs05 cs06 cs07 cs08 | colosseum xd | x
+cs08 | heartgold-soulsilver | ! [[Bourg Palette]] : offerte par le Prof. Chen une fois les 16 Badges réunis (nécessite le Badge Terre pour être utilisée hors-combat)
+cs08 | firered-leafgreen | Introuvable dans ce jeu : Plongée n'y sert pas.
+ct03 ct04 ct08 ct09 ct21 ct28 ct34 ct40 ct42 ct43 | colosseum | Introuvable dans ce jeu : à apprendre dans une version Game Boy Advance.
+ct21 ct28 ct37 ct43 ct46 | xd | Introuvable dans ce jeu : à apprendre dans une version Game Boy Advance.
+ct17 | brilliant-diamond-shining-pearl | En vente au centre commercial de [[Voilaroc]]
+ct140 | legends-za | Extension Méga-Dimension : vendue 420 [[Méga-Fragment]]s dans le 7e arrondissement de Beau-Vert
+ct142 ct145 | legends-za | Extension Méga-Dimension : vendue 540 [[Méga-Fragment]]s dans le 7e arrondissement de Beau-Vert
+ct143 | legends-za | Extension Méga-Dimension : vendue 360 [[Méga-Fragment]]s dans le 7e arrondissement de Beau-Vert
+
+# --- Kanto et Johto
+cle-ascenseur-kanto | red-blue yellow firered-leafgreen | Repaire Rocket, sous le casino de [[Céladopole]] : battez le sbire du 4e sous-sol, qui la laisse tomber
+cle-ascenseur-kanto | lets-go-pikachu-lets-go-eevee | Repaire Rocket, sous le casino de [[Céladopole]] : au 4e sous-sol, après avoir battu le sbire
+scope-sylphe | red-blue yellow firered-leafgreen lets-go-pikachu-lets-go-eevee | Repaire Rocket, sous le casino de [[Céladopole]] : battez Giovanni au dernier sous-sol
+boite-pokemon | lets-go-pikachu-lets-go-eevee | Dans votre sac dès le début de l'aventure
+gs-ball | crystal | Version 3DS (Console Virtuelle) : remise au Centre Pokémon de [[Doublonville]] après la Ligue // Cartouche d'origine : événement réservé au Japon
+ruban-rose-serie-principale | crystal | [[Route 29]], le mardi // Tour Radio de [[Doublonville]]
+atq-spe-plus | heartgold-soulsilver | Repaire Rocket d'[[Acajou]] // Souterrain entre les Routes 5 et 6 // En vente aux centres commerciaux de [[Doublonville]] et de [[Céladopole]]
+bandeau-muscle | heartgold-soulsilver | Zone de Combat, contre 48 PCo // Parfois acheté par votre mère quand elle garde votre argent
+capsule-ball | heartgold-soulsilver | [[Route 39]] : une fille la donne après la guérison de l'[[Écrémeuh]] malade
+noigrume-shaker | heartgold-soulsilver | [[Dôme Pokéathlon]] : offert au stand de jus, à l'ouest du bâtiment
+noigrume-drink | heartgold-soulsilver | À préparer dans le [[Noigrume Shaker]] : mettez jusqu'à cinq Noigrumes, puis faites 100 pas
+
+# --- Hoenn
+pokenav | ruby-sapphire emerald | [[Mérouville]] : offert par le président de Devon après le retour du colis volé
+poke-multi-navi | omega-ruby-alpha-sapphire | Sur l'écran du bas dès le début de l'aventure
+lunettes-sable | ruby-sapphire | [[Vermilava]] : offertes par votre rival après le Badge Chaleur
+pokebloc | ruby-sapphire emerald | À préparer avec des Baies dans les mixeurs des salles de concours. Il faut la Boîte Pokéblocs.
+pokebloc | omega-ruby-alpha-sapphire | À préparer avec des Baies et le [[Kit Pokébloc]]
+pierre-eau | emerald | [[Épave]] // [[Chenal 124]] : à échanger contre un Tesson Bleu
+pierre-foudre | emerald | [[New Lavandia]] // [[Chenal 124]] : à échanger contre un Tesson Jaune
+poke-flute | omega-ruby-alpha-sapphire | Introuvable dans ce jeu
+bibelot-bizarre bon-reduction | omega-ruby-alpha-sapphire | Seulement par échange avec Pokémon X ou Y
+malle-penderie | x-y omega-ruby-alpha-sapphire | Jamais distribuée : elle n'existe que dans les données du jeu
+
+# --- Flûtes et Tréfonds hors de Hoenn
+flute-blanche flute-bleue flute-noire flute-rouge coquilletrefonds sel-trefonds | firered-leafgreen | Seulement par échange avec Rubis, Saphir ou Émeraude
+flute-blanche flute-noire | diamond-pearl | Seulement par échange avec Platine, HeartGold ou SoulSilver
+flute-bleue flute-jaune flute-rouge | diamond-pearl platinum | Seulement par échange avec HeartGold ou SoulSilver
+coquilletrefonds sel-trefonds | diamond-pearl platinum heartgold-soulsilver | Parc des Amis : sur un Pokémon venu d'une version Game Boy Advance
+flute-blanche | black-2-white-2 | [[Route 13]] : le chercheur de trésors en donne parfois une
+flute-blanche flute-bleue flute-jaune flute-noire flute-rouge coquilletrefonds sel-trefonds | x-y | Seulement par échange avec Rubis Oméga ou Saphir Alpha
+flute-blanche flute-bleue flute-jaune flute-noire flute-rouge coquilletrefonds sel-trefonds cle-de-voute | sun-moon ultra-sun-ultra-moon | Introuvable dans ce jeu
+
+# --- Sinnoh
+pokemontre | diamond-pearl platinum brilliant-diamond-shining-pearl | [[Féli-Cité]] : offerte par le président de Pokémontre SARL contre les trois coupons des clowns
+capsule-ball | diamond-pearl platinum brilliant-diamond-shining-pearl | [[Bonville]] : une dame la donne, dans la maison la plus proche des ruines
+coffret-mode | platinum | [[Féli-Cité]] : offert après la victoire contre la Team Galaxie
+pierre-foudre | platinum | [[Ruines Bonville]] // [[Rivamar]] // [[Route 229]] // Souterrain
+roche-lisse | platinum | Souterrain
+carte-membre | diamond-pearl platinum brilliant-diamond-shining-pearl | Distribuée pendant un événement, aujourd'hui terminé
+cle-secrete-sinnoh | platinum | Distribuée pendant un événement, aujourd'hui terminé
+lettre-chen | platinum brilliant-diamond-shining-pearl | Distribuée pendant un événement, aujourd'hui terminé
+sac-sceaux | diamond-pearl platinum heartgold-soulsilver | Jamais distribué : il n'existe que dans les données du jeu
+ceinture-noire | brilliant-diamond-shining-pearl | [[Route 221]] : cadeau du jour // Tenue par les [[Makuhita]] sauvages (5 %)
+cle-parc-eolien | brilliant-diamond-shining-pearl | [[Pré Floraville]] : offerte par le marchand de miel après la victoire contre les sbires Galaxie
+honor-ball | brilliant-diamond-shining-pearl | Offerte pour chaque lot de 10 Balls achetées en boutique
+ralentiqueue | brilliant-diamond-shining-pearl | [[Chenal 226]] // Tenue par les [[Ramoloss]] et [[Excelangue]] sauvages (5 %)
+vieux-gateau | brilliant-diamond-shining-pearl | [[Vieux Château]]
+
+# --- Unys, Kalos, Alola
+foulard-bleu foulard-jaune foulard-rose foulard-rouge foulard-vert | black-white black-2-white-2 | Introuvable dans ce jeu
+pass-liberte | black-white | Distribué pendant un événement, aujourd'hui terminé
+offrisphere | black-2-white-2 | Heylink, pendant les Offri-Missions
+pierre-magma | black-2-white-2 | [[Route 18]], sur une falaise du nord
+holokit | x-y | [[Bourg Croquis]] : reçu au début de l'aventure
+sable-yantreizh | x-y | Seulement par échange avec Rubis Oméga ou Saphir Alpha
+antigel | sun-moon ultra-sun-ultra-moon | En vente dans toutes les boutiques Pokémon
+masque-du-prof | ultra-sun-ultra-moon | [[Observatoire]] Hokulani : remis par Molène après l'épreuve de Chrys
+
+# --- Galar, Paldea, Illumis
+cristal-geant | sword-shield | Distribué pendant des événements
+dedicace | sword-shield | Jamais distribuée : elle n'existe que dans les données du jeu
+noigrume-bleu noigrume-noir | sword-shield | Arbres à Baies d'Isolarmure : [[Plaine Salutation]], [[Forêt Flexion]], [[Plage de l'Épreuve]] // Arbres à Baies de Couronneige : [[Empreinte du Géant]] // Boutique Watt de la [[Pente Enneigée]], certains jours
+noigrume-jaune noigrume-rose noigrume-rouge noigrume-vert | sword-shield | Arbres à Baies d'Isolarmure : [[Plaine Salutation]], [[Lande Boldair]], [[Forêt Flexion]] // Arbres à Baies de Couronneige : [[Empreinte du Géant]] // Boutique Watt de la [[Pente Enneigée]], certains jours
+pierre-ovale | sword-shield | Isolarmure, au sol : [[Lande Boldair]] et [[Caverne Pugnacité]] // NigoMix 3000 // Tenue par les [[Ptiravi]] sauvages (50 %)
+baie-sailak | scarlet-violet | [[Alforneira]] : test de l'Arène // Objets qui brillent dans la [[Zone Zéro]] et les [[Terres Vierges de Septentria]]
+cd-douteux | scarlet-violet | Extension Le Disque Indigo : [[Zone Polaire]] // Coopérative de l'Institut Myrtille (250 Points Myrtille) // Imprimante à objets // Récompense pour 110 Pokémon dans le Pokédex de Myrtille
+electriseur | scarlet-violet | Extension Le Disque Indigo : [[Zone Canyon]] // Coopérative de l'Institut Myrtille (250 Points Myrtille) // Imprimante à objets // Récompense pour 130 Pokémon dans le Pokédex de Myrtille
+magmariseur | scarlet-violet | Extension Le Disque Indigo : coopérative de l'Institut Myrtille (250 Points Myrtille) // Imprimante à objets // Récompense pour 140 Pokémon dans le Pokédex de Myrtille
+protecteur | scarlet-violet | Extension Le Disque Indigo : [[Zone Savane]] // Coopérative de l'Institut Myrtille (250 Points Myrtille) // Imprimante à objets // Récompense pour 160 Pokémon dans le Pokédex de Myrtille
+livre-ecarlate | scarlet-violet | Écarlate : remis par Pepper dans la [[Zone Zéro]], à la station de recherche n° 2
+livre-violet | scarlet-violet | Violet : remis par Pepper dans la [[Zone Zéro]], à la station de recherche n° 2
+antidote | legends-za | En vente dans tous les Centres Pokémon
+plume-sante | legends-za | Extension Méga-Dimension : vendue 60 [[Méga-Fragment]]s dans le 7e arrondissement de Beau-Vert
+
+# --- Pages communes à plusieurs jeux alors que l'objet n'y est pas
+pokenav pokebloc | firered-leafgreen | x
+pokebloc poke-multi-navi | x-y | x
+noigrume-shaker noigrume-drink | diamond-pearl platinum | x
+capsule-ball pokemontre | sword-shield legends-arceus | x
+pokemontre | heartgold-soulsilver | x
