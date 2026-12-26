@@ -78,6 +78,9 @@ python3 scripts/build_index.py
 python3 scripts/build_soluces.py
 ```
 
+Lieux des objets, des CS et des CT : `build_items.py` les lit sur Poképédia ; ceux qui y manquent sont écrits à la main dans
+`scripts/objets_lieux.txt` (format en tête du fichier). La liste `#/objets` affiche le premier lieu, `#/objets/cs` ouvre les CS.
+
 Après une mise à jour du site, augmenter `APP_VERSION` (et la date) dans `version.js` : le numéro s'affiche en haut de page et les appareils déjà passés sur le site téléchargent alors les nouveaux fichiers.
 
 ## Tester en local
