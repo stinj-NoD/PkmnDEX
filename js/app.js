@@ -507,7 +507,7 @@ function statsHtml(stats) {
 // ---------------------------------------------------------------- évolutions
 // Choisit les conditions d'évolution valables pour le jeu : celles du groupe de
 // versions exact, sinon les plus récentes antérieures au jeu.
-function detailsForGame(details, version) {
+export function detailsForGame(details, version) {
   if (!details.length) return [];
   const vg = movesVg(version);
   const exact = details.filter((d) => d.vg === vg);
@@ -527,7 +527,7 @@ const TRIGGER = {
   "use-move": "Utiliser une capacité", "gimmighoul-coins": "Pièces de Mordudor",
 };
 
-function describeEvolution(d) {
+export function describeEvolution(d) {
   const parts = [];
   if (d.t === "none") parts.push(TRIGGER.none);
   else if (d.t === "level-up") parts.push(d.min_level ? `Niveau ${d.min_level}` : "Montée de niveau");
@@ -738,6 +738,7 @@ function movesHtml(p, version) {
   const rank = (id) => { const n = num(id); return n ? `${{ CT: 1, DT: 2, CS: 3 }[n.slice(0, 2)] || 4}${n.slice(2).padStart(3, "0")}` : "9"; };
   const tm = [...pick(p.tm || {})].sort((a, b) => rank(a).localeCompare(rank(b)) || byName(a, b));
   const egg = [...pick(p.egg || {})].sort(byName), tutor = [...pick(p.tutor || {})].sort(byName);
+  const special = [...pick(p.special || {})].sort((a, b) => byName(a[0], b[0]));
   const tabs = [
     ["level", "Par niveau", level.length, () => `<table class="moves"><thead><tr><th>Niv.</th>${MOVE_HEAD}</tr></thead><tbody>
       ${level.map(([lvl, id]) => `<tr><td>${lvl === 0 ? "Évol." : lvl === 1 ? "Départ" : lvl}</td>${moveCells(id)}</tr>`).join("")}</tbody></table>
@@ -750,6 +751,8 @@ function movesHtml(p, version) {
     ["tutor", "Tuteur", tutor.length, () => `<table class="moves"><thead><tr>${MOVE_HEAD}</tr></thead><tbody>
       ${tutor.map((id) => `<tr>${moveCells(id)}</tr>`).join("")}</tbody></table>
       <p class="muted small">Attaques enseignées par un Donneur de Capacités.</p>`],
+    ...(special.length ? [["special", "Autres", special.length, () => `<table class="moves"><thead><tr><th>Moyen</th>${MOVE_HEAD}</tr></thead><tbody>
+      ${special.map(([id, how]) => `<tr><td>${esc(how)}</td>${moveCells(id)}</tr>`).join("")}</tbody></table>`]] : []),
   ];
   if (!tabs.some(([, , n]) => n)) return `<p class="muted">Aucune attaque connue pour ${esc(p.name)} dans ce jeu (absent du jeu ou donnée manquante).</p>`;
   const first = tabs.find(([, , n]) => n)[0];
@@ -845,7 +848,7 @@ async function renderMove(id) {
     try { data = await getJSON(`data/learn/${movesVg(v)}.json`); } catch { /* jeu sans données */ }
     const rows = data[id] || [];
     const mach = (MACHINES[v.vg] || MACHINES[movesVg(v)] || {})[id];
-    const groups = [[0, "Par niveau"], [1, mach ? `Par ${mach}` : "Par CT / CS"], [2, "Par reproduction"], [3, "Par tuteur"]]
+    const groups = [[0, "Par niveau"], [1, mach ? `Par ${mach}` : "Par CT / CS"], [2, "Par reproduction"], [3, "Par tuteur"], [4, "Autrement (cadeau, objet, rappel…)"]]
       .map(([code, label]) => [label, rows.filter((r) => r[1] === code)]).filter(([, rs]) => rs.length);
     box.innerHTML = groups.length ? groups.map(([label, rs]) => `<h3>${label} <span class="muted">(${new Set(rs.map((r) => r[0])).size})</span></h3>
       <div class="mons">${[...new Map(rs.map((r) => [r[0], r])).values()].map(([pid, code, lvl]) =>

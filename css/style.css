@@ -446,6 +446,17 @@ html:has(.filters) { scroll-padding-top: 135px; }
 .slot { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; justify-items: center; align-content: start; padding: 12px; border: 2px solid var(--g300); border-radius: 12px; }
 .sheet .slot h3 { margin: 0; }
 .slot select, .sheet .slot input { width: 100%; font-size: .85rem; }
+.evolve { width: 100%; }
+.evolve summary { display: flex; justify-content: center; align-items: center; min-height: 40px; border: 2px solid var(--g300); border-radius: 10px; font-size: .9rem; font-weight: 700; cursor: pointer; list-style: none; }
+.evolve summary::-webkit-details-marker { display: none; }
+.evolve[open] summary { border-color: var(--spray); }
+.evo-btn { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; align-items: center; width: 100%; min-height: 52px; margin-top: 6px; padding: 4px 8px 4px 4px;
+  font: inherit; text-align: left; color: var(--ink); background: var(--panel); border: 2px solid var(--line); border-radius: 10px; cursor: pointer; }
+.evo-btn small { display: block; font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
+.evo-btn:active { background: color-mix(in srgb, var(--fluo) 32%, var(--panel)); }
+@media (hover: hover) { .evolve summary:hover, .evo-btn:hover { border-color: var(--spray); } }
+.sheet .evo-done { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; justify-content: center; margin: 0; font-size: .9rem; font-weight: 600; text-align: center; }
+.evo-done button { min-height: 40px; padding: 4px 14px; font: inherit; font-weight: 700; color: var(--ink); background: var(--panel); border: 2px solid var(--g300); border-radius: 999px; cursor: pointer; }
 .slot.add { border-style: dashed; align-content: center; min-height: 160px; }
 .slot.add label { font-weight: 700; }
 .slot-x { position: absolute; top: 2px; right: 2px; width: 40px; height: 40px; border: 0; background: none; font-size: 1.4rem; line-height: 1; color: var(--muted); cursor: pointer; }
