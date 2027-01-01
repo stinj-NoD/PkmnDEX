@@ -377,11 +377,6 @@ def behavior(name, x, y):
     return int.from_bytes(data[i * size:(i + 1) * size], "little") & (0x1FF if frlg else 0xFF)
 
 
-def letter(i):
-    """0 -> A, 25 -> Z, 26 -> AA."""
-    return (letter(i // 26 - 1) if i >= 26 else "") + chr(65 + i % 26)
-
-
 def gba_floors(names, building, items, custom):
     """Étages d'un lieu, du plus haut au plus bas."""
     names = sorted(names, key=lambda n: -label(n)[1])
@@ -416,8 +411,8 @@ def gba_floors(names, building, items, custom):
         if k in name_of or w["kind"] == "l":
             continue
         if w["kind"] == "t":
-            name_of[k] = letter(letters)
             letters += 1
+            name_of[k] = f"T{letters}"
         else:
             # Deux portes voisines vers le même endroit portent le même numéro.
             twin = next((o for o in name_of if o[0] == k[0] and ways[o]["to"] == w["to"] and not ways[o]["kind"] and not w["kind"]
@@ -429,8 +424,9 @@ def gba_floors(names, building, items, custom):
             name_of[k] = numbers
         back = ways.get(w["to"])
         if back and back["to"] == k and back["kind"] != "l":
-            if w["kind"] == "t":  # chaque téléporteur a son repère à lui : A1 et A2 se répondent
-                name_of[k], name_of[w["to"]] = name_of[k] + "1", name_of[k] + "2"
+            if w["kind"] == "t":  # chaque téléporteur a son repère à lui : T1 et T2 se répondent
+                letters += 1
+                name_of[w["to"]] = f"T{letters}"
             else:
                 name_of[w["to"]] = name_of[k]
     for n in names:
@@ -461,12 +457,14 @@ def gba_floors(names, building, items, custom):
                 rows.append(["", *at, place_name(dest)])
                 f["e"] = 1
         if rows:
-            f["x"] = sorted(rows, key=lambda r: (r[0] == "", isinstance(r[0], str), *((len(re.sub(r"\d", "", r[0])), r[0]) if isinstance(r[0], str) else (r[0],))))
+            f["x"] = sorted(rows, key=lambda r: (r[0] == "", isinstance(r[0], str), int(r[0][1:] or 0) if isinstance(r[0], str) else r[0]))
         if items:
             objs = []
             for o in MAPS[n].get("object_events") or []:
                 const = BALLS.get(o.get("script")) if o.get("script") in BALLS else o.get("trainer_sight_or_berry_tree_id") if str(o.get("script")).endswith("FindItem") else None
-                if const and item_name(const):
+                if re.search(r"Voltorb|Electrode", str(o.get("script"))) and "ITEM_BALL" in o["graphics_id"]:
+                    objs.append([(o["x"] - x0) * 16 + 8, (o["y"] - y0) * 16 + 8, ("Voltorbe déguisé en objet" if "Voltorb" in o["script"] else "Électrode déguisée en objet"), 2])
+                elif const and item_name(const):
                     objs.append([(o["x"] - x0) * 16 + 8, (o["y"] - y0) * 16 + 8, item_name(const), 0])
             for b in MAPS[n].get("bg_events") or []:
                 if b["type"] == "hidden_item" and b["item"] != "ITEM_NONE" and item_name(b["item"]):
@@ -506,8 +504,54 @@ def split_rooms(floors):
         f = old[i]
         two = [{**f, "n": f["n"] + (f" · {name}" if room else ""), "src": parts[room][0], "w": parts[room][1], "x": side(f["x"], room, 1),
                 **({"o": side(f["o"], room, 0)} if "o" in f else {})} for room in (False, True)]
+        two[0]["s"], two[1]["s"] = i + 1, i  # chaque partie renvoie à l'autre
         return split_rooms_done(old[:i] + two + old[i + 1:])
     return floors
+
+
+# Chemins à suivre, calculés sur les cartes du jeu : lieu -> [(titre, carte, x, y)].
+ROUTES = {"team-aqua-hideout": [("Aller jusqu'à Matthieu", "AquaHideout_B2F", 23, 19), ("Aller jusqu'aux objets du bureau (Master Ball)", "AquaHideout_B1F", 15, 9)]}
+
+
+def route(floors, title, name, x, y):
+    """Le plus court chemin, en passages, de l'entrée du lieu à une case : {t, s: [[étage, passage]]}."""
+    grids = {f["m"][0]: gbamap.read_blocks(ROM / layout(f["m"][0])["blockdata_filepath"], layout(f["m"][0])["width"], layout(f["m"][0])["height"]) for f in floors}
+    warps = {(n, w["x"], w["y"]): w for n in grids for w in MAPS[n]["warp_events"]}
+
+    def walk(n, x, y):
+        seen, todo = {(x, y)}, [(x, y)]
+        for a, b in todo:
+            for c in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+                if c not in seen and 0 <= c[0] < len(grids[n][0]) and 0 <= c[1] < len(grids[n]) and (not (grids[n][c[1]][c[0]] >> 10) & 3 or (n, *c) in warps):
+                    seen.add(c)
+                    if (n, *c) not in warps:  # on ne traverse pas un passage sans le prendre
+                        todo.append(c)
+        return seen
+
+    def row(n, x, y):
+        """Le passage [étage, rang] dessiné à cette case."""
+        _, _, _, x0, y0 = render(n)
+        for i, f in enumerate(floors):
+            left = SPLIT[n][1] if n in SPLIT and i and floors[i - 1]["m"] == f["m"] else 0
+            for j, r in enumerate(f.get("x", [])):
+                if f["m"][0] == n and len(r) > 4 and (r[1] + left, r[2]) == ((x - x0) * 16 + 8, (y - y0) * 16 + 8):
+                    return [i, j]
+
+    first = next((k, w) for k, w in warps.items() if BY_ID.get(w["dest_map"]) not in grids)[0]
+    todo, done = [(first, [])], {first}
+    for (n, a, b), steps in todo:
+        area = walk(n, a, b)
+        if n == name and (x, y) in area:
+            return {"t": title, "s": steps}
+        for c in sorted(area):
+            w = warps.get((n, *c))
+            if w and BY_ID.get(w["dest_map"]) in grids:
+                to = MAPS[BY_ID[w["dest_map"]]]["warp_events"][int(w["dest_warp_id"])]
+                k = (BY_ID[w["dest_map"]], to["x"], to["y"])
+                if k not in done:
+                    done.add(k)
+                    todo.append((k, [*steps, row(n, *c)]))
+    raise SystemExit(f"pas de chemin : {title}")
 
 
 def split_rooms_done(floors):
@@ -594,6 +638,8 @@ def gba_game(tables, items, custom=False, only=None, skip=None, note=""):
         if only and key not in only:
             continue
         floors = join_same(split_rooms(gba_floors(names, building, items, custom)))
+        if key in ROUTES:
+            floors[0]["r"] = [route(floors, *r) for r in ROUTES[key]]
         shift = len(out[loc])
         for f in floors:
             for r in f.get("x", []):

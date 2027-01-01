@@ -31,6 +31,9 @@ export const floorText = (text) => (text || "")
   .replace(/\b(\d+)F\b/g, (_, n) => (+n === 1 ? "RDC" : `${nth(+n - 1)} étage`))
   .replace(/^(RDC|\d+(?:er|e) (?:étage|sous-sol)|Marée (?:basse|haute)) (?=salle)/, "$1 · ");
 
+// « 2e sous-sol » est le B2 (ou B2F) des jeux : dire les deux.
+export const withCode = (n) => n.replace(/(\d+)(er|e) sous-sol/, "$& (B$1)");
+
 const ZOOMS = [1, 1.6, 2.5, 4];
 const local = (f) => f.src.startsWith("assets/");
 const img = (f, lazy) => `<img src="${esc(f.src)}" width="${f.w}" height="${f.h}" alt="" ${lazy ? 'loading="lazy"' : ""} class="${local(f) ? "pix" : ""}">`;
@@ -49,9 +52,11 @@ const at = (x, y, f) => `left:${((x / f.w) * 100).toFixed(2)}%;top:${((y / f.h) 
 // Dessine les plans dans « box ». Options : floor (rang affiché, -1 = vue d'ensemble), note(f) (texte
 // court sous le nom), more (autres choix : [[clé, nom]]), nameOf(f), onFloor(clé) à chaque changement.
 // Rend { show(clé) }.
-export function drawPlans(box, floors, { floor = -1, note = () => "", more = [], nameOf = (f) => f.n, onFloor = () => {} } = {}) {
+export function drawPlans(box, floors, { floor = -1, note = () => "", more = [], nameOf: named = (f) => f.n, onFloor = () => {} } = {}) {
   const byRank = new Map(floors.map((f) => [f.i, f])), one = floors.length === 1;
-  let zoom = 0, current = floor;
+  const nameOf = (f) => withCode(named(f));
+  const routes = floors.flatMap((f) => f.r || []).filter((r) => r.s.every(([i]) => byRank.has(i)));
+  let zoom = 0, current = floor, follow = -1, step = -1; // chemin suivi et étape en cours
 
   const destinations = (f) => [...new Set(links(f).filter((x) => x[6] !== "l" && x[3] !== f.i).map((x) => x[3]))].map((i) => byRank.get(i)).filter(Boolean);
   const cardHtml = (f) => {
@@ -81,6 +86,19 @@ export function drawPlans(box, floors, { floor = -1, note = () => "", more = [],
         <ul class="plan-ways pads">${pads.map((x) => button(x, `<b aria-hidden="true">→</b> ${x[7] ? `<i class="way-t">${x[7]}</i> ` : ""}${esc(x[3] === f.i ? where(x[4], x[5], f) : nameOf(to(x)))}${x[8] ? ` <small class="muted">sans retour</small>` : ""}`)).join("")}</ul>` : ""}`;
   }
 
+  // Chemins pas à pas : chaque étape montre le passage à prendre sur son plan.
+  function routesHtml() {
+    return routes.map((r, k) => `<details class="plan-route" data-route="${k}" ${k === follow ? "open" : ""}><summary>${esc(r.t)} (${r.s.length} passages)</summary>
+      <ol>${r.s.map(([i, j], n) => { const x = byRank.get(i).x[j]; return `<li><button type="button" data-step="${n}" data-of="${k}" ${k === follow && n === step ? 'aria-current="step"' : ""}>
+        <i class="${x[6] ? `way-${x[6]}` : ""}">${x[0]}</i> <span>${esc(nameOf(byRank.get(i)))}</span></button></li>`; }).join("")}</ol></details>`).join("");
+  }
+  function takeStep(k, n) {
+    follow = k; step = n;
+    const [i, j] = routes[k].s[n], f = byRank.get(i), x = f.x[j], to = byRank.get(x[3]);
+    go(i, [x[1], x[2], `Étape ${n + 1} sur ${routes[k].s.length} : prenez ${x[6] === "t" ? "le téléporteur" : "le passage"} ${x[0]}. Il mène ${
+      to.i === f.i ? where(x[4], x[5], f) : `ici : ${nameOf(to)}`}.${n === routes[k].s.length - 1 ? " C'est le dernier !" : ""}`]);
+  }
+
   function floorHtml(f) {
     const k = floors.indexOf(f), up = floors[k - 1], down = floors[k + 1];
     const exits = (f.x || []).filter(isExit), objects = f.o || [];
@@ -91,15 +109,17 @@ export function drawPlans(box, floors, { floor = -1, note = () => "", more = [],
           <button type="button" data-floor="${down?.i}" ${down ? `aria-label="Plan suivant : ${esc(nameOf(down))}"` : "disabled aria-label=\"Plan suivant\""}>▼</button></span>`}
         <span class="plan-step"><button type="button" data-zoom="-1" aria-label="Dézoomer le plan">−</button><button type="button" data-zoom="1" aria-label="Zoomer sur le plan">+</button></span></div>
       <div class="plan-scroll"><div class="plan-img">${img(f)}
-        ${objects.map((o, i) => `<button type="button" class="plan-item${o[3] ? " hidden-item" : ""}" data-item="${i}" style="${at(o[0], o[1], f)}" aria-label="${esc(o[2])}${o[3] ? " (caché)" : ""}" title="${esc(o[2])}${o[3] ? " (caché)" : ""}"></button>`).join("")}
+        ${objects.map((o, i) => `<button type="button" class="plan-item${o[3] === 2 ? " trap" : o[3] ? " hidden-item" : ""}" data-item="${i}" style="${at(o[0], o[1], f)}" aria-label="${esc(o[2])}${o[3] === 1 ? " (caché)" : ""}" title="${esc(o[2])}${o[3] === 1 ? " (caché)" : ""}"></button>`).join("")}
         ${exits.map((x) => `<span class="plan-exit" style="${at(x[1], x[2], f)}" title="Sortie : ${esc(x[3])}">⌂</span>`).join("")}
         ${ways.map((x) => `<button type="button" class="plan-way${x[6] ? ` way-${x[6]}` : ""}" data-way="${f.x.indexOf(x)}" style="${at(x[1], x[2], f)}" aria-label="${esc(target(x, f))}" title="${esc(target(x, f))}">${x[0]}</button>`).join("")}
       </div></div>
       <p class="plan-said small" aria-live="polite"></p>
+      ${step >= 0 && step < routes[follow].s.length - 1 ? `<p><button type="button" class="plan-next" data-step="${step + 1}" data-of="${follow}">Étape suivante (${step + 2} / ${routes[follow].s.length})</button></p>` : ""}
+      ${f.s === undefined || !byRank.has(f.s) ? "" : `<p class="plan-other"><button type="button" data-floor="${f.s}">Voir l'autre partie de cet étage : ${esc(nameOf(byRank.get(f.s)))}</button></p>`}
       ${wayList(f, ways)}
       ${exits.length ? `<p class="small"><span class="plan-exit key">⌂</span> Sortie : ${[...new Set(exits.map((x) => x[3]))].map(esc).join(", ")}</p>` : ""}
       ${objects.length ? `<details class="plan-items"><summary>Objets à cet étage (${objects.length})</summary><ul>${objects.map((o, i) =>
-        `<li><button type="button" data-find="${i}"><span class="plan-item key${o[3] ? " hidden-item" : ""}"></span> ${esc(o[2])}${o[3] ? ` <span class="muted">caché</span>` : ""}</button></li>`).join("")}</ul></details>` : ""}
+        `<li><button type="button" data-find="${i}"><span class="plan-item key${o[3] === 2 ? " trap" : o[3] ? " hidden-item" : ""}"></span> ${esc(o[2])}${o[3] === 1 ? ` <span class="muted">caché</span>` : ""}</button></li>`).join("")}</ul></details>` : ""}
       ${f.c ? `<p class="muted small">${esc(f.c)}</p>` : ""}
       <p class="muted plan-credit">${local(f) ? "Plan tiré du jeu." : `Plan : <a href="https://www.pokepedia.fr/" target="_blank" rel="noopener">Poképédia</a>.`}</p>`;
   }
@@ -109,7 +129,8 @@ export function drawPlans(box, floors, { floor = -1, note = () => "", more = [],
     const tab = (key, name) => `<button type="button" class="game-chip" data-floor="${key}" aria-pressed="${String(key) === String(current)}">${esc(name)}</button>`;
     const extra = more.some(([k]) => String(k) === String(current));
     box.className = "plans";
-    box.innerHTML = `${one && !more.length ? "" : `<div class="plan-tabs" role="group" aria-label="Étage">${one ? "" : tab(-1, "Tous les étages")}${floors.map((x) => tab(x.i, nameOf(x))).join("")}${more.map(([k, n]) => tab(k, n)).join("")}</div>`}
+    box.innerHTML = `${one && !more.length ? "" : `<div class="plan-tabs" role="group" aria-label="Étage">${one ? "" : tab(-1, "Tous les étages")}${floors.map((x) => tab(x.i, nameOf(x))).join("")}${more.map(([k, n]) => tab(k, withCode(n))).join("")}</div>`}
+      ${routesHtml()}
       ${f ? floorHtml(f) : extra ? `<p class="muted small">Pas de plan pour cette partie du lieu.</p>`
         : `<p class="muted small">${floors.length} plans, du plus haut au plus bas. Touchez un étage pour l'agrandir.</p><ol class="plan-list">${floors.map(cardHtml).join("")}</ol>`}`;
     const row = box.querySelector(".plan-tabs"), on = row?.querySelector('[aria-pressed="true"]');
@@ -154,7 +175,8 @@ export function drawPlans(box, floors, { floor = -1, note = () => "", more = [],
     const b = e.target.closest("button");
     if (!b || !box.contains(b)) return;
     const f = byRank.get(current) || (one ? floors[0] : null), d = b.dataset;
-    if (d.floor) {
+    if (d.step) takeStep(+d.of, +d.step);
+    else if (d.floor) {
       const inList = b.classList.contains("plan-card");
       go(/^-?\d+$/.test(d.floor) ? +d.floor : d.floor);
       if (inList && box.getBoundingClientRect().top < 60) box.scrollIntoView({ block: "start" });
@@ -167,7 +189,7 @@ export function drawPlans(box, floors, { floor = -1, note = () => "", more = [],
       } else go(x[3], [x[4], x[5], `Vous arrivez ici depuis ${nameOf(f)}, par le ${kindName(x).toLowerCase()} ${x[0]}.${x[8] ? " Pas de retour par ici." : ""}`]);
     } else if (d.find || d.item) {
       const o = f.o[d.find ?? d.item];
-      ping(o[0], o[1], f, `${o[2]}${o[3] ? " (caché)" : ""}`);
+      ping(o[0], o[1], f, `${o[2]}${o[3] === 1 ? " (caché)" : ""}`);
     } else if (d.zoom) {
       const s = box.querySelector(".plan-scroll"), cx = (s.scrollLeft + s.clientWidth / 2) / s.scrollWidth, cy = (s.scrollTop + s.clientHeight / 2) / s.scrollHeight;
       zoom = Math.max(0, Math.min(ZOOMS.length - 1, zoom + +d.zoom));

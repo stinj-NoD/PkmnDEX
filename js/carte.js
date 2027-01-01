@@ -6,7 +6,7 @@ import { app, DB, LOCS, LOCNAMES, MAPS, ensureLocations, getJSON, esc, species, 
   visibleVersions, gameSelectHtml, bindPageGame, isCaught, setCaught } from "./app.js";
 import { shape } from "./map.js";
 import { drawRomPlace } from "./rom.js";
-import { drawPlans, floorText, planIndex, plansOf } from "./plans.js";
+import { drawPlans, floorText, planIndex, plansOf, withCode } from "./plans.js";
 
 const $ = (id) => document.getElementById(id);
 const ZOOMS = [1, 1.6, 2.5, 4];
@@ -374,7 +374,7 @@ async function floorPlans(id, p) {
     mark(); remember();
     // Étage sans rencontre connue : dire si les données ne précisent simplement pas l'étage.
     const unsure = f && !zones.length && !f.b && loose.length > 0;
-    const title = f ? `Pokémon : ${f.n}` : extra ? `Pokémon : ${extra.n || "étage non précisé"}` : "Pokémon de tout le lieu";
+    const title = f ? `Pokémon : ${withCode(f.n)}` : extra ? `Pokémon : ${extra.n || "étage non précisé"}` : "Pokémon de tout le lieu";
     $("carte-zones").innerHTML = !p.z.length ? "" : `<h3 class="floor-mons">${esc(title)}</h3>${unsure
       ? `<p class="muted small">Les données du jeu ne précisent pas l'étage : voici ${loose.length === p.z.length ? "ceux de tout le lieu" : "ceux dont l'étage n'est pas connu"}.</p>`
       : f && !zones.length ? `<p class="muted">Pas de Pokémon sauvage à cet étage.</p>` : ""}`;
