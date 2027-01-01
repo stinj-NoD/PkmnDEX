@@ -13,7 +13,8 @@ Deux sources :
 
 Sortie : data/plans/<groupe>.json  {lieu: [étage, ...]}, du plus haut au plus bas ; data/plans/index.json : {groupe: [lieux]}.
 Étage : {n: nom, src, w, h, m: [cartes du jeu], z: [zones de rencontre], e: 1 si on y entre de l'extérieur,
-         x: [[numéro, x, y, étage d'arrivée, x, y] | ["", x, y, "sortie vers"]],
+         x: [[numéro, x, y, étage d'arrivée, x, y, sorte, repère à l'arrivée, 1 si sans retour] | ["", x, y, "sortie vers"]],
+            (sorte : t téléporteur, h trou, g jet de vapeur, l point de chute, rien pour un escalier ou une porte)
          o: [[x, y, objet, 1 si caché]], v: [jeux, si le plan ne vaut que pour eux], c: remarque,
          b: 1 pour un bâtiment dans une ville ou sur une route (les Pokémon sauvages sont dehors)}
 Les positions sont en pixels de l'image.
@@ -358,6 +359,29 @@ def warp_groups(name):
     return groups
 
 
+# Sorte de passage, d'après le comportement de la case dans le code du jeu.
+BEHAVIORS = {n: i for i, n in enumerate(re.findall(r"^\s*(MB_\w+),", (ROM / "include/constants/metatile_behaviors.h").read_text(), re.M))}
+KINDS = {BEHAVIORS[k]: v for k, v in {"MB_AQUA_HIDEOUT_WARP": "t", "MB_MOSSDEEP_GYM_WARP": "t", "MB_MT_PYRE_HOLE": "h",
+                                      "MB_CRACKED_FLOOR_HOLE": "h", "MB_LAVARIDGE_GYM_1F_WARP": "h", "MB_LAVARIDGE_GYM_B1F_WARP": "g"}.items()}
+PLAIN = {BEHAVIORS[k] for k in ("MB_NORMAL", "MB_CAVE", "MB_INDOOR_ENCOUNTER", "MB_OCEAN_WATER", "MB_EASTWARD_CURRENT", "MB_WESTWARD_CURRENT", "MB_NORTHWARD_CURRENT", "MB_SOUTHWARD_CURRENT")}  # y marcher ne mène nulle part
+
+
+def behavior(name, x, y):
+    lo = layout(name)
+    grid = gbamap.read_blocks(ROM / lo["blockdata_filepath"], lo["width"], lo["height"])
+    frlg = lo.get("layout_version") == "frlg"
+    first, mid = 640 if frlg else 512, grid[y][x] & 0x3FF
+    sym, i = (lo["primary_tileset"], mid) if mid < first else (lo["secondary_tileset"], mid - first)
+    size = 4 if frlg else 2
+    data = (Path(tileset_dir(sym)) / "metatile_attributes.bin").read_bytes()
+    return int.from_bytes(data[i * size:(i + 1) * size], "little") & (0x1FF if frlg else 0xFF)
+
+
+def letter(i):
+    """0 -> A, 25 -> Z, 26 -> AA."""
+    return (letter(i // 26 - 1) if i >= 26 else "") + chr(65 + i % 26)
+
+
 def gba_floors(names, building, items, custom):
     """Étages d'un lieu, du plus haut au plus bas."""
     names = sorted(names, key=lambda n: -label(n)[1])
@@ -371,16 +395,44 @@ def gba_floors(names, building, items, custom):
         if dest in index and str(g["to"]).isdigit():
             return dest, next((h for h in groups[dest] if int(g["to"]) in h["ids"]), None)
         return dest, None
-    number, out = {}, []
-    for n in sorted(names, key=lambda n: abs(label(n)[1])):  # numéros dans l'ordre de la visite : l'entrée d'abord
+    out = []
+    # Chaque passage : sa sorte, son arrivée, et s'il ramène au point de départ.
+    ways = {}
+    for n in names:
         for g in groups[n]:
             dest, h = arrival(g)
-            if not h or (n, g["ids"][0]) in number:
+            if h:
+                seen = [behavior(n, *p) for p in g["at"]]
+                ways[n, g["ids"][0]] = {"n": n, "g": g, "to": (dest, h["ids"][0]), "at": center(n, g), "land": center(dest, h),
+                                        "kind": next((KINDS[v] for v in seen if v in KINDS), ""), "plain": all(v in PLAIN for v in seen)}
+    fallen = {w["to"] for w in ways.values() if w["kind"] in ("h", "g")}
+    for k, w in ways.items():
+        if w["plain"] and k in fallen:
+            w["kind"] = "l"  # point de chute : on y arrive, on n'en repart pas
+    order = sorted(ways, key=lambda k: (abs(label(k[0])[1]), names.index(k[0]), *((ways[k]["at"][1], ways[k]["at"][0]) if ways[k]["kind"] == "t" else (k[1], 0))))
+    name_of, numbers, letters = {}, 0, 0
+    for k in order:
+        w = ways[k]
+        if k in name_of or w["kind"] == "l":
+            continue
+        if w["kind"] == "t":
+            name_of[k] = letter(letters)
+            letters += 1
+        else:
+            # Deux portes voisines vers le même endroit portent le même numéro.
+            twin = next((o for o in name_of if o[0] == k[0] and ways[o]["to"] == w["to"] and not ways[o]["kind"] and not w["kind"]
+                         and max(abs(ways[o]["at"][i] - w["at"][i]) for i in (0, 1)) <= 64), None)
+            if twin:
+                name_of[k] = name_of[twin]
                 continue
-            back = number.get((dest, h["ids"][0]))
-            k = back or len(set(number.values())) + 1
-            number[(n, g["ids"][0])] = k
-            number.setdefault((dest, h["ids"][0]), k)
+            numbers += 1
+            name_of[k] = numbers
+        back = ways.get(w["to"])
+        if back and back["to"] == k and back["kind"] != "l":
+            if w["kind"] == "t":  # chaque téléporteur a son repère à lui : A1 et A2 se répondent
+                name_of[k], name_of[w["to"]] = name_of[k] + "1", name_of[k] + "2"
+            else:
+                name_of[w["to"]] = name_of[k]
     for n in names:
         src, w, h, x0, y0 = render(n)
         text = label(n)[0]
@@ -392,14 +444,24 @@ def gba_floors(names, building, items, custom):
             dest, a = arrival(g)
             at = center(n, g)
             if a:
-                rows.append([number[(n, g["ids"][0])], *at, index[dest], *center(dest, a)])
+                k = (n, g["ids"][0])
+                w = ways[k]
+                if w["kind"] == "l":
+                    # Repère du point de chute : les numéros des trous qui y mènent.
+                    for o, from_ in ways.items():
+                        if from_["to"] == k and from_["kind"] in ("h", "g"):
+                            rows.append([name_of[o], *at, index[o[0]], *from_["at"], "l"])
+                    continue
+                there = name_of.get(w["to"]) if ways[w["to"]]["kind"] != "l" else None
+                one_way = there != name_of[k] and not (w["kind"] == "t" and ways[w["to"]]["to"] == k)
+                rows.append([name_of[k], *at, index[dest], *center(dest, a), *([w["kind"]] if w["kind"] or one_way else []), *([there or "", 1] if one_way else [there] if w["kind"] == "t" else [])])
             elif dest and "Elevator" in dest:
                 rows.append(["", *at, "l'ascenseur"])
             elif dest and dest not in index and (custom or not re.match(r"Groix|Hawaii|Svalbard|Rapa|Grotte", dest)):
                 rows.append(["", *at, place_name(dest)])
                 f["e"] = 1
         if rows:
-            f["x"] = sorted(rows, key=lambda r: (r[0] == "", r[0] or 0))
+            f["x"] = sorted(rows, key=lambda r: (r[0] == "", isinstance(r[0], str), *((len(re.sub(r"\d", "", r[0])), r[0]) if isinstance(r[0], str) else (r[0],))))
         if items:
             objs = []
             for o in MAPS[n].get("object_events") or []:
@@ -413,6 +475,47 @@ def gba_floors(names, building, items, custom):
                 f["o"] = sorted(objs, key=lambda o: (o[3], o[1], o[0]))
         out.append(f)
     return out
+
+
+# Salle à part sur la même carte du jeu, montrée en grand sur son propre plan :
+# carte -> (fin de la partie gauche, début de la salle, en pixels, nom de la salle).
+SPLIT = {"AquaHideout_B1F": (544, 640, "salle des téléporteurs")}
+
+
+def split_rooms(floors):
+    from PIL import Image
+    for i, f in enumerate(floors):
+        if f["m"][0] not in SPLIT:
+            continue
+        end, start, name = SPLIT[f["m"][0]]
+        path = IMG.parent.parent / f["src"].split("?")[0]
+        im = Image.open(path)
+        parts = []
+        for suffix, box in (("-a", (0, 0, end, f["h"])), ("-b", (start, 0, f["w"], f["h"]))):
+            part = path.with_name(path.stem + suffix + ".png")
+            im.crop(box).save(part, optimize=True)
+            parts.append((f"assets/plans/{part.name}?{hashlib.md5(part.read_bytes()).hexdigest()[:6]}", box[2] - box[0]))
+        old = [{**g, "x": [list(x) for x in g.get("x", [])]} for g in floors]
+        for g in old:
+            for x in g["x"]:
+                if len(x) > 4:
+                    room = x[3] == i and x[4] >= start
+                    x[3] += x[3] > i or room
+                    x[4] -= start if room else 0
+        side = lambda rows, room, k: [[*r[:k], r[k] - (start if room else 0), *r[k + 1:]] for r in rows if (r[k] >= start) == room]
+        f = old[i]
+        two = [{**f, "n": f["n"] + (f" · {name}" if room else ""), "src": parts[room][0], "w": parts[room][1], "x": side(f["x"], room, 1),
+                **({"o": side(f["o"], room, 0)} if "o" in f else {})} for room in (False, True)]
+        return split_rooms_done(old[:i] + two + old[i + 1:])
+    return floors
+
+
+def split_rooms_done(floors):
+    for f in floors:
+        for k in ("x", "o"):
+            if k in f and not f[k]:
+                del f[k]
+    return floors
 
 
 def join_same(floors):
@@ -455,13 +558,17 @@ def join_same(floors):
     rank = {i: kept.index(into.get(i, i)) for i in range(len(floors))}
     for i in kept:
         for x in floors[i].get("x", []):
-            if len(x) == 6:
+            if len(x) > 4:
                 x[3] = rank[x[3]]
+                if len(x) > 7 and isinstance(x[7], int):
+                    x[7] = (x[7],)
     # Les numéros se suivent sans trou.
     # (les cabines réunies gardent ceux de leurs portes, présents dans le couloir)
     used = {n: j + 1 for j, n in enumerate(sorted({x[0] for i in kept for x in floors[i].get("x", []) if isinstance(x[0], int)}))}
     for i in kept:
         for x in floors[i].get("x", []):
+            if len(x) > 7 and isinstance(x[7], tuple):
+                x[7] = used.get(x[7][0], "")
             if isinstance(x[0], int):
                 x[0] = used[x[0]]
             elif isinstance(x[0], list):  # « 11-15, 17 »
@@ -486,11 +593,11 @@ def gba_game(tables, items, custom=False, only=None, skip=None, note=""):
             continue
         if only and key not in only:
             continue
-        floors = join_same(gba_floors(names, building, items, custom))
+        floors = join_same(split_rooms(gba_floors(names, building, items, custom)))
         shift = len(out[loc])
         for f in floors:
             for r in f.get("x", []):
-                if len(r) == 6:
+                if len(r) > 4:
                     r[3] += shift
             if f["m"][0] in ("DesertRuins", "IslandCave", "AncientTomb"):
                 f["c"] = "Deux salles semblables : la seconde, en haut, s'ouvre une fois l'énigme résolue."

@@ -150,6 +150,8 @@ mène à l'autre étage, au point d'arrivée. `#/carte/<jeu>/<lieu>/<étage>` ou
 
 `scripts/build_plans.py` écrit `data/plans/<groupe>.json` et `assets/plans/` (format en tête du script) :
 
+- Escaliers et portes : un numéro, le même des deux côtés. Téléporteurs : un repère chacun, A1 et A2 s'envoient l'un à l'autre, une lettre
+  seule est sans retour ; le toucher dessine le trajet. Trous : le point de chute porte leur numéro en creux.
 - Émeraude Stinj, Émeraude, Rubis/Saphir (en partie) et Rouge Feu/Vert Feuille : images et passages lus dans le code de la ROM.
 - Autres jeux : images de [Poképédia](https://www.pokepedia.fr/), sans passages numérotés. Elles ne sont gardées hors ligne
   qu'une fois affichées, « En local » ne les télécharge pas. Les jeux sans vrai plan sur Poképédia n'en ont pas.
