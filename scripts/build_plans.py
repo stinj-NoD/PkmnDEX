@@ -185,9 +185,10 @@ def place_name(mapname):
 
 
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
-ITEMS = {norm(i[2]): i[1] for i in load(DATA / "items/index.json")["items"] if i[2]}
+# Sans la région entre parenthèses ; les Balls de Hisui portent le même nom anglais que les autres.
+ITEMS = {norm(i[2]): re.sub(r" \(.+\)$", "", i[1]) for i in load(DATA / "items/index.json")["items"] if i[2] and "(Hisui)" not in i[1]}
 MOVES = load(DATA / "moves.json")
-ITEM_ALIAS = {"ITEM_POKE_BALL": "Poké Ball", "ITEM_RED_SHARD": "Tesson Rouge", "ITEM_BLUE_SHARD": "Tesson Bleu", "ITEM_YELLOW_SHARD": "Tesson Jaune",
+ITEM_ALIAS = {"ITEM_CARD_KEY": "Carte Magnétique", "ITEM_POKE_BALL": "Poké Ball", "ITEM_RED_SHARD": "Tesson Rouge", "ITEM_BLUE_SHARD": "Tesson Bleu", "ITEM_YELLOW_SHARD": "Tesson Jaune",
               "ITEM_GREEN_SHARD": "Tesson Vert", "ITEM_X_SPECIAL": "Spécial +", "ITEM_HARBOR_MAIL": "Lettre Port", "ITEM_MECH_MAIL": "Lettre Méca",
               "ITEM_WAVE_MAIL": "Lettre Vague", "ITEM_TROPIC_MAIL": "Lettre Tropic", "ITEM_BEAD_MAIL": "Lettre Perle", "ITEM_GLITTER_MAIL": "Lettre Brille",
               "ITEM_WOOD_MAIL": "Lettre Bois", "ITEM_SHADOW_MAIL": "Lettre Ombre", "ITEM_ORANGE_MAIL": "Lettre Orange"}
@@ -288,7 +289,39 @@ def make_pair(primary, secondary, version):
     return (FrlgPair if version == "frlg" else gbamap.Pair)(primary, secondary)
 
 
+# Les cartes du jeu gardent souvent, hors de portée, des restes ou des copies d'autres salles
+# (Planque Magma) : cases visibles autour de la partie où l'on peut marcher.
+AROUND = 4
+
+
+def reached(grid, name):
+    """Rectangle où l'on peut marcher depuis les passages, les personnages et les objets, ou None."""
+    if MAPS[name].get("connections"):
+        return None
+    w, h = len(grid[0]), len(grid)
+    free = lambda x, y: 0 <= x < w and 0 <= y < h and not (grid[y][x] >> 10) & 3
+    todo = [(e["x"], e["y"]) for k in ("warp_events", "object_events", "coord_events", "bg_events") for e in MAPS[name].get(k) or [] if "x" in e]
+    seen = set(todo)
+    while todo:
+        x, y = todo.pop()
+        for c in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if c not in seen and free(*c):
+                seen.add(c)
+                todo.append(c)
+    if not seen:
+        return None
+    xs, ys = [c[0] for c in seen], [c[1] for c in seen]
+    return max(0, min(xs) - AROUND), max(0, min(ys) - AROUND), min(w, max(xs) + 1 + AROUND), min(h, max(ys) + 1 + AROUND)
+
+
 def crop(grid, name):
+    """Partie utile de la carte : sans les restes hors de portée ni le bord vide."""
+    x0, y0, x1, y1 = plain_crop(grid, name)
+    a0, b0, a1, b1 = reached(grid, name) or (x0, y0, x1, y1)
+    return max(x0, a0), max(y0, b0), min(x1, a1), min(y1, b1)
+
+
+def plain_crop(grid, name):
     """Retire les rangées et colonnes du bord faites d'un seul et même bloc."""
     x0, y0, x1, y1 = 0, 0, len(grid[0]), len(grid)
     fill = grid[0][0] & 0x3FF
@@ -304,6 +337,13 @@ def crop(grid, name):
     while x1 - x0 > 6 and col(x1 - 1):
         x1 -= 1
     return max(0, x0 - 1), max(0, y0 - 1), min(len(grid[0]), x1 + 1), min(len(grid), y1 + 1)
+
+
+# Grotte Tréfonds : à marée haute, le jeu garde les passages de la marée basse et ne change que le décor.
+HIGH = {n: n.replace("High", "Low") for n in MAPS if n.startswith("ShoalCave_HighTide")}
+for high, low in HIGH.items():
+    to_high = {MAPS[lo]["id"]: MAPS[hi]["id"] for hi, lo in HIGH.items()}
+    MAPS[high]["warp_events"] = [{**w, "dest_map": to_high.get(w["dest_map"], w["dest_map"])} for w in MAPS[low]["warp_events"]]
 
 
 def warp_groups(name):
@@ -375,6 +415,66 @@ def gba_floors(names, building, items, custom):
     return out
 
 
+def join_same(floors):
+    """Réunit les salles identiques : cabines de L'Océane, paliers de Roc Nombri."""
+    base = lambda f: f["m"][0].replace("_Frlg", "")
+    def kind(f):
+        m = re.match(r"(SSAnne_\w+_Room)\d|(NavelRock_(?:Up|Down|SummitPath_|BasePath_))", base(f))
+        return m and (m[1] or m[2])
+    groups = defaultdict(list)
+    for i, f in enumerate(floors):
+        if kind(f):
+            groups[kind(f) + (f["src"].split("?")[1] if "SSAnne" in kind(f) else "")].append(i)
+    into = {}
+    for k, ids in groups.items():
+        if len(ids) < 2:
+            continue
+        ids.sort(key=lambda i: abs(label(floors[i]["m"][0])[1]))
+        f = floors[ids[0]]
+        into.update({i: ids[0] for i in ids})
+        if "SSAnne" in k:
+            nums = [int(re.search(r"Room(\d)", base(floors[i]))[1]) for i in ids]
+            f["n"] = f["n"].split(" · ")[0] + f" · cabines {min(nums)} à {max(nums)}"
+            f["c"] = f"{len(ids)} cabines construites de la même façon."
+            rows = sorted((x for i in ids for x in floors[i].get("x", [])), key=lambda x: x[0])
+            f["x"] = [[[x[0] for x in rows], *rows[0][1:]]]
+            objs = [[o[0], o[1], f"{o[2]} (cabine {n})", o[3]] for i, n in zip(ids, nums) for o in floors[i].get("o", [])]
+            if objs:
+                f["o"] = objs
+        else:
+            last = floors[ids[-1]]
+            out = next(x for x in last["x"] if x[3] not in ids)
+            f["n"] = f"{f['n'].split()[0]} ({len(ids)} paliers)"
+            f["c"] = f"{len(ids)} paliers presque identiques à la suite, sans rien d'autre à y trouver."
+            way = next(x for x in f["x"] if x[3] in ids)
+            f["x"] = [x for x in f["x"] if x is not way] + [[out[0], way[1], way[2], *out[3:]]]
+            for x in floors[out[3]]["x"]:
+                if x[3] == ids[-1]:
+                    x[4:] = way[1:3]
+    kept = [i for i in range(len(floors)) if into.get(i, i) == i]
+    rank = {i: kept.index(into.get(i, i)) for i in range(len(floors))}
+    for i in kept:
+        for x in floors[i].get("x", []):
+            if len(x) == 6:
+                x[3] = rank[x[3]]
+    # Les numéros se suivent sans trou.
+    # (les cabines réunies gardent ceux de leurs portes, présents dans le couloir)
+    used = {n: j + 1 for j, n in enumerate(sorted({x[0] for i in kept for x in floors[i].get("x", []) if isinstance(x[0], int)}))}
+    for i in kept:
+        for x in floors[i].get("x", []):
+            if isinstance(x[0], int):
+                x[0] = used[x[0]]
+            elif isinstance(x[0], list):  # « 11-15, 17 »
+                runs = []
+                for n in sorted(used[n] for n in x[0]):
+                    if runs and n == runs[-1][1] + 1:
+                        runs[-1][1] = n
+                    else:
+                        runs.append([n, n])
+                x[0] = ", ".join(str(a) if a == b else f"{a}-{b}" for a, b in runs)
+    return [floors[i] for i in kept]
+
+
 def gba_game(tables, items, custom=False, only=None, skip=None, note=""):
     """{lieu: étages} d'un jeu GBA."""
     out = defaultdict(list)
@@ -386,12 +486,16 @@ def gba_game(tables, items, custom=False, only=None, skip=None, note=""):
             continue
         if only and key not in only:
             continue
-        floors = gba_floors(names, building, items, custom)
+        floors = join_same(gba_floors(names, building, items, custom))
         shift = len(out[loc])
         for f in floors:
             for r in f.get("x", []):
                 if len(r) == 6:
                     r[3] += shift
+            if f["m"][0] in ("DesertRuins", "IslandCave", "AncientTomb"):
+                f["c"] = "Deux salles semblables : la seconde, en haut, s'ouvre une fois l'énigme résolue."
+            if "LostCave_Room" in f["m"][0]:
+                f["c"] = "Labyrinthe : une mauvaise sortie ramène à la salle 1."
             if note:
                 f["c"] = note
         out[loc] += floors
@@ -408,9 +512,23 @@ BUILDINGS = [("Repaire Rocket", "celadon-city", "Repaire Rocket"), ("Centre comm
 SKIP = {"Plateau Indigo", "Centre Spatial d'Algatia", "Lac Colère", "Pyrite", "Phénacit", "Suerebe", "Station Service", "Salle Originelle", "Music-Hall", "Tour Combat", "Chemin Île 3",
         "Baie Vaguelone", "Trouée Cachée", "Clairière Réflexion", "Aquatube", "Pokéwalker", "Forêt Blanche", "Caverne des Esprits", "Phare Panorama", "Mont Bataille",
         "Colonnes Lances", "Temple de Sinnoh", "Centre Spatial"}
-SKIP_PLACES = {"Sentier Carillon", "Clairière Réflexion", "Grotte Argentée"}  # renvoient à la page d'un lieu voisin, qui a déjà ses plans
+SKIP_PLACES = {"Espace Guide", "C. Com. Voilaroc", "Sentier Carillon", "Clairière Réflexion", "Grotte Argentée"}  # renvoient à la page d'un lieu voisin, qui a déjà ses plans
 # Légendes de photos ou de combats, qui ne sont pas des plans.
 NOT_PLANS = re.compile(r"[Vv]ue extérieure|[Cc]ombat |Rencontre|Cabinet|Bureau|Artwork|Utiliser|Poste de pilotage|Terrasse|au printemps…|Concept art|Boss |Souvenir de|Badge|Chenal 127|Kalem|Et son intérieur")
+# Images vérifiées une à une : façades et captures d'écran à écarter (nom du fichier)…
+NOT_PLAN_FILES = {"Tour Titanite", "démo SL", "Grotte Origine 1 ROSA", "Grotte Origine 5 SaA", "Grotte Origine 6 SaA", "Ruines Désert.png"}
+# … et noms que la légende donne mal.
+FILE_NAMES = {
+    "Frégate Plasma Extérieur": "Pont", "Frégate Plasma Avant": "RDC · avant", "Frégate Plasma Coque": "RDC · coque", "Frégate Plasma Arrière": "RDC · arrière",
+    "Frégate Plasma Bâbord": "1er sous-sol · bâbord", "Frégate Plasma Couloir": "1er sous-sol · couloir", "Frégate Plasma Tribord": "1er sous-sol · tribord",
+    "Frégate Plasma Salle de Ghetis": "2e sous-sol · salle de Ghetis", "Frégate Plasma Salle de Kyurem": "2e sous-sol · salle de Kyurem",
+    "Aquaria rdc cabine": "RDC · cabines", "Aquaria cabines": "RDC · cabines", "Palais de N 2 est": "2e étage · partie est",
+    "Mont Argenté HGSS": "Extérieur", "Grotte Argentée extérieur OAC": "Extérieur", "Grotte Argentée OAC": "Intérieur (tous les étages)",
+    "Tour Carillon HGSS": "Abords", "Tour Ferraille OAC": "Abords", "Forêt Vestigion Extérieur": "Extérieur", "Forêt Vestigion": "Forêt",
+    "Manoir Pokémon (Sinnoh) extérieur": "Manoir · extérieur", "Manoir Pokémon (Sinnoh) intérieur": "Manoir · intérieur",
+    "Château Rocket - RDC USUL": "RDC", "Château Rocket - RDC Ouest": "RDC · ouest", "Château Rocket - RDC Est": "RDC · est",
+    "Château Rocket - Étage Ouest": "1er étage · ouest", "Château Rocket - Étage Est": "1er étage · est",
+}
 NO_PLANS = {"scarlet-violet", "sword-shield", "legends-arceus", "brilliant-diamond-shining-pearl"}  # captures d'écran seulement
 # Suffixes des images et modèles de version -> groupes de versions du site.
 CODES = {"RBJ": ["red-blue", "yellow"], "RB": ["red-blue"], "RV": [], "J": ["yellow"], "OAC": ["gold-silver", "crystal"], "OA": ["gold-silver"], "C": ["crystal"],
@@ -612,6 +730,12 @@ def wiki_plans():
         name = re.sub(r"^Dans$", "Intérieur", name or "")
         if name.count("(") > name.count(")"):
             name = re.sub(r"\s*\([^)]*$", "", name)
+        plainfile = file.replace("_", " ")
+        if any(t in plainfile for t in NOT_PLAN_FILES) or building and name.endswith("Extérieur"):
+            continue
+        name = next((v for k, v in FILE_NAMES.items() if plainfile.startswith(k)), name)
+        if re.match(r"Château Rocket", plainfile):
+            n = floor_number(name)
         f = {"n": name or "Vue d'ensemble", "src": i[0], "w": i[1], "h": i[2], **({"b": 1} if building else {})}
         only = [ONE_GAME[c] for c in codes or [] if c in ONE_GAME]
         if only:
