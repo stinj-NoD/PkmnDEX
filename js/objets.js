@@ -2,6 +2,7 @@
 // Jeux officiels : data/items/ (scripts/build_items.py, Poképédia et PokeAPI).
 // Émeraude Stinj : data/stinj/objets.json (scripts/build_rom_items.py, code de la ROM).
 import { app, DB, MOVES, esc, norm, getJSON, ensureMoves, currentVersion, setGame, movesVg, visibleVersions, groupedVersions, monLink, typeBadge, species } from "./app.js";
+import { floorText } from "./plans.js";
 
 const ROM = "emeraude-stinj";
 const $ = (id) => document.getElementById(id);
@@ -36,7 +37,7 @@ function romBrief(r) {
   const [w] = r.w;
   if (!w) return r.held?.length ? `Tenu par ${species(r.held[0][0])[1]} (${r.held[0][1]} %)${r.held.length > 1 ? ` (+ ${r.held.length - 1})` : ""}` : "";
   const label = { boutique: "en boutique", echange: "à échanger", don: "offert", sol: "au sol", cache: "caché", baie: "arbre à Baies", ramassage: "talent Ramassage", triche: "menu de triche" }[w[0]];
-  const note = w[2].replace(/ \(hors combat : [^)]*\)/, ""), place = w[1] ? w[1][1] + (w[1][3] ? ` (${w[1][3]})` : "") : "";
+  const note = w[2].replace(/ \(hors combat : [^)]*\)/, ""), place = w[1] ? w[1][1] + (w[1][3] ? ` (${floorText(w[1][3])})` : "") : "";
   // « offerte par… » dit déjà la façon.
   const text = [place, /^offert/i.test(note) ? "" : label, note].filter(Boolean).join(", ");
   return text[0].toUpperCase() + text.slice(1) + (r.w.length > 1 ? ` (+ ${r.w.length - 1})` : "");
@@ -203,5 +204,5 @@ export async function romShopsAt(id) {
   if (!rows.length) return "";
   rows.sort((a, b) => a.x.cat - b.x.cat || a.x.name.localeCompare(b.x.name, "fr", { numeric: true }));
   return `<section><h2>Boutiques et échanges (Émeraude Stinj)</h2><ul class="it-shop">${rows.map(({ x, w }) =>
-    `<li><a href="#/objet/${x.key}">${icon(x, 30, ROM)}<span>${title(x, ROM)}${w[2] || w[1][3] ? `<small>${esc([w[1][3], w[2]].filter(Boolean).join(" · "))}</small>` : ""}</span></a><b>${esc(w[3])}</b></li>`).join("")}</ul></section>`;
+    `<li><a href="#/objet/${x.key}">${icon(x, 30, ROM)}<span>${title(x, ROM)}${w[2] || w[1][3] ? `<small>${esc([floorText(w[1][3]), w[2]].filter(Boolean).join(" · "))}</small>` : ""}</span></a><b>${esc(w[3])}</b></li>`).join("")}</ul></section>`;
 }

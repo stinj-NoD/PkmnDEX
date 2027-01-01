@@ -75,6 +75,7 @@ python3 scripts/build_rom_guide.py /chemin/vers/PkmnEmeraude /tmp/api-data
 python3 scripts/build_items.py /tmp/api-data
 python3 scripts/build_rom_items.py /chemin/vers/PkmnEmeraude /tmp/api-data
 python3 scripts/build_index.py
+python3 scripts/build_plans.py /chemin/vers/PkmnEmeraude
 python3 scripts/build_soluces.py
 ```
 
@@ -141,6 +142,20 @@ Pokémon sauvages par méthode, du plus fréquent au plus rare. Les jeux de Poke
 des îles, nombre moyen de pas entre deux rencontres (`encounter_rate` de la ROM, à pied, sans objet ni talent), rencontres
 uniques à part. Une zone passe au vert quand tous ses Pokémon sont cochés dans la collection.
 
+## Plans des étages
+
+`js/plans.js` et `css/plans.css`, utilisés par Carte, Lieu et Soluces : un vrai plan par étage, du plus haut au plus bas, avec
+les Pokémon de l'étage (Carte), les objets et les passages. Un passage porte le même numéro des deux côtés ; le toucher
+mène à l'autre étage, au point d'arrivée. `#/carte/<jeu>/<lieu>/<étage>` ouvre directement un étage.
+
+`scripts/build_plans.py` écrit `data/plans/<groupe>.json` et `assets/plans/` (format en tête du script) :
+
+- Émeraude Stinj, Émeraude, Rubis/Saphir (en partie) et Rouge Feu/Vert Feuille : images et passages lus dans le code de la ROM.
+- Autres jeux : images de [Poképédia](https://www.pokepedia.fr/), sans passages numérotés. Elles ne sont gardées hors ligne
+  qu'une fois affichées, « En local » ne les télécharge pas. Les jeux sans vrai plan sur Poképédia n'en ont pas.
+
+Les noms d'étages suivent l'usage français (`scripts/zones_fr.py`) : « 1F » est le RDC, « 2F » le 1er étage.
+
 ## Objets
 
 `#/objets` (`js/objets.js`) : les objets de chaque jeu, avec prix d'achat et de revente, à filtrer par catégorie et à
@@ -185,4 +200,4 @@ Permanent Marker (licence Apache 2.0) et Rubik (licence SIL OFL).
   pages Lieu. Les données `data/stinj/*.json` sont lues dans le code de la ROM.
 
 Après une mise à jour de la ROM, lancer dans cet ordre `update_rencontres.py`, `build_stinj.py`, `build_rom_map.py`, `build_rom_guide.py`,
-`build_rom_items.py` (mêmes arguments), `build_index.py` puis `build_soluces.py`, et augmenter `APP_VERSION` dans `version.js`.
+`build_rom_items.py` (mêmes arguments), `build_index.py`, `build_plans.py /chemin/vers/PkmnEmeraude` puis `build_soluces.py`, et augmenter `APP_VERSION` dans `version.js`.

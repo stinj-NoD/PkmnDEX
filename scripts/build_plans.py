@@ -1,0 +1,769 @@
+#!/usr/bin/env python3
+"""Plans d'étages des grottes, tours et bâtiments : data/plans/ et assets/plans/.
+
+    python3 scripts/build_plans.py /chemin/vers/PkmnEmeraude [dossier de cache]
+
+À lancer après build_index.py (lit data/locations.json, data/places/ et data/stinj/carte.json).
+
+Deux sources :
+- jeux GBA (Émeraude Stinj, Émeraude, Rubis/Saphir, Rouge Feu/Vert Feuille) : le plan est rendu à partir des cartes
+  du jeu, présentes dans le dépôt de la ROM. Les passages (escaliers, échelles, portes) sont lus dans les mêmes
+  fichiers : un même numéro marque les deux bouts d'un passage ;
+- autres jeux : plans publiés sur Poképédia (galeries « Vue d'ensemble »), affichés depuis leur site, sans passages.
+
+Sortie : data/plans/<groupe>.json  {lieu: [étage, ...]}, du plus haut au plus bas ; data/plans/index.json : {groupe: [lieux]}.
+Étage : {n: nom, src, w, h, m: [cartes du jeu], z: [zones de rencontre], e: 1 si on y entre de l'extérieur,
+         x: [[numéro, x, y, étage d'arrivée, x, y] | ["", x, y, "sortie vers"]],
+         o: [[x, y, objet, 1 si caché]], v: [jeux, si le plan ne vaut que pour eux], c: remarque,
+         b: 1 pour un bâtiment dans une ville ou sur une route (les Pokémon sauvages sont dehors)}
+Les positions sont en pixels de l'image.
+"""
+import hashlib
+import html
+import json
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from collections import defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from zones_fr import floor_name, floor_number, zone_fr  # noqa: E402
+
+ROM = Path(sys.argv[1])
+CACHE = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/pokepedia_plans")
+ROOT = Path(__file__).resolve().parent.parent
+DATA, IMG = ROOT / "data", ROOT / "assets" / "plans"
+sys.path.insert(0, str(ROM / "tools" / "ile"))
+import gbamap  # noqa: E402
+
+gbamap.ROOT = str(ROM)
+
+
+def load(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+LOCATIONS, AREAS = (load(DATA / "locations.json")[k] for k in ("locations", "areas"))
+BY_KEY = {v[2]: k for k, v in LOCATIONS.items()}
+LAYOUTS = gbamap.layouts()
+MAPS = {p.parent.name: load(p) for p in sorted((ROM / "data/maps").glob("*/map.json"))}
+BY_ID = {m["id"]: n for n, m in MAPS.items()}
+
+# ---------------------------------------------------------------- jeux GBA : cartes de chaque lieu
+# (clé du lieu, motif des noms de cartes, nom du bâtiment s'il est dans une ville ou sur une route)
+HOENN = [
+    ("granite-cave", r"GraniteCave_", ""), ("meteor-falls", r"MeteorFalls_", ""), ("mt-pyre", r"MtPyre_", ""),
+    ("hoenn-victory-road", r"VictoryRoad_B?\dF", ""), ("shoal-cave", r"ShoalCave_", ""), ("new-mauville", r"NewMauville_", ""),
+    ("abandoned-ship", r"AbandonedShip_", ""), ("seafloor-cavern", r"(Underwater_)?SeafloorCavern", ""),
+    ("sealed-chamber", r"(Underwater_)?SealedChamber", ""), ("scorched-slab", r"ScorchedSlab", ""), ("fiery-path", r"FieryPath", ""),
+    ("rusturf-tunnel", r"RusturfTunnel", ""), ("petalburg-woods", r"PetalburgWoods", ""), ("hoenn-safari-zone", r"SafariZone_(?!Rest)", ""),
+    ("cave-of-origin", r"CaveOfOrigin_(1F|B1F|Entrance)", ""), ("sky-pillar", r"SkyPillar_", ""), ("mirage-tower", r"MirageTower_", ""),
+    ("artisan-cave", r"ArtisanCave_", ""), ("magma-hideout", r"MagmaHideout_", ""), ("team-aqua-hideout", r"AquaHideout_B?\d", ""),
+    ("desert-underpass", r"DesertUnderpass", ""), ("marine-cave", r"(Underwater_)?MarineCave", ""), ("terra-cave", r"TerraCave_", ""),
+    ("desert-ruins", r"DesertRuins", ""), ("island-cave", r"IslandCave", ""), ("ancient-tomb", r"AncientTomb", ""), ("navel-rock", r"NavelRock_(?!Harbor)", ""),
+    ("hoenn-route-119", r"Route119_WeatherInstitute", "Centre Météo"), ("rustboro-city", r"RustboroCity_DevonCorp", "Devon SARL"),
+    ("slateport-city", r"SlateportCity_OceanicMuseum", "Musée Océanographique"), ("slateport-city", r"SlateportCity_SternsShipyard", "Chantier Naval"),
+    ("mossdeep-city", r"MossdeepCity_SpaceCenter", "Centre Spatial"), ("lilycove-city", r"LilycoveCity_DepartmentStore(_|R)", "Centre commercial"),
+    ("lilycove-city", r"LilycoveCity_LilycoveMuseum", "Musée"), ("lavaridge-town", r"LavaridgeTown_Gym", "Arène"),
+    ("sootopolis-city", r"SootopolisCity_Gym", "Arène"), ("mossdeep-city", r"MossdeepCity_Gym$", "Arène"),
+]
+ROM_ONLY = [
+    ("stinj-grotte-groix", r"GrotteGroix_", ""), ("hoenn-route-110", r"Route110_TrickHousePuzzle\d", "Maison des Pièges"),
+]
+KANTO = [
+    ("mt-moon", r"MtMoon_", ""), ("cerulean-cave", r"CeruleanCave_", ""), ("digletts-cave", r"DiglettsCave_", ""), ("rock-tunnel", r"RockTunnel_", ""),
+    ("pokemon-tower", r"PokemonTower_", ""), ("pokemon-mansion", r"PokemonMansion_", ""), ("seafoam-islands", r"SeafoamIslands_", ""),
+    ("kanto-victory-road-2", r"VictoryRoad_\dF", ""), ("kanto-power-plant", r"PowerPlant", ""), ("viridian-forest", r"ViridianForest", ""),
+    ("kanto-safari-zone", r"SafariZone_(Center|East|North|West)_Frlg", ""), ("ss-anne", r"SSAnne_(?!Exterior)", ""),
+    ("celadon-city", r"RocketHideout_B", "Repaire Rocket"), ("celadon-city", r"CeladonCity_DepartmentStore_(\d|Roof)", "Centre commercial"),
+    ("saffron-city", r"SilphCo_\d", "Sylphe SARL"), ("pewter-city", r"PewterCity_Museum", "Musée"),
+    ("cinnabar-island", r"CinnabarIsland_PokemonLab", "Laboratoire"), ("saffron-city", r"SaffronCity_Gym", "Arène"),
+    ("mt-ember", r"MtEmber_", ""), ("icefall-cave", r"FourIsland_IcefallCave", ""), ("lost-cave", r"FiveIsland_LostCave", ""),
+    ("berry-forest", r"ThreeIsland_BerryForest", ""), ("pattern-bush", r"SixIsland_PatternBush", ""),
+    ("navel-rock", r"NavelRock_(?!Harbor)", ""),
+    ("trainer-tower", r"TrainerTower_(\d|Lobby|Roof)", ""),
+]
+# Rubis/Saphir : lieux dont le plan est le même que dans Émeraude. Pour les autres, voir Poképédia.
+SAME_IN_RS = {"granite-cave", "meteor-falls", "mt-pyre", "hoenn-victory-road", "shoal-cave", "new-mauville", "abandoned-ship",
+              "seafloor-cavern", "sealed-chamber", "fiery-path", "rusturf-tunnel", "petalburg-woods", "hoenn-route-119", "rustboro-city"}
+NOT_IN_RS = re.compile(r"MeteorFalls_StevensCave|SealedChamber_X")
+
+# Noms des cartes sans numéro d'étage : (nom, rang de l'étage pour le tri).
+LABELS = {
+    "GraniteCave_StevensRoom": ("RDC · salle de Pierre", 0), "MeteorFalls_StevensCave": ("RDC · grotte de Pierre", 0),
+    "MtPyre_Exterior": ("Extérieur", 6.1), "MtPyre_Summit": ("Sommet", 7),
+    "ShoalCave_LowTideEntranceRoom": ("Entrée · marée basse", 0), "ShoalCave_LowTideInnerRoom": ("Salle intérieure · marée basse", -.1),
+    "ShoalCave_LowTideStairsRoom": ("Salle de l'escalier", -1), "ShoalCave_LowTideLowerRoom": ("Salle du bas", -2), "ShoalCave_LowTideIceRoom": ("Salle de glace", -3),
+    "ShoalCave_HighTideEntranceRoom": ("Entrée · marée haute", -4), "ShoalCave_HighTideInnerRoom": ("Salle intérieure · marée haute", -4.1),
+    "NewMauville_Entrance": ("Entrée", 0), "NewMauville_Inside": ("Intérieur", -1),
+    "AbandonedShip_Deck": ("Pont", 1), "AbandonedShip_CaptainsOffice": ("Bureau du capitaine", .9), "AbandonedShip_Corridors_1F": ("RDC · couloirs", 0),
+    "AbandonedShip_Rooms_1F": ("RDC · cabines 1", -.1), "AbandonedShip_Rooms2_1F": ("RDC · cabines 2", -.2),
+    "AbandonedShip_Corridors_B1F": ("1er sous-sol · couloirs", -1), "AbandonedShip_Rooms_B1F": ("1er sous-sol · cabines 1", -1.1),
+    "AbandonedShip_Rooms2_B1F": ("1er sous-sol · cabines 2", -1.2), "AbandonedShip_Room_B1F": ("1er sous-sol · réserve", -1.3),
+    "AbandonedShip_Underwater1": ("Sous l'eau · passage 1", -2), "AbandonedShip_Underwater2": ("Sous l'eau · passage 2", -2.1),
+    "AbandonedShip_HiddenFloorCorridors": ("Étage caché · couloirs", -3), "AbandonedShip_HiddenFloorRooms": ("Étage caché · cabines", -3.1),
+    "Underwater_SeafloorCavern": ("Accès sous l'eau", 1), "SeafloorCavern_Entrance": ("Entrée", 0),
+    "Underwater_SealedChamber": ("Accès sous l'eau", -1), "SealedChamber_OuterRoom": ("Première salle", 0), "SealedChamber_InnerRoom": ("Salle du fond", .5),
+    "Underwater_MarineCave": ("Accès sous l'eau", 1), "MarineCave_Entrance": ("Entrée", 0), "MarineCave_End": ("Salle de Kyogre", -1),
+    "TerraCave_Entrance": ("Entrée", 0), "TerraCave_End": ("Salle de Groudon", -1),
+    "CaveOfOrigin_Entrance": ("Entrée", 1), "SkyPillar_Outside": ("Extérieur", -2), "SkyPillar_Entrance": ("Entrée", -1), "SkyPillar_Top": ("Sommet", 9),
+    "SafariZone_Northwest": ("Nord-ouest", 6), "SafariZone_North": ("Nord", 5), "SafariZone_Northeast": ("Nord-est", 4),
+    "SafariZone_Southwest": ("Sud-ouest", 3), "SafariZone_South": ("Sud (entrée)", 2), "SafariZone_Southeast": ("Sud-est", 1),
+    "LilycoveCity_DepartmentStoreRooftop": ("Toit", 6), "MossdeepCity_Gym": ("", 0),
+    "GrotteGroix_Sanctuaire": ("Sanctuaire", -2),
+    "NavelRock_Exterior": ("Extérieur", 1), "NavelRock_Entrance": ("Entrée", 0), "NavelRock_B1F": ("1er sous-sol", -1), "NavelRock_Fork": ("Embranchement", -2),
+    "NavelRock_Top": ("Sommet · Ho-Oh", 9), "NavelRock_Bottom": ("Fond · Lugia", -20),
+    **{f"NavelRock_Up{i}": (f"Montée {i}", 2 + i) for i in range(1, 5)}, **{f"NavelRock_Down{i:02d}": (f"Descente {i}", -2 - i) for i in range(1, 12)},
+    # Rouge Feu et Vert Feuille
+    "NavelRock_1F_Frlg": ("Entrée", 0), "NavelRock_Fork_Frlg": ("Embranchement", -2), "NavelRock_Summit_Frlg": ("Sommet · Ho-Oh", 9), "NavelRock_Base_Frlg": ("Fond · Lugia", -20),
+    "NavelRock_Exterior_Frlg": ("Extérieur", 1),
+    **{f"NavelRock_SummitPath_{i}F_Frlg": (f"Montée {i - 1}", 1 + i) for i in range(2, 6)}, **{f"NavelRock_BasePath_B{i}F_Frlg": (f"Descente {i}", -2 - i) for i in range(1, 12)},
+    "DiglettsCave_NorthEntrance_Frlg": ("Entrée nord", 0), "DiglettsCave_SouthEntrance_Frlg": ("Entrée sud", -.1),
+    "SafariZone_Center_Frlg": ("Centre (entrée)", 0), "SafariZone_East_Frlg": ("Zone 1 (est)", 1), "SafariZone_North_Frlg": ("Zone 2 (nord)", 2), "SafariZone_West_Frlg": ("Zone 3 (ouest)", 3),
+    "SSAnne_Deck_Frlg": ("Pont", 2.5), "SSAnne_CaptainsOffice_Frlg": ("1er étage · cabine du capitaine", .8), "SSAnne_Kitchen_Frlg": ("RDC · cuisine", -.9),
+    "CeladonCity_DepartmentStore_Roof_Frlg": ("Toit", 5), "TrainerTower_Lobby_Frlg": ("Accueil", -1), "TrainerTower_Roof_Frlg": ("Toit", 9),
+    "CinnabarIsland_PokemonLab_Entrance_Frlg": ("Entrée", 0), "CinnabarIsland_PokemonLab_Lounge_Frlg": ("Salon", -.1),
+    "CinnabarIsland_PokemonLab_ResearchRoom_Frlg": ("Salle de recherche", -.2), "CinnabarIsland_PokemonLab_ExperimentRoom_Frlg": ("Salle d'expériences", -.3),
+    "SaffronCity_Gym_Frlg": ("", 0),
+    "MtEmber_Exterior_Frlg": ("Extérieur", 2), "MtEmber_Summit_Frlg": ("Sommet", 9),
+    **{f"MtEmber_SummitPath_{i}F_Frlg": (f"Chemin du sommet · {i}", 2 + i) for i in range(1, 4)},
+    "MtEmber_RubyPath_B1F_Stairs_Frlg": ("Chemin du Rubis · 1er sous-sol (escalier)", -1.1), "MtEmber_RubyPath_B2F_Stairs_Frlg": ("Chemin du Rubis · 2e sous-sol (escalier)", -2.1),
+    "FourIsland_IcefallCave_Entrance_Frlg": ("Entrée", .5), "FourIsland_IcefallCave_Back_Frlg": ("Cascade", -.5),
+    "FiveIsland_LostCave_Entrance_Frlg": ("Entrée", 0), "SixIsland_DottedHole_SapphireRoom_Frlg": ("Salle du Saphir", -5),
+}
+
+
+def label(name):
+    """Nom et rang d'une carte du jeu."""
+    if name in LABELS:
+        return LABELS[name]
+    base = name.replace("_Frlg", "")
+    m = re.search(r"_(B?)(\d+)F(?:_(.+))?$", base)
+    if m:
+        n = -int(m[2]) if m[1] else int(m[2]) - 1
+        rest = m[3] or ""
+        r = re.fullmatch(r"(\d)R|Room(\d)", rest)
+        text = floor_name(n) + (f" · salle {r[1] or r[2]}" if r else " · couloir" if rest == "Corridor" else "")
+        if "RubyPath" in base:
+            text = f"Chemin du Rubis · {text}"
+        return text, n - (int(r[1] or r[2]) / 10 if r else 0)
+    m = re.search(r"(?:Room|Puzzle)(\d+)$", base)
+    if m:
+        return f"{'Énigme' if 'Puzzle' in base else 'Salle'} {m[1]}", -int(m[1])
+    return "", 0
+
+
+# ---------------------------------------------------------------- noms des lieux d'arrivée et des objets
+SECTIONS = {s["id"]: s.get("name", "") for s in load(ROM / "src/data/region_map/region_map_sections.json")["map_sections"]}
+SMALL = {"de", "du", "des", "la", "le", "les", "d", "l", "en", "sur"}
+
+
+def nice(name):
+    words = re.split(r"(\s+|-|')", name.lower())
+    return "".join(w if (i and w in SMALL) else w[:1].upper() + w[1:] for i, w in enumerate(words))
+
+
+def place_name(mapname):
+    """Nom français du lieu d'une carte, celui du site s'il est connu."""
+    m = re.match(r"(?:Underwater_)?Route(\d+)", mapname)
+    if m:
+        for key in (f"kanto-route-{m[1]}", f"kanto-sea-route-{m[1]}", f"hoenn-route-{m[1]}"):
+            if key in BY_KEY and (key.startswith("kanto") == mapname.endswith("_Frlg")):
+                return LOCATIONS[BY_KEY[key]][0]
+    for table in (KANTO,) if mapname.endswith("_Frlg") else (HOENN, ROM_ONLY):
+        for key, pattern, building in table:
+            if not building and key in BY_KEY and re.match(pattern, mapname):
+                return LOCATIONS[BY_KEY[key]][0]
+    head = mapname.split("_")[0]
+    key = re.sub(r"(?<!^)(?=[A-Z])", "-", head).lower()
+    if key in BY_KEY:
+        return LOCATIONS[BY_KEY[key]][0]
+    return nice(SECTIONS.get(MAPS[mapname]["region_map_section"], "")) or "l'extérieur"
+
+
+norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+ITEMS = {norm(i[2]): i[1] for i in load(DATA / "items/index.json")["items"] if i[2]}
+MOVES = load(DATA / "moves.json")
+ITEM_ALIAS = {"ITEM_POKE_BALL": "Poké Ball", "ITEM_RED_SHARD": "Tesson Rouge", "ITEM_BLUE_SHARD": "Tesson Bleu", "ITEM_YELLOW_SHARD": "Tesson Jaune",
+              "ITEM_GREEN_SHARD": "Tesson Vert", "ITEM_X_SPECIAL": "Spécial +", "ITEM_HARBOR_MAIL": "Lettre Port", "ITEM_MECH_MAIL": "Lettre Méca",
+              "ITEM_WAVE_MAIL": "Lettre Vague", "ITEM_TROPIC_MAIL": "Lettre Tropic", "ITEM_BEAD_MAIL": "Lettre Perle", "ITEM_GLITTER_MAIL": "Lettre Brille",
+              "ITEM_WOOD_MAIL": "Lettre Bois", "ITEM_SHADOW_MAIL": "Lettre Ombre", "ITEM_ORANGE_MAIL": "Lettre Orange"}
+TMS = re.findall(r"F\((\w+)\)", (ROM / "include/constants/tms_hms.h").read_text().split("FOREACH_HM")[0])
+MACHINES = load(DATA / "machines.json")
+TM_MOVE = {v: int(k) for k, v in MACHINES["emeraude-stinj"].items()}
+BALLS = dict(re.findall(r"^(\w+)::?\s*\n\s*finditem (ITEM_\w+)", (ROM / "data/scripts/item_ball_scripts_frlg.inc").read_text(), re.M))
+
+
+def item_name(const):
+    m = re.fullmatch(r"ITEM_TM_(\w+)", const)
+    if m and m[1] in TMS:
+        code = f"CT{TMS.index(m[1]) + 1:02d}"
+        move = MOVES.get(str(TM_MOVE.get(code)))
+        return f"{code} {move[0]}" if move else code
+    m = re.fullmatch(r"ITEM_TM(\d\d)", const)  # Rouge Feu et Vert Feuille : par numéro
+    if m:
+        move = next((MOVES[k] for k, v in MACHINES["firered-leafgreen"].items() if v == f"CT{m[1]}" and k in MOVES), None)
+        return f"CT{m[1]}" + (f" {move[0]}" if move else "")
+    if const.startswith("ITEM_HM_"):
+        return "CS"
+    found = ITEM_ALIAS.get(const) or ITEMS.get(norm(const[5:]))
+    if not found:
+        print("objet sans nom français :", const)
+    return found
+
+
+# ---------------------------------------------------------------- jeux GBA : rendu et passages
+PAIRS, RENDERED = {}, {}
+
+
+def layout(name):
+    return LAYOUTS[MAPS[name]["layout"]]
+
+
+def render(name):
+    """Image d'une carte du jeu, sans son bord vide : (src, largeur, hauteur, décalage x, y)."""
+    if name in RENDERED:
+        return RENDERED[name]
+    lo = layout(name)
+    pair = (lo["primary_tileset"], lo["secondary_tileset"], lo.get("layout_version"))
+    if pair not in PAIRS:
+        PAIRS[pair] = make_pair(*pair)
+    grid = gbamap.read_blocks(ROM / lo["blockdata_filepath"], lo["width"], lo["height"])
+    IMG.mkdir(parents=True, exist_ok=True)
+    path = IMG / f"{re.sub(r'(?<!^)(?=[A-Z][a-z])', '-', name).replace('_', '-').replace('--', '-').lower()}.png"
+    gbamap.render(PAIRS[pair], grid, path)
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    x0, y0, x1, y1 = crop(grid, name)
+    im = im.crop((x0 * 16, y0 * 16, x1 * 16, y1 * 16)).quantize(128, dither=Image.Dither.NONE)
+    im.save(path, optimize=True)
+    tag = hashlib.md5(path.read_bytes()).hexdigest()[:6]
+    RENDERED[name] = (f"assets/plans/{path.name}?{tag}", im.width, im.height, x0, y0)
+    return RENDERED[name]
+
+
+METATILES = dict(re.findall(r'gMetatiles_(\w+)\[\] = INCBIN_U16\("(data/tilesets/[^"]+)/metatiles\.bin"\)', (ROM / "src/data/tilesets/metatiles.h").read_text()))
+TILESETS = dict(re.findall(r"struct Tileset (gTileset_\w+) =\s*\{[^}]*?\.metatiles = gMetatiles_(\w+)", (ROM / "src/data/tilesets/headers.h").read_text()))
+TILES = dict(re.findall(r'gTilesetTiles_(\w+)\[\] = \w+\("(data/tilesets/[^"]+)/tiles\.png"', (ROM / "src/data/tilesets/graphics.h").read_text()))
+TILES_OF = dict(re.findall(r"struct Tileset (gTileset_\w+) =\s*\{[^}]*?\.tiles = gTilesetTiles_(\w+)", (ROM / "src/data/tilesets/headers.h").read_text()))
+
+
+def tileset_dir(sym):
+    """Dossier d'un jeu de tuiles ; certains empruntent leur image et leurs couleurs à un autre (Sylphe SARL)."""
+    meta = ROM / METATILES[TILESETS[sym]]
+    if (meta / "tiles.png").exists():
+        return str(meta)
+    import tempfile
+    tiles, mixed = ROM / TILES[TILES_OF[sym]], Path(tempfile.mkdtemp())
+    for f in ("tiles.png", "palettes"):
+        (mixed / f).symlink_to(tiles / f)
+    for f in ("metatiles.bin", "metatile_attributes.bin"):
+        (mixed / f).symlink_to(meta / f)
+    return str(mixed)
+
+
+gbamap._tsdir = tileset_dir
+
+
+class FrlgPair(gbamap.Pair):
+    """Rouge Feu et Vert Feuille : 640 cases et 7 palettes dans le jeu de tuiles principal, au lieu de 512 et 6."""
+    def meta(self, mid):
+        return self.p.metatiles[mid] if mid < 640 else self.s.metatiles[mid - 640]
+
+    def pal(self, i):
+        return (self.p.pals if i < 7 else self.s.pals)[i]
+
+    def tilepix(self, t):
+        ts, i = (self.p, t) if t < 640 else (self.s, t - 640)
+        if i >= ts.ntiles:
+            return None
+        x0, y0 = (i % 16) * 8, (i // 16) * 8
+        return [[ts.tpix[x0 + x, y0 + y] for x in range(8)] for y in range(8)]
+
+
+def make_pair(primary, secondary, version):
+    return (FrlgPair if version == "frlg" else gbamap.Pair)(primary, secondary)
+
+
+def crop(grid, name):
+    """Retire les rangées et colonnes du bord faites d'un seul et même bloc."""
+    x0, y0, x1, y1 = 0, 0, len(grid[0]), len(grid)
+    fill = grid[0][0] & 0x3FF
+    keep = [(w["x"], w["y"]) for w in MAPS[name]["warp_events"]] + [(o["x"], o["y"]) for o in MAPS[name].get("object_events") or [] if "x" in o]
+    row = lambda y: all((grid[y][x] & 0x3FF) == fill for x in range(x0, x1)) and not any(k[1] == y for k in keep)
+    col = lambda x: all((grid[y][x] & 0x3FF) == fill for y in range(y0, y1)) and not any(k[0] == x for k in keep)
+    while y1 - y0 > 6 and row(y0):
+        y0 += 1
+    while y1 - y0 > 6 and row(y1 - 1):
+        y1 -= 1
+    while x1 - x0 > 6 and col(x0):
+        x0 += 1
+    while x1 - x0 > 6 and col(x1 - 1):
+        x1 -= 1
+    return max(0, x0 - 1), max(0, y0 - 1), min(len(grid[0]), x1 + 1), min(len(grid), y1 + 1)
+
+
+def warp_groups(name):
+    """Passages d'une carte : les cases voisines qui mènent au même endroit n'en font qu'un."""
+    groups = []
+    for i, w in enumerate(MAPS[name]["warp_events"]):
+        near = next((g for g in groups if g["dest"] == w["dest_map"] and any(abs(x - w["x"]) + abs(y - w["y"]) == 1 for x, y in g["at"])), None)
+        if near:
+            near["ids"].append(i); near["at"].append((w["x"], w["y"]))
+        else:
+            groups.append({"dest": w["dest_map"], "to": w["dest_warp_id"], "ids": [i], "at": [(w["x"], w["y"])]})
+    return groups
+
+
+def gba_floors(names, building, items, custom):
+    """Étages d'un lieu, du plus haut au plus bas."""
+    names = sorted(names, key=lambda n: -label(n)[1])
+    index = {n: i for i, n in enumerate(names)}
+    groups = {n: warp_groups(n) for n in names}
+    def center(n, g):
+        _, _, _, x0, y0 = render(n)
+        return [round((sum(p[k] for p in g["at"]) / len(g["at"]) - o + .5) * 16) for k, o in ((0, x0), (1, y0))]
+    def arrival(g):
+        dest = BY_ID.get(g["dest"])
+        if dest in index and str(g["to"]).isdigit():
+            return dest, next((h for h in groups[dest] if int(g["to"]) in h["ids"]), None)
+        return dest, None
+    number, out = {}, []
+    for n in sorted(names, key=lambda n: abs(label(n)[1])):  # numéros dans l'ordre de la visite : l'entrée d'abord
+        for g in groups[n]:
+            dest, h = arrival(g)
+            if not h or (n, g["ids"][0]) in number:
+                continue
+            back = number.get((dest, h["ids"][0]))
+            k = back or len(set(number.values())) + 1
+            number[(n, g["ids"][0])] = k
+            number.setdefault((dest, h["ids"][0]), k)
+    for n in names:
+        src, w, h, x0, y0 = render(n)
+        text = label(n)[0]
+        f = {"n": " · ".join(filter(None, [building, text])) or "Plan", "src": src, "w": w, "h": h, "m": [n]}
+        if building:
+            f["b"] = 1
+        rows = []
+        for g in groups[n]:
+            dest, a = arrival(g)
+            at = center(n, g)
+            if a:
+                rows.append([number[(n, g["ids"][0])], *at, index[dest], *center(dest, a)])
+            elif dest and "Elevator" in dest:
+                rows.append(["", *at, "l'ascenseur"])
+            elif dest and dest not in index and (custom or not re.match(r"Groix|Hawaii|Svalbard|Rapa|Grotte", dest)):
+                rows.append(["", *at, place_name(dest)])
+                f["e"] = 1
+        if rows:
+            f["x"] = sorted(rows, key=lambda r: (r[0] == "", r[0] or 0))
+        if items:
+            objs = []
+            for o in MAPS[n].get("object_events") or []:
+                const = BALLS.get(o.get("script")) if o.get("script") in BALLS else o.get("trainer_sight_or_berry_tree_id") if str(o.get("script")).endswith("FindItem") else None
+                if const and item_name(const):
+                    objs.append([(o["x"] - x0) * 16 + 8, (o["y"] - y0) * 16 + 8, item_name(const), 0])
+            for b in MAPS[n].get("bg_events") or []:
+                if b["type"] == "hidden_item" and b["item"] != "ITEM_NONE" and item_name(b["item"]):
+                    objs.append([(b["x"] - x0) * 16 + 8, (b["y"] - y0) * 16 + 8, item_name(b["item"]), 1])
+            if objs:
+                f["o"] = sorted(objs, key=lambda o: (o[3], o[1], o[0]))
+        out.append(f)
+    return out
+
+
+def gba_game(tables, items, custom=False, only=None, skip=None, note=""):
+    """{lieu: étages} d'un jeu GBA."""
+    out = defaultdict(list)
+    for key, pattern, building in tables:
+        loc = BY_KEY.get(key)
+        names = [n for n in MAPS if re.match(pattern, n) and n.endswith("_Frlg") == (tables is KANTO) and not re.search(r"Unused|Elevator", n) and not (skip and skip.match(n))]
+        if not loc or not names:
+            print("lieu ou cartes introuvables :", key, pattern)
+            continue
+        if only and key not in only:
+            continue
+        floors = gba_floors(names, building, items, custom)
+        shift = len(out[loc])
+        for f in floors:
+            for r in f.get("x", []):
+                if len(r) == 6:
+                    r[3] += shift
+            if note:
+                f["c"] = note
+        out[loc] += floors
+    return out
+
+
+# ---------------------------------------------------------------- Poképédia
+# Titres des pages qui ne portent pas le nom du lieu donné par PokeAPI.
+PAGES = {"Tour CHETIFLOR": "Tour Chétiflor", "Puits RAMOLOSS": "Puits Ramoloss", "Tourb'Iles": "Tourb'Îles", "Iles Ecume": "Îles Écume", "Ile de Fer": "Île de Fer",
+         "Grotte Revèche": "Grotte des Égarés", "Cave TAUPIQUEUR": "Grotte Taupiqueur", "Ile Nouvellelune": "Île Nouvellelune"}
+# Bâtiments d'une ville : (page, lieu, nom affiché)
+BUILDINGS = [("Repaire Rocket", "celadon-city", "Repaire Rocket"), ("Centre commercial de Céladopole", "celadon-city", "Centre commercial"), ("Sylphe SARL", "saffron-city", "Sylphe SARL"),
+             ("Grotte Argentée", "mt-silver", "")]
+SKIP = {"Plateau Indigo", "Centre Spatial d'Algatia", "Lac Colère", "Pyrite", "Phénacit", "Suerebe", "Station Service", "Salle Originelle", "Music-Hall", "Tour Combat", "Chemin Île 3",
+        "Baie Vaguelone", "Trouée Cachée", "Clairière Réflexion", "Aquatube", "Pokéwalker", "Forêt Blanche", "Caverne des Esprits", "Phare Panorama", "Mont Bataille",
+        "Colonnes Lances", "Temple de Sinnoh", "Centre Spatial"}
+SKIP_PLACES = {"Sentier Carillon", "Clairière Réflexion", "Grotte Argentée"}  # renvoient à la page d'un lieu voisin, qui a déjà ses plans
+# Légendes de photos ou de combats, qui ne sont pas des plans.
+NOT_PLANS = re.compile(r"[Vv]ue extérieure|[Cc]ombat |Rencontre|Cabinet|Bureau|Artwork|Utiliser|Poste de pilotage|Terrasse|au printemps…|Concept art|Boss |Souvenir de|Badge|Chenal 127|Kalem|Et son intérieur")
+NO_PLANS = {"scarlet-violet", "sword-shield", "legends-arceus", "brilliant-diamond-shining-pearl"}  # captures d'écran seulement
+# Suffixes des images et modèles de version -> groupes de versions du site.
+CODES = {"RBJ": ["red-blue", "yellow"], "RB": ["red-blue"], "RV": [], "J": ["yellow"], "OAC": ["gold-silver", "crystal"], "OA": ["gold-silver"], "C": ["crystal"],
+         "RFVF": [], "RSE": ["ruby-sapphire"], "RS": ["ruby-sapphire"], "RU": ["ruby-sapphire"], "SA": ["ruby-sapphire"], "E": [],
+         "DP": ["diamond-pearl"], "DPP": ["diamond-pearl", "platinum"], "PT": ["platinum"], "HGSS": ["heartgold-soulsilver"],
+         "NB": ["black-white"], "N2B2": ["black-2-white-2"], "NB2": ["black-2-white-2"], "NO2": ["black-2-white-2"], "BL2": ["black-2-white-2"],
+         "XY": ["x-y"], "ROSA": ["omega-ruby-alpha-sapphire"], "RUO": ["omega-ruby-alpha-sapphire"], "SAA": ["omega-ruby-alpha-sapphire"],
+         "SL": ["sun-moon"], "USUL": ["ultra-sun-ultra-moon"], "LGPE": ["lets-go-pikachu-lets-go-eevee"], "EB": ["sword-shield"],
+         "DEPS": ["brilliant-diamond-shining-pearl"], "LPA": ["legends-arceus"], "EV": ["scarlet-violet"], "LPZA": ["legends-za"], "COLO": ["colosseum"], "XD": ["xd"]}
+ONE_GAME = {"NO2": "black-2", "BL2": "white-2", "RU": "ruby", "SA": "sapphire", "RUO": "omega-ruby", "SAA": "alpha-sapphire"}
+# Génération en toutes lettres : le groupe dépend de la région.
+BY_REGION = {"kanto": {"Première": "RBJ", "Deuxième": "OAC", "Troisième": "RFVF", "Quatrième": "HGSS"}, "johto": {"Deuxième": "OAC", "Quatrième": "HGSS"},
+             "hoenn": {"Troisième": "RSE", "Sixième": "ROSA"}, "sinnoh": {"Quatrième": "DPP"}}
+DEFAULT = {"sinnoh": ["diamond-pearl", "platinum"], "unova": ["black-white", "black-2-white-2"], "kalos": ["x-y"], "orre": ["colosseum"]}
+# Plans sans version dans leur nom : un jeu prend le plan de l'autre quand il n'a rien.
+SIBLING = {"platinum": ("diamond-pearl", "Plan de Diamant et Perle."), "black-2-white-2": ("black-white", "Plan de Noir et Blanc."),
+           "black-white": ("black-2-white-2", "Plan de Noir 2 et Blanc 2."), "yellow": ("red-blue", "Plan de Rouge et Bleu."),
+           "lets-go-pikachu-lets-go-eevee": ("firered-leafgreen", "")}
+SCREENS = {(160, 144), (240, 160), (256, 192), (256, 384), (400, 240), (320, 240), (320, 288), (240, 112), (256, 160), (250, 188), (251, 190), (251, 192), (251, 190)}
+
+
+def api(**params):
+    """Requête à l'API de Poképédia, gardée dans le dossier de cache."""
+    body = urllib.parse.urlencode(dict(action="query", format="json", formatversion=2, **params)).encode()
+    path = CACHE / f"{hashlib.md5(body).hexdigest()}.json"
+    if not path.exists():
+        CACHE.mkdir(parents=True, exist_ok=True)
+        req = urllib.request.Request("https://www.pokepedia.fr/api.php", body, {"User-Agent": "Mozilla/5.0 (PkmnDEX)"})
+        path.write_bytes(urllib.request.urlopen(req, timeout=60).read())
+        time.sleep(.3)
+    return load(path)["query"]
+
+
+def chunks(items, n=50):
+    return [items[i:i + n] for i in range(0, len(items), n)]
+
+
+def wiki_pages(titles):
+    """{titre demandé: texte de la page}"""
+    out = {}
+    for part in chunks(sorted(titles)):
+        q = api(prop="revisions", rvprop="content", rvslots="main", redirects=1, titles="|".join(part))
+        text = {p["title"]: p["revisions"][0]["slots"]["main"]["content"] for p in q["pages"] if "revisions" in p}
+        step = {r["from"]: r["to"] for r in q.get("normalized", []) + q.get("redirects", [])}
+        for t in part:
+            to = t
+            while to in step:
+                to = step[to]
+            if to in text:
+                out[t] = (to, text[to])
+    return out
+
+
+def galleries(text):
+    """Images d'une page avant les sections anime et cartes : (titres, légende de la galerie, fichier, légende)."""
+    text = re.split(r"^==\s*(?:Dans le (?:dessin|\[\[Jeu)|Dans les dessins)", text, flags=re.M)[0]
+    for g in re.finditer(r"<gallery([^>]*)>(.*?)</gallery>", text, re.S):
+        heads = re.findall(r"^(?:;|(=+)\s*)(.+?)\s*=*\s*$", text[:g.start()], re.M)
+        cap = re.search(r'caption="([^"]*)"', g[1])
+        for line in g[2].strip().split("\n"):
+            file, _, legend = line.partition("|")
+            file = re.sub(r"^\s*(?:Fichier|File|Image)\s*:", "", file, flags=re.I).replace("_", " ").strip(" \u200e")
+            if file:
+                yield [h[1] for h in heads[-2:]], cap[1] if cap else "", file[0].upper() + file[1:], legend.strip("| ")
+
+
+def plain(s):
+    s = re.sub(r"<br\s*/?>", " ", s)
+    s = re.sub(r"\{\{[^{}]*\}\}", "", s)
+    s = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", s)
+    return html.unescape(re.sub(r"<[^>]+>|''+", "", s)).strip()
+
+
+ORDINAL = {w: i + 1 for i, w in enumerate("premier deuxième troisième quatrième cinquième sixième septième huitième neuvième dixième onzième".split())}
+
+
+def floor_of(text):
+    """Étage dit par une légende : nombre ou None."""
+    t = text.lower()
+    if re.search(r"rez-de-chaus?sée", t):
+        return 0
+    m = re.search(r"(premier|deuxième|troisième|quatrième|cinquième|sixième|septième|huitième|neuvième|dixième|onzième|\b\d+(?:er|e)) (étage|sous-sol)", t)
+    if m:
+        n = ORDINAL.get(m[1]) or int(re.match(r"\d+", m[1])[0])
+        return n if m[2] == "étage" else -n
+    m = re.search(r"sous-sols? -?(\d+)", t)
+    if m:
+        return -int(m[1])
+    return -1 if re.search(r"\b(le )?sous-sol\b", t) else None
+
+
+def caption_name(legend, title, heads, building):
+    """Nom d'étage lisible tiré de la légende d'une image."""
+    t = re.sub(r"vue d'ensemble(?: de la ville)?|«.*?»|\(\s*\)|capture d'écran", "", plain(legend), flags=re.I)
+    t = re.sub(r"\(?(?:Première|Deuxième|Troisième|Quatrième|Cinquième|Sixième|Septième) génération\)?", "", t)
+    t = re.sub(r"\(\s*\)|\(Pokémon Versions?[^)]*\)", "", t).strip(" .,")
+    t = re.sub(r"\s+(?:dans|sur)$", "", t)
+    if re.match(r"(?:Plan|Carte)\b", t):
+        t = ""
+    # La légende ne dit pas l'étage : le titre de la section, si.
+    if floor_of(t) is None and heads and (floor_of(heads[-1]) is not None or heads[-1] in ("Toit", "Extérieur") and not t):
+        t = heads[-1]
+    n = floor_of(t) if t else None
+    words = {w for w in re.findall(r"\w{4,}", title.lower())}
+    if n is not None and not re.search(r"sous-sols \d|, à gauche,|, puis", t, re.I):
+        extra = re.search(r"\(([^)]+)\)|, (partie .+)|\b(gauche|droite)\b", t)
+        side = next((g for g in extra.groups() if g), "") if extra else ""
+        name = floor_name(n) + (f" · {side.strip(' .')}" if side else "")
+    else:
+        name = re.sub(r"\s+", " ", t.strip("() ")).split(", ")[0].strip(" .,")
+        name = re.sub(r"^(?:L'|Le |La |Les )(?=\w)", "", name)
+        cut = re.match(r"(.+?) (?:de la |du |de l'|des |de |d')(.+)$", name)
+        if set(re.findall(r"\w{4,}", name.lower())) <= words | {"asséché"} and "asséché" not in name:
+            name = ""
+        elif cut and words & set(re.findall(r"\w{4,}", cut[2].lower())):
+            name = cut[1]
+        name = name[:1].upper() + name[1:]
+    return " · ".join(filter(None, [building, name])), n
+
+
+def codes_of(heads, cap, file, legend, region):
+    """Groupes de versions d'une image : sa légende, son nom, puis la galerie et le titre de section."""
+    tags = lambda s: [c.upper() for c in re.findall(r"\{\{\s*(?:[Jj]eu|[Ss]up|[Aa]bréviation)\|([^|}]+)", s)]
+    name = re.sub(r"\.\w+$", "", file)
+    suffix = [w for w in re.findall(r"[A-Za-z0-9]+", name)[-3:] if w.upper() in CODES and w not in ("C", "E", "J") or w in ("C", "E", "J") and name.endswith(" " + w)]
+    for found in (tags(legend), [w.upper() for w in suffix[-1:]], tags(cap), tags(heads[-1]) if heads else []):
+        found = [c for c in found if c in CODES]
+        if found:
+            return found
+    for text in (legend, *reversed(heads)):
+        m = re.search(r"(Première|Deuxième|Troisième|Quatrième|Sixième) génération", text)
+        if m and m[1] in BY_REGION.get(region, {}):
+            return [BY_REGION[region][m[1]]]
+        if "Rubis et Saphir" in text:
+            return ["RS"]
+        if re.search(r"Noir et Blanc\b(?! 2)", text):
+            return ["NB"]
+        if "Émeraude" in text:
+            return ["E"]
+    return None
+
+
+WORDS = re.compile(r"étage|sous-sol|chaus?sée|salle|entrée|vue d.ensemble|\bplan\b|toit|sommet|partie|côté|extérieur|intérieur|grotte|niveau|versant|caverne|sortie|pièce|chambre|chemin|crique|pont|coque|ascension|descente|forêt|hall|carte (?:des|de la) |bibliothèque|entrepôt|clairière", re.I)
+TOWNISH = re.compile(r"^(Route|Chenal|Bourg|Village|Mer |Plage)\b")
+
+
+key_of = lambda loc: LOCATIONS[loc][2]
+
+
+def wiki_plans():
+    """{groupe: {lieu: étages}}"""
+    locs = {k: v for k, v in LOCATIONS.items() if int(k) < 900000 and v[1] and not TOWNISH.match(v[0]) and not re.search(r"-(city|town|village)$|^(hoenn|kanto|sinnoh|johto|unova|kalos|alola|galar)-(sea-)?route", v[2])}
+    wanted = defaultdict(list)
+    for k, v in locs.items():
+        wanted[PAGES.get(v[0], v[0])].append((k, v[1], ""))
+    for page, key, building in BUILDINGS:
+        wanted[page].append((BY_KEY[key], LOCATIONS[BY_KEY[key]][1], building))
+    pages = wiki_pages(list(wanted) + [f"{t} ({r})" for t, r in (("Route Victoire", "Unys"), ("Route Victoire", "Kanto"), ("Route Victoire", "Sinnoh"), ("Grotte Métamo", "Hoenn"))])
+    found = []
+    region_fr = {"unova": "Unys", "kanto": "Kanto", "sinnoh": "Sinnoh", "hoenn": "Hoenn"}
+    for asked, places in wanted.items():
+        for loc, region, building in places:
+            title = pages.get(f"{asked} ({region_fr.get(region)})") or pages.get(asked)
+            if not title or title[0] in SKIP or asked in SKIP_PLACES and key_of(loc) != "mt-silver" or TOWNISH.match(title[0]):
+                continue
+            for heads, cap, file, legend in galleries(title[1]):
+                if re.search(r"Localisation|^Map |animé|\b(matin|nuit|soirée|jour|anime)\b|^(PG|PO|LV|AG|DP|EP)\d+ |^Miniature|Bêta", file) or not re.search(r"\.png$", file, re.I):
+                    continue
+                if re.search(r"Localisation|Animation|Captures|Générations", " ".join(heads[-1:])) or "écran" in cap or "capture d'écran" in legend:
+                    continue
+                if "inclinée" in " ".join(heads) and asked in ("Grotte Granite", "Grotte Origine"):
+                    continue  # les mêmes étages ont déjà leur vue de dessus
+                if not WORDS.search(" ".join([plain(legend), cap, *heads[-1:]])) and "Imagerie" not in heads[-1:]:
+                    continue
+                found.append((loc, region, building, heads, cap, file, legend, title[0]))
+    info = {}
+    for part in chunks(sorted({f[5] for f in found})):
+        for p in api(prop="imageinfo", iiprop="url|size", titles="|".join("Fichier:" + t for t in part))["pages"]:
+            if "imageinfo" in p:
+                i = p["imageinfo"][0]
+                info[p["title"].split(":", 1)[1]] = (i["url"], i["width"], i["height"])
+    out, page_of = defaultdict(lambda: defaultdict(list)), {}
+    played = defaultdict(set)
+    for v in load(DATA / "index.json")["versions"]:
+        for loc in load(DATA / "locations.json")["byVersion"].get(v["key"], []):
+            played[v["vg"]].add(str(loc))
+    for loc, region, building, heads, cap, file, legend, title in found:
+        i = info.get(file)
+        text = plain(legend)
+        if not i or (i[1], i[2]) in SCREENS or i[1] * i[2] < 15000 or NOT_PLANS.search(text):
+            continue
+        codes = codes_of(heads, cap, file, legend, region)
+        groups = [g for c in codes for g in CODES[c]] if codes else [g for g in DEFAULT.get(region, []) if loc in played[g] or not any(loc in p for p in played.values())]
+        if not codes and not WORDS.search(text + " " + " ".join(heads)):
+            continue
+        name, n = caption_name(legend, title, heads, building)
+        if n is None and (i[1], i[2]) in ((1280, 720), (1920, 1080)):
+            continue  # capture d'écran des jeux sur Switch
+        name = re.sub(r"^Dans$", "Intérieur", name or "")
+        if name.count("(") > name.count(")"):
+            name = re.sub(r"\s*\([^)]*$", "", name)
+        f = {"n": name or "Vue d'ensemble", "src": i[0], "w": i[1], "h": i[2], **({"b": 1} if building else {})}
+        only = [ONE_GAME[c] for c in codes or [] if c in ONE_GAME]
+        if only:
+            f["v"] = only
+        for g in dict.fromkeys(groups):
+            if g in NO_PLANS or (g == "ruby-sapphire" and key_of(loc) == "mirage-tower"):
+                continue  # la Tour Mirage n'existe que dans Émeraude
+            page_of[loc] = title
+            if not any(x["src"] == f["src"] and x["n"] == f["n"] for x in out[g][loc]):
+                out[g][loc].append({**f, "_n": n, "_b": building})
+    # Un jeu de la même paire sans plan à lui prend celui de l'autre, à condition que le lieu y existe.
+    for g, (other, note) in SIBLING.items():
+        if g not in out and other not in out:
+            continue
+        for loc, floors in list(out.get(other, {}).items()):
+            if loc in played[g] and len(floors) > 1 >= len(out[g].get(loc, [])) and not any("c" in f for f in floors) or loc in played[g] and loc not in out[g]:
+                out[g][loc] = [{**f, "c": note} for f in floors]
+    for g, places in out.items():
+        for loc in list(places):
+            # Deux numéros de lieu pour une même page : garder celui du jeu.
+            if loc not in played[g] and any(page_of[o] == page_of[loc] and o in played[g] for o in places if o != loc):
+                del places[loc]
+                continue
+            floors = [f for b in dict.fromkeys(f["_b"] for f in places[loc]) for f in sort_floors([x for x in places[loc] if x["_b"] == b])]
+            seen = defaultdict(int)
+            for f in floors:
+                f.pop("_b")
+                k = (f["n"], str(f.get("v")))
+                seen[k] += 1
+                if seen[k] > 1:
+                    f["n"] += f" ({seen[k]})"
+            places[loc] = floors
+    return out
+
+
+def sort_floors(floors):
+    """Du plus haut au plus bas ; les salles sans étage gardent la place qu'elles ont sur Poképédia."""
+    rank, ranked = None, []
+    up = [f["_n"] for f in floors if f["_n"] is not None]
+    for i, f in enumerate(floors):
+        text = f["n"].lower()
+        if f["_n"] is not None:
+            rank = f["_n"]
+            r = rank
+        elif re.search(r"extérieur", text):
+            r = .5
+        elif re.search(r"sommet|toit", text):
+            r = 99
+        elif re.search(r"entrée", text):
+            r = .4
+        else:
+            r = (rank if rank is not None else 0) - .01 if up else -i
+        ranked.append((-r, i, f))
+    out = [f for _, _, f in sorted(ranked, key=lambda t: t[:2])]
+    for f in out:
+        f.pop("_n")
+    return out
+
+
+# ---------------------------------------------------------------- zones de rencontre
+# Sous-zones de PokeAPI dont le nom ne dit pas l'étage : motif du nom de zone -> motif du nom de carte ou d'étage.
+LINKS = {
+    "shoal-cave": [("Marée basse", "LowTide(Entrance|Inner)"), ("Marée haute", "HighTide"), ("1er sous-sol", "StairsRoom"), ("2e sous-sol", "LowerRoom"), ("3e sous-sol", "IceRoom")],
+    "meteor-falls": [("^$|Zone principale", "1F_1R"), ("Arrière-salle$", "1F_2R"), ("petite salle", "B1F_2R"), ("1er sous-sol", "B1F_1R")],
+    "granite-cave": [("RDC · petite salle", "StevensRoom|fresques|Pierre"), ("RDC$", "_1F|RDC$")],
+    "sky-pillar": [("Sommet", "Top|Sommet")], "mt-pyre": [("Extérieur", "Exterior|Extérieur"), ("Sommet", "Summit|[Ss]ommet")],
+    "new-mauville": [("Entrée", "Entrance"), ("^$|Zone principale", "Inside")], "cave-of-origin": [("Entrée", "Entrance|Entrée")],
+    "mt-ember": [("Sommet", "Summit_"), ("RDC", "RubyPath_1F"), ("1er sous-sol", "RubyPath_B1F"), ("2e sous-sol", "RubyPath_B2F"), ("3e sous-sol", "RubyPath_B3F"),
+                 ("^$|Zone principale", "Exterior"), ("Grotte|Intérieur", "SummitPath")],
+    "icefall-cave": [("Entrée", "Entrance"), ("Cascade", "Back"), ("RDC", "_1F"), ("1er sous-sol", "_B1F")],
+    "lost-cave": [("Salles à objets", "Room1[1-4]")],
+    "iron-island": [("1er sous-sol · gauche", "1er sous-sol · partie ouest"), ("1er sous-sol · droite", "1er sous-sol · partie est"), ("2e sous-sol · gauche", "2e sous-sol · partie ouest"),
+                    ("2e sous-sol · droite", "2e sous-sol · partie est"), ("3e sous-sol", "Sortie"), ("^$|Zone principale", "^Extérieur")],
+    "mt-mortar": [("Partie haute", "1er étage"), ("Partie basse", "RDC"), ("RDC", "Entrée"), ("1er sous-sol", "1er sous-sol")],
+    "dark-cave": [("Mauville", "Mauville"), ("Ébènelle", "Ébènelle")],
+    "hoenn-safari-zone": [("Nord-est", "_Northeast"), ("Nord-ouest", "_Northwest"), ("Sud-est", "_Southeast"), ("Sud-ouest", "_Southwest"), ("Extension", "^$")],
+    "kanto-safari-zone": [("Centre", "Center")], "stark-mountain": [("Entrée", "Première"), ("Intérieur", "Deuxième"), ("Heatran", "Heatran"), ("^$", "Vue|Extérieur")],
+    "twist-mountain": [("Du 1er", "RDC|1er étage|2e étage")], "bell-tower": [("Toit", "Sommet")], "celestial-tower": [("4e étage", "Sommet")],
+    "giant-chasm": [("Forêt", "Forêt"), ("Extérieur", "Extérieur"), ("^$", "Grotte sud"), ("Grotte de la", "Grotte nord")],
+    "mt-silver": [("Extérieur", "Extérieur"), ("Sommet", "Sommet"), ("Flanc", "Versant")],
+    "mt-coronet": [("RDC · côté Route 207", "RDC · entrée du sud"), ("RDC · côté Route 211", "RDC · entrée du centre"), ("RDC · côté Route 216", "RDC · entrée du nord"),
+                   ("RDC · depuis", "^$"), ("Extérieur", "Extérieur")],
+}
+
+
+def link_zones(loc, floors, zones):
+    """Range chaque zone de rencontre (nom français) sous ses étages."""
+    key = LOCATIONS[loc][2]
+    tag = lambda f: f["m"][0] if "m" in f else f["n"]
+    for zone in zones:
+        rule = next((t for z, t in LINKS.get(key, []) if re.search(z, zone)), None)
+        if rule:
+            hit = [f for f in floors if re.search(rule, tag(f)) or re.search(rule, f["n"])]
+        else:
+            same = [f for f in floors if f["n"].lower() == zone.lower()]
+            n = floor_number(zone)
+            who = re.match(r"Salle de (\w+)$", zone)
+            hit = same or [f for f in floors if n is not None and floor_number(f["n"]) == n or who and who[1] in f["n"]]
+        inner = [f for f in floors if not f["n"].startswith("Extérieur")]
+        if not hit and zone != "Extérieur" and len(inner) == 1 and floor_number(inner[0]["n"]) is None:
+            hit = inner  # un seul plan pour tous les étages
+        for f in hit:
+            f.setdefault("z", []).append(zone)
+
+
+def main():
+    games = defaultdict(dict)
+    games["emeraude-stinj"] = gba_game(HOENN + ROM_ONLY, items=True, custom=True)
+    games["emerald"] = gba_game(HOENN, items=False)
+    games["firered-leafgreen"] = gba_game(KANTO, items=True)
+    same = gba_game(HOENN, items=False, only=SAME_IN_RS, skip=NOT_IN_RS, note="Plan de la version Émeraude.")
+    wiki = wiki_plans()
+    for g, places in wiki.items():
+        games[g] = {**places, **games.get(g, {})}
+    games["ruby-sapphire"] = {**games["ruby-sapphire"], **same}
+
+    versions = load(DATA / "index.json")["versions"]
+    zones = defaultdict(set)  # (groupe, lieu) -> noms des zones de rencontre
+    for v in versions:
+        path = DATA / "places" / f"{v['key']}.json"
+        if v["key"] != "emeraude-stinj" and path.exists():
+            for loc, rows in load(path).items():
+                zones[v["vg"], loc] |= {AREAS[str(r[1])][1] for r in rows if str(r[1]) in AREAS}
+    carte = load(DATA / "stinj" / "carte.json")
+    out_dir = DATA / "plans"
+    out_dir.mkdir(exist_ok=True)
+    for old in out_dir.glob("*.json"):
+        old.unlink()
+    index, used = {}, set()
+    for g, places in sorted(games.items()):
+        for loc, floors in places.items():
+            if g != "emeraude-stinj":
+                link_zones(loc, floors, sorted(zones[g, loc]))
+            for f in floors:
+                used.add(f["src"].split("?")[0])
+                if g != "emeraude-stinj":
+                    f.pop("m", None)
+        # Une vue extérieure toute seule n'aide pas à se repérer dans les étages.
+        places = {k: v for k, v in sorted(places.items(), key=lambda t: int(t[0])) if any(not f["n"].startswith("Extérieur") for f in v)}
+        if not places:
+            continue
+        (out_dir / f"{g}.json").write_text(json.dumps(places, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        index[g] = [int(k) for k in places]
+        print(f"{g} : {len(places)} lieux, {sum(len(f) for f in places.values())} plans")
+    (out_dir / "index.json").write_text(json.dumps(index, separators=(",", ":")), encoding="utf-8")
+    for p in IMG.glob("*.png"):
+        if f"assets/plans/{p.name}" not in used:
+            p.unlink()
+    # Étages de la ROM où vivent des Pokémon mais qui n'ont pas de plan.
+    have = {m for fs in games["emeraude-stinj"].values() for f in fs for m in f["m"]}
+    print("Sans plan dans la ROM :", [z["m"] for p in carte.values() if len(p["z"]) > 1 for z in p["z"] if not have & set(z["m"]) and not re.match(r"Groix|Hawaii|Svalbard|Rapa|Route|Underwater_Route", z["m"][0])])
+
+
+if __name__ == "__main__":
+    main()
