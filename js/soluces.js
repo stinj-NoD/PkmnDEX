@@ -4,6 +4,7 @@
 import { app, DB, LOCS, LOCNAMES, MAPS, SPRITE, esc, species, getJSON, ensureMoves, ensureAbilities, ensureLocations, currentVersion, setGame, movesVg, visibleVersions, groupedVersions } from "./app.js";
 import { mapSvg } from "./map.js";
 import { partyHtml } from "./rom.js";
+import { drawPlans, plansOf } from "./plans.js";
 
 const $ = (id) => document.getElementById(id);
 const KEY = "pkmndex.soluces"; // { groupe: [numéros d'étape] }
@@ -46,7 +47,22 @@ function bodyHtml(c, i, done) {
       : s.k === "*" ? `<p class="sol-tip"><strong>Conseil</strong> ${s.h}</p>`
         : `<div class="sol-step"><input type="checkbox" id="s-${s.id}" data-id="${s.id}" ${done.has(s.id) ? "checked" : ""}><label for="s-${s.id}">${s.h}</label></div>`).join("")}
       <button type="button" class="sol-all">${steps(c).every((s) => done.has(s.id)) ? "Tout décocher" : "Chapitre terminé"}</button></div>
-    ${regions.length ? `<div class="maps sol-map">${regions.map((r) => mapSvg(MAPS[r].img.title || DB.regions[r] || r, MAPS[r], LOCNAMES, found)).join("")}</div>` : ""}</div>`;
+    ${regions.length ? `<div class="maps sol-map">${regions.map((r) => mapSvg(MAPS[r].img.title || DB.regions[r] || r, MAPS[r], LOCNAMES, found)).join("")}</div>` : ""}</div>
+    <div class="sol-plans"></div>`;
+}
+// Plans des étages des lieux du chapitre, repliés ; dessinés à l'ouverture.
+async function addPlans(box, vg, c) {
+  for (const id of c.at) {
+    const floors = await plansOf(vg, id);
+    if (!floors.length) continue;
+    const el = document.createElement("details"), view = document.createElement("div");
+    el.className = "sol-plan";
+    el.innerHTML = `<summary>${floors.length > 1 ? `Plans des étages : ${esc(LOCS.locations[id][0])} (${floors.length})` : `Plan : ${esc(LOCS.locations[id][0])}`}</summary>`;
+    el.append(view);
+    const nameOf = (f) => f.n + (f.v ? ` (${f.v.map((k) => DB.versions.find((v) => v.key === k)?.name || k).join(", ")})` : "");
+    el.addEventListener("toggle", () => { if (el.open && !view.innerHTML) drawPlans(view, floors, { nameOf }); });
+    box.append(el);
+  }
 }
 
 export async function renderSoluces(arg) {
@@ -89,7 +105,10 @@ export async function renderSoluces(arg) {
     progress();
   };
   // Le contenu d'un chapitre (carte et équipes) n'est écrit qu'à l'ouverture.
-  const fill = (i) => { const b = box(i).querySelector(".sol-body"); if (!b.innerHTML) b.innerHTML = bodyHtml(guide[i], i, done); };
+  const fill = (i) => { const b = box(i).querySelector(".sol-body"); if (b.innerHTML) return;
+    b.innerHTML = bodyHtml(guide[i], i, done);
+    addPlans(b.querySelector(".sol-plans"), vg, guide[i]).catch((e) => console.warn("Plans :", e));
+  };
   const open = (i) => {
     fill(i);
     box(i).open = true;

@@ -9,6 +9,7 @@ PokeAPI fournit la traduction (sinon on garde le nom anglais).
 """
 import json
 from conditions_fr import translate
+from zones_fr import zone_fr
 import os
 import sys
 from pathlib import Path
@@ -410,7 +411,7 @@ def main():
     dump(OUT / "move_desc.json", move_desc)
     dump(OUT / "locations.json", {
         "locations": {i: [l["name"], l["region"], l["key"]] for i, l in locations.items()},
-        "areas": {i: [a["loc"], a["sub"]] for i, a in areas.items()},
+        "areas": {i: [a["loc"], zone_fr(a["sub"])] for i, a in areas.items()},
         "byVersion": {v: sorted(l) for v, l in version_locations.items()},
     })
     print(f"{len(species_index)} espèces, {len(moves_out)} attaques, {len(locations)} lieux -> {OUT}")

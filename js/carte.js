@@ -6,6 +6,7 @@ import { app, DB, LOCS, LOCNAMES, MAPS, ensureLocations, getJSON, esc, species, 
   visibleVersions, gameSelectHtml, bindPageGame, isCaught, setCaught } from "./app.js";
 import { shape } from "./map.js";
 import { drawRomPlace } from "./rom.js";
+import { drawPlans, floorText, planIndex, plansOf } from "./plans.js";
 
 const $ = (id) => document.getElementById(id);
 const ZOOMS = [1, 1.6, 2.5, 4];
@@ -18,9 +19,11 @@ const ONCE = new Set(["gift", "gift-egg", "static", "npc-trade", "pokeflute", "s
   "stinj-egg", "stinj-gift", "stinj-static", "stinj-trade", "stinj-roaming"]);
 const FOLDED = new Set(["max-raid", "dynamax-adventure"]); // très longues listes : repliées
 
-const state = { region: "", loc: 0, zone: -1, zoom: 0, near: [] };
+// floor : étage affiché, son rang dans les plans du lieu ; -1 pour tous, "z3" pour une zone sans plan.
+const state = { region: "", loc: 0, zone: -1, floor: -1, zoom: 0, near: [] };
 const cache = new Map();
 let PLACES = {}; // lieux du jeu affiché
+let PLANNED = new Set(); // lieux qui ont des plans, avec ou sans Pokémon
 
 const pct = (n) => `${String(Math.round(n * 100) / 100).replace(".", ",")} %`;
 const lvl = (a, b) => (a ? `niv. ${a === b ? a : `${a}–${b}`}` : "");
@@ -33,13 +36,16 @@ const byPlaceName = (a, b) => placeName(a).localeCompare(placeName(b), "fr", { n
 async function loadPlaces(v) {
   if (cache.has(v.key)) return cache.get(v.key);
   let places = {};
-  if (v.custom) places = await getJSON("data/stinj/carte.json");
+  if (v.custom) {
+    places = await getJSON("data/stinj/carte.json");
+    for (const p of Object.values(places)) for (const z of p.z) z.n = floorText(z.n);
+  }
   else {
     const raw = await getJSON(`data/places/${v.key}.json`);
     for (const [id, rows] of Object.entries(raw)) {
       const zones = new Map(), once = [];
       for (const [pid, area, method, mn, mx, chance, conds] of rows) {
-        const name = (LOCS.areas[area]?.[1] || "").toUpperCase();
+        const name = LOCS.areas[area]?.[1] || "";
         if (ONCE.has(method)) { once.push([pid, "", method, mn, mx, null, name ? [name, ...conds] : conds]); continue; }
         if (!zones.has(name)) zones.set(name, { n: name, r: [] });
         zones.get(name).r.push([pid, "", method, mn, mx, chance, conds]);
@@ -66,14 +72,14 @@ const regionOfPlace = (id, regions) => {
   return regions.includes(state.region) && here(state.region) ? state.region : regions.find(here);
 };
 
-// Adresse : #/carte/<jeu>/<lieu>
+// Adresse : #/carte/<jeu>/<lieu>/<étage>, l'étage compté à partir de 1.
 export async function renderCarte(arg) {
   await ensureLocations();
-  const [key, loc] = (arg || "").split("/");
+  const [key, loc, floor] = (arg || "").split("/");
   const versions = visibleVersions().filter(hasData);
   if (versions.some((v) => v.key === key)) setGame(key);
   if (!versions.some((v) => v.key === currentVersion().key)) setGame((versions.find((v) => v.custom) || versions[0]).key);
-  if (+loc !== state.loc) { state.loc = +loc || 0; state.zone = -1; state.near = []; }
+  if (+loc !== state.loc) { state.loc = +loc || 0; state.zone = -1; state.floor = floor > 0 ? floor - 1 : -1; state.near = []; }
   document.title = "Carte des rencontres · PkmnDEX";
   app.innerHTML = `<article class="sheet carte">
     <header class="carte-head"><h1>Carte des rencontres</h1>${gameSelectHtml(versions)}</header>
@@ -90,13 +96,14 @@ function fail(e) {
 
 async function draw() {
   const v = currentVersion();
-  const places = await loadPlaces(v);
+  const [places, index] = await Promise.all([loadPlaces(v), planIndex().catch(() => ({}))]);
   if (v !== currentVersion() || !$("carte-body")) return; // autre jeu ou autre page entre-temps
   PLACES = places;
+  PLANNED = new Set(index[v.vg] || []);
   const regions = regionsOf(v);
   if (state.loc && !LOCS.locations[state.loc]) state.loc = 0;
   const locRegion = state.loc && regionOfPlace(state.loc, regions);
-  if (state.loc && !locRegion && !PLACES[state.loc]) state.loc = 0; // ce lieu n'est pas dans ce jeu
+  if (state.loc && !locRegion && !PLACES[state.loc] && !PLANNED.has(state.loc)) state.loc = 0; // ce lieu n'est pas dans ce jeu
   if (locRegion) state.region = locRegion;
   const size = (r) => MAPS[r].nodes.filter((n) => PLACES[LOCNAMES.get(n.k)?.[0]]).length;
   if (!regions.includes(state.region)) state.region = [...regions].sort((a, b) => size(b) - size(a))[0] || "";
@@ -117,7 +124,7 @@ async function draw() {
   // Lieux absents des cartes : proposés avec leur région (à défaut, la première).
   state.off = off.map((id) => [id, regions.includes(LOCS.locations[id][1]) ? LOCS.locations[id][1] : regions[0] || ""]);
   for (const b of app.querySelectorAll("[data-region]")) b.addEventListener("click", () => {
-    Object.assign(state, { region: b.dataset.region, loc: 0, zone: -1, zoom: 0, near: [] });
+    Object.assign(state, { region: b.dataset.region, loc: 0, zone: -1, floor: -1, zoom: 0, near: [] });
     drawMap(); drawPanel(); remember();
   });
   $("carte-off").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) pick(+b.dataset.go); });
@@ -129,7 +136,7 @@ async function draw() {
 
 // L'adresse suit le lieu choisi : le retour depuis une fiche retrouve la carte telle quelle.
 function remember() {
-  history.replaceState(history.state, "", `#/carte/${currentVersion().key}${state.loc ? `/${state.loc}` : ""}`);
+  history.replaceState(history.state, "", `#/carte/${currentVersion().key}${state.loc ? `/${state.loc}${state.floor >= 0 ? `/${state.floor + 1}` : ""}` : ""}`);
 }
 
 // ---------------------------------------------------------------- carte
@@ -232,6 +239,7 @@ function hits(svg, e, reach) {
 function pick(id, cell, fromMap) {
   if (!fromMap) state.near = [];
   state.loc = id;
+  state.floor = -1;
   const zones = PLACES[id]?.z || [];
   state.zone = cell && zones.length > 1 ? zones.findIndex((z) => z.m?.includes(cell)) : -1;
   const region = regionOfPlace(id, regionsOf(currentVersion()));
@@ -293,7 +301,11 @@ function drawPlaceList() {
   const sel = $("carte-go");
   const inRegion = state.region ? MAPS[state.region].nodes.map((n) => LOCNAMES.get(n.k)?.[0]).filter((id) => PLACES[id]) : [];
   const ids = [...new Set(inRegion.length ? inRegion : Object.keys(PLACES))].sort(byPlaceName);
-  sel.innerHTML = `<option value="">Choisir un lieu (${ids.length})</option>${ids.map((id) => `<option value="${id}">${esc(placeName(id))}</option>`).join("")}`;
+  // Lieux sans Pokémon sauvage mais avec des plans (repaires, tours…).
+  const plans = [...PLANNED].filter((id) => !PLACES[id] && (!state.region || LOCS.locations[id][1] === state.region)).sort(byPlaceName);
+  const option = (id) => `<option value="${id}">${esc(placeName(id))}</option>`;
+  sel.innerHTML = `<option value="">Choisir un lieu (${ids.length})</option>${ids.map(option).join("")}
+    ${plans.length ? `<optgroup label="Plans, sans Pokémon sauvage">${plans.map(option).join("")}</optgroup>` : ""}`;
 }
 
 // ---------------------------------------------------------------- panneau
@@ -305,28 +317,73 @@ function drawPanel() {
     return;
   }
   const p = PLACES[id] || { z: [], u: [] };
-  const zone = p.z.length > 1 ? p.z[state.zone] : p.z[0];
   const near = state.near.filter((x) => x !== id);
   const mons = [...allMons(p)], got = mons.filter((m) => isCaught(v.key, m)).length;
   box.innerHTML = `<h2>${esc(placeName(id))}</h2>
     ${v.custom && LOCS.romNames?.[id] ? `<p class="muted small">« ${esc(LOCS.romNames[id])} » en jeu</p>` : ""}
     ${near.length ? `<p class="near"><span class="muted small">Tout près :</span> ${near.map((x) => `<button type="button" class="chip soft" data-near="${x}">${esc(placeName(x).split(" · ")[0])}</button>`).join(" ")}</p>` : ""}
     ${mons.length ? `<p class="muted small" id="carte-count">${countText(mons.length, got)}</p>` : `<p class="muted">Pas de Pokémon sauvage connu ici dans ${esc(v.name)}.</p>`}
-    ${p.z.length > 1 ? `<div class="zones" role="group" aria-label="Zone">${[["Tout le lieu", -1], ...p.z.map((z, i) => [z.n, i])].map(([n, i]) =>
-      `<button type="button" class="game-chip" data-zone="${i}" aria-pressed="${i === state.zone}">${esc(n)}</button>`).join("")}</div>` : ""}
-    ${groupsHtml(zone ? [zone] : p.z)}
+    <div id="carte-plans"></div>
+    <div id="carte-zones"></div>
+    <div id="carte-mons"></div>
     ${p.u.length ? onceHtml(p.u) : ""}
     ${v.custom ? `<div id="carte-rom"></div>` : ""}`;
   for (const b of box.querySelectorAll("[data-near]")) b.addEventListener("click", () => pick(+b.dataset.near, null, true));
-  for (const b of box.querySelectorAll("[data-zone]")) b.addEventListener("click", () => { state.zone = +b.dataset.zone; mark(); drawPanel(); });
-  for (const b of box.querySelectorAll(".ball")) b.addEventListener("click", () => {
+  box.onclick = (e) => {
+    const b = e.target.closest(".ball");
+    if (!b) return;
     const pid = +b.dataset.id, on = !isCaught(v.key, pid);
     setCaught(v.key, pid, on);
     for (const x of box.querySelectorAll(`.ball[data-id="${pid}"]`)) x.setAttribute("aria-pressed", on);
     $("carte-count").textContent = countText(mons.length, mons.filter((m) => isCaught(v.key, m)).length);
     for (const g of app.querySelectorAll(".zone")) g.classList.toggle("done", isDone(PLACES[g.dataset.id]));
-  });
+  };
+  drawMons(p);
   if (v.custom) romGuide(id);
+  if (PLANNED.has(id)) floorPlans(id, p).catch((e) => {
+    console.warn("Plans :", e);
+    if (state.loc === id && $("carte-plans")) $("carte-plans").innerHTML = `<p class="muted small">Les plans de ce lieu ne sont pas encore enregistrés sur cet appareil.</p>`;
+  });
+}
+
+// Lieu sans plans d'étages : choix de la zone, puis ses Pokémon.
+function drawMons(p) {
+  const zone = p.z.length > 1 ? p.z[state.zone] : p.z[0];
+  $("carte-zones").innerHTML = p.z.length > 1 ? `<div class="zones" role="group" aria-label="Zone">${[["Tout le lieu", -1], ...p.z.map((z, i) => [z.n, i])].map(([n, i]) =>
+    `<button type="button" class="game-chip" data-zone="${i}" aria-pressed="${i === state.zone}">${esc(n)}</button>`).join("")}</div>` : "";
+  $("carte-mons").innerHTML = groupsHtml(zone ? [zone] : p.z);
+  for (const b of $("carte-zones").querySelectorAll("[data-zone]")) b.addEventListener("click", () => { state.zone = +b.dataset.zone; mark(); drawMons(p); });
+}
+
+// Lieu avec plans : on choisit un étage, son plan et ses Pokémon s'affichent ensemble.
+async function floorPlans(id, p) {
+  const v = currentVersion(), floors = await plansOf(v.vg, id, v.key);
+  if (!floors.length || state.loc !== id || v !== currentVersion() || !$("carte-plans")) return;
+  const inside = (f, z) => (f.m ? z.m?.some((m) => f.m.includes(m)) : f.z?.some((n) => n === z.n || (!n && (z.n === "Zone principale" || !z.n))));
+  const loose = p.z.filter((z) => !floors.some((f) => inside(f, z)));
+  const mine = (f) => p.z.filter((z) => inside(f, z));
+  if (floors.length === 1) { drawPlans($("carte-plans"), floors); return; } // un seul plan : le choix des zones reste dessous
+
+  const count = (zones) => new Set(zones.flatMap((z) => z.r).map((r) => r[0])).size;
+  const note = (f) => { const n = count(mine(f)); return n ? `${n} Pokémon sauvage${n > 1 ? "s" : ""}` : ""; };
+  const show = (key) => {
+    state.floor = typeof key === "number" ? key : -1;
+    const f = floors.find((x) => x.i === key), extra = typeof key === "string" && loose[+key.slice(1)];
+    const zones = f ? mine(f) : extra ? [extra] : p.z;
+    state.zone = zones.length === 1 && p.z.length > 1 ? p.z.indexOf(zones[0]) : -1;
+    mark(); remember();
+    // Étage sans rencontre connue : dire si les données ne précisent simplement pas l'étage.
+    const unsure = f && !zones.length && !f.b && loose.length > 0;
+    const title = f ? `Pokémon : ${f.n}` : extra ? `Pokémon : ${extra.n || "étage non précisé"}` : "Pokémon de tout le lieu";
+    $("carte-zones").innerHTML = !p.z.length ? "" : `<h3 class="floor-mons">${esc(title)}</h3>${unsure
+      ? `<p class="muted small">Les données du jeu ne précisent pas l'étage : voici ${loose.length === p.z.length ? "ceux de tout le lieu" : "ceux dont l'étage n'est pas connu"}.</p>`
+      : f && !zones.length ? `<p class="muted">Pas de Pokémon sauvage à cet étage.</p>` : ""}`;
+    $("carte-mons").innerHTML = groupsHtml(unsure ? loose : zones);
+  };
+  const start = state.zone >= 0 ? floors.find((f) => inside(f, p.z[state.zone]))?.i ?? -1 : floors.some((f) => f.i === state.floor) ? state.floor : -1;
+  const named = loose.length < p.z.length || p.z.length > 1 ? loose : [];
+  drawPlans($("carte-plans"), floors, { floor: start, note, more: named.map((z) => [`z${loose.indexOf(z)}`, z.n || "Étage non précisé"]), onFloor: show });
+  show(start);
 }
 const countText = (all, got) => `${all} Pokémon ici, ${got} dans votre collection.`;
 

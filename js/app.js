@@ -6,6 +6,7 @@ import { renderCompare, renderTeam, renderCalc, addToTeam } from "./tools.js";
 import { renderRom, drawRomPlace } from "./rom.js";
 import { renderCarte } from "./carte.js";
 import { renderSoluces, solucesAt, solucesFiles } from "./soluces.js";
+import { drawPlans, floorText, planFiles, planImages, planIndex, plansOf } from "./plans.js";
 import { renderItems, renderItem, romShopsAt, ensureItems, ITEM_SPRITE } from "./objets.js";
 
 export const SPRITE = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
@@ -634,7 +635,7 @@ function placesHtml(list, version) {
   const rows = roaming + [...byLoc].filter(([id]) => !roads.some(([r]) => r === id)).map(([locId, entries]) => {
     const loc = LOCS.locations[locId];
     return `<tr data-loc="${locId}"><th><a href="#/lieu/${locId}">${esc(loc?.[0] || "?")}</a>${romNameHtml(locId, version)}</th><td><ul class="enc">${entries.map((e) => `
-      <li>${e.sub ? `<span class="sub">${esc(e.sub.toUpperCase())}</span> ` : ""}${esc(DB.methods[e.method] || e.method)}
+      <li>${e.sub ? `<span class="sub">${esc(floorText(e.sub))}</span> ` : ""}${esc(DB.methods[e.method] || e.method)}
         ${e.min ? `· niv. ${e.min === e.max ? e.min : `${e.min}–${e.max}`}` : ""}${e.chance && e.chance < 100 ? ` · ${String(e.chance).replace(".", ",")} %` : ""}
         ${e.conds.length ? `<span class="muted">(${e.conds.map(esc).join(", ")})</span>` : ""}</li>`).join("")}</ul></td></tr>`;
   }).join("");
@@ -909,15 +910,27 @@ async function renderPlace(id) {
       </header>
       ${versions.length ? `<section><h2>Pokémon sauvages</h2>${gameSelectHtml(versions)}<p><a href="#/carte/${currentKey}/${id}">Voir sur la carte des rencontres</a></p><div id="place"></div></section>`
         : `<p class="muted">Aucun Pokémon sauvage connu dans ce lieu.</p>`}
-      <div id="sol-here"></div><div id="rom-here"></div><div id="rom-shops"></div>
+      <div id="place-plans"></div><div id="sol-here"></div><div id="rom-here"></div><div id="rom-shops"></div>
     </article>`;
   // Dresseurs, objets et échanges de la ROM perso à cet endroit.
   drawRomPlace(id, document.getElementById("rom-here")).catch((e) => console.warn("Guide de la ROM :", e));
   solucesAt(id).then((h) => { const box = document.getElementById("sol-here"); if (box) box.innerHTML = h; }).catch((e) => console.warn("Soluces :", e));
   romShopsAt(id).then((h) => { const box = document.getElementById("rom-shops"); if (box) box.innerHTML = h; }).catch((e) => console.warn("Boutiques de la ROM :", e));
-  if (!versions.length) { window.scrollTo(0, 0); return; }
+  // Plans des étages : ceux du jeu choisi ou, sans Pokémon ici, ceux du premier jeu qui en a.
+  const drawPlansHere = async () => {
+    const index = await planIndex(), has = (v) => index[v.vg]?.includes(+id);
+    const v = versions.length ? currentVersion() : [...visibleVersions()].sort((a, b) => !!b.custom - !!a.custom).find(has);
+    const floors = v ? await plansOf(v.vg, id, v.key) : [];
+    const box = document.getElementById("place-plans");
+    if (!box || (versions.length && v !== currentVersion())) return;
+    box.innerHTML = floors.length ? `<section><h2>${floors.length > 1 ? "Plans des étages" : "Plan"}</h2><p class="muted small">Dans ${esc(v.name)}</p><div></div></section>` : "";
+    if (floors.length) drawPlans(box.querySelector("div"), floors);
+  };
+  const plansHere = () => drawPlansHere().catch((e) => console.warn("Plans :", e));
+  if (!versions.length) { plansHere(); window.scrollTo(0, 0); return; }
   const draw = async () => {
     const v = currentVersion();
+    plansHere();
     const rows = (await getJSON(`data/places/${v.key}.json`))[id] || [];
     const byMon = new Map();
     for (const [pid, area, method, mn, mx, chance, conds] of rows) {
@@ -926,7 +939,7 @@ async function renderPlace(id) {
     }
     document.getElementById("place").innerHTML = `${mapHtml([+id], v)}
       <table class="enc-table place-table">${[...byMon].map(([pid, es]) => `<tr><th>${monLink(pid)}</th><td><ul class="enc">${es.map((e) => `
-        <li>${e.sub ? `<span class="sub">${esc(e.sub.toUpperCase())}</span> ` : ""}${esc(DB.methods[e.method] || e.method)}
+        <li>${e.sub ? `<span class="sub">${esc(floorText(e.sub))}</span> ` : ""}${esc(DB.methods[e.method] || e.method)}
         ${e.mn ? `· niv. ${e.mn === e.mx ? e.mn : `${e.mn}–${e.mx}`}` : ""}${e.chance && e.chance < 100 ? ` · ${String(e.chance).replace(".", ",")} %` : ""}
         ${e.conds.length ? `<span class="muted">(${e.conds.map(esc).join(", ")})</span>` : ""}</li>`).join("")}</ul></td></tr>`).join("")}</table>`;
     bindMap();
@@ -977,7 +990,7 @@ function setupUpdates() {
 function drawOffline(message) {
   const done = localStorage.getItem(OFFLINE_KEY), btn = document.getElementById("dl");
   const old = done && localStorage.getItem(OFFLINE_VERSION) !== self.APP_VERSION;
-  btn.innerHTML = old ? "⟳ En local" : done ? "✓ En local" : `⬇ En local<span class="size"> · 25 Mo</span>`;
+  btn.innerHTML = old ? "⟳ En local" : done ? "✓ En local" : `⬇ En local<span class="size"> · 28 Mo</span>`;
   btn.title = done ? "Fiches stockées sur cet appareil. Toucher pour les mettre à jour." : "Stocker toutes les fiches sur cet appareil pour les lire sans internet";
   btn.classList.toggle("done", !!done && !old);
   document.getElementById("dl-status").textContent = `Version ${self.APP_VERSION} du ${self.APP_DATE}. ` + (message || (old
@@ -1028,6 +1041,12 @@ async function downloadAll() {
     }
     // Soluces.
     for (const url of await solucesFiles()) try { await keep(data, url); } catch { failed++; }
+    // Plans des étages : ceux tirés des jeux (les plans de Poképédia se gardent quand on les ouvre).
+    for (const url of await planFiles()) try { await keep(data, url); } catch { failed++; }
+    const plans = await planImages();
+    await Promise.all(Array.from({ length: 6 }, async () => {
+      while (plans.length) { const src = plans.shift(); try { if (!(await img.match(src))) await img.add(src); } catch { failed++; } }
+    }));
     // Objets : fiches, prix par jeu et images.
     await ensureItems();
     const { vgs, items } = await getJSON("data/items/index.json");

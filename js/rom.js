@@ -1,6 +1,7 @@
 // Guide de la ROM « Émeraude Stinj » : dresseurs, objets et échanges
 // (data/stinj/*.json, générés par scripts/build_rom_guide.py).
 import { app, DB, MOVES, ABILITIES, SPRITE, esc, norm, species, monLink, backNav, getJSON, ensureMoves, ensureAbilities } from "./app.js";
+import { floorText } from "./plans.js";
 
 const $ = (id) => document.getElementById(id);
 let TRAINERS = null, ITEMS = null, TRADES = null;
@@ -11,7 +12,7 @@ async function ensureRom() {
 }
 
 // Lieu : [numéro, nom, région, précision].
-const place = ([id, name, , sub]) => `${id ? `<a href="#/lieu/${id}">${esc(name)}</a>` : esc(name)}${sub ? ` (${esc(sub)})` : ""}`;
+const place = ([id, name, , sub]) => `${id ? `<a href="#/lieu/${id}">${esc(name)}</a>` : esc(name)}${sub ? ` (${esc(floorText(sub))})` : ""}`;
 const REGION_ORDER = ["hoenn", "groix", "svalbard", "hawaii", "rapanui"];
 
 // ---------------------------------------------------------------- dresseurs
@@ -123,7 +124,7 @@ export async function drawRomPlace(id, box) {
   const items = ITEMS.flatMap((it) => it[2].filter((s) => s[0] === id).map((s) => [it, s]));
   const trades = TRADES.filter((t) => t.at[0] === id);
   box.innerHTML = `${trainers.length ? `<section><h2>Dresseurs (Émeraude Stinj)</h2>${trainers.map(([t, i]) => trainerHtml(t, i, false)).join("")}</section>` : ""}
-    ${items.length ? `<section><h2>Objets (Émeraude Stinj)</h2><ul class="enc">${items.map(([it, s]) => `<li><strong>${itemName(it)}</strong> ${spotHtml(s, s[3] ? esc(s[3]) : "")}</li>`).join("")}</ul></section>` : ""}
+    ${items.length ? `<section><h2>Objets (Émeraude Stinj)</h2><ul class="enc">${items.map(([it, s]) => `<li><strong>${itemName(it)}</strong> ${spotHtml(s, s[3] ? esc(floorText(s[3])) : "")}</li>`).join("")}</ul></section>` : ""}
     ${trades.length ? `<section><h2>Échange (Émeraude Stinj)</h2><ul class="trades">${trades.map(tradeHtml).join("")}</ul></section>` : ""}`;
   bindTrainers(box);
   return trainers.length + items.length + trades.length;
