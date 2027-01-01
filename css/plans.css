@@ -21,6 +21,7 @@
 .plan-way, .plan-exit, .plan-item, .plan-ping { position: absolute; transform: translate(-50%, -50%); }
 .plan-way, .plan-ways i, .plan-exit { width: 22px; height: 22px; border-radius: 50%; font: 800 .74rem/1 "Rubik", system-ui, sans-serif; display: grid; place-items: center; padding: 0; }
 .plan-way, .plan-ways i { background: var(--spray); color: #fff; border: 2px solid #fff; box-shadow: 0 0 0 1px #08382a; }
+.plan-way, .plan-ways i { width: auto; min-width: 22px; padding: 0 3px; border-radius: 11px; white-space: nowrap; }
 .plan-way { cursor: pointer; z-index: 2; }
 .plan-way::after { content: ""; position: absolute; inset: -7px; } /* zone à toucher plus large que le rond */
 .plan-way:hover, .plan-way:focus-visible { background: var(--g900); z-index: 3; }
