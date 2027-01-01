@@ -10,7 +10,10 @@ Tout est lu dans le code de la ROM :
 - arbres à Baies, talent Ramassage, objets tenus par les Pokémon sauvages ;
 - récompenses du Prof. Seko, cadeaux de Stinj, menu de triche.
 
-Sortie : data/stinj/objets.json : {clé: {n?, c?, d, p: [achat, vente], w: [[façon, lieu, détail, prix]], held}}.
+Sorties :
+- data/stinj/objets.json : {clé: {n?, c?, d, p: [achat, vente], w: [[façon, lieu, détail, prix]], held}} ;
+- data/stinj/seko.json : {tiers: [{n: attrapés, items: [[clé, nombre]], eggs?: [Pokémon]}], hoenn: [Pokédex de Hoenn
+  demandé], starters: [au choix ensuite], gems: [Méga-Gemmes offertes avec le Méga-Anneau]}.
 """
 import re
 from collections import defaultdict
@@ -159,12 +162,60 @@ def exchanges(w):
         w.add(stone, "echange", "Route124_DivingTreasureHuntersHouse", "Chasseur de trésors", f"1 {w.name(shard)[0]}")
 
 
-def gifts(w):
-    birch = G.read("data/scripts/prof_birch.inc")
-    for block in re.split(r"^ProfBirch_EventScript_Recompense\d+::", birch, flags=re.M)[1:]:
+def seko_tiers():
+    """Paliers du Prof. Seko (data/scripts/prof_birch.inc) : [(attrapés, [(objet, nombre)], Œuf ou None)]."""
+    tiers = []
+    for block in re.split(r"^ProfBirch_EventScript_Recompense\d+::", G.read("data/scripts/prof_birch.inc"), flags=re.M)[1:]:
+        block = re.split(r"^\w+::", block, flags=re.M)[0]
         need = re.search(r"goto_if_lt VAR_0x8009, (\d+)", block)
-        for item, n in re.findall(r"^\s*giveitem (ITEM_\w+)(?:, (\d+))?", block, re.M) if need else []:
-            w.add(item, "don", None, f"Récompense du Prof. Seko pour {need[1]} Pokémon attrapés{f', ×{n}' if int(n or 1) > 1 else ''}")
+        items = [(c, int(n or 1)) for c, n in re.findall(r"^\s*giveitem (ITEM_\w+)(?:, (\d+))?", block, re.M)]
+        egg = re.search(r"setvar VAR_0x8004, (\d)\s*\n\s*special ChoisirOeufCadeau", block)
+        if not need or not (items or egg):
+            raise SystemExit("Palier du Prof. Seko illisible :\n" + block)
+        tiers.append((int(need[1]), items, egg and int(egg[1])))
+    if not tiers:
+        raise SystemExit("Aucun palier du Prof. Seko dans prof_birch.inc")
+    return tiers
+
+
+def regional_dex():
+    """Pokédex de Hoenn que Seko veut complet (HasAllHoennMons) : sans les fabuleux."""
+    text = G.read("include/constants/pokedex.h")
+    text = text[text.index("#define FOREACH_SPECIES_IN_HOENN_DEX_ORDER"):text.index("enum HoennDexOrder")]
+    config = dict(re.findall(r"^#define\s+(P_\w+)\s+(\w+)", G.read("include/config/species_enabled.h"), re.M))
+    def enabled(name):
+        while name in config:
+            name = config[name]
+        return name == "TRUE" or name.startswith("GEN_")
+    evos = enabled("P_NEW_EVOS_IN_REGIONAL_DEX")
+    mythical = {m[1] for f in (S.ROM / "src/data/pokemon/species_info").glob("gen_*_families.h")
+                for m in re.finditer(r"\n    \[(SPECIES_\w+)\]\s*=\s*\{(.*?)\n    \},", f.read_text(encoding="utf-8"), re.S)
+                if ".isMythical = TRUE" in m[2] and ".dexForceRequired = TRUE" not in m[2]}
+    out = []
+    for cond, name in re.findall(r"(?:HOENN_DEX_IF\((\w+), )?\bF\((\w+)\)", text[text.index("\n"):]):
+        if not {f"SPECIES_{name}", f"SPECIES_{name}_NORMAL"} & mythical and (not cond or evos and enabled(cond)):
+            out.append(S.species_of(f"SPECIES_{name}")[0])
+    return out
+
+
+def seko(key_of):
+    """data/stinj/seko.json : ce que le Prof. Seko donne, pour la page #/rom/seko."""
+    source = G.read("src/script_pokemon_util.c")
+    source = source[source.index("void ChoisirOeufCadeau"):]
+    species = lambda text: [S.species_of(c)[0] for c in re.findall(r"SPECIES_\w+", text)]
+    eggs = [species(re.search(rf"{name}\[\] = \{{(.*?)\}};", source, re.S)[1]) for name in ("sStarters", "sRares")]
+    tiers = [{"n": n, "items": [[key_of(c), k] for c, k in items]} | ({"eggs": eggs[egg]} if egg is not None else {})
+             for n, items, egg in seko_tiers()]
+    gems = re.search(r"^MegaGemmes_EventScript_Seko::(.*?)^\w+_Texte:", G.read("data/scripts/mega_gemmes.inc"), re.S | re.M)[1]
+    return {"tiers": tiers, "hoenn": regional_dex(),
+            "starters": species("\n".join(re.findall(r"givemon SPECIES_\w+", G.SCRIPTS["LittlerootTown_ProfessorBirchsLab"]))),
+            "gems": [key_of(c) for c in re.findall(r"giveitem (ITEM_\w+)", gems)]}
+
+
+def gifts(w):
+    for need, given, _ in seko_tiers():
+        for item, n in given:
+            w.add(item, "don", None, f"Récompense du Prof. Seko pour {need} Pokémon attrapés{f', ×{n}' if n > 1 else ''}")
     stinj = G.read("data/scripts/stinj.inc")
     if (m := re.search(r"removeitem ITEM_BOMBE_PEINTURE, (\d+)\s*\n\s*giveitem (ITEM_\w+)", stinj)):
         stock = re.search(r"goto_if_ge VAR_STINJ_MASTER_BALLS, (\d+)", stinj)
@@ -288,6 +339,12 @@ def main():
                 x["i"] = ident
             alone.append(n)
     S.dump(S.DATA / "stinj" / "objets.json", out)
+    prof = seko(key_of)
+    S.dump(S.DATA / "stinj" / "seko.json", prof)
+    unknown = [k for k in [k for t in prof["tiers"] for k, _ in t["items"]] + prof["gems"] if k not in known and k not in out]
+    if unknown:
+        raise SystemExit(f"Cadeaux du Prof. Seko sans fiche d'objet : {unknown}")
+    print(f"  Prof. Seko : {len(prof['tiers'])} paliers, Pokédex de Hoenn de {len(prof['hoenn'])} Pokémon")
     print(f"  {len(out)} objets, {sum(bool(x['p'][0]) for x in out.values())} en boutique, {sum('held' in x for x in out.values())} tenus par des sauvages")
     print("  propres à la ROM :", ", ".join(alone))
     if guide:

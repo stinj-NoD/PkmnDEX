@@ -65,6 +65,9 @@ function icon(x, size, vg) {
   return src ? `<img class="it-img" ${src.startsWith("http") ? 'crossorigin="anonymous"' : ""} src="${src}" alt="" width="${size}" height="${size}" loading="lazy">`
     : `<span class="it-img it-none" style="width:${size}px;height:${size}px" aria-hidden="true"></span>`;
 }
+// Objet de la ROM en lien, avec son image et son nombre (à appeler après ensureItems).
+export const romItemLink = (key, n = 1) => { const x = INDEX.byKey.get(key);
+  return `<a class="item-link" href="#/objet/${key}">${icon(x, 30, ROM)}<span>${esc(x.name)}${n > 1 ? ` <strong>×${n}</strong>` : ""}</span></a>`; };
 const title = (x, vg) => { const m = moveIn(x, vg); return `${esc(x.name)}${m ? ` <span class="it-move">${esc(MOVES[m]?.[0])}</span>` : ""}`; };
 
 // ---------------------------------------------------------------- liste

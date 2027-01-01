@@ -3,7 +3,7 @@
 
 import { mapSvg } from "./map.js";
 import { renderCompare, renderTeam, renderCalc, addToTeam } from "./tools.js";
-import { renderRom, drawRomPlace } from "./rom.js";
+import { renderRom, drawRomPlace, sekoBrief } from "./rom.js";
 import { renderCarte } from "./carte.js";
 import { renderSoluces, solucesAt, solucesFiles } from "./soluces.js";
 import { drawPlans, floorText, planFiles, planImages, planIndex, plansOf } from "./plans.js";
@@ -94,6 +94,13 @@ export function setCaught(key, id, on) {
   COLL[key] ??= new Set();
   if (on) COLL[key].add(id); else COLL[key].delete(id);
   saveColl();
+}
+
+export const caughtCount = (key) => DB.species.filter((s) => isCaught(key, s[0])).length;
+// La liste s'ouvrira sur ce jeu, sans autre filtre que la collection (« caught », « missing » ou tout).
+export function showCollection(key, own = "") {
+  setCollKey(key);
+  Object.assign(listState, { q: "", gen: "", type: "", game: "", own });
 }
 
 function exportCollection() {
@@ -195,12 +202,18 @@ function drawCollBar() {
         `<optgroup label="${g}">${vs.map((x) => `<option value="${x.key}" ${x.key === v.key ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
       <span>${got} / ${all.length} attrapés (${pct} %)</span></div>
     <div class="progress"><span style="width:${pct}%"></span></div>
+    <p id="coll-seko" class="small" hidden></p>
     <div class="coll-tools">
       <span class="muted small">Touchez la Poké Ball d'une carte pour cocher le Pokémon dans ce jeu.</span>
       <span class="coll-save"><button type="button" id="coll-export">Sauvegarder</button>
       <label class="button">Restaurer<input type="file" id="coll-import" accept="application/json,.json" hidden></label></span>
     </div>
     <p id="coll-msg" class="muted small" hidden></p>`;
+  // Émeraude Stinj : le prochain cadeau du Prof. Seko.
+  if (v.custom) sekoBrief().then((h) => {
+    const p = document.getElementById("coll-seko");
+    if (p && collKey === v.key) { p.innerHTML = `Prof. Seko : ${h}`; p.hidden = false; }
+  }).catch((e) => console.warn("Prof. Seko :", e));
   document.getElementById("coll-game").addEventListener("change", (e) => { setCollKey(e.target.value); drawGrid(); });
   document.getElementById("coll-export").addEventListener("click", exportCollection);
   document.getElementById("coll-import").addEventListener("change", (e) => {
@@ -340,8 +353,7 @@ function bindCollPanel(p, sp) {
     if (b) toggle(b.dataset.game);
     // La liste s'ouvre sur les Pokémon attrapés dans le jeu affiché, sans autre filtre.
     if (e.target.id === "coll-link") {
-      setCollKey(currentKey);
-      Object.assign(listState, { q: "", gen: "", type: "", game: "", own: "caught" });
+      showCollection(currentKey, "caught");
     }
   });
   return draw;
