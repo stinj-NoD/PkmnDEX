@@ -11,7 +11,7 @@ const SHELL_CACHE = `pkmndex-shell-${self.APP_VERSION}`;
 const DATA_CACHE = "pkmndex-data";
 const IMG_CACHE = "pkmndex-img";
 const SHELL = [
-  "./", "index.html", "css/style.css", "version.js", "js/app.js", "js/map.js", "js/tools.js", "js/rom.js", "js/carte.js", "js/objets.js", "css/objets.css", "js/soluces.js", "css/soluces.css", "js/plans.js", "css/plans.css", "data/plans/index.json", "data/plans/emeraude-stinj.json", "data/soluces/index.json", "data/soluces/emeraude-stinj.json", "assets/bombe-peinture.png", "assets/icon.svg",
+  "./", "index.html", "css/style.css", "version.js", "js/app.js", "js/map.js", "js/tools.js", "js/rom.js", "js/carte.js", "js/objets.js", "css/objets.css", "js/soluces.js", "css/soluces.css", "js/plans.js", "css/plans.css", "data/plans/index.json", "data/plans/emeraude-stinj.json", "data/soluces/index.json", "data/soluces/emeraude-stinj.json", "assets/bombe-peinture.png", "assets/icon.svg", "assets/obstacles/pushable-boulder.png", "assets/obstacles/breakable-rock.png", "assets/obstacles/cuttable-tree.png",
   "assets/icon-192.png", "assets/icon-512.png", "manifest.webmanifest", "assets/stinj.png",
   "assets/fonts/permanent-marker.woff2", "assets/fonts/rubik-latin.woff2", "assets/fonts/rubik-latin-ext.woff2",
   "data/stinj/trainers.json", "data/stinj/items.json", "data/stinj/trades.json", "data/stinj/carte.json", "data/stinj/objets.json", "data/stinj/seko.json", "data/items/index.json",

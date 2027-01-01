@@ -32,6 +32,10 @@ export const floorText = (text) => (text || "")
   .replace(/^(RDC|\d+(?:er|e) (?:étage|sous-sol)|Marée (?:basse|haute)) (?=salle)/, "$1 · ");
 
 // « 2e sous-sol » est le B2 (ou B2F) des jeux : dire les deux.
+// Obstacles du décor : [capacité, un, plusieurs, image].
+const OBSTACLES = { f: ["Force", "rocher à pousser", "rochers à pousser", "pushable-boulder"], r: ["Éclate-Roc", "rocher à casser", "rochers à casser", "breakable-rock"],
+  c: ["Coupe", "arbre à couper", "arbres à couper", "cuttable-tree"], w: ["Cascade", "cascade à remonter", "cascades à remonter", ""] };
+
 export const withCode = (n) => n.replace(/(\d+)(er|e) sous-sol/, "$& (B$1)");
 
 const ZOOMS = [1, 1.6, 2.5, 4];
@@ -65,6 +69,7 @@ export function drawPlans(box, floors, { floor = -1, note = () => "", more = [],
       <span class="plan-thumb">${img(f, true)}</span>
       <span class="plan-info"><b>${esc(nameOf(f))}</b>${f.e ? ` <span class="badge">Entrée</span>` : ""}
         ${note(f) ? `<small>${esc(note(f))}</small>` : ""}
+        ${f.k ? `<small>À prévoir : ${Object.keys(OBSTACLES).filter((k) => f.k.some((b) => b[4] === k)).map((k) => OBSTACLES[k][0]).join(", ")}</small>` : ""}
         ${to.length ? `<small class="muted">Mène à : ${to.map((t) => esc(nameOf(t))).join(", ")}</small>` : ""}</span></button></li>`;
   };
 
@@ -81,7 +86,7 @@ export function drawPlans(box, floors, { floor = -1, note = () => "", more = [],
     const doors = ways.filter((x) => x[6] !== "t"), pads = ways.filter((x) => x[6] === "t");
     const doorText = (x) => esc(x[6] === "l" ? `point de chute depuis ${nameOf(to(x))}` : `${x[6] ? `${kindName(x).toLowerCase()} : ` : ""}${x[3] === f.i ? where(x[4], x[5], f) : nameOf(to(x))}`)
       + (x[8] && !x[6] ? ` <small class="muted">sans retour</small>` : "");
-    return `${doors.length ? `${pads.length ? "<h4>Escaliers et portes</h4>" : ""}<ul class="plan-ways">${doors.map((x) => button(x, doorText(x))).join("")}</ul>` : ""}
+    return `${doors.length ? `${pads.length || f.k ? "<h4>Escaliers et portes</h4>" : ""}<ul class="plan-ways">${doors.map((x) => button(x, doorText(x))).join("")}</ul>` : ""}
       ${pads.length ? `<h4>Téléporteurs (${pads.length})</h4><p class="muted small">Touchez un téléporteur, ici ou sur le plan, pour voir où il envoie.</p>
         <ul class="plan-ways pads">${pads.map((x) => button(x, `<b aria-hidden="true">→</b> ${x[7] ? `<i class="way-t">${x[7]}</i> ` : ""}${esc(x[3] === f.i ? where(x[4], x[5], f) : nameOf(to(x)))}${x[8] ? ` <small class="muted">sans retour</small>` : ""}`)).join("")}</ul>` : ""}`;
   }
@@ -99,9 +104,15 @@ export function drawPlans(box, floors, { floor = -1, note = () => "", more = [],
       to.i === f.i ? where(x[4], x[5], f) : `ici : ${nameOf(to)}`}.${n === routes[k].s.length - 1 ? " C'est le dernier !" : ""}`]);
   }
 
+  function blockList(blocks) {
+    const rows = Object.entries(OBSTACLES).map(([k, t]) => [k, t, blocks.filter((b) => b[4] === k).length]).filter((r) => r[2]);
+    return rows.length ? `<h4>Capacités à prévoir ici</h4><ul class="plan-ways">${rows.map(([k, t, n]) => `<li><button type="button" class="block-${k}" data-block="${k}" aria-pressed="false">
+      ${t[3] ? `<img class="pix" src="assets/obstacles/${t[3]}.png" width="24" height="24" alt="">` : ""}<span><b>${t[0]}</b> : ${n} ${t[n > 1 ? 2 : 1]}</span></button></li>`).join("")}</ul>` : "";
+  }
+
   function floorHtml(f) {
     const k = floors.indexOf(f), up = floors[k - 1], down = floors[k + 1];
-    const exits = (f.x || []).filter(isExit), objects = f.o || [];
+    const exits = (f.x || []).filter(isExit), objects = f.o || [], blocks = f.k || [];
     const ways = links(f).filter((x) => byRank.has(x[3]));
     return `<div class="plan-head"><h3>${esc(nameOf(f))}${f.e ? ` <span class="badge">Entrée</span>` : ""}</h3>
         ${one ? "" : `<span class="plan-step"><button type="button" data-floor="${up?.i}" ${up ? `aria-label="Plan précédent : ${esc(nameOf(up))}"` : "disabled aria-label=\"Plan précédent\""}>▲</button>
@@ -109,12 +120,14 @@ export function drawPlans(box, floors, { floor = -1, note = () => "", more = [],
           <button type="button" data-floor="${down?.i}" ${down ? `aria-label="Plan suivant : ${esc(nameOf(down))}"` : "disabled aria-label=\"Plan suivant\""}>▼</button></span>`}
         <span class="plan-step"><button type="button" data-zoom="-1" aria-label="Dézoomer le plan">−</button><button type="button" data-zoom="1" aria-label="Zoomer sur le plan">+</button></span></div>
       <div class="plan-scroll"><div class="plan-img">${img(f)}
+        ${blocks.map((b) => `<span class="plan-block block-${b[4]}" style="left:${(b[0] / f.w) * 100}%;top:${(b[1] / f.h) * 100}%;width:${(b[2] / f.w) * 100}%;height:${(b[3] / f.h) * 100}%" title="${OBSTACLES[b[4]][0]}"></span>`).join("")}
         ${objects.map((o, i) => `<button type="button" class="plan-item${o[3] === 2 ? " trap" : o[3] ? " hidden-item" : ""}" data-item="${i}" style="${at(o[0], o[1], f)}" aria-label="${esc(o[2])}${o[3] === 1 ? " (caché)" : ""}" title="${esc(o[2])}${o[3] === 1 ? " (caché)" : ""}"></button>`).join("")}
         ${exits.map((x) => `<span class="plan-exit" style="${at(x[1], x[2], f)}" title="Sortie : ${esc(x[3])}">⌂</span>`).join("")}
         ${ways.map((x) => `<button type="button" class="plan-way${x[6] ? ` way-${x[6]}` : ""}" data-way="${f.x.indexOf(x)}" style="${at(x[1], x[2], f)}" aria-label="${esc(target(x, f))}" title="${esc(target(x, f))}">${x[0]}</button>`).join("")}
       </div></div>
       <p class="plan-said small" aria-live="polite"></p>
       ${step >= 0 && step < routes[follow].s.length - 1 ? `<p><button type="button" class="plan-next" data-step="${step + 1}" data-of="${follow}">Étape suivante (${step + 2} / ${routes[follow].s.length})</button></p>` : ""}
+      ${blockList(blocks)}
       ${f.s === undefined || !byRank.has(f.s) ? "" : `<p class="plan-other"><button type="button" data-floor="${f.s}">Voir l'autre partie de cet étage : ${esc(nameOf(byRank.get(f.s)))}</button></p>`}
       ${wayList(f, ways)}
       ${exits.length ? `<p class="small"><span class="plan-exit key">⌂</span> Sortie : ${[...new Set(exits.map((x) => x[3]))].map(esc).join(", ")}</p>` : ""}
@@ -187,6 +200,11 @@ export function drawPlans(box, floors, { floor = -1, note = () => "", more = [],
       } else if (x[3] === f.i) {
         trace(x, f);
       } else go(x[3], [x[4], x[5], `Vous arrivez ici depuis ${nameOf(f)}, par le ${kindName(x).toLowerCase()} ${x[0]}.${x[8] ? " Pas de retour par ici." : ""}`]);
+    } else if (d.block) { // fait ressortir tous les obstacles de cette sorte
+      const on = b.getAttribute("aria-pressed") !== "true";
+      for (const el of box.querySelectorAll("[data-block]")) el.setAttribute("aria-pressed", String(on && el === b));
+      for (const el of box.querySelectorAll(".plan-block")) el.classList.toggle("on", on && el.classList.contains(`block-${d.block}`));
+      if (on) box.querySelector(".plan-head").scrollIntoView({ block: "nearest", behavior: "smooth" });
     } else if (d.find || d.item) {
       const o = f.o[d.find ?? d.item];
       ping(o[0], o[1], f, `${o[2]}${o[3] === 1 ? " (caché)" : ""}`);

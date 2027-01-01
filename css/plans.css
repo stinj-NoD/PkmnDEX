@@ -78,3 +78,11 @@
 .plan-route i.way-t { background: #6a35d9; border-radius: 6px; }
 .plan-next, .plan-other button { font: inherit; font-weight: 700; min-height: 40px; padding: 6px 14px; border: 2px solid var(--g900); border-radius: 10px; background: var(--fluo); color: #08382a; cursor: pointer; }
 .plan-ways i { flex: none; }
+/* Obstacles : Force, Éclate-Roc, Coupe, Cascade */
+.block-f { --block: #38bdf8; } .block-r { --block: #ff9d2e; } .block-c { --block: #b6ff3c; } .block-w { --block: #fff; }
+.plan-block { position: absolute; box-sizing: border-box; border: 2px solid var(--block); border-radius: 4px; box-shadow: 0 0 0 1px #08382a; pointer-events: none; }
+.plan-block.on { outline: 4px solid var(--block); outline-offset: 2px; z-index: 4; animation: plan-block .5s ease-in-out 6 alternate; }
+@keyframes plan-block { to { outline-offset: 7px; } }
+@media (prefers-reduced-motion: reduce) { .plan-block.on { animation: none; } }
+.plan-ways button[data-block] { border-color: var(--block); box-shadow: 0 0 0 1px var(--g900); border-radius: 12px; text-align: left; }
+.plan-ways button[data-block][aria-pressed="true"] { border-color: var(--spray); }
