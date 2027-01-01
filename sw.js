@@ -14,7 +14,7 @@ const SHELL = [
   "./", "index.html", "css/style.css", "version.js", "js/app.js", "js/map.js", "js/tools.js", "js/rom.js", "js/carte.js", "js/objets.js", "css/objets.css", "js/soluces.js", "css/soluces.css", "js/plans.js", "css/plans.css", "data/plans/index.json", "data/plans/emeraude-stinj.json", "data/soluces/index.json", "data/soluces/emeraude-stinj.json", "assets/bombe-peinture.png", "assets/icon.svg",
   "assets/icon-192.png", "assets/icon-512.png", "manifest.webmanifest", "assets/stinj.png",
   "assets/fonts/permanent-marker.woff2", "assets/fonts/rubik-latin.woff2", "assets/fonts/rubik-latin-ext.woff2",
-  "data/stinj/trainers.json", "data/stinj/items.json", "data/stinj/trades.json", "data/stinj/carte.json", "data/stinj/objets.json", "data/items/index.json",
+  "data/stinj/trainers.json", "data/stinj/items.json", "data/stinj/trades.json", "data/stinj/carte.json", "data/stinj/objets.json", "data/stinj/seko.json", "data/items/index.json",
   "assets/maps/groix.png", "assets/maps/svalbard.png", "assets/maps/hawaii.png", "assets/maps/rapanui.png",
   "data/index.json", "data/moves.json", "data/abilities.json", "data/machines.json", "data/move_desc.json", "data/ability_users.json", "data/locations.json", "data/maps/index.json",
 ];

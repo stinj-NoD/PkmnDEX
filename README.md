@@ -201,6 +201,8 @@ Permanent Marker (licence Apache 2.0) et Rubik (licence SIL OFL).
   règles des jeux récents, qui sont celles de la ROM).
 - `js/rom.js` : dresseurs, objets et échanges d'Émeraude Stinj (`#/rom`), aussi affichés sur les
   pages Lieu. Les données `data/stinj/*.json` sont lues dans le code de la ROM.
+- Prof. Seko (`#/rom/seko`) : ses cadeaux selon le nombre de Pokémon attrapés, comparés à la collection. Les cadeaux cochés
+  « reçus » restent sur l'appareil. `data/stinj/seko.json` est écrit par `scripts/build_rom_items.py`.
 
 Après une mise à jour de la ROM, lancer dans cet ordre `update_rencontres.py`, `build_stinj.py`, `build_rom_map.py`, `build_rom_guide.py`,
 `build_rom_items.py` (mêmes arguments), `build_index.py`, `build_plans.py /chemin/vers/PkmnEmeraude` puis `build_soluces.py`, et augmenter `APP_VERSION` dans `version.js`.
