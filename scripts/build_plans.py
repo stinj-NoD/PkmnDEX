@@ -235,7 +235,7 @@ def obstacles(name):
     """Rochers et arbres d'une carte : [(x, y, sorte, fichier de l'image)], en cases."""
     out = []
     for o in MAPS[name].get("object_events") or []:
-        m = re.fullmatch(r"OBJ_EVENT_GFX_(PUSHABLE_BOULDER|BREAKABLE_ROCK|CUTTABLE_TREE)(_FRLG)?", o.get("graphics_id", ""))
+        m = o.get("type") != "clone" and re.fullmatch(r"OBJ_EVENT_GFX_(PUSHABLE_BOULDER|BREAKABLE_ROCK|CUTTABLE_TREE)(_FRLG)?", o.get("graphics_id", ""))
         if m and o.get("flag") not in FALLEN:
             out.append((o["x"], o["y"], OBSTACLES[m[1]], (m[1] + (m[2] or "")).lower()))
     return out
@@ -430,6 +430,283 @@ def behavior(name, x, y):
     return int.from_bytes(data[i * size:(i + 1) * size], "little") & (0x1FF if frlg else 0xFF)
 
 
+def found_items(n, x0, y0):
+    """Objets posés et cachés d'une carte : [[x, y, nom, 0 visible / 1 caché / 2 piège]]."""
+    objs = []
+    for o in MAPS[n].get("object_events") or []:
+        const = BALLS.get(o.get("script")) if o.get("script") in BALLS else o.get("trainer_sight_or_berry_tree_id") if str(o.get("script")).endswith("FindItem") else None
+        if re.search(r"Voltorb|Electrode", str(o.get("script"))) and "ITEM_BALL" in o["graphics_id"]:
+            objs.append([(o["x"] - x0) * 16 + 8, (o["y"] - y0) * 16 + 8, ("Voltorbe déguisé en objet" if "Voltorb" in o["script"] else "Électrode déguisée en objet"), 2])
+        elif const and item_name(const):
+            objs.append([(o["x"] - x0) * 16 + 8, (o["y"] - y0) * 16 + 8, item_name(const), 0])
+    for b in MAPS[n].get("bg_events") or []:
+        if b["type"] == "hidden_item" and b["item"] != "ITEM_NONE" and item_name(b["item"]):
+            objs.append([(b["x"] - x0) * 16 + 8, (b["y"] - y0) * 16 + 8, item_name(b["item"]), 1])
+    return objs
+
+
+# ---------------------------------------------------------------- routes et autres lieux en extérieur
+# Portes des bâtiments : (motif de la carte d'arrivée, nom affiché). Noms des panneaux du jeu quand il y en a.
+DOORS = [
+    (r"PokemonCenter", "Centre Pokémon"), (r"DayCare", "Pension Pokémon"), (r"_Mart", "Boutique Pokémon"), (r"_Gym", "Arène"), (r"Harbor", "Port"),
+    (r"MrBrineysHouse", "Maison de M. Marco"), (r"PrettyPetalFlowerShop", "Fleuriste"), (r"SeashoreHouse", "Maison du Bord de Mer"),
+    (r"CyclingRoadNorth", "Piste Cyclable (nord)"), (r"CyclingRoadSouth", "Piste Cyclable (sud)"), (r"TrickHouse", "Maison des Pièges"),
+    (r"OldLadysRestStop", "Gîte de la Vieille Dame"), (r"WinstrateFamily", "Maison de la famille Stratège"), (r"TrainerHill", "Mont Dresseurs"),
+    (r"CableCar|HalePohaku|MaunaKea_Station", "Téléphérique"), (r"GlassWorkshop", "Atelier du Verre"), (r"FossilManiacs", "Maison du Maniaque des Fossiles"),
+    (r"LanettesHouse", "Maison d'Annette"), (r"TunnelersRestHouse", "Maison de repos"), (r"WeatherInstitute", "Centre Météo"), (r"SafariZoneEntrance|SafariZone_Entrance", "Parc Safari"),
+    (r"BerryMasters", "Maison du Maître des Baies"), (r"DivingTreasureHunters", "Maison du Chasseur de Trésors"), (r"Observatoire", "Observatoire"), (r"RapaVilla", "Villa Toutàmoi"),
+    (r"ReserveGraines", "Réserve de graines"), (r"GrotteKyurem", "Grotte de Kyurem"), (r"SvalbardRepaire", "Repaire"), (r"Musee|Museum", "Musée"), (r"Imiloa", "Musée Imiloa"), (r"KilaueaCratere", "Cratère"), (r"HawaiiC4", "Volcan Kilauea"),
+    (r"UndergroundPath", "Souterrain"), (r"Route2_ViridianForest", "Forêt de Jade"), (r"Route22_NorthEntrance", "Poste de la Ligue"), (r"Route\d+_\w*(Entrance|EastBuilding)", "Poste de garde"),
+    (r"SeaCottage", "Maison de Léo"), (r"FishingHouse", "Maison du Pêcheur"), (r"EmberSpa", "Station thermale"), (r"RocketWarehouse", "Entrepôt Rocket"), (r"ResortGorgeous_House", "Maison"),
+    (r"DottedHole", "Trou Points"), (r"DunsparceTunnel", "Tunnel"), (r"TanobyKey", "Clé Tanoby"), (r"AlteringCave", "Grotte Métamo"), (r"TerraCave", "Grotte Terra (par moments)"), (r"MarineCave", "Grotte Marine (par moments)"), (r"SafariZone_Office", "Bureau du Parc Safari"), (r"TrainerTower_", "Tour Dresseurs"),
+    (r"DepartmentStore", "Centre commercial"), (r"GameCorner", "Casino"), (r"Condominiums", "Résidence"), (r"Hotel", "Hôtel"), (r"Restaurant", "Restaurant"), (r"BikeShop", "Boutique de vélos"),
+    (r"FanClub", "Fan Club Pokémon"), (r"WardensHouse", "Maison du Gardien"), (r"PokemonAcademy|School", "École"), (r"House|Hale$|Maison|Move", "Maison"),
+]
+# Carte -> nom du plan, quand un lieu en a plusieurs.
+GROUND = {"HawaiiKilaueaCratere": "Cratère", "HawaiiMaunaKea": "Sommet"}
+SEVII = {"OneIsland_KindleRoad": "kindle-road", "OneIsland_TreasureBeach": "treasure-beach", "TwoIsland_CapeBrink": "cape-brink", "ThreeIsland_BondBridge": "bond-bridge",
+         "ThreeIsland_Port": "three-isle-port", "FiveIsland_ResortGorgeous": "resort-gorgeous", "FiveIsland_WaterLabyrinth": "water-labyrinth", "FiveIsland_Meadow": "five-isle-meadow",
+         "FiveIsland_MemorialPillar": "memorial-pillar", "SixIsland_OutcastIsland": "outcast-island", "SixIsland_GreenPath": "green-path", "SixIsland_WaterPath": "water-path",
+         "SixIsland_RuinValley": "ruin-valley", "SevenIsland_TrainerTower": "trainer-tower", "SevenIsland_SevaultCanyon_Entrance": "canyon-entrance",
+         "SevenIsland_SevaultCanyon": "sevault-canyon", "SevenIsland_TanobyRuins": "tanoby-ruins",
+         # Villes où un obstacle demande une capacité.
+         "ViridianCity": "viridian-city", "PewterCity": "pewter-city", "CeruleanCity": "cerulean-city", "VermilionCity": "vermilion-city", "CeladonCity": "celadon-city",
+         "FuchsiaCity": "fuchsia-city", "FourIsland": "four-island", "FiveIsland": "five-island", "TwoIsland": "two-island", "ThreeIsland": "three-island"}
+
+
+def outdoor_maps(kanto, custom):
+    """{lieu: [cartes en extérieur]}"""
+    out = defaultdict(list)
+    if kanto:
+        for n in MAPS:
+            m = re.fullmatch(r"Route(\d+)(?:_North|_South)?_Frlg", n)
+            key = next((k for k in (f"kanto-route-{m[1]}", f"kanto-sea-route-{m[1]}") if k in BY_KEY), None) if m else SEVII.get(n.replace("_Frlg", ""))
+            if key:
+                out[BY_KEY[key]].append(n)
+        return out
+    for n in MAPS:
+        m = re.fullmatch(r"(?:Underwater_)?Route(\d+)", n)
+        if m and n != "Underwater_Route134":  # petit passage vers le Sanctuaire
+            out[BY_KEY[f"hoenn-route-{m[1]}"]].append(n)
+    out[BY_KEY["jagged-pass"]].append("JaggedPass")
+    out[BY_KEY["mt-chimney"]].append("MtChimney")
+    if custom:  # îles d'après-Ligue : le lieu de chaque section de la carte de région
+        place_of = {}
+        for loc, p in load(DATA / "stinj" / "carte.json").items():
+            if int(loc) >= 900000:
+                for n in (n for z in p["z"] for n in z["m"] if MAPS[n]["map_type"] in ("MAP_TYPE_ROUTE", "MAP_TYPE_OCEAN_ROUTE", "MAP_TYPE_TOWN")):
+                    place_of[MAPS[n]["region_map_section"]] = loc
+        for n, m in MAPS.items():
+            if m["region_map_section"] in place_of and m["map_type"] in ("MAP_TYPE_ROUTE", "MAP_TYPE_OCEAN_ROUTE", "MAP_TYPE_TOWN"):
+                out[place_of[m["region_map_section"]]].append(n)
+    return out
+
+
+def beside(n, x, y):
+    """Cartes voisines et leur coin : [(carte, x, y)]."""
+    for c in MAPS[n].get("connections") or []:
+        d = BY_ID.get(c["map"])
+        if d:
+            a, b, o = layout(n), layout(d), int(c["offset"])
+            spot = {"up": (x + o, y - b["height"]), "down": (x + o, y + a["height"]), "left": (x - b["width"], y + o), "right": (x + a["width"], y + o)}.get(c["direction"])
+            if spot:
+                yield d, *spot
+
+
+def joined(names):
+    """Assemble les cartes voisines : [{carte: (x, y)}], en cases, un dictionnaire par morceau."""
+    left, out = list(names), []
+    while left:
+        at, todo = {left[0]: (0, 0)}, [left[0]]
+        for n in todo:
+            for d, x, y in beside(n, *at[n]):
+                if d in names and d not in at:
+                    at[d] = (x, y)
+                    todo.append(d)
+        x0, y0 = min(x for x, _ in at.values()), min(y for _, y in at.values())
+        out.append({n: (x - x0, y - y0) for n, (x, y) in at.items()})
+        left = [n for n in left if n not in at]
+    return out
+
+
+def render_ground(at, slug):
+    """Image d'un morceau d'extérieur : (src, largeur, hauteur)."""
+    from PIL import Image
+    if slug in RENDERED:
+        return RENDERED[slug]
+    w, h = (max(at[n][i] + layout(n)[k] for n in at) * 16 for i, k in ((0, "width"), (1, "height")))
+    im = Image.new("RGB", (w, h), (16, 24, 15))
+    path = IMG / f"exterieur-{slug}.png"
+    # Autour d'un lieu en plusieurs morceaux, les cartes voisines bouchent les trous, assombries.
+    near, todo = {}, [(n, *p) for n, p in at.items()] if len(at) > 1 else []
+    for n, x, y in todo:
+        for d, a, b in beside(n, x, y):
+            if d not in at and d not in near and a * 16 < w and b * 16 < h and a + layout(d)["width"] > 0 and b + layout(d)["height"] > 0:
+                near[d] = (a, b)
+                todo.append((d, a, b))
+    for n, (x, y) in [*near.items(), *at.items()]:
+        lo = layout(n)
+        pair = (lo["primary_tileset"], lo["secondary_tileset"], lo.get("layout_version"))
+        if pair not in PAIRS:
+            PAIRS[pair] = make_pair(*pair)
+        IMG.mkdir(parents=True, exist_ok=True)
+        gbamap.render(PAIRS[pair], gbamap.read_blocks(ROM / lo["blockdata_filepath"], lo["width"], lo["height"]), path)
+        part = Image.open(path).convert("RGB")
+        for a, b, _, file in obstacles(n):
+            part.paste(sprite(file), (a * 16, b * 16), sprite(file))
+        if n in near:
+            part = Image.blend(part, Image.new("RGB", part.size, (16, 24, 15)), .6)
+        im.paste(part, (x * 16, y * 16))
+    im.quantize(128, dither=Image.Dither.NONE).save(path, optimize=True)
+    RENDERED[slug] = (f"assets/plans/{path.name}?{hashlib.md5(path.read_bytes()).hexdigest()[:6]}", w, h)
+    return RENDERED[slug]
+
+
+WET = {v for k, v in BEHAVIORS.items() if re.search(r"WATER|CURRENT|SEAWEED", k) and "SHALLOW" not in k and "PUDDLE" not in k}
+
+
+def wet(name, x, y):
+    return behavior(name, x, y) in WET
+
+
+def open_area(grid, least):
+    """Cases libres qui tiennent à une étendue d'au moins « least » cases."""
+    left = {(x, y) for y, r in enumerate(grid) for x, b in enumerate(r) if not (b >> 10) & 3}
+    out = set()
+    while left:
+        todo = [left.pop()]
+        for x, y in todo:
+            for c in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if c in left:
+                    left.remove(c)
+                    todo.append(c)
+        if len(todo) >= least:
+            out.update(todo)
+    return out
+
+
+def edges(at, names, custom):
+    """Sorties à pied ou à la nage : [côté, x, y, lieu, numéro du lieu], au milieu du passage le plus large."""
+    out = []
+    for n, (x, y) in at.items():
+        lo = layout(n)
+        w, h = lo["width"], lo["height"]
+        grid = gbamap.read_blocks(ROM / lo["blockdata_filepath"], w, h)
+        wide = open_area(grid, 4 if n.endswith("_Frlg") else 60)  # à Kanto, des bouts de route derrière les postes de garde
+        for c in MAPS[n].get("connections") or []:
+            d = BY_ID.get(c["map"])
+            side = c["direction"]
+            if not d or d in names or side not in ("up", "down", "left", "right") or not custom and FOREIGN.match(d):
+                continue
+            flat, size, o = side in ("up", "down"), layout(d), int(c["offset"])
+            span = range(max(0, o), min(w if flat else h, o + size["width" if flat else "height"]))
+            # Seules comptent les cases d'où l'on peut aller loin ; à pied plutôt qu'à la nage.
+            spot = lambda i: (i, 0 if side == "up" else h - 1) if flat else (0 if side == "left" else w - 1, i)
+            span = [i for i in span if (*spot(i),) in wide]
+            dry = [i for i in span if not wet(n, *spot(i))]
+            span = dry if len(dry) > 1 else span
+            runs = [[]]
+            for i in span:
+                if runs[-1] and runs[-1][-1] != i - 1:
+                    runs.append([])
+                runs[-1].append(i)
+            best = max(runs, key=len)
+            if not best or n.endswith("_Frlg") and len(best) < 2:
+                continue  # voisine visible, mais aucun passage
+            mid = (best[0] + best[-1] + 1) * 8
+            px, py = {"up": (mid, 0), "down": (mid, h * 16), "left": (0, mid), "right": (w * 16, mid)}[side]
+            out.append([side[0], x * 16 + px, y * 16 + py, known(d), loc_of(d)])
+    return out
+
+
+FOREIGN = re.compile(r"Groix|Hawaii|Svalbard|Rapa|Grotte")
+# Carte d'arrivée -> lieu, quand son nom ne suffit pas.
+GOES = [(re.compile(p), k) for p, k in {"SaffronCity_Connection": "saffron-city", "IndigoPlateau_Exterior": "indigo-plateau", "Underwater_Sootopolis": "sootopolis-city", "AlteringCave$": "hoenn-altering-cave",
+        "SixIsland_AlteringCave": "kanto-altering-cave", "TanobyRuins_Monean": "monean-chamber", "TanobyRuins_Liptoo": "liptoo-chamber", "TanobyRuins_Weepth": "weepth-chamber", "TanobyRuins_Dilford": "dilford-chamber",
+        "TanobyRuins_Scufib": "scufib-chamber", "TanobyRuins_Rixy": "rixy-chamber", "TanobyRuins_Viapois": "viapos-chamber", "SSAnne_Exterior": "ss-anne"}.items()]
+GROUND_LOC = {}  # carte -> lieu du site
+
+
+def loc_of(mapname):
+    """Numéro du lieu d'une carte, ou 0."""
+    if mapname in GROUND_LOC:
+        return int(GROUND_LOC[mapname])
+    for pattern, key in GOES:
+        if pattern.match(mapname) or pattern.pattern.startswith("TanobyRuins") and pattern.pattern in mapname:
+            return int(BY_KEY[key])
+    for table in (KANTO,) if mapname.endswith("_Frlg") else (HOENN, ROM_ONLY):
+        for key, pattern, building in table:
+            if not building and key in BY_KEY and re.match(pattern, mapname):
+                return int(BY_KEY[key])
+    key = re.sub(r"(?<!^)(?=[A-Z])", "-", mapname.split("_")[0]).lower()
+    return int(BY_KEY.get(key, 0)) if re.fullmatch(r"[A-Za-z]+(_Frlg)?", mapname) else 0
+
+
+def known(mapname):
+    """Nom du lieu d'une carte : celui du site, sans les lieux-dits d'après « · »."""
+    loc = loc_of(mapname)
+    return LOCATIONS[str(loc)][0].split(" · ")[0] if loc else place_name(mapname)
+
+
+def ground_floors(kanto, items, custom):
+    """{lieu: plans en extérieur}"""
+    out = {}
+    places = outdoor_maps(kanto, custom)
+    for loc, names in places.items():
+        GROUND_LOC.update({n: loc for n in names})
+    for loc, names in places.items():
+        floors, parts = [], joined(names)
+        zones = {n: z["n"] for z in load(DATA / "stinj" / "carte.json").get(loc, {}).get("z", []) for n in z["m"]} if custom else {}
+        for at in parts:
+            first = next(iter(at))
+            src, w, h = render_ground(at, re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", first).replace("_", "-").lower())
+            under = first.startswith("Underwater")
+            name = GROUND.get(first) or ("Sous l'eau" if under else "En mer" if any(n.startswith("Underwater") for n in names) else LOCATIONS[loc][0])
+            if len(parts) > 1 and int(loc) >= 900000 and len({zones.get(n) for n in at}) == 1 and zones.get(first) and not any(n in GROUND for p in parts for n in p):
+                name = zones[first]  # deux morceaux séparés : « En mer », « À terre… »
+            f = {"n": name, "src": src, "w": w, "h": h, "m": list(at), "t": 1}
+            doors, blocks, objs = [], [], []
+            for n, (x, y) in at.items():
+                for g in warp_groups(n):
+                    dest = BY_ID.get(g["dest"])
+                    if not dest or dest in at or not custom and FOREIGN.match(dest):
+                        continue
+                    label_ = next((t for p, t in DOORS if re.search(p, dest)), None)
+                    if not label_:
+                        label_ = known(dest)
+                        if label_ == LOCATIONS[loc][0]:
+                            print("porte sans nom :", n, dest)
+                    doors.append([*[round((sum(p[k] for p in g["at"]) / len(g["at"]) + o + .5) * 16) for k, o in ((0, x), (1, y))], label_, loc_of(dest)])
+                blocks += [[(a + x) * 16, (b + y) * 16, 16, 16, k] for a, b, k, _ in obstacles(n)]
+                blocks += [[(a + x) * 16, (b + y) * 16, c * 16, d * 16, "w"] for a, b, c, d in waterfalls(n)]
+                if items:
+                    objs += found_items(n, -x, -y)
+            # Les portes voisines du même bâtiment ne comptent qu'une fois.
+            kept = []
+            for d in sorted(doors, key=lambda d: (d[1], d[0])):
+                if not any(k[2:] == d[2:] and abs(k[0] - d[0]) + abs(k[1] - d[1]) <= 32 for k in kept):
+                    kept.append(d)
+            if kept:
+                f["d"] = [[letter(i), *d] for i, d in enumerate(kept)]
+            go = edges(at, set(names), custom)
+            if go:
+                f["g"] = go
+            blocks = [b for b in blocks if 0 <= b[0] < w and 0 <= b[1] < h]
+            if blocks:
+                f["k"] = sorted(blocks, key=lambda b: ("frcw".index(b[4]), b[1], b[0]))
+            objs = [o for o in objs if 0 <= o[0] < w and 0 <= o[1] < h]
+            if objs:
+                f["o"] = sorted(objs, key=lambda o: (o[3], o[1], o[0]))
+            floors.append(f)
+        out[loc] = sorted(floors, key=lambda f: f["n"] == "Sous l'eau")
+    return out
+
+
+def letter(i):
+    """0 -> A, 25 -> Z, 26 -> AA."""
+    return (letter(i // 26 - 1) if i >= 26 else "") + chr(65 + i % 26)
+
+
 def gba_floors(names, building, items, custom):
     """Étages d'un lieu, du plus haut au plus bas."""
     names = sorted(names, key=lambda n: -label(n)[1])
@@ -518,16 +795,7 @@ def gba_floors(names, building, items, custom):
         if blocks:
             f["k"] = sorted(blocks, key=lambda b: ("frcw".index(b[4]), b[1], b[0]))
         if items:
-            objs = []
-            for o in MAPS[n].get("object_events") or []:
-                const = BALLS.get(o.get("script")) if o.get("script") in BALLS else o.get("trainer_sight_or_berry_tree_id") if str(o.get("script")).endswith("FindItem") else None
-                if re.search(r"Voltorb|Electrode", str(o.get("script"))) and "ITEM_BALL" in o["graphics_id"]:
-                    objs.append([(o["x"] - x0) * 16 + 8, (o["y"] - y0) * 16 + 8, ("Voltorbe déguisé en objet" if "Voltorb" in o["script"] else "Électrode déguisée en objet"), 2])
-                elif const and item_name(const):
-                    objs.append([(o["x"] - x0) * 16 + 8, (o["y"] - y0) * 16 + 8, item_name(const), 0])
-            for b in MAPS[n].get("bg_events") or []:
-                if b["type"] == "hidden_item" and b["item"] != "ITEM_NONE" and item_name(b["item"]):
-                    objs.append([(b["x"] - x0) * 16 + 8, (b["y"] - y0) * 16 + 8, item_name(b["item"]), 1])
+            objs = found_items(n, x0, y0)
             if objs:
                 f["o"] = sorted(objs, key=lambda o: (o[3], o[1], o[0]))
         out.append(f)
@@ -687,7 +955,7 @@ def join_same(floors):
 
 def gba_game(tables, items, custom=False, only=None, skip=None, note=""):
     """{lieu: étages} d'un jeu GBA."""
-    out = defaultdict(list)
+    out = defaultdict(list, ground_floors(tables is KANTO, items, custom) if not only else {})
     for key, pattern, building in tables:
         loc = BY_KEY.get(key)
         names = [n for n in MAPS if re.match(pattern, n) and n.endswith("_Frlg") == (tables is KANTO) and not re.search(r"Unused|Elevator", n) and not (skip and skip.match(n))]
@@ -1046,6 +1314,9 @@ def link_zones(loc, floors, zones):
             n = floor_number(zone)
             who = re.match(r"Salle de (\w+)$", zone)
             hit = same or [f for f in floors if n is not None and floor_number(f["n"]) == n or who and who[1] in f["n"]]
+        ground = [f for f in floors if f.get("t")]
+        if not hit and not zone and len(ground) == 1:
+            hit = ground
         inner = [f for f in floors if not f["n"].startswith("Extérieur")]
         if not hit and zone != "Extérieur" and len(inner) == 1 and floor_number(inner[0]["n"]) is None:
             hit = inner  # un seul plan pour tous les étages

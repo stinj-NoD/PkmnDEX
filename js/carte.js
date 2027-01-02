@@ -359,10 +359,11 @@ function drawMons(p) {
 async function floorPlans(id, p) {
   const v = currentVersion(), floors = await plansOf(v.vg, id, v.key);
   if (!floors.length || state.loc !== id || v !== currentVersion() || !$("carte-plans")) return;
+  const link = (loc) => `#/carte/${v.key}/${loc}`;
   const inside = (f, z) => (f.m ? z.m?.some((m) => f.m.includes(m)) : f.z?.some((n) => n === z.n || (!n && (z.n === "Zone principale" || !z.n))));
   const loose = p.z.filter((z) => !floors.some((f) => inside(f, z)));
   const mine = (f) => p.z.filter((z) => inside(f, z));
-  if (floors.length === 1) { drawPlans($("carte-plans"), floors); return; } // un seul plan : le choix des zones reste dessous
+  if (floors.length === 1) { drawPlans($("carte-plans"), floors, { link }); return; } // un seul plan : le choix des zones reste dessous
 
   const count = (zones) => new Set(zones.flatMap((z) => z.r).map((r) => r[0])).size;
   const note = (f) => { const n = count(mine(f)); return n ? `${n} Pokémon sauvage${n > 1 ? "s" : ""}` : ""; };
@@ -382,7 +383,7 @@ async function floorPlans(id, p) {
   };
   const start = state.zone >= 0 ? floors.find((f) => inside(f, p.z[state.zone]))?.i ?? -1 : floors.some((f) => f.i === state.floor) ? state.floor : -1;
   const named = loose.length < p.z.length || p.z.length > 1 ? loose : [];
-  drawPlans($("carte-plans"), floors, { floor: start, note, more: named.map((z) => [`z${loose.indexOf(z)}`, z.n || "Étage non précisé"]), onFloor: show });
+  drawPlans($("carte-plans"), floors, { link, floor: start, note, more: named.map((z) => [`z${loose.indexOf(z)}`, z.n || "Étage non précisé"]), onFloor: show });
   show(start);
 }
 const countText = (all, got) => `${all} Pokémon ici, ${got} dans votre collection.`;

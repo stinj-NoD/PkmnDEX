@@ -57,7 +57,7 @@ async function addPlans(box, vg, c) {
     if (!floors.length) continue;
     const el = document.createElement("details"), view = document.createElement("div");
     el.className = "sol-plan";
-    el.innerHTML = `<summary>${floors.length > 1 ? `Plans des étages : ${esc(LOCS.locations[id][0])} (${floors.length})` : `Plan : ${esc(LOCS.locations[id][0])}`}</summary>`;
+    el.innerHTML = `<summary>${floors.length > 1 ? `Plans : ${esc(LOCS.locations[id][0])} (${floors.length})` : `Plan : ${esc(LOCS.locations[id][0])}`}</summary>`;
     el.append(view);
     const nameOf = (f) => f.n + (f.v ? ` (${f.v.map((k) => DB.versions.find((v) => v.key === k)?.name || k).join(", ")})` : "");
     el.addEventListener("toggle", () => { if (el.open && !view.innerHTML) drawPlans(view, floors, { nameOf }); });

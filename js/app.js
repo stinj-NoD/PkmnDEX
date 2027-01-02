@@ -935,7 +935,7 @@ async function renderPlace(id) {
     const floors = v ? await plansOf(v.vg, id, v.key) : [];
     const box = document.getElementById("place-plans");
     if (!box || (versions.length && v !== currentVersion())) return;
-    box.innerHTML = floors.length ? `<section><h2>${floors.length > 1 ? "Plans des étages" : "Plan"}</h2><p class="muted small">Dans ${esc(v.name)}</p><div></div></section>` : "";
+    box.innerHTML = floors.length ? `<section><h2>${floors.length > 1 ? "Plans" : "Plan"}</h2><p class="muted small">Dans ${esc(v.name)}</p><div></div></section>` : "";
     if (floors.length) drawPlans(box.querySelector("div"), floors);
   };
   const plansHere = () => drawPlansHere().catch((e) => console.warn("Plans :", e));
@@ -1002,7 +1002,7 @@ function setupUpdates() {
 function drawOffline(message) {
   const done = localStorage.getItem(OFFLINE_KEY), btn = document.getElementById("dl");
   const old = done && localStorage.getItem(OFFLINE_VERSION) !== self.APP_VERSION;
-  btn.innerHTML = old ? "⟳ En local" : done ? "✓ En local" : `⬇ En local<span class="size"> · 28 Mo</span>`;
+  btn.innerHTML = old ? "⟳ En local" : done ? "✓ En local" : `⬇ En local<span class="size"> · 32 Mo</span>`;
   btn.title = done ? "Fiches stockées sur cet appareil. Toucher pour les mettre à jour." : "Stocker toutes les fiches sur cet appareil pour les lire sans internet";
   btn.classList.toggle("done", !!done && !old);
   document.getElementById("dl-status").textContent = `Version ${self.APP_VERSION} du ${self.APP_DATE}. ` + (message || (old

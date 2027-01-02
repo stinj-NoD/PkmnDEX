@@ -86,3 +86,8 @@
 @media (prefers-reduced-motion: reduce) { .plan-block.on { animation: none; } }
 .plan-ways button[data-block] { border-color: var(--block); box-shadow: 0 0 0 1px var(--g900); border-radius: 12px; text-align: left; }
 .plan-ways button[data-block][aria-pressed="true"] { border-color: var(--spray); }
+/* Routes et extérieurs */
+.plan-way.way-d, .plan-ways i.way-d { background: #08382a; border-radius: 6px; }
+.plan-edge { position: absolute; z-index: 2; width: 24px; height: 24px; display: grid; place-items: center; font-weight: 800; font-size: 1rem; line-height: 1; background: var(--fluo); color: #08382a; border: 2px solid #08382a; border-radius: 6px; pointer-events: none; }
+.edge-u { transform: translate(-50%, 2px); } .edge-d { transform: translate(-50%, calc(-100% - 2px)); } .edge-l { transform: translate(2px, -50%); } .edge-r { transform: translate(calc(-100% - 2px), -50%); }
+.plan-go { display: flex; flex-wrap: wrap; gap: 4px 14px; }

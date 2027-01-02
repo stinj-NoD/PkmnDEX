@@ -153,6 +153,8 @@ mène à l'autre étage, au point d'arrivée. `#/carte/<jeu>/<lieu>/<étage>` ou
 - Escaliers et portes : un numéro, le même des deux côtés. Téléporteurs : un repère chacun (T1, T2…), et la liste dit où chacun envoie ;
   le toucher dessine le trajet. Trous : le point de chute porte leur numéro en creux.
 - Chemins pas à pas (Planque Aqua) : `ROUTES` dans `build_plans.py`, calculés sur les cartes du jeu.
+- Routes et extérieurs : `ground_floors` dans `build_plans.py` (Hoenn, îles de la ROM, Kanto et Îles Sevii) ; les cartes voisines d'un même lieu
+  sont assemblées, portes en lettres (`d`), sorties en flèches (`g`), lien vers le lieu d'arrivée. Villes : celles des îles et celles de Kanto où il faut Coupe ou Éclate-Roc.
 - Obstacles (Force, Éclate-Roc, Coupe, Cascade) : lus dans les cartes du jeu et dessinés sur le plan avec leurs vraies images ; les rochers qui tombent d'un étage au-dessus ne sont pas montrés à l'arrivée.
 - Émeraude Stinj, Émeraude, Rubis/Saphir (en partie) et Rouge Feu/Vert Feuille : images et passages lus dans le code de la ROM.
 - Autres jeux : images de [Poképédia](https://www.pokepedia.fr/), sans passages numérotés. Elles ne sont gardées hors ligne
