@@ -225,6 +225,57 @@ def layout(name):
     return LAYOUTS[MAPS[name]["layout"]]
 
 
+# Obstacles du décor et capacité à utiliser : image du jeu -> sorte (voir OBSTACLES dans js/plans.js).
+OBSTACLES = {"PUSHABLE_BOULDER": "f", "BREAKABLE_ROCK": "r", "CUTTABLE_TREE": "c"}
+# Rochers absents au départ : ils n'apparaissent qu'une fois tombés de l'étage au-dessus.
+FALLEN = set(re.findall(r"setflag (FLAG_HIDE_\w+_BOULDER\w*)", "".join((ROM / f"data/maps/{m}_Frlg/scripts.inc").read_text() for m in ("Route20", "Route23"))))
+
+
+def obstacles(name):
+    """Rochers et arbres d'une carte : [(x, y, sorte, fichier de l'image)], en cases."""
+    out = []
+    for o in MAPS[name].get("object_events") or []:
+        m = re.fullmatch(r"OBJ_EVENT_GFX_(PUSHABLE_BOULDER|BREAKABLE_ROCK|CUTTABLE_TREE)(_FRLG)?", o.get("graphics_id", ""))
+        if m and o.get("flag") not in FALLEN:
+            out.append((o["x"], o["y"], OBSTACLES[m[1]], (m[1] + (m[2] or "")).lower()))
+    return out
+
+
+def sprite(file):
+    """Première image de l'objet, fond transparent."""
+    from PIL import Image
+    im = Image.open(ROM / f"graphics/object_events/pics/misc/{file}.png").crop((0, 0, 16, 16))
+    out = im.convert("RGBA")
+    out.putalpha(im.point(lambda i: 255 if i else 0, "L"))
+    return out
+
+
+def waterfalls(name):
+    """Cascades d'une carte : [(x, y, largeur, hauteur)], en cases."""
+    if name.startswith("SeafoamIslands"):
+        return []  # décor : aucune n'est à remonter
+    lo = layout(name)
+    grid = gbamap.read_blocks(ROM / lo["blockdata_filepath"], lo["width"], lo["height"])
+    kind, cells = {}, set()
+    for y, row in enumerate(grid):
+        for x, b in enumerate(row):
+            if b & 0x3FF not in kind:
+                kind[b & 0x3FF] = behavior(name, x, y) == BEHAVIORS["MB_WATERFALL"]
+            if kind[b & 0x3FF]:
+                cells.add((x, y))
+    out = []
+    while cells:
+        todo = [cells.pop()]
+        for x, y in todo:
+            for c in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if c in cells:
+                    cells.remove(c)
+                    todo.append(c)
+        xs, ys = [c[0] for c in todo], [c[1] for c in todo]
+        out.append((min(xs), min(ys), max(xs) - min(xs) + 1, max(ys) - min(ys) + 1))
+    return sorted(out, key=lambda c: (c[1], c[0]))
+
+
 def render(name):
     """Image d'une carte du jeu, sans son bord vide : (src, largeur, hauteur, décalage x, y)."""
     if name in RENDERED:
@@ -239,6 +290,8 @@ def render(name):
     gbamap.render(PAIRS[pair], grid, path)
     from PIL import Image
     im = Image.open(path).convert("RGB")
+    for x, y, _, file in obstacles(name):
+        im.paste(sprite(file), (x * 16, y * 16), sprite(file))
     x0, y0, x1, y1 = crop(grid, name)
     im = im.crop((x0 * 16, y0 * 16, x1 * 16, y1 * 16)).quantize(128, dither=Image.Dither.NONE)
     im.save(path, optimize=True)
@@ -458,6 +511,12 @@ def gba_floors(names, building, items, custom):
                 f["e"] = 1
         if rows:
             f["x"] = sorted(rows, key=lambda r: (r[0] == "", isinstance(r[0], str), int(r[0][1:] or 0) if isinstance(r[0], str) else r[0]))
+        # Obstacles : [x, y, largeur, hauteur, sorte], en pixels du plan.
+        blocks = [[(x - x0) * 16, (y - y0) * 16, 16, 16, k] for x, y, k, _ in obstacles(n)]
+        blocks += [[(x - x0) * 16, (y - y0) * 16, a * 16, b * 16, "w"] for x, y, a, b in waterfalls(n)]
+        blocks = [b for b in blocks if 0 <= b[0] < f["w"] and 0 <= b[1] < f["h"]]
+        if blocks:
+            f["k"] = sorted(blocks, key=lambda b: ("frcw".index(b[4]), b[1], b[0]))
         if items:
             objs = []
             for o in MAPS[n].get("object_events") or []:
@@ -1033,6 +1092,9 @@ def main():
         (out_dir / f"{g}.json").write_text(json.dumps(places, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         index[g] = [int(k) for k in places]
         print(f"{g} : {len(places)} lieux, {sum(len(f) for f in places.values())} plans")
+    for file in ("pushable_boulder", "breakable_rock", "cuttable_tree"):
+        (ROOT / "assets" / "obstacles").mkdir(exist_ok=True)
+        sprite(file).save(ROOT / "assets" / "obstacles" / f"{file.replace('_', '-')}.png", optimize=True)
     (out_dir / "index.json").write_text(json.dumps(index, separators=(",", ":")), encoding="utf-8")
     for p in IMG.glob("*.png"):
         if f"assets/plans/{p.name}" not in used:
